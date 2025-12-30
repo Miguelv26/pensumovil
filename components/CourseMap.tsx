@@ -216,7 +216,29 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
   }, [nodes, indexes, optionalChoices])
 
   const flowEdges: Edge[] = useMemo(() => {
-    // Return empty array to hide edges
+    // Create separator lines between semesters
+    const separators: Edge[] = []
+    const nodeSpacingX = 280
+    const semesterSpacingY = 240
+    const startX = 100
+    const startY = 80
+    
+    // Add lines between each semester (7 lines for 8 semesters)
+    for (let i = 1; i < 8; i++) {
+      const y = startY + i * semesterSpacingY - (semesterSpacingY / 2)
+      
+      separators.push({
+        id: `separator-${i}`,
+        source: `sep-start-${i}`,
+        target: `sep-end-${i}`,
+        style: {
+          strokeWidth: 3,
+          stroke: '#94a3b8',
+        },
+      })
+    }
+    
+    // Return empty array to hide edges (separators won't show)
     return []
   }, [])
 
@@ -276,19 +298,37 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
       >
         <Background color="#e2e8f0" gap={20} />
         
-        {/* Semester labels */}
-        {Array.from({ length: 8 }).map((_, i) => {
-          const semesterSpacingY = 240
-          const startY = 80
-          const y = startY + i * semesterSpacingY
-          return (
-            <Panel key={`sem-label-${i + 1}`} position="top-left" style={{ marginTop: `${y}px`, marginLeft: '-60px', pointerEvents: 'none' }}>
-              <div className="bg-blue-600 text-white font-bold px-3 py-2 rounded-lg text-sm whitespace-nowrap">
-                SEM {i + 1}
-              </div>
-            </Panel>
-          )
-        })}
+        {/* Semester separator lines using SVG overlay */}
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, pointerEvents: 'none' }}>
+          <svg width="100%" height="100%" style={{ position: 'absolute' }}>
+            {Array.from({ length: 7 }).map((_, i) => {
+              const semesterSpacingY = 240
+              const startY = 80
+              const y = startY + (i + 1) * semesterSpacingY - (semesterSpacingY / 2)
+              return (
+                <g key={`sem-sep-${i}`}>
+                  <line
+                    x1="0"
+                    y1={y}
+                    x2="100%"
+                    y2={y}
+                    stroke="#cbd5e1"
+                    strokeWidth="3"
+                  />
+                  <text
+                    x="20"
+                    y={y - 10}
+                    fill="#64748b"
+                    fontSize="12"
+                    fontWeight="bold"
+                  >
+                    SEM {i + 1}
+                  </text>
+                </g>
+              )
+            })}
+          </svg>
+        </div>
         
         <Controls 
           style={{
