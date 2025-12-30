@@ -13,7 +13,7 @@ const STATUS_COLORS: Record<CourseStatus, { bg: string; border: string; text: st
 
 export default memo(function CourseNode({ data, selected }: NodeProps<Node<CourseNodeData>>) {
   if (!data) return null
-const { course, status, specialCount, replacedBy } = data
+const { course, status, specialCount, replacedBy, homologatedBy } = data
   const colors = STATUS_COLORS[status]
   const isLocked = status === 'locked'
   const isOptional =
@@ -65,6 +65,14 @@ const { course, status, specialCount, replacedBy } = data
           title={`Reemplazado por ${replacedBy}`}
         >
           → {replacedBy}
+        </div>
+      )}
+      {homologatedBy && (
+        <div
+          className="absolute top-1/2 -right-2 transform -translate-y-1/2 bg-blue-600 text-white text-xs font-bold rounded px-2 py-1 shadow-md whitespace-nowrap"
+          title={`Homologado con ${homologatedBy}`}
+        >
+          🔄 {homologatedBy}
         </div>
       )}
       <div className="text-center h-full flex flex-col justify-between">

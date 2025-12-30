@@ -31,6 +31,7 @@ export type CourseNodeData = {
   status: CourseStatus
   specialCount?: 'electiva-prof' | 'cle' | null // How this course is being counted
   replacedBy?: string // Code of the course that replaces this one
+  homologatedBy?: string // Code of the old course that homologated this new course
 }
 
 export type Subgraph = {

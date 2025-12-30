@@ -50,6 +50,7 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
   const [homologations, setHomologations] = useState<Map<string, string>>(new Map())
   const [showReverseHomologationModal, setShowReverseHomologationModal] = useState(false)
   const [reverseHomologationCourse, setReverseHomologationCourse] = useState<Course | null>(null)
+  const [homologableCoursesCollapsed, setHomologableCoursesCollapsed] = useState(true)
 
   useEffect(() => {
     setMounted(true)
@@ -157,13 +158,14 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
     if (newCompleted.has(courseCode)) {
       // If unchecking, remove from completed and remove homologation mapping
       newCompleted.delete(courseCode)
+      removeHomologation(courseCode, curriculumVersion)
+      setHomologations(getHomologations(curriculumVersion))
+      
       if (curriculumVersion === 'old') {
         // Find and remove the old course that was marked as completed
         const oldCourseCode = Array.from(homologations.entries()).find(([_, newCode]) => newCode === courseCode)?.[0]
         if (oldCourseCode) {
           newCompleted.delete(oldCourseCode)
-          removeHomologation(oldCourseCode, curriculumVersion)
-          setHomologations(getHomologations(curriculumVersion))
         }
       }
     } else {
@@ -207,6 +209,11 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
     newCompleted.add(homologationCourse.code)
     saveCompletedCourses(newCompleted, curriculumVersion)
     setCompletedCourses(newCompleted)
+    
+    // Save the homologation mapping (new -> old) for display purposes
+    addHomologation(homologationCourse.code, selectedOldCode, curriculumVersion)
+    setHomologations(getHomologations(curriculumVersion))
+    
     setShowHomologationModal(false)
     setHomologationCourse(null)
   }, [homologationCourse, completedCourses, curriculumVersion])
@@ -344,6 +351,16 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
               status = 'incomplete-electiva'
             }
 
+            // Check if this course was homologated from an old course
+            let homologatedBy: string | undefined
+            if (completedCourses.has(node.id)) {
+              // Check if we have a homologation mapping for this course
+              const mapping = homologations.get(node.id)
+              if (mapping) {
+                homologatedBy = mapping
+              }
+            }
+
             return {
               id: node.id,
               type: 'courseNode',
@@ -353,6 +370,7 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
                 status,
                 specialCount,
                 replacedBy,
+                homologatedBy,
               },
             }
           })
@@ -419,16 +437,25 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
     return Array.from(completedCourses).reduce((total, courseCode) => {
       const course = indexes.courseMap.get(courseCode)
       if (!course) return total
-      
-      // No sumamos créditos de cursos fuera del pensum (bolsa adicional)
-      if (course.optionalGroup === 'additional-courses') return total
 
-      // Check if this course is being replaced by another (so it shouldn't count)
+ // Check if this course is being replaced by another (so it shouldn't count)
       const replacedByChoice = Array.from(optionalChoices.values()).find(c => c.replacesCourse === courseCode)
       if (replacedByChoice) return total
       
-      // Check if this course is counted as electiva-prof - if so, only 3 credits
+      // Check optional choice for this course
       const choice = optionalChoices.get(courseCode)
+      
+      // Para cursos adicionales (Precálculo), solo sumar créditos si tienen un choice (homologación)
+      if (course.optionalGroup === 'additional-courses') {
+        if (choice && choice.replacesCourse) {
+          // Si homologó algo, suma sus créditos
+          return total + (course.credits || 0)
+        }
+        // Si no tiene homologación, no suma
+        return total
+      }
+      
+      // Check if this course is counted as electiva-prof - if so, only 3 credits
       if (choice?.countAs === 'electiva-prof') {
         return total + 3
       }
@@ -577,38 +604,6 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
                   </div>
                 </div>
 
-                {homologableCourses.length > 0 && (
-                  <div className="mt-4 md:mt-6 p-3 md:p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                    <div className="flex flex-col md:flex-row md:items-center justify-between mb-2 gap-1">
-                      <span className="font-semibold text-blue-800 text-xs md:text-sm">Materias homologables del pensum</span>
-                      <span className="text-xs text-blue-700">Se pueden marcar sin prerrequisitos</span>
-                    </div>
-                    <div className="space-y-2">
-                      {homologableCourses.map((c) => {
-                        const done = completedCourses.has(c.code)
-                        return (
-                          <div key={c.code} className="flex items-center justify-between p-2 md:p-3 bg-white border border-blue-100 rounded-lg shadow-sm gap-2">
-                            <div className="min-w-0 flex-1">
-                              <div className="font-semibold text-gray-800 text-xs md:text-sm truncate">{c.name}</div>
-                              <div className="text-xs text-gray-600">{c.code} · {c.credits} cr · Sem {c.semester ?? '-'}</div>
-                            </div>
-                            <button
-                              onClick={() => handleHomologableToggle(c.code)}
-                              className={`px-2 md:px-3 py-1.5 text-xs rounded-md font-semibold transition-colors whitespace-nowrap flex-shrink-0 ${
-                                done
-                                  ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100'
-                                  : 'bg-blue-600 text-white hover:bg-blue-700'
-                              }`}
-                            >
-                              {done ? 'Quitar homologación' : 'Homologar'}
-                            </button>
-                          </div>
-                        )
-                      })}
-                    </div>
-                  </div>
-                )}
-
                 {additionalCourses.length > 0 && (
                   <div className="mt-4 md:mt-6 p-3 md:p-4 bg-orange-50 border border-orange-200 rounded-lg">
                     <div className="flex flex-col md:flex-row md:items-center justify-between mb-2 gap-1">
@@ -638,6 +633,55 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
                         )
                       })}
                     </div>
+                  </div>
+                )}
+
+                {homologableCourses.length > 0 && (
+                  <div className="mt-4 md:mt-6 p-3 md:p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <button
+                      onClick={() => setHomologableCoursesCollapsed(!homologableCoursesCollapsed)}
+                      className="w-full flex items-center justify-between mb-2 gap-2 hover:bg-blue-100 rounded p-1 transition-colors"
+                    >
+                      <div className="flex flex-col md:flex-row md:items-center justify-between flex-1 gap-1">
+                        <span className="font-semibold text-blue-800 text-xs md:text-sm">Materias homologables del pensum nuevo</span>
+                        <span className="text-xs text-blue-700">Se pueden marcar sin prerrequisitos</span>
+                      </div>
+                      <svg
+                        className={`w-5 h-5 text-blue-800 transition-transform flex-shrink-0 ${
+                          homologableCoursesCollapsed ? '' : 'rotate-180'
+                        }`}
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                    {!homologableCoursesCollapsed && (
+                      <div className="space-y-2">
+                        {homologableCourses.map((c) => {
+                          const done = completedCourses.has(c.code)
+                          return (
+                            <div key={c.code} className="flex items-center justify-between p-2 md:p-3 bg-white border border-blue-100 rounded-lg shadow-sm gap-2">
+                              <div className="min-w-0 flex-1">
+                                <div className="font-semibold text-gray-800 text-xs md:text-sm truncate">{c.name}</div>
+                                <div className="text-xs text-gray-600">{c.code} · {c.credits} cr · Sem {c.semester ?? '-'}</div>
+                              </div>
+                              <button
+                                onClick={() => handleHomologableToggle(c.code)}
+                                className={`px-2 md:px-3 py-1.5 text-xs rounded-md font-semibold transition-colors whitespace-nowrap flex-shrink-0 ${
+                                  done
+                                    ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100'
+                                    : 'bg-blue-600 text-white hover:bg-blue-700'
+                                }`}
+                              >
+                                {done ? 'Quitar homologación' : 'Homologar'}
+                              </button>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    )}
                   </div>
                 )}
                 {completedCount > 0 && (
