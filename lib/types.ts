@@ -5,9 +5,10 @@ export type Course = {
   prereq: string[]
   coreq: string[]
   tags: string[]
-  semester?: number // Optional semester number for layout
+  semester?: number | null // Optional semester number for layout; null means fuera del pensum principal
   optionalGroup?: string // Group ID for mutually exclusive courses
   isOptional?: boolean // Whether this course is optional
+  isHomologable?: boolean // Whether the course can be homologated (marked completed sin prerrequisitos)
 }
 
 export type CoursesDataset = {

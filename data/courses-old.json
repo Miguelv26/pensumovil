@@ -1,5 +1,19 @@
 {
   "courses": [
+
+    {
+      "code": "ELEC-CIEN-1",
+      "name": "ELECTIVA CIENTIFICA-1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "tags": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "semester": 1,
+      "optionalGroup": "electiva-cientifica",
+      "isOptional": true
+    },
     {
       "code": "MATE-1201",
       "name": "Precálculo",
@@ -9,7 +23,9 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 1
+      "semester": null,
+      "optionalGroup": "additional-courses",
+      "isOptional": true
     },
     {
       "code": "ISIS-1221",
@@ -43,7 +59,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 1
-    },    
+    },
     {
       "code": "ESCR-1102",
       "name": "Escritura Universitaria 2",
@@ -83,9 +99,7 @@
       "code": "MATE-1203",
       "name": "Cálculo Diferencial",
       "credits": 3,
-      "prereq": [
-        "MATE-1201"
-      ],
+      "prereq": [],
       "coreq": [],
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
@@ -97,8 +111,7 @@
       "name": "Fundamentos Matemáticos para Computación",
       "credits": 3,
       "prereq": [
-        "ISIS-1221",
-        "MATE-1201"
+        "ISIS-1221"
       ],
       "coreq": [],
       "tags": [
@@ -317,14 +330,9 @@
       "code": "IIND-2401",
       "name": "Análisis de Decisión e Inversión",
       "credits": 3,
-      "prereq": [
-        "MATE-1105",
-        "ISIS-1001"
-      ],
+      "prereq": ["MATE-1203", "ISIS-1001"],
       "coreq": [],
-      "tags": [
-        "Negocios Digitales"
-      ],
+      "tags": ["Complemento de Ingeniería"],
       "semester": 5
     },
     {
@@ -497,18 +505,20 @@
       "coreq": [],
       "tags": [
       ],
-      "semester": 6
+      "semester": 7
     },
-        {
-      "code": "ELEC-CIEN",
-      "name": "ELECTIVA CIENTIFICA",
+    {
+      "code": "ELEC-CIEN-2",
+      "name": "ELECTIVA CIENTIFICA-2",
       "credits": 3,
       "prereq": [],
       "coreq": [],
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 7
+      "semester": 7,
+      "optionalGroup": "electiva-cientifica",
+      "isOptional": true
     },
     {
       "code": "ISIS-3510",
@@ -526,8 +536,8 @@
       "semester": 7
     },
     {
-      "code": "ELEC-PROF-1",
-      "name": "ELECTIVA PROFESIONAL 1",
+      "code": "EP-1",
+      "name": "ELECTIVA PROFESIONAL",
       "credits": 4,
       "prereq": [
         "ISIS-2007"
@@ -539,8 +549,8 @@
       "semester": 7
     },
     {
-      "code": "ELEC-PROF-2",
-      "name": "ELECTIVA PROFESIONAL 2",
+      "code": "EP-2",
+      "name": "ELECTIVA PROFESIONAL",
       "credits": 4,
       "prereq": [
         "ISIS-2007"
@@ -560,11 +570,11 @@
       "coreq": [],
       "tags": [
       ],
-      "semester": 7
+      "semester": 8
     },
     {
-      "code": "ELEC-PROF-3",
-      "name": "ELECTIVA PROFESIONAL 3",
+      "code": "EP-3",
+      "name": "ELECTIVA PROFESIONAL",
       "credits": 4,
       "prereq": [
         "ISIS-2007"
@@ -613,7 +623,7 @@
     },
     {
       "code": "CBU1-XXXX",
-      "name": "Electiva CBU 1",
+      "name": "Electiva CBU",
       "credits": 2,
       "prereq": [],
       "coreq": [],
@@ -624,7 +634,7 @@
     },
     {
       "code": "CBU2-XXXX",
-      "name": "Electiva CBU 2",
+      "name": "Electiva CBU",
       "credits": 2,
       "prereq": [],
       "coreq": [],
@@ -635,7 +645,7 @@
     },
     {
       "code": "CBU3-XXXX",
-      "name": "Electiva CBU 3",
+      "name": "Electiva CBU",
       "credits": 2,
       "prereq": [],
       "coreq": [],

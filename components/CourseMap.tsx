@@ -61,7 +61,28 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
   }, [indexes])
 
   const availableElectivas = useMemo(() => {
-    return Array.from(indexes.courseMap.values()).filter(c => c.code.startsWith('ELEC-PROF-'))
+    return Array.from(indexes.courseMap.values()).filter(c => c.code.startsWith('ELEC-PROF-') || c.code.startsWith('EP-'))
+  }, [indexes])
+
+  const availableCientificas = useMemo(() => {
+    return Array.from(indexes.courseMap.values()).filter(c => c.code.startsWith('ELEC-CIEN-'))
+  }, [indexes])
+
+  // Cursos adicionales fuera del pensum (bolsa de homologación, ej. Precálculo)
+  const additionalCourses = useMemo(() => {
+    return Array.from(indexes.courseMap.values()).filter(c => c.optionalGroup === 'additional-courses')
+  }, [indexes])
+
+  // Cursos del pensum que pueden homologarse incluso si están bloqueados
+  const homologableCourses = useMemo(() => {
+    return Array.from(indexes.courseMap.values())
+      .filter(c => c.isHomologable && c.optionalGroup !== 'additional-courses')
+      .sort((a, b) => {
+        const semA = a.semester ?? 99
+        const semB = b.semester ?? 99
+        if (semA !== semB) return semA - semB
+        return a.code.localeCompare(b.code)
+      })
   }, [indexes])
 
   const handleNodeClick = useCallback((courseCode: string) => {
@@ -71,7 +92,7 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
     // Check if this course is part of an optional group
     if (course.optionalGroup) {
       const newCompleted = new Set(completedCourses)
-      
+
       // Toggle the current course
       if (newCompleted.has(courseCode)) {
         newCompleted.delete(courseCode)
@@ -82,22 +103,25 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
         saveOptionalChoices(newChoices, curriculumVersion)
       } else {
         newCompleted.add(courseCode)
-        
-        // Check if user already has another course from the same optional group
-        const coursesInSameGroup = Array.from(indexes.courseMap.values()).filter(
-          c => c.optionalGroup === course.optionalGroup && c.code !== courseCode
-        )
-        
-        const otherCompletedInGroup = coursesInSameGroup.find(c => newCompleted.has(c.code))
-        
-        if (otherCompletedInGroup) {
-          // Show modal to ask what to do
+
+        if (course.optionalGroup === 'additional-courses') {
+          // Bolsa adicional (ej. Precálculo) muestra modal para homologar
           setModalCourse(course)
-          setModalOtherCourse(otherCompletedInGroup)
+          setModalOtherCourse(null)
           setShowModal(true)
+        } else if (course.optionalGroup === 'web-empresarial') {
+          // Si ya hay otra del grupo completada, esta segunda requiere elegir CLE o Electiva Prof.
+          const peerCompleted = Array.from(completedCourses).some(
+            (code) => code !== courseCode && indexes.courseMap.get(code)?.optionalGroup === course.optionalGroup
+          )
+          if (peerCompleted) {
+            setModalCourse(course) 
+            setModalOtherCourse(null)
+            setShowModal(true)
+          }
         }
       }
-      
+
       saveCompletedCourses(newCompleted, curriculumVersion)
       setCompletedCourses(newCompleted)
     } else {
@@ -106,6 +130,17 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
       setCompletedCourses(newCompleted)
     }
   }, [curriculumVersion, indexes, completedCourses, optionalChoices])
+
+  const handleHomologableToggle = useCallback((courseCode: string) => {
+    const newCompleted = new Set(completedCourses)
+    if (newCompleted.has(courseCode)) {
+      newCompleted.delete(courseCode)
+    } else {
+      newCompleted.add(courseCode)
+    }
+    saveCompletedCourses(newCompleted, curriculumVersion)
+    setCompletedCourses(newCompleted)
+  }, [completedCourses, curriculumVersion])
 
   const handleOptionalChoice = useCallback((courseCode: string, countAs: 'regular' | 'electiva-prof' | 'cle', replacesCourse?: string) => {
     const newChoices = new Map(optionalChoices)
@@ -129,10 +164,21 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
     
     for (const node of nodes) {
       const course = courseMap.get(node.id)
-      if (course?.semester) {
+      if (course?.semester && course.optionalGroup !== 'additional-courses') {
         // Check if this course is being replaced by another
         const replacedByChoice = Array.from(optionalChoices.values()).find(c => c.replacesCourse === node.id)
-        if (!replacedByChoice) {
+        
+        // Only skip this course's credits if it's being replaced AND the replacing course is completed
+        if (replacedByChoice) {
+          const replacingCourse = replacedByChoice.courseCode
+          if (!completedCourses.has(replacingCourse)) {
+            // The replacing course is not completed, so count this course's credits normally
+            const current = creditsBySemester.get(course.semester) || 0
+            creditsBySemester.set(course.semester, current + course.credits)
+          }
+          // If replacing course IS completed, don't count these credits (skip this course)
+        } else {
+          // No replacement, count normally
           const current = creditsBySemester.get(course.semester) || 0
           creditsBySemester.set(course.semester, current + course.credits)
         }
@@ -140,7 +186,7 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
     }
     
     return creditsBySemester
-  }, [nodes, indexes, optionalChoices])
+  }, [nodes, indexes, optionalChoices, completedCourses])
 
   // Create React Flow nodes with positions
   const flowNodes: Node<CourseNodeData>[] = useMemo(() => {
@@ -150,7 +196,7 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
     // Group nodes by semester
     for (const node of nodes) {
       const course = courseMap.get(node.id)
-      if (course?.semester) {
+      if (course?.semester && course.optionalGroup !== 'additional-courses') {
         if (!nodesBySemester.has(course.semester)) {
           nodesBySemester.set(course.semester, [])
         }
@@ -190,40 +236,43 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
       }
     }
 
-    const courseNodes = nodes.map(node => {
-      const course = courseMap.get(node.id)!
-      let status = courseStatuses.get(node.id) ?? 'locked'
-      const pos = positions.get(node.id) ?? { x: 0, y: 0 }
-      
-      // Check if this course has a special count
-      const choice = optionalChoices.get(node.id)
-      const specialCount = choice && choice.countAs !== 'regular' ? choice.countAs : null
-      
-      // Check if this course is being replaced by another
-      const replacedBy = Array.from(optionalChoices.values()).find(c => c.replacesCourse === node.id)?.courseCode
-      
-      // If this course is being replaced, mark it as locked
-      if (replacedBy) {
-        status = 'locked'
-      }
-      
-      // If it's completed and counted as electiva-prof, show as incomplete-electiva
-      if (specialCount === 'electiva-prof' && completedCourses.has(node.id)) {
-        status = 'incomplete-electiva'
-      }
+        const courseNodes = nodes
+          .map((node) => {
+            const course = courseMap.get(node.id)
+            if (!course || course.optionalGroup === 'additional-courses') return null
+            let status = courseStatuses.get(node.id) ?? 'locked'
+            const pos = positions.get(node.id) ?? { x: 0, y: 0 }
 
-      return {
-        id: node.id,
-        type: 'courseNode',
-        position: pos,
-        data: {
-          course,
-          status,
-          specialCount,
-          replacedBy,
-        },
-      }
-    })
+            // Check if this course has a special count
+            const choice = optionalChoices.get(node.id)
+            const specialCount = choice && choice.countAs !== 'regular' ? choice.countAs : null
+
+            // Check if this course is being replaced by another
+            const replacedBy = Array.from(optionalChoices.values()).find(c => c.replacesCourse === node.id)?.courseCode
+
+            // If this course is being replaced AND the replacing course is completed, mark it as locked
+            if (replacedBy && completedCourses.has(replacedBy)) {
+              status = 'locked'
+            }
+
+            // If it's completed and counted as electiva-prof, show as incomplete-electiva
+            if (specialCount === 'electiva-prof' && completedCourses.has(node.id)) {
+              status = 'incomplete-electiva'
+            }
+
+            return {
+              id: node.id,
+              type: 'courseNode',
+              position: pos,
+              data: {
+                course,
+                status,
+                specialCount,
+                replacedBy,
+              },
+            }
+          })
+          .filter(Boolean) as Node<CourseNodeData>[]
 
     // Add semester label nodes
     const semesterNodes: any[] = Array.from(nodesBySemester.entries()).map(([semester, courseCodes]) => {
@@ -240,7 +289,7 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
     })
 
     return [...courseNodes, ...semesterNodes]
-  }, [nodes, indexes, courseStatuses, optionalChoices, semesterCredits])
+  }, [nodes, indexes, courseStatuses, optionalChoices, semesterCredits, completedCourses])
 
 
   const flowEdges: Edge[] = useMemo(() => {
@@ -272,7 +321,8 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
 
   const onNodeClick = useCallback((event: React.MouseEvent, node: Node<CourseNodeData>) => {
     const status = node.data.status
-    if (status !== 'locked') {
+    const course = node.data.course
+    if (status !== 'locked' || course?.isHomologable) {
       handleNodeClick(node.id)
     }
   }, [handleNodeClick])
@@ -286,6 +336,9 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
       const course = indexes.courseMap.get(courseCode)
       if (!course) return total
       
+      // No sumamos créditos de cursos fuera del pensum (bolsa adicional)
+      if (course.optionalGroup === 'additional-courses') return total
+
       // Check if this course is being replaced by another (so it shouldn't count)
       const replacedByChoice = Array.from(optionalChoices.values()).find(c => c.replacesCourse === courseCode)
       if (replacedByChoice) return total
@@ -438,6 +491,70 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
                     </p>
                   </div>
                 </div>
+
+                {homologableCourses.length > 0 && (
+                  <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="font-semibold text-blue-800">Materias homologables del pensum</span>
+                      <span className="text-xs text-blue-700">Se pueden marcar sin prerrequisitos</span>
+                    </div>
+                    <div className="space-y-2">
+                      {homologableCourses.map((c) => {
+                        const done = completedCourses.has(c.code)
+                        return (
+                          <div key={c.code} className="flex items-center justify-between p-3 bg-white border border-blue-100 rounded-lg shadow-sm">
+                            <div>
+                              <div className="font-semibold text-gray-800">{c.name}</div>
+                              <div className="text-xs text-gray-600">{c.code} · {c.credits} cr · Sem {c.semester ?? '-'}</div>
+                            </div>
+                            <button
+                              onClick={() => handleHomologableToggle(c.code)}
+                              className={`px-3 py-1.5 text-xs rounded-md font-semibold transition-colors ${
+                                done
+                                  ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100'
+                                  : 'bg-blue-600 text-white hover:bg-blue-700'
+                              }`}
+                            >
+                              {done ? 'Quitar homologación' : 'Homologar'}
+                            </button>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {additionalCourses.length > 0 && (
+                  <div className="mt-6 p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="font-semibold text-orange-800">Cursos adicionales (homologables)</span>
+                      <span className="text-xs text-orange-700">Fuera del pensum</span>
+                    </div>
+                    <div className="space-y-2">
+                      {additionalCourses.map((c) => {
+                        const done = completedCourses.has(c.code)
+                        return (
+                          <div key={c.code} className="flex items-center justify-between p-3 bg-white border border-orange-100 rounded-lg shadow-sm">
+                            <div>
+                              <div className="font-semibold text-gray-800">{c.name}</div>
+                              <div className="text-xs text-gray-600">{c.code} · {c.credits} cr</div>
+                            </div>
+                            <button
+                              onClick={() => handleNodeClick(c.code)}
+                              className={`px-3 py-1.5 text-xs rounded-md font-semibold transition-colors ${
+                                done
+                                  ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100'
+                                  : 'bg-orange-500 text-white hover:bg-orange-600'
+                              }`}
+                            >
+                              {done ? 'Revisar homologación' : 'Homologar'}
+                            </button>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )}
                 {completedCount > 0 && (
                   <button
                     onClick={() => {
@@ -457,12 +574,13 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
         </Panel>
       </ReactFlow>
       
-      {showModal && modalCourse && modalOtherCourse && (
+      {showModal && modalCourse && (
         <OptionalCourseModal
           course={modalCourse}
           otherCourse={modalOtherCourse}
           availableCLEs={availableCLEs}
           availableElectivas={availableElectivas}
+          availableCientificas={availableCientificas}
           onChoice={handleOptionalChoice}
           onClose={() => setShowModal(false)}
         />

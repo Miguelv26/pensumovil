@@ -6,7 +6,7 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
       "semester": 1
     },
     {
@@ -15,7 +15,16 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Programación y Software"],
+      "semester": 1
+    },
+    {
+      "code": "ELEC",
+      "name": "Electiva Científica e Ingeniería",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Complemento de Ingeniería"],
       "semester": 1
     },
     {
@@ -24,8 +33,13 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "tags": ["Matemáticas"],
-      "semester": 1
+      "tags": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "semester": null,
+      "optionalGroup": "additional-courses",
+      "isOptional": true,
+      "isHomologable": true
     },
     {
       "code": "ESCR-1101",
@@ -33,7 +47,7 @@
       "credits": 2,
       "prereq": [],
       "coreq": [],
-      "tags": ["CBU"],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
       "semester": 1
     },
     {
@@ -42,7 +56,7 @@
       "credits": 2,
       "prereq": ["ESCR-1101"],
       "coreq": [],
-      "tags": ["CBU"],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
       "semester": 1
     },
     {
@@ -51,16 +65,17 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "tags": ["CBU"],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
       "semester": 1
     },
+
     {
       "code": "ISIS-1107",
       "name": "Fundamentos Matemáticos para Computación",
       "credits": 3,
-      "prereq": ["ISIS-1221", "MATE-1201"],
+      "prereq": ["ISIS-1221"],
       "coreq": [],
-      "tags": ["Sistemas", "Matemáticas"],
+      "tags": ["Ciencias de la Computación"],
       "semester": 2
     },
     {
@@ -69,16 +84,25 @@
       "credits": 3,
       "prereq": ["ISIS-1221"],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Programación y Software"],
       "semester": 2
     },
     {
       "code": "MATE-1203",
       "name": "Cálculo Diferencial",
       "credits": 3,
-      "prereq": ["MATE-1201"],
+      "prereq": [],
       "coreq": [],
-      "tags": ["Matemáticas"],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
+      "semester": 2
+    },
+    {
+      "code": "CLE-1",
+      "name": "CURSO DE LIBRE ELECCION 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
       "semester": 2
     },
     {
@@ -87,16 +111,26 @@
       "credits": 2,
       "prereq": [],
       "coreq": [],
-      "tags": ["CBU"],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
       "semester": 2
     },
+    {
+      "code": "CBCO-XXXX",
+      "name": "ELECTIVA CBU",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
+      "semester": 2
+    },
+
     {
       "code": "ISIS-1226",
       "name": "Diseño y Programación Orientada a Objetos",
       "credits": 3,
       "prereq": ["ISIS-1225"],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Programación y Software"],
       "semester": 3
     },
     {
@@ -105,7 +139,7 @@
       "credits": 3,
       "prereq": ["ISIS-1225", "ESCR-1102"],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Datos"],
       "semester": 3
     },
     {
@@ -114,7 +148,7 @@
       "credits": 3,
       "prereq": ["ISIS-1225", "MATE-1203"],
       "coreq": [],
-      "tags": ["Sistemas", "IA"],
+      "tags": ["Inteligencia Artificial (IA)"],
       "semester": 3
     },
     {
@@ -123,7 +157,7 @@
       "credits": 3,
       "prereq": ["MATE-1203"],
       "coreq": [],
-      "tags": ["Matemáticas"],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
       "semester": 3
     },
     {
@@ -132,7 +166,7 @@
       "credits": 3,
       "prereq": ["MATE-1203"],
       "coreq": [],
-      "tags": ["Física"],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
       "semester": 3
     },
     {
@@ -141,7 +175,7 @@
       "credits": 3,
       "prereq": ["MATE-1203"],
       "coreq": [],
-      "tags": ["Matemáticas"],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
       "semester": 3
     },
     {
@@ -159,7 +193,7 @@
       "credits": 3,
       "prereq": ["ISIS-1107", "ISIS-1226"],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Ciencias de la Computación"],
       "semester": 4
     },
     {
@@ -168,25 +202,25 @@
       "credits": 3,
       "prereq": ["ISIS-1226", "ISIS-1511"],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Programación y Software"],
       "semester": 4
     },
     {
       "code": "ISIS-1311",
-      "name": "Tecnologías e Infraestructura de cómputo",
+      "name": "Tecnologías e Infraestructura de Cómputo",
       "credits": 3,
       "prereq": ["ISIS-1226"],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Infraestructura"],
       "semester": 4
     },
     {
       "code": "IIND-2401",
-      "name": "Análisis de Decisión de Inversión",
+      "name": "Análisis de Decisión e Inversión",
       "credits": 3,
       "prereq": ["MATE-1203", "ISIS-1001"],
       "coreq": [],
-      "tags": ["Industrial"],
+      "tags": ["Complemento de Ingeniería"],
       "semester": 4
     },
     {
@@ -195,7 +229,7 @@
       "credits": 3,
       "prereq": ["MATE-1214", "MATE-1105"],
       "coreq": [],
-      "tags": ["Matemáticas"],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
       "semester": 4
     },
     {
@@ -204,16 +238,17 @@
       "credits": 3,
       "prereq": ["MATE-1214", "MATE-1105"],
       "coreq": [],
-      "tags": ["Industrial"],
+      "tags": ["Complemento de Ingeniería"],
       "semester": 4
     },
+
     {
       "code": "ISIS-2212",
       "name": "Arquitecturas de Software Robustas",
       "credits": 3,
       "prereq": ["ISIS-2211", "ISIS-1511"],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Programación y Software"],
       "semester": 5
     },
     {
@@ -222,7 +257,7 @@
       "credits": 3,
       "prereq": ["ISIS-1311", "ISIS-1225"],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Infraestructura"],
       "semester": 5
     },
     {
@@ -231,7 +266,7 @@
       "credits": 3,
       "prereq": ["ISIS-1221", "IIND-2401"],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Negocios Digitales"],
       "semester": 5
     },
     {
@@ -240,7 +275,16 @@
       "credits": 3,
       "prereq": ["ISIS-1511", "IIND-2106"],
       "coreq": [],
-      "tags": ["Sistemas", "IA"],
+      "tags": ["Inteligencia Artificial (IA)"],
+      "semester": 5
+    },
+    {
+      "code": "ELE-ING",
+      "name": "Electiva de Ingeniería",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Complemento de Ingeniería"],
       "semester": 5
     },
     {
@@ -249,16 +293,17 @@
       "credits": 3,
       "prereq": ["FISI-A", "MATE-1105"],
       "coreq": [],
-      "tags": ["Física"],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
       "semester": 5
     },
+
     {
       "code": "ISIS-2011",
       "name": "Productos Digitales Innovadores",
       "credits": 3,
       "prereq": ["ISIS-2211", "ISIS-2411"],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Negocios Digitales"],
       "semester": 6
     },
     {
@@ -267,7 +312,7 @@
       "credits": 3,
       "prereq": ["ISIS-1107", "ISIS-1226", "IIND-2106"],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Ciencias de la Computación"],
       "semester": 6
     },
     {
@@ -276,16 +321,16 @@
       "credits": 3,
       "prereq": ["ISIS-2212", "ISIS-2311"],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Programación y Software"],
       "semester": 6
     },
     {
       "code": "ISIS-2214",
-      "name": "Tecnologías Emergentes",
+      "name": "Tecnologías Emergentes para Ingeniería de Software",
       "credits": 3,
       "prereq": ["ISIS-2213", "ISIS-2611", "ESCR-1102", "RLEC"],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Programación y Software"],
       "semester": 6
     },
     {
@@ -294,27 +339,118 @@
       "credits": 3,
       "prereq": ["ISIS-2311", "ISIS-1511", "ISIS-2212", "ESCR-1102", "RLEC"],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Infraestructura"],
       "semester": 6
     },
+    {
+      "code": "CBCA-XXXX",
+      "name": "ELECTIVA CBU",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
+      "semester": 6
+    },
+
     {
       "code": "ISIS-3211",
       "name": "Fábricas de Software Globales",
       "credits": 3,
       "prereq": ["ISIS-2213", "ISIS-3311", "ESCR-1102", "RLEC"],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Proyectos"],
       "semester": 7
     },
+    {
+      "code": "EP-1",
+      "name": "Electiva Profesional",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Electivas Profesionales"],
+      "semester": 7
+    },
+    {
+      "code": "ELEC-2",
+      "name": "Electiva Científica e Ingeniería",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Complemento de Ingeniería"],
+      "semester": 7
+    },
+    {
+      "code": "CLE-2",
+      "name": "CURSO DE LIBRE ELECCION 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
+      "semester": 7
+    },
+    {
+      "code": "CBPC-XXXX",
+      "name": "ELECTIVA CBU",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
+      "semester": 7
+    },
+    {
+      "code": "CBU1-XXXX",
+      "name": "ELECTIVA CBU",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
+      "semester": 7
+    },
+
     {
       "code": "ISIS-3007",
       "name": "Proyecto de Grado",
       "credits": 3,
       "prereq": ["ISIS-2611", "ISIS-2213", "ISIS-2011", "FISI-B"],
       "coreq": [],
-      "tags": ["Sistemas"],
+      "tags": ["Proyectos"],
+      "semester": 8
+    },
+    {
+      "code": "EP-2",
+      "name": "Electiva Profesional",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Electivas Profesionales"],
+      "semester": 8
+    },
+    {
+      "code": "EP-3",
+      "name": "Electiva Profesional",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Electivas Profesionales"],
+      "semester": 8
+    },
+    {
+      "code": "CBU2-XXXX",
+      "name": "ELECTIVA CBU",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
+      "semester": 8
+    },
+    {
+      "code": "CBU3-XXXX",
+      "name": "ELECTIVA CBU",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
       "semester": 8
     }
   ]
 }
-

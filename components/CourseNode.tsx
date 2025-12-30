@@ -16,7 +16,8 @@ export default memo(function CourseNode({ data, selected }: NodeProps<Node<Cours
 const { course, status, specialCount, replacedBy } = data
   const colors = STATUS_COLORS[status]
   const isLocked = status === 'locked'
-  const isOptional = course.isOptional && course.optionalGroup
+  const isOptional =
+    course.isOptional && (course.optionalGroup === 'additional-courses' || course.optionalGroup === 'web-empresarial')
 
   return (
     <div
