@@ -17,8 +17,19 @@ const STATUS_COLORS: Record<CourseStatus, { bg: string; border: string; text: st
   'incomplete-electiva': { bg: '#FEF3C7', border: '#F59E0B', text: '#92400E' },
 }
 
+// Semester Label Node Component
+function SemesterLabelNode({ data }: { data: { semester: number; credits: number } }) {
+  return (
+    <div className="bg-gradient-to-b from-indigo-600 to-indigo-700 text-white rounded-lg p-3 shadow-lg border border-indigo-800 whitespace-nowrap text-center">
+      <div className="font-bold text-lg">SEM {data.semester}</div>
+      <div className="text-sm opacity-90">{data.credits} cr</div>
+    </div>
+  )
+}
+
 const nodeTypes: NodeTypes = {
   courseNode: CourseNode as any,
+  semesterLabel: SemesterLabelNode as any,
 }
 
 export default function CourseMap({ indexes, curriculumVersion, onBack }: { indexes: Indexes; curriculumVersion: CurriculumVersion; onBack?: () => void }) {
@@ -111,6 +122,26 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
     }
   }, [optionalChoices, curriculumVersion, completedCourses])
 
+  // Calculate credits per semester FIRST
+  const semesterCredits = useMemo(() => {
+    const { courseMap } = indexes
+    const creditsBySemester = new Map<number, number>()
+    
+    for (const node of nodes) {
+      const course = courseMap.get(node.id)
+      if (course?.semester) {
+        // Check if this course is being replaced by another
+        const replacedByChoice = Array.from(optionalChoices.values()).find(c => c.replacesCourse === node.id)
+        if (!replacedByChoice) {
+          const current = creditsBySemester.get(course.semester) || 0
+          creditsBySemester.set(course.semester, current + course.credits)
+        }
+      }
+    }
+    
+    return creditsBySemester
+  }, [nodes, indexes, optionalChoices])
+
   // Create React Flow nodes with positions
   const flowNodes: Node<CourseNodeData>[] = useMemo(() => {
     const { courseMap } = indexes
@@ -159,7 +190,7 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
       }
     }
 
-    return nodes.map(node => {
+    const courseNodes = nodes.map(node => {
       const course = courseMap.get(node.id)!
       let status = courseStatuses.get(node.id) ?? 'locked'
       const pos = positions.get(node.id) ?? { x: 0, y: 0 }
@@ -193,27 +224,24 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
         },
       }
     })
-  }, [nodes, indexes, courseStatuses, optionalChoices])
 
-  // Calculate credits per semester
-  const semesterCredits = useMemo(() => {
-    const { courseMap } = indexes
-    const creditsBySemester = new Map<number, number>()
-    
-    for (const node of nodes) {
-      const course = courseMap.get(node.id)
-      if (course?.semester) {
-        // Check if this course is being replaced by another
-        const replacedByChoice = Array.from(optionalChoices.values()).find(c => c.replacesCourse === node.id)
-        if (!replacedByChoice) {
-          const current = creditsBySemester.get(course.semester) || 0
-          creditsBySemester.set(course.semester, current + course.credits)
-        }
+    // Add semester label nodes
+    const semesterNodes: any[] = Array.from(nodesBySemester.entries()).map(([semester, courseCodes]) => {
+      const credits = semesterCredits.get(semester) || 0
+      const y = startY + (semester - 1) * semesterSpacingY
+      return {
+        id: `sem-${semester}`,
+        type: 'semesterLabel',
+        position: { x: -150, y },
+        data: { semester, credits },
+        draggable: false,
+        selectable: false,
       }
-    }
-    
-    return creditsBySemester
-  }, [nodes, indexes, optionalChoices])
+    })
+
+    return [...courseNodes, ...semesterNodes]
+  }, [nodes, indexes, courseStatuses, optionalChoices, semesterCredits])
+
 
   const flowEdges: Edge[] = useMemo(() => {
     // Create separator lines between semesters
@@ -297,32 +325,6 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
         maxZoom={1.5}
       >
         <Background color="#e2e8f0" gap={20} />
-        
-        {/* Semester labels with credits */}
-        {Array.from(semesterCredits.entries())
-          .sort((a, b) => a[0] - b[0])
-          .map(([semester, credits]) => {
-            const semesterSpacingY = 240
-            const startY = 80 + 100 // adjusted for viewport
-            const marginTop = startY + (semester - 1) * semesterSpacingY
-            
-            return (
-              <Panel 
-                key={`sem-info-${semester}`}
-                position="top-left" 
-                style={{
-                  marginTop: `${marginTop}px`,
-                  marginLeft: '24px',
-                  pointerEvents: 'auto',
-                }}
-              >
-                <div className="bg-gradient-to-b from-indigo-600 to-indigo-700 text-white rounded-lg p-4 shadow-lg border border-indigo-800 min-w-40">
-                  <div className="font-bold text-lg">SEM {semester}</div>
-                  <div className="text-sm opacity-90">{credits} créditos</div>
-                </div>
-              </Panel>
-            )
-          })}
         
         <Controls 
           style={{
