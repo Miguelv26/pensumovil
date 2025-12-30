@@ -89,13 +89,37 @@ npm run deploy
 
 ## Cómo Usar
 
-1. **Seleccionar Plan**: Elige la versión del plan de estudios desde el selector inicial
-2. **Buscar Cursos**: Usa la barra de búsqueda para encontrar un curso por código o nombre
-3. **Explorar Grafo**: Haz clic en un curso para ver sus prerrequisitos y dependientes
-4. **Cambiar Profundidad**: Ajusta cuántos niveles quieres visualizar
-5. **Cambiar Modo**: Visualiza solo prerrequisitos, solo dependientes, o ambos
-6. **Marcar Completados**: Haz clic en los cursos para marcarlos como completados
-7. **Cursos Optativos**: Selecciona tus opciones entre los cursos electivos
+### Pasos Básicos
+
+1. **Selecciona tu pensum**
+   - Elige entre "Pensum Antiguo" o "Pensum 2025"
+   
+2. **Busca un curso**
+   - Escribe el código (ej: "ISIS1105") o nombre en la barra de búsqueda
+   
+3. **Haz clic en un curso**
+   - Se mostrará en el centro del mapa
+   - Verás sus **prerrequisitos** (lo que debes tomar antes)
+   - Verás sus **dependientes** (cursos que dependen de este)
+   
+4. **Ajusta la vista**
+   - **Profundidad**: Cuántos niveles atrás/adelante quieres ver (0-4)
+   - **Modo**: Prerrequisitos, Dependientes, o Ambos
+   
+5. **Marca cursos como completados**
+   - Haz clic en un curso y marca ✓ en el panel lateral
+   - Los cursos se pondrán verdes y desbloquearán sus dependientes
+   
+6. **Guarda tu progreso**
+   - Todo se guarda automáticamente en tu navegador
+   - Tu progreso persistirá cuando regreses
+
+### Significado de Colores
+
+- 🟢 **Verde**: Ya completaste este curso
+- 🔵 **Azul**: Puedes tomar este curso (prerrequisitos listos)
+- ⚪ **Gris**: No puedes tomar aún (faltan prerrequisitos)
+- 🟡 **Amarillo**: Electiva sin decidir cómo contarla
 
 ## Estructura de Datos
 

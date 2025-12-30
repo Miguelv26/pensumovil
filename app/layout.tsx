@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import HelpPanel from '@/components/HelpPanel'
 
 export const metadata: Metadata = {
   title: 'PensuMovil',
@@ -11,6 +12,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es">
       <body className="m-0 p-0 overflow-hidden">
         {children}
+        <HelpPanel />
       </body>
     </html>
   )
