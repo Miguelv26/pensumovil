@@ -298,37 +298,31 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
       >
         <Background color="#e2e8f0" gap={20} />
         
-        {/* Semester separator lines using SVG overlay */}
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, pointerEvents: 'none' }}>
-          <svg width="100%" height="100%" style={{ position: 'absolute' }}>
-            {Array.from({ length: 7 }).map((_, i) => {
-              const semesterSpacingY = 240
-              const startY = 80
-              const y = startY + (i + 1) * semesterSpacingY - (semesterSpacingY / 2)
-              return (
-                <g key={`sem-sep-${i}`}>
-                  <line
-                    x1="0"
-                    y1={y}
-                    x2="100%"
-                    y2={y}
-                    stroke="#cbd5e1"
-                    strokeWidth="3"
-                  />
-                  <text
-                    x="20"
-                    y={y - 10}
-                    fill="#64748b"
-                    fontSize="12"
-                    fontWeight="bold"
-                  >
-                    SEM {i + 1}
-                  </text>
-                </g>
-              )
-            })}
-          </svg>
-        </div>
+        {/* Semester labels with credits */}
+        {Array.from(semesterCredits.entries())
+          .sort((a, b) => a[0] - b[0])
+          .map(([semester, credits]) => {
+            const semesterSpacingY = 240
+            const startY = 80 + 100 // adjusted for viewport
+            const marginTop = startY + (semester - 1) * semesterSpacingY
+            
+            return (
+              <Panel 
+                key={`sem-info-${semester}`}
+                position="top-left" 
+                style={{
+                  marginTop: `${marginTop}px`,
+                  marginLeft: '24px',
+                  pointerEvents: 'auto',
+                }}
+              >
+                <div className="bg-gradient-to-b from-indigo-600 to-indigo-700 text-white rounded-lg p-4 shadow-lg border border-indigo-800 min-w-40">
+                  <div className="font-bold text-lg">SEM {semester}</div>
+                  <div className="text-sm opacity-90">{credits} créditos</div>
+                </div>
+              </Panel>
+            )
+          })}
         
         <Controls 
           style={{
