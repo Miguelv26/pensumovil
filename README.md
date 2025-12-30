@@ -93,33 +93,39 @@ npm run deploy
 
 1. **Selecciona tu pensum**
    - Elige entre "Pensum Antiguo" o "Pensum 2025"
+   - Se mostrarán todos los cursos en la pantalla en orden de semestres
    
-2. **Busca un curso**
-   - Escribe el código (ej: "ISIS1105") o nombre en la barra de búsqueda
+2. **Haz clic en un curso disponible**
+   - Los cursos en **azul** son disponibles (prerrequisitos completados)
+   - Los cursos en **gris** están bloqueados (aún necesitas prerrequisitos)
+   - Los cursos en **verde** ya están completados
    
-3. **Haz clic en un curso**
-   - Se mostrará en el centro del mapa
-   - Verás sus **prerrequisitos** (lo que debes tomar antes)
-   - Verás sus **dependientes** (cursos que dependen de este)
+3. **Marca un curso como completado**
+   - Cuando haces clic en un curso disponible (azul), se marca como completado (verde)
+   - Automáticamente se desbloquean los cursos que dependen de él
+   - Tu progreso se guarda en el navegador
    
-4. **Ajusta la vista**
-   - **Profundidad**: Cuántos niveles atrás/adelante quieres ver (0-4)
-   - **Modo**: Prerrequisitos, Dependientes, o Ambos
+4. **Explora detalles**
+   - Panel izquierdo: Muestra resumen de progreso
+     - Créditos completados vs totales
+     - Cursos completados, disponibles y bloqueados
+   - Panel derecho: Información de semestres y créditos por semestre
+
+5. **Cursos optativos**
+   - Los cursos opcionales pueden contarse como CLE o Electiva Profesional
+   - Si seleccionas 2 cursos del mismo grupo, se abrirá un modal para elegir cómo contarlos
    
-5. **Marca cursos como completados**
-   - Haz clic en un curso y marca ✓ en el panel lateral
-   - Los cursos se pondrán verdes y desbloquearán sus dependientes
-   
-6. **Guarda tu progreso**
-   - Todo se guarda automáticamente en tu navegador
-   - Tu progreso persistirá cuando regreses
+6. **Controles adicionales**
+   - Botón "Cambiar Pensum": Vuelve al selector inicial
+   - Botón "Limpiar todos": Reinicia tu progreso
+   - Zoom y pan: Usa el ratón para explorar el mapa
 
 ### Significado de Colores
 
 - 🟢 **Verde**: Ya completaste este curso
 - 🔵 **Azul**: Puedes tomar este curso (prerrequisitos listos)
 - ⚪ **Gris**: No puedes tomar aún (faltan prerrequisitos)
-- 🟡 **Amarillo**: Electiva sin decidir cómo contarla
+- 🟡 **Amarillo**: Electiva completada (contando como Electiva Profesional)
 
 ## Estructura de Datos
 

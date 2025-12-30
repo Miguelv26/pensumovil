@@ -33,25 +33,25 @@ export default function HelpPanel() {
             {/* Step 1 */}
             <div>
               <h4 className="font-semibold text-gray-900 mb-1">1️⃣ Selecciona tu pensum</h4>
-              <p className="text-gray-600">Elige entre "Pensum Antiguo" o "Pensum 2025"</p>
+              <p className="text-gray-600">Elige entre "Pensum Antiguo" o "Pensum 2025". Se mostrarán todos los cursos ordenados por semestres.</p>
             </div>
 
             {/* Step 2 */}
             <div>
-              <h4 className="font-semibold text-gray-900 mb-1">2️⃣ Busca un curso</h4>
-              <p className="text-gray-600">Escribe el código (ej: "ISIS1105") o nombre en la barra de búsqueda</p>
+              <h4 className="font-semibold text-gray-900 mb-1">2️⃣ Identifica cursos disponibles</h4>
+              <p className="text-gray-600">Los cursos en <span className="font-semibold text-blue-600">azul</span> están disponibles. Los en <span className="font-semibold">gris</span> están bloqueados.</p>
             </div>
 
             {/* Step 3 */}
             <div>
-              <h4 className="font-semibold text-gray-900 mb-1">3️⃣ Haz clic en un curso</h4>
-              <p className="text-gray-600">Verás sus prerrequisitos (lo que necesitas antes) y dependientes (qué depende de este)</p>
+              <h4 className="font-semibold text-gray-900 mb-1">3️⃣ Haz clic para completar</h4>
+              <p className="text-gray-600">Haz clic en un curso azul para marcarlo como completado. Se pondrá verde y desbloqueará sus dependientes.</p>
             </div>
 
             {/* Step 4 */}
             <div>
-              <h4 className="font-semibold text-gray-900 mb-1">4️⃣ Marca completados</h4>
-              <p className="text-gray-600">Haz clic en un curso y marca ✓ para desbloquear sus dependientes</p>
+              <h4 className="font-semibold text-gray-900 mb-1">4️⃣ Monitorea tu progreso</h4>
+              <p className="text-gray-600">El panel izquierdo muestra tus créditos completados, disponibles y bloqueados. Tu progreso se guarda automáticamente.</p>
             </div>
 
             {/* Colors */}
@@ -64,15 +64,15 @@ export default function HelpPanel() {
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-4 h-4 bg-blue-200 border border-blue-500 rounded"></div>
-                  <span>Disponible</span>
+                  <span>Disponible (prerreqs listos)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-4 h-4 bg-gray-300 border border-gray-400 rounded"></div>
-                  <span>Bloqueado</span>
+                  <span>Bloqueado (faltan prerreqs)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-4 h-4 bg-yellow-200 border border-yellow-500 rounded"></div>
-                  <span>Electiva pendiente</span>
+                  <span>Electiva completada (Electiva Prof.)</span>
                 </div>
               </div>
             </div>
@@ -80,7 +80,7 @@ export default function HelpPanel() {
             {/* Extra tip */}
             <div className="bg-blue-50 p-3 rounded border-l-2 border-blue-500">
               <p className="text-xs text-blue-900">
-                💡 <strong>Tip:</strong> Tu progreso se guarda automáticamente en tu navegador. Puedes volver cuando quieras.
+                💡 <strong>Tip:</strong> Usa "Cambiar Pensum" para volver al inicio o "Limpiar todos" para reiniciar tu progreso.
               </p>
             </div>
           </div>

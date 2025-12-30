@@ -157,7 +157,7 @@ Cada curso puede estar en uno de 4 estados visuales:
 | **Completed** (Verde) | #D1FAE5 | Ya completaste el curso |
 | **Unlocked** (Azul) | #DBEAFE | Todos los prereqs completados, puedes tomarlo |
 | **Locked** (Gris) | #F3F4F6 | Te faltan prerrequisitos |
-| **Incomplete Electiva** (Amarillo) | #FEF3C7 | Es electiva pero no elegiste cómo contarla |
+| **Incomplete Electiva** (Amarillo) | #FEF3C7 | Electiva completada contando como Electiva Profesional |
 
 ## Modos de Visualización
 
