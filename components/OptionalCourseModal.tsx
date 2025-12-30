@@ -26,6 +26,8 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
     } else if (selectedOption === 'electiva-prof' && selectedReplacement) {
       onChoice(course.code, 'electiva-prof', selectedReplacement)
     }
+    
+    onClose()
   }
 
   return (

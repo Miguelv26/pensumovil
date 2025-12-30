@@ -275,6 +275,28 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
         maxZoom={1.5}
       >
         <Background color="#e2e8f0" gap={20} />
+        
+        {/* Semester separators */}
+        <svg style={{ position: 'absolute', width: '100%', height: '100%', top: 0, left: 0, pointerEvents: 'none' }}>
+          {Array.from({ length: 7 }).map((_, i) => {
+            const semesterSpacingY = 240
+            const startY = 80 + 100 // +100 to account for offset
+            const y = startY + i * semesterSpacingY
+            return (
+              <line
+                key={`sem-divider-${i}`}
+                x1="0"
+                y1={y}
+                x2="100%"
+                y2={y}
+                stroke="#cbd5e1"
+                strokeWidth="2"
+                strokeDasharray="5,5"
+              />
+            )
+          })}
+        </svg>
+        
         <Controls 
           style={{
             background: 'white',
