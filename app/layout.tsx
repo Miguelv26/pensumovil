@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Radar de Prerrequisitos',
+  title: 'PensuMovil',
   description: 'Visualiza prerrequisitos y dependencias de cursos',
 }
 

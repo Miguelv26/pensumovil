@@ -30,7 +30,7 @@ export default function HomePage() {
       <div className="flex items-center justify-center h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
         <div className="bg-white rounded-2xl shadow-2xl p-12 max-w-2xl w-full mx-4">
           <h1 className="text-4xl font-bold mb-4 text-gray-900 text-center">
-            Radar de Prerrequisitos
+            PensuMovil
           </h1>
           <p className="text-gray-600 text-center mb-8 text-lg">
             Selecciona tu pensum:

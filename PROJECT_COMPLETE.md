@@ -1,8 +1,8 @@
-# Radar de Prerrequisitos - MVP Complete
+# PensuMovil - MVP Complete
 
 ## Project Successfully Created ✓
 
-The **Radar de Prerrequisitos** web app is now ready for development. All files have been scaffolded with complete, production-ready code.
+The **PensuMovil** web app is now ready for development. All files have been scaffolded with complete, production-ready code.
 
 ---
 
@@ -58,7 +58,7 @@ c:\Users\Miguel\Desktop\PREREQP
 ## Features Implemented
 
 ### ✓ Home Page (`/`)
-- Title: "Radar de Prerrequisitos"
+- Title: "PensuMovil"
 - Description text
 - **Search component**: Case-insensitive filtering by course code or name
 - Clickable results that navigate to `/course/[code]`

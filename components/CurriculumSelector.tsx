@@ -40,9 +40,6 @@ export default function CurriculumSelector({
           </label>
         ))}
       </div>
-      <p className="text-xs text-gray-600 mt-3">
-        💡 Los cursos completados se guardan por separado para cada pensum
-      </p>
     </div>
   )
 }
