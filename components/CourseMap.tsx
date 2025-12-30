@@ -20,9 +20,9 @@ const STATUS_COLORS: Record<CourseStatus, { bg: string; border: string; text: st
 // Semester Label Node Component
 function SemesterLabelNode({ data }: { data: { semester: number; credits: number } }) {
   return (
-    <div className="bg-gradient-to-b from-indigo-600 to-indigo-700 text-white rounded-lg p-3 shadow-lg border border-indigo-800 whitespace-nowrap text-center">
-      <div className="font-bold text-lg">SEM {data.semester}</div>
-      <div className="text-sm opacity-90">{data.credits} cr</div>
+    <div className="bg-gradient-to-b from-indigo-600 to-indigo-700 text-white rounded-lg p-4 shadow-lg border border-indigo-800 whitespace-nowrap text-center">
+      <div className="font-bold text-xl">SEM {data.semester}</div>
+      <div className="text-base opacity-90">{data.credits} cr</div>
     </div>
   )
 }
@@ -232,7 +232,7 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
       return {
         id: `sem-${semester}`,
         type: 'semesterLabel',
-        position: { x: -150, y },
+        position: { x: -80, y },
         data: { semester, credits },
         draggable: false,
         selectable: false,
@@ -349,25 +349,6 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
             </button>
           </Panel>
         )}
-        
-        <Panel 
-          position="top-right" 
-          className="bg-white/90 border border-gray-800 rounded-xl shadow px-5 py-4 pointer-events-none"
-          style={{ marginTop: '40px', marginRight: '24px' }}
-        >
-          <div className="text-xs font-bold text-gray-900 text-center mb-2 tracking-wider">SEM - CRED.</div>
-          <div className="flex flex-col gap-1 text-sm font-semibold text-gray-800">
-            {Array.from(semesterCredits.entries())
-              .sort((a, b) => a[0] - b[0])
-              .map(([semester, credits]) => (
-                <div key={`semester-list-${semester}`} className="flex items-center gap-2 justify-end">
-                  <span>{semester}</span>
-                  <span>-</span>
-                  <span>{credits}</span>
-                </div>
-              ))}
-          </div>
-        </Panel>
         
         {/* Collapsible and draggable info panel */}
         <Panel 
