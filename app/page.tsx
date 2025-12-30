@@ -12,10 +12,24 @@ export default function HomePage() {
   const [curriculumVersion, setCurriculumVersion] = useState<CurriculumVersion | null>(null)
   const [viewMode, setViewMode] = useState<ViewMode>('selector')
   const [mounted, setMounted] = useState(false)
+  const [showResetConfirm, setShowResetConfirm] = useState(false)
 
   useEffect(() => {
     setMounted(true)
   }, [])
+
+  const handleResetData = () => {
+    // Clear all localStorage entries
+    const version: CurriculumVersion = '2025'
+    localStorage.removeItem(`prereq-radar-completed-courses-${version}`)
+    localStorage.removeItem(`prereq-radar-optional-choices-${version}`)
+    localStorage.removeItem(`prereq-radar-homologations-${version}`)
+    localStorage.removeItem(`prereq-radar-completed-courses-old`)
+    localStorage.removeItem(`prereq-radar-optional-choices-old`)
+    localStorage.removeItem(`prereq-radar-homologations-old`)
+    setShowResetConfirm(false)
+    window.location.reload()
+  }
 
   const dataset = useMemo(() => curriculumVersion ? getCurriculum(curriculumVersion) : null, [curriculumVersion])
   const indexes = useMemo(() => dataset ? buildIndexes(dataset.courses) : null, [dataset])
@@ -72,6 +86,35 @@ export default function HomePage() {
           <p className="text-gray-500 text-sm text-center mt-8">
             💡 Los cursos completados se guardan por separado para cada pensum
           </p>
+          
+          <div className="mt-6 pt-6 border-t">
+            {showResetConfirm ? (
+              <div className="space-y-3">
+                <p className="text-red-600 font-semibold text-sm">¿Estás seguro? Se borrará todo el progreso.</p>
+                <div className="flex gap-3">
+                  <button
+                    onClick={handleResetData}
+                    className="flex-1 bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition-colors"
+                  >
+                    Sí, borrar todo
+                  </button>
+                  <button
+                    onClick={() => setShowResetConfirm(false)}
+                    className="flex-1 bg-gray-400 hover:bg-gray-500 text-white font-semibold py-2 px-4 rounded-lg text-sm transition-colors"
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                onClick={() => setShowResetConfirm(true)}
+                className="w-full bg-gray-400 hover:bg-gray-500 text-white font-semibold py-2 px-4 rounded-lg text-sm transition-colors"
+              >
+                🔄 Resetear todos los datos
+              </button>
+            )}
+          </div>
         </div>
       </div>
     )
@@ -80,10 +123,10 @@ export default function HomePage() {
   // Show homologations viewer
   if (viewMode === 'homologations') {
     return (
-      <div className="min-h-screen bg-gray-100 p-4">
+      <div className="min-h-screen bg-gray-100 p-2 md:p-4 overflow-x-auto">
         <button
           onClick={() => setViewMode('selector')}
-          className="mb-6 bg-gray-600 hover:bg-gray-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200"
+          className="mb-4 md:mb-6 bg-gray-600 hover:bg-gray-700 text-white font-semibold py-2 px-3 md:px-4 text-sm md:text-base rounded-lg transition-all duration-200"
         >
           ← Volver al menú
         </button>

@@ -5,10 +5,15 @@ import { ReactFlow, Background, Controls, Node, Edge, Panel, NodeTypes } from '@
 import '@xyflow/react/dist/style.css'
 import { Course, Indexes, CourseStatus, CourseNodeData } from '@/lib/types'
 import { buildFullGraph, calculateCourseStatuses } from '@/lib/graph'
-import { getCompletedCourses, toggleCourseCompletion, saveCompletedCourses, getOptionalChoices, saveOptionalChoices, OptionalCourseChoice } from '@/lib/storage'
+import { getCompletedCourses, toggleCourseCompletion, saveCompletedCourses, getOptionalChoices, saveOptionalChoices, OptionalCourseChoice, getHomologations, addHomologation, removeHomologation } from '@/lib/storage'
 import { CurriculumVersion } from '@/lib/curriculum'
 import CourseNode from './CourseNode'
 import OptionalCourseModal from './OptionalCourseModal'
+import HomologationModal from './HomologationModal'
+import ReverseHomologationModal from './ReverseHomologationModal'
+import homologationsData from '@/data/homologations.json'
+import newCurriculumData from '@/data/courses-2025.json'
+import oldCurriculumData from '@/data/courses-old.json'
 
 const STATUS_COLORS: Record<CourseStatus, { bg: string; border: string; text: string }> = {
   completed: { bg: '#D1FAE5', border: '#10B981', text: '#065F46' },
@@ -40,11 +45,23 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
   const [modalCourse, setModalCourse] = useState<Course | null>(null)
   const [modalOtherCourse, setModalOtherCourse] = useState<Course | null>(null)
   const [panelCollapsed, setPanelCollapsed] = useState(false)
+  const [showHomologationModal, setShowHomologationModal] = useState(false)
+  const [homologationCourse, setHomologationCourse] = useState<Course | null>(null)
+  const [homologations, setHomologations] = useState<Map<string, string>>(new Map())
+  const [showReverseHomologationModal, setShowReverseHomologationModal] = useState(false)
+  const [reverseHomologationCourse, setReverseHomologationCourse] = useState<Course | null>(null)
 
   useEffect(() => {
     setMounted(true)
     setCompletedCourses(getCompletedCourses(curriculumVersion))
     setOptionalChoices(getOptionalChoices(curriculumVersion))
+    setHomologations(getHomologations(curriculumVersion))
+    
+    // Reset modal states on mount to prevent stale modals
+    setShowHomologationModal(false)
+    setHomologationCourse(null)
+    setShowReverseHomologationModal(false)
+    setReverseHomologationCourse(null)
   }, [curriculumVersion])
 
   const courseStatuses = useMemo(() => {
@@ -75,15 +92,17 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
 
   // Cursos del pensum que pueden homologarse incluso si están bloqueados
   const homologableCourses = useMemo(() => {
-    return Array.from(indexes.courseMap.values())
-      .filter(c => c.isHomologable && c.optionalGroup !== 'additional-courses')
+    // Both curriculums show NEW courses that can be homologated
+    const newCourseCodesWithHomologations = Object.keys(homologationsData.newToOld)
+    return newCurriculumData.courses
+      .filter(c => newCourseCodesWithHomologations.includes(c.code) && c.optionalGroup !== 'additional-courses')
       .sort((a, b) => {
         const semA = a.semester ?? 99
         const semB = b.semester ?? 99
         if (semA !== semB) return semA - semB
         return a.code.localeCompare(b.code)
       })
-  }, [indexes])
+  }, [])
 
   const handleNodeClick = useCallback((courseCode: string) => {
     const course = indexes.courseMap.get(courseCode)
@@ -132,15 +151,40 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
   }, [curriculumVersion, indexes, completedCourses, optionalChoices])
 
   const handleHomologableToggle = useCallback((courseCode: string) => {
+    // courseCode is always a NEW course code in both curriculums
     const newCompleted = new Set(completedCourses)
+    
     if (newCompleted.has(courseCode)) {
+      // If unchecking, remove from completed and remove homologation mapping
       newCompleted.delete(courseCode)
+      if (curriculumVersion === 'old') {
+        // Find and remove the old course that was marked as completed
+        const oldCourseCode = Array.from(homologations.entries()).find(([_, newCode]) => newCode === courseCode)?.[0]
+        if (oldCourseCode) {
+          newCompleted.delete(oldCourseCode)
+          removeHomologation(oldCourseCode, curriculumVersion)
+          setHomologations(getHomologations(curriculumVersion))
+        }
+      }
     } else {
-      newCompleted.add(courseCode)
+      // Show homologation modal before completing
+      // Get the course from new curriculum data since homologableCourses are always new courses
+      const course = newCurriculumData.courses.find(c => c.code === courseCode)
+      if (!course) return
+      
+      if (curriculumVersion === '2025') {
+        setHomologationCourse(course)
+        setShowHomologationModal(true)
+      } else {
+        // In old curriculum, we homologate a new course with an old course
+        setReverseHomologationCourse(course)
+        setShowReverseHomologationModal(true)
+      }
+      return
     }
     saveCompletedCourses(newCompleted, curriculumVersion)
     setCompletedCourses(newCompleted)
-  }, [completedCourses, curriculumVersion])
+  }, [completedCourses, curriculumVersion, homologations])
 
   const handleOptionalChoice = useCallback((courseCode: string, countAs: 'regular' | 'electiva-prof' | 'cle', replacesCourse?: string) => {
     const newChoices = new Map(optionalChoices)
@@ -156,6 +200,46 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
       saveCompletedCourses(newCompleted, curriculumVersion)
     }
   }, [optionalChoices, curriculumVersion, completedCourses])
+
+  const handleHomologationConfirm = useCallback((selectedOldCode: string) => {
+    if (!homologationCourse) return
+    const newCompleted = new Set(completedCourses)
+    newCompleted.add(homologationCourse.code)
+    saveCompletedCourses(newCompleted, curriculumVersion)
+    setCompletedCourses(newCompleted)
+    setShowHomologationModal(false)
+    setHomologationCourse(null)
+  }, [homologationCourse, completedCourses, curriculumVersion])
+
+  const handleReverseHomologationConfirm = useCallback((selectedOldCode: string) => {
+    if (!reverseHomologationCourse) return
+    const newCompleted = new Set(completedCourses)
+    
+    // Mark both the new course (being homologated) and the old course (that validates it) as completed
+    newCompleted.add(reverseHomologationCourse.code) // New course
+    newCompleted.add(selectedOldCode) // Old course
+    
+    saveCompletedCourses(newCompleted, curriculumVersion)
+    setCompletedCourses(newCompleted)
+    
+    // Save the homologation mapping (old -> new)
+    addHomologation(selectedOldCode, reverseHomologationCourse.code, curriculumVersion)
+    setHomologations(getHomologations(curriculumVersion))
+    
+    setShowReverseHomologationModal(false)
+    setReverseHomologationCourse(null)
+  }, [reverseHomologationCourse, completedCourses, curriculumVersion])
+
+  // Safe close handlers to ensure modal states are reset
+  const closeHomologationModal = useCallback(() => {
+    setShowHomologationModal(false)
+    setHomologationCourse(null)
+  }, [])
+
+  const closeReverseHomologationModal = useCallback(() => {
+    setShowReverseHomologationModal(false)
+    setReverseHomologationCourse(null)
+  }, [])
 
   // Calculate credits per semester FIRST
   const semesterCredits = useMemo(() => {
@@ -409,10 +493,11 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
           style={{
             pointerEvents: 'auto',
             marginTop: '100px',
-            marginLeft: '24px',
+            marginLeft: '8px',
+            maxWidth: 'calc(100vw - 16px)',
           }}
         >
-          <div className="bg-white rounded-xl shadow-xl border border-gray-200">
+          <div className="bg-white rounded-xl shadow-xl border border-gray-200 max-h-[calc(100vh-120px)] flex flex-col overflow-hidden">
             {panelCollapsed ? (
               <div className="panel-drag-handle">
                 <button
@@ -426,13 +511,13 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
                 </button>
               </div>
             ) : (
-              <div className="max-w-sm">
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-t-xl border-b border-gray-200 cursor-move">
+              <div className="w-full max-w-[calc(100vw-16px)] md:max-w-sm flex flex-col overflow-hidden">
+                <div className="flex items-center justify-between p-3 md:p-4 bg-gray-50 rounded-t-xl border-b border-gray-200 cursor-move flex-shrink-0">
                   <div className="flex items-center gap-2">
-                    <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-3 h-3 md:w-4 md:h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8h16M4 16h16" />
                     </svg>
-                    <h3 className="font-bold text-lg text-gray-800">PensuMovil </h3>
+                    <h3 className="font-bold text-base md:text-lg text-gray-800">PensuMovil </h3>
                   </div>
                   <button
                     onClick={() => setPanelCollapsed(true)}
@@ -445,12 +530,12 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
                   </button>
                 </div>
                 
-                <div className="p-6">
+                <div className="p-4 md:p-6 overflow-y-auto overflow-x-hidden flex-1" style={{ WebkitOverflowScrolling: 'touch' }}>
                 {/* Total credits progress */}
-                <div className="mb-4 p-4 bg-gradient-to-r from-indigo-50 to-blue-50 rounded-lg border-2 border-indigo-300">
+                <div className="mb-4 p-3 md:p-4 bg-gradient-to-r from-indigo-50 to-blue-50 rounded-lg border-2 border-indigo-300">
                   <div className="text-center">
-                    <div className="text-sm text-indigo-700 font-semibold mb-1">Créditos Completados</div>
-                    <div className="text-3xl font-bold text-indigo-900">{completedCredits}</div>
+                    <div className="text-xs md:text-sm text-indigo-700 font-semibold mb-1">Créditos Completados</div>
+                    <div className="text-2xl md:text-3xl font-bold text-indigo-900">{completedCredits}</div>
                     <div className="text-xs text-indigo-600 mt-1">de {totalCredits} créditos totales</div>
                     <div className="w-full bg-indigo-200 rounded-full h-2 mt-2">
                       <div 
@@ -461,7 +546,7 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
                   </div>
                 </div>
                 
-                <div className="space-y-3 text-sm">
+                <div className="space-y-2 md:space-y-3 text-xs md:text-sm">
                   <div className="flex items-center gap-3">
                     <div className="w-5 h-5 rounded-md border-2 flex-shrink-0" style={{ background: STATUS_COLORS.completed.bg, borderColor: STATUS_COLORS.completed.border }} />
                     <span className="text-gray-700">Completados: <strong className="text-gray-900">{completedCount}</strong></span>
@@ -493,23 +578,23 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
                 </div>
 
                 {homologableCourses.length > 0 && (
-                  <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="font-semibold text-blue-800">Materias homologables del pensum</span>
+                  <div className="mt-4 md:mt-6 p-3 md:p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between mb-2 gap-1">
+                      <span className="font-semibold text-blue-800 text-xs md:text-sm">Materias homologables del pensum</span>
                       <span className="text-xs text-blue-700">Se pueden marcar sin prerrequisitos</span>
                     </div>
                     <div className="space-y-2">
                       {homologableCourses.map((c) => {
                         const done = completedCourses.has(c.code)
                         return (
-                          <div key={c.code} className="flex items-center justify-between p-3 bg-white border border-blue-100 rounded-lg shadow-sm">
-                            <div>
-                              <div className="font-semibold text-gray-800">{c.name}</div>
+                          <div key={c.code} className="flex items-center justify-between p-2 md:p-3 bg-white border border-blue-100 rounded-lg shadow-sm gap-2">
+                            <div className="min-w-0 flex-1">
+                              <div className="font-semibold text-gray-800 text-xs md:text-sm truncate">{c.name}</div>
                               <div className="text-xs text-gray-600">{c.code} · {c.credits} cr · Sem {c.semester ?? '-'}</div>
                             </div>
                             <button
                               onClick={() => handleHomologableToggle(c.code)}
-                              className={`px-3 py-1.5 text-xs rounded-md font-semibold transition-colors ${
+                              className={`px-2 md:px-3 py-1.5 text-xs rounded-md font-semibold transition-colors whitespace-nowrap flex-shrink-0 ${
                                 done
                                   ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100'
                                   : 'bg-blue-600 text-white hover:bg-blue-700'
@@ -525,23 +610,23 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
                 )}
 
                 {additionalCourses.length > 0 && (
-                  <div className="mt-6 p-4 bg-orange-50 border border-orange-200 rounded-lg">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="font-semibold text-orange-800">Cursos adicionales (homologables)</span>
+                  <div className="mt-4 md:mt-6 p-3 md:p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between mb-2 gap-1">
+                      <span className="font-semibold text-orange-800 text-xs md:text-sm">Cursos adicionales (homologables)</span>
                       <span className="text-xs text-orange-700">Fuera del pensum</span>
                     </div>
                     <div className="space-y-2">
                       {additionalCourses.map((c) => {
                         const done = completedCourses.has(c.code)
                         return (
-                          <div key={c.code} className="flex items-center justify-between p-3 bg-white border border-orange-100 rounded-lg shadow-sm">
-                            <div>
-                              <div className="font-semibold text-gray-800">{c.name}</div>
+                          <div key={c.code} className="flex items-center justify-between p-2 md:p-3 bg-white border border-orange-100 rounded-lg shadow-sm gap-2">
+                            <div className="min-w-0 flex-1">
+                              <div className="font-semibold text-gray-800 text-xs md:text-sm truncate">{c.name}</div>
                               <div className="text-xs text-gray-600">{c.code} · {c.credits} cr</div>
                             </div>
                             <button
                               onClick={() => handleNodeClick(c.code)}
-                              className={`px-3 py-1.5 text-xs rounded-md font-semibold transition-colors ${
+                              className={`px-2 md:px-3 py-1.5 text-xs rounded-md font-semibold transition-colors whitespace-nowrap flex-shrink-0 ${
                                 done
                                   ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100'
                                   : 'bg-orange-500 text-white hover:bg-orange-600'
@@ -585,7 +670,27 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
           onClose={() => setShowModal(false)}
         />
       )}
+
+      {showHomologationModal && homologationCourse && (
+        <HomologationModal
+          newCourseCode={homologationCourse.code}
+          newCourseName={homologationCourse.name}
+          onConfirm={handleHomologationConfirm}
+          onClose={closeHomologationModal}
+        />
+      )}
+
+      {showReverseHomologationModal && reverseHomologationCourse && (
+        <ReverseHomologationModal
+          newCourseCode={reverseHomologationCourse.code}
+          newCourseName={reverseHomologationCourse.name}
+          onConfirm={handleReverseHomologationConfirm}
+          onClose={closeReverseHomologationModal}
+          alreadyHomologated={new Set(homologations.keys())}
+        />
+      )}
     </div>
   )
 }
+
 

@@ -25,7 +25,8 @@
       ],
       "semester": null,
       "optionalGroup": "additional-courses",
-      "isOptional": true
+      "isOptional": true,
+      "isHomologable": true
     },
     {
       "code": "ISIS-1221",
@@ -205,7 +206,8 @@
       "tags": [
         "Programación y Software"
       ],
-      "semester": 3
+      "semester": 3,
+      "isHomologable": true
     },
     {
       "code": "ISIS-1226",
@@ -255,7 +257,8 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 4
+      "semester": 4,
+      "isHomologable": true
     },
     {
       "code": "MATE-1207",
@@ -284,7 +287,8 @@
       "tags": [
         "Programación y Software"
       ],
-      "semester": 4
+      "semester": 4,
+      "isHomologable": true
     },
     {
       "code": "ISIS-2304",
@@ -297,7 +301,8 @@
       "tags": [
         "Datos"
       ],
-      "semester": 4
+      "semester": 4,
+      "isHomologable": true
     },
     {
       "code": "ISIS-2603",
@@ -311,7 +316,8 @@
         "Proyectos",
         "Programación y Software"
       ],
-      "semester": 4
+      "semester": 4,
+      "isHomologable": true
     },
     {
       "code": "ISIS-1404",
@@ -324,7 +330,8 @@
       "tags": [
         "Negocios Digitales"
       ],
-      "semester": 4
+      "semester": 4,
+      "isHomologable": true
     },
     {
       "code": "IIND-2401",
@@ -361,7 +368,8 @@
       "tags": [
         "Negocios Digitales"
       ],
-      "semester": 5
+      "semester": 5,
+      "isHomologable": true
     },
     {
       "code": "ISIS-2503",
@@ -374,7 +382,8 @@
       "tags": [
         "Programación y Software"
       ],
-      "semester": 5
+      "semester": 5,
+      "isHomologable": true
     },
     {
       "code": "ISIS-2403",
@@ -387,7 +396,8 @@
       "tags": [
         "Negocios Digitales"
       ],
-      "semester": 5
+      "semester": 5,
+      "isHomologable": true
     },
     {
       "code": "ISIS-2203",
@@ -416,7 +426,8 @@
       "tags": [
         "Datos"
       ],
-      "semester": 6
+      "semester": 6,
+      "isHomologable": true
     },
     {
       "code": "ISIS-3301",
@@ -434,7 +445,8 @@
         "Datos",
         "Negocios Digitales"
       ],
-      "semester": 6
+      "semester": 6,
+      "isHomologable": true
     },
     {
       "code": "ISIS-3425",
@@ -468,7 +480,8 @@
       ],
       "semester": 6,
       "optionalGroup": "web-empresarial",
-      "isOptional": true
+      "isOptional": true,
+      "isHomologable": true
     },
     {
       "code": "ISIS-3204",
@@ -533,7 +546,8 @@
       "tags": [
         "Programación y Software"
       ],
-      "semester": 7
+      "semester": 7,
+      "isHomologable": true
     },
     {
       "code": "EP-1",

@@ -38,8 +38,7 @@
       ],
       "semester": null,
       "optionalGroup": "additional-courses",
-      "isOptional": true,
-      "isHomologable": true
+      "isOptional": true
     },
     {
       "code": "ESCR-1101",
@@ -406,7 +405,17 @@
       "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
       "semester": 7
     },
-
+    {
+      "code": "LENG-3999",
+      "name": "Requisito de Idiomas",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "tags": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "semester": 8
+    },
     {
       "code": "ISIS-3007",
       "name": "Proyecto de Grado",
