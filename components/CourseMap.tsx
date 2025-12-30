@@ -203,13 +203,17 @@ export default function CourseMap({ indexes, curriculumVersion, onBack }: { inde
     for (const node of nodes) {
       const course = courseMap.get(node.id)
       if (course?.semester) {
-        const current = creditsBySemester.get(course.semester) || 0
-        creditsBySemester.set(course.semester, current + course.credits)
+        // Check if this course is being replaced by another
+        const replacedByChoice = Array.from(optionalChoices.values()).find(c => c.replacesCourse === node.id)
+        if (!replacedByChoice) {
+          const current = creditsBySemester.get(course.semester) || 0
+          creditsBySemester.set(course.semester, current + course.credits)
+        }
       }
     }
     
     return creditsBySemester
-  }, [nodes, indexes])
+  }, [nodes, indexes, optionalChoices])
 
   const flowEdges: Edge[] = useMemo(() => {
     // Return empty array to hide edges
