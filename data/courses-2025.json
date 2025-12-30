@@ -1,0 +1,320 @@
+{
+  "courses": [
+    {
+      "code": "ISIS-1001",
+      "name": "Introducción a la Ingeniería de Sistemas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 1
+    },
+    {
+      "code": "ISIS-1221",
+      "name": "Introducción a la Programación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 1
+    },
+    {
+      "code": "MATE-1201",
+      "name": "Precálculo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Matemáticas"],
+      "semester": 1
+    },
+    {
+      "code": "ESCR-1101",
+      "name": "Escritura Universitaria I",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["CBU"],
+      "semester": 1
+    },
+    {
+      "code": "ESCR-1102",
+      "name": "Escritura Universitaria II",
+      "credits": 2,
+      "prereq": ["ESCR-1101"],
+      "coreq": [],
+      "tags": ["CBU"],
+      "semester": 1
+    },
+    {
+      "code": "DERE-1300",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["CBU"],
+      "semester": 1
+    },
+    {
+      "code": "ISIS-1107",
+      "name": "Fundamentos Matemáticos para Computación",
+      "credits": 3,
+      "prereq": ["ISIS-1221", "MATE-1201"],
+      "coreq": [],
+      "tags": ["Sistemas", "Matemáticas"],
+      "semester": 2
+    },
+    {
+      "code": "ISIS-1225",
+      "name": "Estructuras de datos y algoritmos",
+      "credits": 3,
+      "prereq": ["ISIS-1221"],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 2
+    },
+    {
+      "code": "MATE-1203",
+      "name": "Cálculo Diferencial",
+      "credits": 3,
+      "prereq": ["MATE-1201"],
+      "coreq": [],
+      "tags": ["Matemáticas"],
+      "semester": 2
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "COL: Espacio, Tiempo, Diferencia",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["CBU"],
+      "semester": 2
+    },
+    {
+      "code": "ISIS-1226",
+      "name": "Diseño y Programación Orientada a Objetos",
+      "credits": 3,
+      "prereq": ["ISIS-1225"],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 3
+    },
+    {
+      "code": "ISIS-1511",
+      "name": "Fundamentos de Bases de Datos",
+      "credits": 3,
+      "prereq": ["ISIS-1225", "ESCR-1102"],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 3
+    },
+    {
+      "code": "ISIS-1611",
+      "name": "Inteligencia Artificial",
+      "credits": 3,
+      "prereq": ["ISIS-1225", "MATE-1203"],
+      "coreq": [],
+      "tags": ["Sistemas", "IA"],
+      "semester": 3
+    },
+    {
+      "code": "MATE-1214",
+      "name": "Cálculo Integral y Ecuaciones Diferenciales",
+      "credits": 3,
+      "prereq": ["MATE-1203"],
+      "coreq": [],
+      "tags": ["Matemáticas"],
+      "semester": 3
+    },
+    {
+      "code": "FISI-A",
+      "name": "Física A (Electromagnetismo)",
+      "credits": 3,
+      "prereq": ["MATE-1203"],
+      "coreq": [],
+      "tags": ["Física"],
+      "semester": 3
+    },
+    {
+      "code": "MATE-1105",
+      "name": "Álgebra Lineal",
+      "credits": 3,
+      "prereq": ["MATE-1203"],
+      "coreq": [],
+      "tags": ["Matemáticas"],
+      "semester": 3
+    },
+    {
+      "code": "RLEC",
+      "name": "Requisito Lectura Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Idiomas"],
+      "semester": 3
+    },
+    {
+      "code": "ISIS-2111",
+      "name": "Elementos Esenciales de Lenguajes de Programación",
+      "credits": 3,
+      "prereq": ["ISIS-1107", "ISIS-1226"],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 4
+    },
+    {
+      "code": "ISIS-2211",
+      "name": "Ingeniería de Software Moderna",
+      "credits": 3,
+      "prereq": ["ISIS-1226", "ISIS-1511"],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 4
+    },
+    {
+      "code": "ISIS-1311",
+      "name": "Tecnologías e Infraestructura de cómputo",
+      "credits": 3,
+      "prereq": ["ISIS-1226"],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 4
+    },
+    {
+      "code": "IIND-2401",
+      "name": "Análisis de Decisión de Inversión",
+      "credits": 3,
+      "prereq": ["MATE-1203", "ISIS-1001"],
+      "coreq": [],
+      "tags": ["Industrial"],
+      "semester": 4
+    },
+    {
+      "code": "MATE-1207",
+      "name": "Cálculo Vectorial",
+      "credits": 3,
+      "prereq": ["MATE-1214", "MATE-1105"],
+      "coreq": [],
+      "tags": ["Matemáticas"],
+      "semester": 4
+    },
+    {
+      "code": "IIND-2106",
+      "name": "Probabilidad y Estadística",
+      "credits": 3,
+      "prereq": ["MATE-1214", "MATE-1105"],
+      "coreq": [],
+      "tags": ["Industrial"],
+      "semester": 4
+    },
+    {
+      "code": "ISIS-2212",
+      "name": "Arquitecturas de Software Robustas",
+      "credits": 3,
+      "prereq": ["ISIS-2211", "ISIS-1511"],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 5
+    },
+    {
+      "code": "ISIS-2311",
+      "name": "Redes y Servicios de Comunicaciones",
+      "credits": 3,
+      "prereq": ["ISIS-1311", "ISIS-1225"],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 5
+    },
+    {
+      "code": "ISIS-2411",
+      "name": "Ingeniería de Negocios Digitales",
+      "credits": 3,
+      "prereq": ["ISIS-1221", "IIND-2401"],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 5
+    },
+    {
+      "code": "ISIS-2611",
+      "name": "Aprendizaje de Máquina",
+      "credits": 3,
+      "prereq": ["ISIS-1511", "IIND-2106"],
+      "coreq": [],
+      "tags": ["Sistemas", "IA"],
+      "semester": 5
+    },
+    {
+      "code": "FISI-B",
+      "name": "Física B (Física para Computación Cuántica)",
+      "credits": 3,
+      "prereq": ["FISI-A", "MATE-1105"],
+      "coreq": [],
+      "tags": ["Física"],
+      "semester": 5
+    },
+    {
+      "code": "ISIS-2011",
+      "name": "Productos Digitales Innovadores",
+      "credits": 3,
+      "prereq": ["ISIS-2211", "ISIS-2411"],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 6
+    },
+    {
+      "code": "ISIS-2112",
+      "name": "Diseño de Algoritmos",
+      "credits": 3,
+      "prereq": ["ISIS-1107", "ISIS-1226", "IIND-2106"],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 6
+    },
+    {
+      "code": "ISIS-2213",
+      "name": "Diseño de Aplicaciones Complejas",
+      "credits": 3,
+      "prereq": ["ISIS-2212", "ISIS-2311"],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 6
+    },
+    {
+      "code": "ISIS-2214",
+      "name": "Tecnologías Emergentes",
+      "credits": 3,
+      "prereq": ["ISIS-2213", "ISIS-2611", "ESCR-1102", "RLEC"],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 6
+    },
+    {
+      "code": "ISIS-3311",
+      "name": "Ciberseguridad",
+      "credits": 3,
+      "prereq": ["ISIS-2311", "ISIS-1511", "ISIS-2212", "ESCR-1102", "RLEC"],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 6
+    },
+    {
+      "code": "ISIS-3211",
+      "name": "Fábricas de Software Globales",
+      "credits": 3,
+      "prereq": ["ISIS-2213", "ISIS-3311", "ESCR-1102", "RLEC"],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 7
+    },
+    {
+      "code": "ISIS-3007",
+      "name": "Proyecto de Grado",
+      "credits": 3,
+      "prereq": ["ISIS-2611", "ISIS-2213", "ISIS-2011", "FISI-B"],
+      "coreq": [],
+      "tags": ["Sistemas"],
+      "semester": 8
+    }
+  ]
+}
+

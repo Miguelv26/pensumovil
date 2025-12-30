@@ -1,0 +1,39 @@
+export type Course = {
+  code: string
+  name: string
+  credits: number
+  prereq: string[]
+  coreq: string[]
+  tags: string[]
+  semester?: number // Optional semester number for layout
+  optionalGroup?: string // Group ID for mutually exclusive courses
+  isOptional?: boolean // Whether this course is optional
+}
+
+export type CoursesDataset = {
+  courses: Course[]
+}
+
+export type ViewMode = 'Prereqs' | 'Dependents' | 'Both'
+
+export type Indexes = {
+  courseMap: Map<string, Course>
+  dependentsMap: Map<string, string[]>
+}
+
+export type NodeKind = 'selected' | 'prereq' | 'dependent' | 'mixed'
+
+export type CourseStatus = 'completed' | 'unlocked' | 'locked' | 'incomplete-electiva'
+
+export type CourseNodeData = {
+  course: Course
+  status: CourseStatus
+  specialCount?: 'electiva-prof' | 'cle' | null // How this course is being counted
+  replacedBy?: string // Code of the course that replaces this one
+}
+
+export type Subgraph = {
+  nodes: Array<{ id: string; kind: NodeKind }>
+  edges: Array<{ id: string; source: string; target: string }>
+  layers: Map<string, number> // for simple layout positioning
+}
