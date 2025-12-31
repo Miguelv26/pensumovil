@@ -136,7 +136,7 @@ export default function HomePage() {
   }
 
   // Show course map once curriculum is selected
-  if (!indexes || !curriculumVersion) {
+  if (!indexes || !curriculumVersion || !dataset) {
     return (
       <div className="flex items-center justify-center h-screen bg-gray-100">
         <p className="text-gray-500 text-xl">Cargando pensum...</p>
@@ -145,6 +145,6 @@ export default function HomePage() {
   }
 
   return (
-    <CourseMap indexes={indexes} curriculumVersion={curriculumVersion} onBack={() => setViewMode('selector')} />
+    <CourseMap indexes={indexes} curriculumVersion={curriculumVersion} courses={dataset.courses} onBack={() => setViewMode('selector')} />
   )
 }

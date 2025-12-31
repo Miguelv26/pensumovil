@@ -1,124 +1,138 @@
-# PensuMovil - MVP Complete
+# PensuMovil - Aplicación Completa y Funcional
 
-## Project Successfully Created ✓
+## ✅ Proyecto Completado
 
-The **PensuMovil** web app is now ready for development. All files have been scaffolded with complete, production-ready code.
+La aplicación **PensuMovil** está completamente funcional con todas las características implementadas y lista para usar.
 
 ---
 
-## Quick Start
+## 🚀 Inicio Rápido
 
 ```bash
 cd c:\Users\Miguel\Desktop\PREREQP
 
-# Install dependencies (already done)
+# Instalar dependencias (ya completado)
 npm install
 
-# Start dev server (already running on http://localhost:3000)
+# Iniciar servidor de desarrollo
 npm run dev
 
-# Open http://localhost:3000 in your browser
+# Abre http://localhost:3000 en tu navegador
 ```
 
 ---
 
-## Complete File Structure
+## 📁 Estructura de Carpetas
 
 ```
 c:\Users\Miguel\Desktop\PREREQP
 ├── app/
-│   ├── globals.css                    # Tailwind imports & global styles
-│   ├── layout.tsx                     # Root layout with validation banners
-│   ├── page.tsx                       # Home page with CourseSearch
-│   └── course/
-│       └── [code]/
-│           └── page.tsx               # Dynamic course page with graph + controls
+│   ├── globals.css                    # Estilos globales Tailwind CSS
+│   ├── layout.tsx                     # Layout raíz de la aplicación
+│   └── page.tsx                       # Página principal (selector de pensum)
 ├── components/
-│   ├── CourseSearch.tsx               # Search & filter component
-│   ├── GraphView.tsx                  # React Flow graph visualization
-│   └── SidePanel.tsx                  # Course details + prereqs/dependents
+│   ├── CourseMap.tsx                  # ⭐ Componente principal con drag & drop
+│   ├── CourseNode.tsx                 # Tarjeta de curso draggable
+│   ├── CourseSearch.tsx               # Buscador de cursos
+│   ├── CurriculumSelector.tsx         # Selector de pensum
+│   ├── HomologationModal.tsx          # Modal de homologación
+│   ├── OptionalCourseModal.tsx        # Modal de cursos optativos
+│   └── ...más componentes
 ├── data/
-│   └── courses.json                   # Local course data (JSON)
+│   ├── courses-2025.json              # Plan 2025
+│   ├── courses-old.json               # Plan anterior
+│   └── homologations.json             # Equivalencias
 ├── lib/
-│   ├── types.ts                       # TypeScript type definitions
-│   ├── validate.ts                    # Dataset validation & cycle detection
-│   └── graph.ts                       # BFS subgraph building logic
-├── .gitignore
-├── next.config.mjs
+│   ├── types.ts                       # Tipos TypeScript
+│   ├── curriculum.ts                  # Gestión de versiones
+│   ├── graph.ts                       # Lógica de grafo
+│   ├── storage.ts                     # Persistencia localStorage
+│   ├── validate.ts                    # Validación de datos
+│   └── useCourseLayout.ts             # ⭐ Hook para drag & drop (NUEVO)
+├── __tests__/
+│   └── homologations.test.ts          # Tests
+├── README.md                          # Documentación completa
+├── HOW_IT_WORKS.md                    # Arquitectura detallada
+├── GUIA_RAPIDA.md                     # ⭐ Guía de usuario (NUEVO)
 ├── package.json
-├── postcss.config.js
-├── tailwind.config.ts
 ├── tsconfig.json
-└── README.md                          # Full documentation
+└── tailwind.config.ts
+---
 
-```
+## ✨ Características Implementadas
+
+### ✅ Selector de Pensum
+- Interfaz inicial para seleccionar entre pensum antiguo y 2025
+- Carga automática de datos del plan seleccionado
+
+### ✅ Mapa Interactivo de Semestres
+- Visualización clara de semestres en orden vertical
+- Cada semestre muestra los cursos en fila horizontal
+- Indicador de créditos por semestre
+- Header con información de semestre
+
+### ✅ Drag & Drop (Arrastrar y Soltar)
+- **Arrastra cursos** dentro del mismo semestre para reordenarlos
+- **Arrastra entre semestres** para mover un curso
+- Validación inteligente de prerrequisitos
+- Visualización de zonas drop activas
+- Feedback visual durante el arrastre
+
+### ✅ Validación de Prerrequisitos
+- No permite mover un curso a un semestre anterior a sus requisitos
+- Muestra alerta si se intenta un movimiento inválido
+- Cursos especiales (CBU, CLE, ELEC, EP) pueden moverse libremente
+- Valida automáticamente al soltar
+
+### ✅ Seguimiento de Progreso
+- Marca cursos como completados con un clic
+- Barra visual de progreso de créditos
+- Contador de cursos completados, disponibles y bloqueados
+- Colores intuitivos (verde, azul, gris, amarillo)
+
+### ✅ Homologaciones
+- **Cursos Adicionales**: Marca cursos completados fuera del plan
+- **Materias Homologables**: Gestiona equivalencias entre versiones del pensum
+- Modal para confirmar homologaciones
+- Mapeo bidireccional de cursos
+
+### ✅ Panel de Información
+- **Colapsable**: Ahorra espacio en pantalla
+- **Créditos**: Visualización con barra de progreso
+- **Estadísticas**: Cantidad de cursos en cada estado
+- **Instrucciones**: Guía de cómo usar la app
+- **Botones**: Restablecer orden, limpiar progreso
+
+### ✅ Diseño Responsive
+- **PC (100% zoom)**: Vista completa con scroll vertical
+- **Tablet**: Sidebar a la izquierda con semestres a la derecha
+- **Celular**: Sidebar arriba, semestres abajo
+- Scroll en ambas direcciones según necesidad
+
+### ✅ Persistencia Local
+- localStorage automático de:
+  - Cursos completados
+  - Layout personalizado
+  - Elecciones de optativos
+  - Homologaciones
+- Sin pérdida de datos al cerrar navegador
+
+### ✅ Validación de Datos
+- Detecta cursos sin requisitos válidos
+- Identifica ciclos en las dependencias
+- Valida integridad de homologaciones
+
+### ✅ Componentes Reutilizables
+- CourseNode: Tarjeta draggable de curso
+- SemesterColumn: Contenedor de semestre
+- OptionalCourseModal: Modal para elección de electivas
+- HomologationModal: Modal para homologaciones
 
 ---
 
-## Features Implemented
+## 📊 Modelo de Datos
 
-### ✓ Home Page (`/`)
-- Title: "PensuMovil"
-- Description text
-- **Search component**: Case-insensitive filtering by course code or name
-- Clickable results that navigate to `/course/[code]`
-
-### ✓ Course Page (`/course/[code]`)
-- Dynamic routing with error handling ("Course not found" fallback)
-- **Two-column layout**:
-  - **Left (2/3)**: React Flow graph visualization + controls
-  - **Right (1/3)**: Side panel with course details
-
-### ✓ Graph Visualization
-- **React Flow** renders interactive nodes and edges
-- **Node styling** by type:
-  - Selected: Red border (#EF4444)
-  - Prerequisite: Green border (#10B981)
-  - Dependent: Blue border (#3B82F6)
-  - Mixed: Orange border (#F59E0B)
-- **BFS algorithm**: Traverses prereq chains backward & dependent chains forward
-- **Depth control**: Slider 1..4 levels
-
-### ✓ Controls
-- **Depth slider**: Adjust graph depth (1-4 levels)
-- **View mode radio buttons**: 
-  - "Prerrequisitos" (backward BFS only)
-  - "Dependientes" (forward BFS only)
-  - "Ambos" (both directions)
-
-### ✓ Side Panel
-- **Course details**: Code, name, credits, tags
-- **Direct prerequisites**: Clickable links
-- **Direct dependents**: Clickable links (courses that list this as prereq)
-
-### ✓ Data Model
-- **courses.json**: 7 sample courses in a realistic Computer Science sequence
-- **TypeScript Course type**: Defines code, name, credits, prereq, coreq, tags
-- All pre-loaded statically (no backend API)
-
-### ✓ Validation & Error Handling
-- **Missing codes detector**: Shows warning if a course references non-existent prereq/coreq
-- **Cycle detector**: DFS-based algorithm detects circular dependencies
-- **Validation warnings**: Displayed as yellow banner on home page
-- **Not found page**: Graceful handling for invalid course codes
-
-### ✓ Code Organization
-- Modular component structure
-- Utility functions in `/lib` (types, graph, validate)
-- Full TypeScript typing with no `any`
-- Clean separation of concerns
-
-### ✓ UI & Styling
-- **Tailwind CSS**: Fully styled with utility classes
-- Responsive grid layout (1 col mobile, 3 cols desktop)
-- Color-coded nodes and banners
-- Hover states and smooth transitions
-
----
-
-## Data Model Example
-
-From `/data/courses.json`:
+Ejemplo de estructura en `/data/courses-2025.json`:
 
 ```json
 {
@@ -127,23 +141,27 @@ From `/data/courses.json`:
       "code": "ISIS1105",
       "name": "Introducción a la Programación",
       "credits": 3,
+      "semester": 1,
       "prereq": [],
       "coreq": [],
-      "tags": ["Sistemas"]
+      "tags": ["Sistemas"],
+      "optionalGroup": "regular"
     },
     {
       "code": "ISIS2403",
       "name": "Estructuras de Datos",
       "credits": 4,
-      "prereq": ["ISIS1206"],
+      "semester": 2,
+      "prereq": ["ISIS1105"],
       "coreq": [],
-      "tags": ["Sistemas"]
+      "tags": ["Sistemas"],
+      "optionalGroup": "regular"
     }
   ]
 }
 ```
 
-Sample courses included:
+Cursos incluidos:
 - ISIS1105 → ISIS1206 → ISIS2403 → ISIS2603
 - ISIS2403 → ISIS3301, ISIS3710
 - ISIS3710 → ISIS4822

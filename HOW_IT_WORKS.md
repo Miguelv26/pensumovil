@@ -56,36 +56,37 @@ La aplicación está organizada en 4 capas principales:
 - Interfaz inicial que ve el usuario
 
 #### `CourseMap.tsx`
-- Componente principal que contiene toda la lógica de visualización
-- Maneja el estado de:
+- Componente principal que orquesta la aplicación completa
+- Maneja estado de:
   - Cursos completados
   - Selecciones de cursos optativos
+  - Homologaciones
+  - Layout personalizado (posición de cursos en semestres)
   - Visibilidad del panel lateral
-  - Modal de elección de electivas
-- Usa **React Flow** para visualizar el grafo de cursos
+  - Modales de elección de electivas y homologaciones
+- **Funcionalidad Drag & Drop**:
+  - Integra @dnd-kit para arrastrar y soltar
+  - Valida movimientos según prerrequisitos
+  - Persiste cambios de layout en localStorage
+  - Gestiona sensores de ratón y teclado
+- Gestiona transiciones entre semestres con validación de prerrequisitos
 
 #### `CourseNode.tsx`
-- Representa un nodo individual de curso en el grafo
-- Muestra información del curso (código, nombre, créditos)
-- Código de color según estado: completado, desbloqueado, bloqueado, etc.
-- Clickeable para ver más detalles
+- Representa un curso individual y draggable
+- Muestra información compacta: código, nombre, créditos
+- Código de color según estado:
+  - 🟢 Verde: completado
+  - 🔵 Azul: desbloqueado
+  - ⚪ Gris: bloqueado
+- Ícono ⋮ para arrastrar (drag handle)
+- Botones para marcar como completado y ver detalles
 
-#### `CourseSearch.tsx`
-- Buscador en tiempo real de cursos
-- Filtra por código o nombre del curso
-- Actualiza el grafo cuando se selecciona un curso
-
-#### `SidePanel.tsx`
-- Panel lateral que muestra detalles del curso seleccionado
-- Opciones para:
-  - Marcar curso como completado/no completado
-  - Ver créditos y tags
-  - Navegar a cursos relacionados
-
-#### `GraphView.tsx`
-- Configuración visual de React Flow
-- Define cómo se dibuja el grafo
-- Maneja layout automático de nodos
+#### `SemesterColumn.tsx` (dentro de CourseMap)
+- Contenedor para un semestre específico
+- Renderiza todos los cursos del semestre
+- Zona drop para recibir cursos de otros semestres
+- Muestra estado visual cuando se arrastra sobre él (highlight)
+- Cuenta y visualiza créditos del semestre
 
 #### `OptionalCourseModal.tsx`
 - Modal para gestionar elección de cursos optativos
@@ -114,17 +115,33 @@ Gestión de diferentes versiones del pensum:
 
 #### `storage.ts`
 Persistencia local (localStorage):
-- Guarda qué cursos ha completado el usuario
-- Guarda elecciones de cursos optativos
-- Recupera datos cuando el usuario regresa
+- `readLayout()` / `persistLayout()` - Guarda/restaura posición personalizada de cursos en semestres
+- `getCompletedCourses()` / `saveCompletedCourses()` - Guarda cursos marcados como completados
+- `getOptionalChoices()` / `saveOptionalChoices()` - Persiste elecciones de electivas
+- `getHomologations()` / `addHomologation()` / `removeHomologation()` - Gestiona homologaciones
+- Permite deshacer cambios sin perder datos cuando se cierra la sesión
+
+#### `useCourseLayout.ts` (NEW)
+Hook personalizado para gestión del layout de cursos:
+- `readLayout()` - Carga layout guardado del localStorage
+- `persistLayout()` - Guarda layout actual
+- `moveCourse()` - Mueve un curso entre semestres con validación
+- `canMoveCourse()` - Valida si un movimiento es permitido según prerrequisitos
+- `resetLayout()` - Vuelve al layout original del pensum
+- Maneja la lógica de drag & drop y persistencia
+
+#### `curriculum.ts`
+Gestión de diferentes versiones del pensum:
+- Carga archivos JSON (`courses-2025.json` o `courses-old.json`)
+- Define qué pensum está disponible
+- Mantiene consistencia entre versiones
 
 #### `validate.ts`
 Validación de integridad:
 - Detecta códigos de curso que no existen
 - Identifica ciclos en las dependencias
 - Valida estructura de datos
-
-### **Data** (`data/`)
+- Verifica homologaciones válidas
 
 #### `courses-2025.json`
 Estructura de cursos para el pensum 2025:
@@ -171,7 +188,7 @@ Puedes controlar la **profundidad** (cuántos niveles atrás/adelante mirar): 0 
 
 ## Datos Persistentes
 
-La aplicación guarda 2 tipos de datos en `localStorage`:
+La aplicación guarda múltiples tipos de datos en `localStorage`:
 
 1. **Cursos Completados**
    - Clave: `completed_courses_[version]`
@@ -180,6 +197,84 @@ La aplicación guarda 2 tipos de datos en `localStorage`:
 2. **Elecciones de Electivas**
    - Clave: `optional_choices_[version]`
    - Valor: Objeto con decisiones de qué contar como electiva
+
+3. **Layout Personalizado** (NEW)
+   - Clave: `prereq-radar-layout-[version]`
+   - Valor: Posición personalizada de cursos en semestres
+   - Permite arrastrar cursos sin afectar el pensum oficial
+
+4. **Homologaciones** (NEW)
+   - Clave: `homologations_[version]`
+   - Valor: Mapeo de cursos homologados
+   - Permite marcar equivalencias entre cursos antiguos y nuevos
+
+## Funcionalidad Drag & Drop
+
+### Componentes Involucrados
+- **CourseMap.tsx**: Orquesta DndContext y maneja drop events
+- **CourseNode.tsx**: Componente draggable con useSortable
+- **SemesterColumn.tsx**: Zona drop con useDroppable
+- **@dnd-kit**: Librería de drag & drop accesible
+
+### Flujo de un Arrastre
+
+1. Usuario presiona el drag handle (⋮) en CourseNode
+2. Se inicia drag event
+3. Usuario arrastra sobre otro semestre
+4. SemesterColumn destino muestra highlight azul
+5. Usuario suelta
+6. Se valida: `canMoveCourse()` - ¿Se puede mover este curso a este semestre?
+7. Si es válido: se actualiza estado y localStorage
+8. Si no es válido: alerta y se cancela el movimiento
+
+### Validación de Movimiento
+
+La función `canMoveCourse()` verifica:
+- ¿Es este curso CBU, CLE, ELEC o EP? → Puede moverse libremente
+- ¿Tiene prerrequisitos? → No puede ir a un semestre anterior al máximo semestre de sus requisitos
+- ¿Está completado? → No importa dónde se coloque
+- ¿Es un curso del pensum original? → Respeta restricciones
+
+Ejemplo:
+```
+Curso: Algoritmos (prereq: Programación en Sem 2)
+- ✅ Puede ir a Sem 2, 3, 4... (Sem ≥ 3)
+- ❌ No puede ir a Sem 1 (violaría el prerrequisito)
+```
+
+## Homologaciones
+
+Sistema de mapeo entre cursos de diferentes planes:
+
+1. **Cursos Adicionales**
+   - Cursos completados fuera del plan oficial
+   - Usuario marca como "completados" para sumar créditos
+
+2. **Materias Homologables**
+   - Cursos del plan nuevo que equivalen a cursos antiguos
+   - Permite transición suave entre versiones del pensum
+
+## Flujo de Uso General
+
+```
+1. Usuario abre app
+   ↓
+2. Selecciona pensum (2025 o Antiguo)
+   ↓
+3. Se carga layout guardado del localStorage
+   ↓
+4. Se muestra mapa visual con cursos en semestres
+   ↓
+5. Usuario puede:
+   - Marcar cursos como completados (click)
+   - Arrastrar entre semestres (drag & drop)
+   - Gestionar homologaciones (panel lateral)
+   - Ver progreso (panel info)
+   ↓
+6. Cambios se guardan automáticamente en localStorage
+   ↓
+7. Usuario puede cambiar de pensum o cerrar app sin perder datos
+```
 
 ## Validación de Datos
 
