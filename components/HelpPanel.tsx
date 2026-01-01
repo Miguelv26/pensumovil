@@ -18,7 +18,7 @@ export default function HelpPanel() {
 
       {/* Help Panel */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 bg-white rounded-lg shadow-2xl w-110 max-h-100 overflow-y-auto z-40 p-6 border-l-4 border-blue-600">
+        <div className="fixed bottom-24 right-6 bg-white rounded-lg shadow-2xl w-90 max-h-100 overflow-y-auto z-40 p-6 border-l-4 border-blue-600">
           <div className="flex justify-between items-center mb-4">
             <h3 className="text-lg font-bold text-gray-900">¿Cómo usar PensuMovil?</h3>
             <button
@@ -51,7 +51,7 @@ export default function HelpPanel() {
             {/* Step 4 */}
             <div>
               <h4 className="font-semibold text-gray-900 mb-1">4️⃣ Monitorea tu progreso</h4>
-              <p className="text-gray-900">El panel flotante en la esquina inferior izquierda muestra tus créditos completados y progreso. Colapsalo haciendo clic en X para ver solo el número de créditos.</p>
+              <p className="text-gray-900">El panel flotante en la esquina inferior izquierda muestra tus créditos completados y progreso. Haz clic en el botón para expandir o colapsar la información detallada.</p>
             </div>
 
             {/* Step 5 */}
@@ -107,7 +107,7 @@ export default function HelpPanel() {
                 <li>No puedes mover cursos antes de sus requisitos</li>
                 <li>Usa "Limpiar todos" para desmarcar cursos completados</li>
                 <li>Usa "Restablecer orden" para volver al layout original</li>
-                <li>En caso de bugs, usa el botón "Restablecer todo"</li>
+                <li>En caso de bugs, usa el botón "Restablecer todo" que está en el menú principal</li>
                 <li>Tus cambios se guardan automáticamente en local</li>
               </ul>
             </div>

@@ -95,7 +95,7 @@ export function getHomologations(version: CurriculumVersion): Map<string, string
     const stored = localStorage.getItem(getHomologationsKey(version))
     if (!stored) return new Map()
     const mappings = JSON.parse(stored) as HomologationMapping[]
-    return new Map(mappings.map(m => [m.oldCourseCode, m.newCourseCode]))
+    return new Map(mappings.map(m => [m.newCourseCode, m.oldCourseCode]))
   } catch {
     return new Map()
   }
@@ -105,7 +105,7 @@ export function saveHomologations(homologations: Map<string, string>, version: C
   if (typeof window === 'undefined') return
   
   try {
-    const mappingsArray: HomologationMapping[] = Array.from(homologations.entries()).map(([oldCode, newCode]) => ({
+    const mappingsArray: HomologationMapping[] = Array.from(homologations.entries()).map(([newCode, oldCode]) => ({
       oldCourseCode: oldCode,
       newCourseCode: newCode,
     }))

@@ -32,6 +32,11 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
   const isLocked = status === 'locked'
   const dragHandleProps = useMemo(() => (draggable ? { ...listeners, ...attributes } : {}), [draggable, listeners, attributes])
 
+  // Debug log
+  if (homologatedBy) {
+    console.log(`CourseNode ${course.code}: homologatedBy = ${homologatedBy}`)
+  }
+
   const style: CSSProperties = {
     transform: CSS.Transform.toString(transform),
     transition,
@@ -65,15 +70,15 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
         </span>
       )}
 
-      {replacedBy && (
-        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded px-1 py-0.5 text-xs font-bold text-white shadow-sm bg-orange-600 text-xs" title={`Reemplazado por ${replacedBy}`}>
-          → {replacedBy}
+      {homologatedBy && (
+        <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded px-3 py-0.5 text-[10px] font-bold text-white shadow-lg bg-blue-600 z-30 min-w-[80px] text-center whitespace-nowrap" title={`Homologado con ${homologatedBy}`}>
+          ← {homologatedBy}
         </span>
       )}
 
-      {homologatedBy && (
-        <span className="absolute top-1/2 -right-1 -translate-y-1/2 rounded px-1 py-0.5 text-xs font-bold text-white shadow-sm bg-blue-600 text-xs" title={`Homologado con ${homologatedBy}`}>
-          📚 {homologatedBy}
+      {replacedBy && (
+        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded px-1 py-0.5 text-xs font-bold text-white shadow-sm bg-orange-600 z-10" title={`Reemplazado por ${replacedBy}`}>
+          → {replacedBy}
         </span>
       )}
 
@@ -101,9 +106,12 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
         </p>
         <div className="flex items-center justify-between text-xs font-semibold" style={{ color: colors.text }}>
           <span>{specialCount === 'electiva-prof' ? '3' : `${course.credits}`}</span>
-          {status === 'completed' && <span>✓</span>}
         </div>
       </div>
+      
+      {status === 'completed' && (
+        <span className="absolute bottom-1 right-1 text-base font-bold" style={{ color: colors.text }}>✓</span>
+      )}
     </div>
   )
 }

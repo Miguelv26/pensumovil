@@ -31,6 +31,8 @@ import CourseNode from './CourseNode'
 import OptionalCourseModal from './OptionalCourseModal'
 import HomologationModal from './HomologationModal'
 import ReverseHomologationModal from './ReverseHomologationModal'
+import ElectivasInfoModal from './ElectivasInfoModal'
+import HomologationsCoursesModal from './HomologationsCoursesModal'
 import homologationsData from '@/data/homologations.json'
 import newCurriculumData from '@/data/courses-2025.json'
 import { useCourseLayout } from '@/lib/useCourseLayout'
@@ -94,12 +96,15 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
   const [showModal, setShowModal] = useState(false)
   const [modalCourse, setModalCourse] = useState<Course | null>(null)
   const [panelCollapsed, setPanelCollapsed] = useState(true)
+  const [showHomologationsModal, setShowHomologationsModal] = useState(false)
+  const [infoPanelCollapsed, setInfoPanelCollapsed] = useState(true)
   const [showHomologationModal, setShowHomologationModal] = useState(false)
   const [homologationCourse, setHomologationCourse] = useState<Course | null>(null)
   const [homologations, setHomologations] = useState<Map<string, string>>(new Map())
   const [showReverseHomologationModal, setShowReverseHomologationModal] = useState(false)
   const [reverseHomologationCourse, setReverseHomologationCourse] = useState<Course | null>(null)
   const [homologableCoursesCollapsed, setHomologableCoursesCollapsed] = useState(true)
+  const [showElectivasInfo, setShowElectivasInfo] = useState(false)
 
   useEffect(() => {
     setMounted(true)
@@ -468,23 +473,106 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
             </button>
           )}
           <button
-            onClick={() => setPanelCollapsed(!panelCollapsed)}
-            className="flex items-center gap-1 rounded-md border border-gray-300 bg-white px-2 py-1 text-xs font-semibold text-gray-700 shadow hover:bg-gray-100"
-            title={panelCollapsed ? 'Mostrar info' : 'Ocultar info'}
+            onClick={() => setShowHomologationsModal(true)}
+            className="flex items-center gap-1 rounded-md border border-gray-300 bg-white px-2 py-1 text-xs font-semibold text-gray-700 shadow hover:bg-gray-100 transition"
+            title="Ver homologaciones y cursos adicionales"
           >
             <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
             </svg>
-            <span className="hidden sm:inline">Info</span>
+            <span className="hidden sm:inline">Homologaciones</span>
           </button>
-          <p className="text-xs text-slate-600 flex-1 text-center">
-            Arrastra para organizar
-          </p>
+          <button
+            onClick={() => setShowElectivasInfo(true)}
+            className="flex items-center gap-1 rounded-md border border-purple-200 bg-purple-50 px-2 py-1 text-xs font-semibold text-purple-700 shadow hover:bg-purple-100 transition"
+            title="Información sobre electivas"
+          >
+            <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span className="hidden sm:inline">Dudas sobre electivas</span>
+          </button>
+          <div className="flex gap-1 ml-auto">
+            <button
+              onClick={resetLayout}
+              className="flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-700 shadow hover:bg-indigo-100 transition"
+              title="Restablecer orden"
+            >
+              <span className="hidden sm:inline">Restablecer orden</span>
+              <span className="sm:hidden">Reset</span>
+            </button>
+            <button
+              onClick={() => {
+                const empty = new Set<string>()
+                saveCompletedCourses(empty, curriculumVersion)
+                setCompletedCourses(empty)
+              }}
+              className="flex items-center gap-1 rounded-md border border-red-200 bg-red-50 px-2 py-1 text-xs font-medium text-red-700 shadow hover:bg-red-100 transition"
+              title="Limpiar todos"
+            >
+              <span className="hidden sm:inline">Limpiar todos</span>
+              <span className="sm:hidden">Clear</span>
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-col gap-2">
-          {!panelCollapsed && (
-            <div className="rounded-lg border border-gray-200 bg-white shadow-sm p-2 md:p-3 overflow-y-auto max-h-32 md:max-h-none">
+
+
+        <div className="flex gap-2 flex-1 overflow-hidden min-h-0 flex-col lg:flex-row">
+          <main className="flex-1 overflow-y-auto min-h-0">
+            <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+              <div className="flex flex-col gap-2">
+                {semesterOrder.map(semester => {
+                  const semesterCourses = laidOutCoursesBySemester[semester] ?? []
+                  const courseCodes = semesterCourses.map(course => course.code)
+                  return (
+    <div key={semester} className="flex-shrink-0 min-w-fit">
+                    <SemesterColumn
+                      key={semester}
+                      semester={semester}
+                      credits={semesterCredits.get(semester) ?? 0}
+                      courseCodes={courseCodes}
+                      hasCourses={semesterCourses.length > 0}
+                    >
+                      {semesterCourses.map(course => {
+                        const status = courseStatuses.get(course.code) ?? 'locked'
+                        const choice = optionalChoices.get(course.code)
+                        const specialCount = choice && choice.countAs !== 'regular' ? choice.countAs : null
+                        const replacedBy = replacedByMap.get(course.code)
+                        let homologatedBy: string | undefined
+                        if (completedCourses.has(course.code)) {
+                          const mapping = homologations.get(course.code)
+                          if (mapping) {
+                            homologatedBy = mapping
+                            console.log(`Badge para ${course.code}: homologado con ${mapping}`)
+                          }
+                        }
+                        return (
+                          <CourseNode
+                            key={course.code}
+                            course={course}
+                            status={status}
+                            specialCount={specialCount}
+                            replacedBy={replacedBy}
+                            homologatedBy={homologatedBy}
+                            draggable={isDraggable(course)}
+                            onClick={() => handleCourseCardClick(course)}
+                          />
+                        )
+                      })}
+                    </SemesterColumn>
+                    </div>
+                  )
+                })}
+              </div>
+            </DndContext>
+          </main>
+        </div>
+
+        {/* Info Panel Desplegable en esquina inferior izquierda */}
+        <div className="fixed bottom-2 left-2 z-40">
+          {!infoPanelCollapsed && (
+            <div className="rounded-lg border border-gray-200 bg-white shadow-lg p-3 mb-2 max-w-sm">
               <div className="rounded-lg border-2 border-indigo-300 bg-gradient-to-r from-indigo-50 to-blue-50 p-3 text-center mb-3">
                 <div className="text-xs font-semibold text-indigo-700">Créditos Completados</div>
                 <div className="text-2xl font-bold text-indigo-900">{completedCredits}</div>
@@ -497,7 +585,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
                 </div>
               </div>
 
-              <div className="space-y-2 text-xs mb-3">
+              <div className="space-y-2 text-xs">
                 <div className="flex items-center gap-2">
                   <span
                     className="h-4 w-4 rounded-sm border-2"
@@ -526,183 +614,18 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
                   </span>
                 </div>
               </div>
-
-              <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs text-gray-600 mb-3">
-                <p className="mb-2 leading-relaxed">
-                  Haz click en un curso disponible para marcarlo como completado. Usa el ícono ⋮ para arrastrar el curso a otro semestre sin afectar el pensum oficial.
-                </p>
-                <p className="text-amber-700">
-                  <span className="font-bold">?</span> = Materia opcional (elige una)
-                </p>
-                <p className="text-purple-700">
-                  <span className="font-bold">CLE</span> = Cuenta como CLE
-                </p>
-                <p className="text-green-700">
-                  <span className="font-bold">ELEC</span> = Cuenta como Electiva Prof.
-                </p>
-              </div>
-
-              <button
-                onClick={resetLayout}
-                className="w-full rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
-              >
-                Restablecer orden
-              </button>
             </div>
           )}
-        </div>
-
-        <div className="flex gap-2 flex-1 overflow-hidden min-h-0 flex-col lg:flex-row">
-          <aside className="lg:w-80 lg:flex-shrink-0 rounded-lg border border-gray-200 bg-white shadow-sm p-3 overflow-y-auto lg:max-h-full max-h-48">
-            {additionalCourses.length > 0 && (
-              <div className="rounded-lg border border-orange-200 bg-orange-50 p-3 mb-3">
-                <div className="mb-2 flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
-                  <span className="text-xs font-semibold text-orange-800">Cursos adicionales</span>
-                  <span className="text-xs text-orange-700">Fuera del pensum</span>
-                </div>
-                <div className="space-y-2">
-                  {additionalCourses.map(course => {
-                    const done = completedCourses.has(course.code)
-                    return (
-                      <div
-                        key={course.code}
-                        className="flex items-center justify-between gap-2 rounded-lg border border-orange-100 bg-white p-2 shadow-sm"
-                      >
-                        <div className="min-w-0 flex-1">
-                          <div className="truncate text-xs font-semibold text-gray-800">{course.name}</div>
-                          <div className="text-xs text-gray-600">
-                            {course.code} · {course.credits} cr
-                          </div>
-                        </div>
-                        <button
-                          onClick={() => handleCourseToggle(course.code)}
-                          className={`flex-shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-xs font-semibold transition ${
-                            done
-                              ? 'border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
-                              : 'bg-orange-500 text-white hover:bg-orange-600'
-                          }`}
-                        >
-                          {done ? 'Revisar' : 'Homologar'}
-                        </button>
-                      </div>
-                    )
-                  })}
-                </div>
-              </div>
-            )}
-
-            {homologableCourses.length > 0 && (
-              <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 mb-3">
-                <button
-                  onClick={() => setHomologableCoursesCollapsed(!homologableCoursesCollapsed)}
-                  className="flex w-full items-center justify-between rounded p-1 text-left text-xs text-blue-800 hover:bg-blue-100"
-                >
-                  <span className="font-semibold">Materias homologables</span>
-                  <svg
-                    className={`h-4 w-4 text-blue-800 transition-transform ${
-                      homologableCoursesCollapsed ? '' : 'rotate-180'
-                    }`}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-                {!homologableCoursesCollapsed && (
-                  <div className="mt-2 space-y-2">
-                    {homologableCourses.map(course => {
-                      const done = completedCourses.has(course.code)
-                      return (
-                        <div
-                          key={course.code}
-                          className="flex items-center justify-between gap-2 rounded-lg border border-blue-100 bg-white p-2 shadow-sm"
-                        >
-                          <div className="min-w-0 flex-1">
-                            <div className="truncate text-xs font-semibold text-gray-800">{course.name}</div>
-                            <div className="text-xs text-gray-600">
-                              {course.code} · {course.credits} cr · Sem {course.semester ?? '-'}
-                            </div>
-                          </div>
-                          <button
-                            onClick={() => handleHomologableToggle(course.code)}
-                            className={`flex-shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-xs font-semibold transition ${
-                              done
-                                ? 'border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
-                                : 'bg-blue-600 text-white hover:bg-blue-700'
-                            }`}
-                          >
-                            {done ? 'Quitar' : 'Homologar'}
-                          </button>
-                        </div>
-                      )
-                    })}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {completedCount > 0 && (
-              <button
-                onClick={() => {
-                  const empty = new Set<string>()
-                  saveCompletedCourses(empty, curriculumVersion)
-                  setCompletedCourses(empty)
-                }}
-                className="w-full rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700 hover:bg-red-100"
-              >
-                Limpiar todos
-              </button>
-            )}
-          </aside>
-
-          <main className="flex-1 overflow-y-auto min-h-0">
-            <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-              <div className="flex flex-col gap-2">
-                {semesterOrder.map(semester => {
-                  const semesterCourses = laidOutCoursesBySemester[semester] ?? []
-                  const courseCodes = semesterCourses.map(course => course.code)
-                  return (
-    <div key={semester} className="flex-shrink-0 min-w-fit">
-                    <SemesterColumn
-                      key={semester}
-                      semester={semester}
-                      credits={semesterCredits.get(semester) ?? 0}
-                      courseCodes={courseCodes}
-                      hasCourses={semesterCourses.length > 0}
-                    >
-                      {semesterCourses.map(course => {
-                        const status = courseStatuses.get(course.code) ?? 'locked'
-                        const choice = optionalChoices.get(course.code)
-                        const specialCount = choice && choice.countAs !== 'regular' ? choice.countAs : null
-                        const replacedBy = replacedByMap.get(course.code)
-                        let homologatedBy: string | undefined
-                        if (completedCourses.has(course.code)) {
-                          const mapping = homologations.get(course.code)
-                          if (mapping) {
-                            homologatedBy = mapping
-                          }
-                        }
-                        return (
-                          <CourseNode
-                            key={course.code}
-                            course={course}
-                            status={status}
-                            specialCount={specialCount}
-                            replacedBy={replacedBy}
-                            homologatedBy={homologatedBy}
-                            draggable={isDraggable(course)}
-                            onClick={() => handleCourseCardClick(course)}
-                          />
-                        )
-                      })}
-                    </SemesterColumn>
-                    </div>
-                  )
-                })}
-              </div>
-            </DndContext>
-          </main>
+          <button
+            onClick={() => setInfoPanelCollapsed(!infoPanelCollapsed)}
+            className="flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 shadow-md hover:bg-indigo-100 transition"
+            title={infoPanelCollapsed ? 'Mostrar estadísticas' : 'Ocultar estadísticas'}
+          >
+            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            <span className="hidden sm:inline">Estadísticas: {Math.round((completedCredits / totalCredits) * 100)}% completado</span>
+          </button>
         </div>
       </div>
 
@@ -734,6 +657,23 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
           onConfirm={handleReverseHomologationConfirm}
           onClose={closeReverseHomologationModal}
           alreadyHomologated={new Set(homologations.keys())}
+        />
+      )}
+
+      {showElectivasInfo && (
+        <ElectivasInfoModal
+          onClose={() => setShowElectivasInfo(false)}
+        />
+      )}
+
+      {showHomologationsModal && (
+        <HomologationsCoursesModal
+          additionalCourses={additionalCourses}
+          homologableCourses={homologableCourses}
+          completedCourses={completedCourses}
+          onCourseToggle={handleCourseToggle}
+          onHomologableToggle={handleHomologableToggle}
+          onClose={() => setShowHomologationsModal(false)}
         />
       )}
     </div>
