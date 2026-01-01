@@ -30,13 +30,13 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
 
   const colors = STATUS_COLORS[status]
   const isLocked = status === 'locked'
+  const dragHandleProps = useMemo(() => (draggable ? { ...listeners, ...attributes } : {}), [draggable, listeners, attributes])
   
   const style: CSSProperties = {
     transform: CSS.Transform.toString(transform),
     transition,
     background: colors.bg,
     border: `2px solid ${colors.border}`,
-    touchAction: 'none',
   }
 
   const handleClick = (e: React.MouseEvent) => {
@@ -49,23 +49,22 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
   return (
     <div
       ref={setNodeRef}
-      style={{ ...style, minWidth: '140px', maxWidth: '140px' }}
-      className={`flex-shrink-0 relative flex flex-col gap-0.5 rounded-md border border-slate-300 p-2 shadow-sm transition-all ${
+      style={{ ...style, minWidth: '132px', maxWidth: '132px' }}
+      className={`flex-shrink-0 relative flex flex-col gap-[2px] rounded-md border border-slate-300 p-[6px] shadow-sm transition-all ${
         isDragging ? 'z-10 border-dashed opacity-50 shadow-md scale-95' : 'hover:shadow-md'
-      } ${isLocked ? 'opacity-40 cursor-not-allowed' : draggable ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'} ${isOver ? 'ring-1 ring-indigo-400' : ''}`}
+      } ${isLocked ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'} ${isOver ? 'ring-1 ring-indigo-400' : ''}`}
       onClick={handleClick}
       data-dnd-draggable={draggable ? 'true' : 'false'}
-      {...(draggable ? { ...listeners, ...attributes } : {})}
     >
       {course.isOptional && !course.code.startsWith('ELEC') && (
-        <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-white shadow-sm" title="Materia opcional">
+        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-amber-500 text-[10px] font-bold text-white shadow-sm" title="Materia opcional">
           ?
         </span>
       )}
 
       {specialCount && (
         <span
-          className={`absolute -top-1 -left-1 rounded px-1 py-0.5 text-xs font-bold text-white shadow-sm ${
+          className={`absolute -top-1 -left-1 rounded px-1 py-0.5 text-[10px] font-bold text-white shadow-sm ${
             specialCount === 'cle' ? 'bg-purple-600' : 'bg-green-600'
           }`}
           title={specialCount === 'cle' ? 'Contado como CLE' : 'Contado como Electiva Profesional'}
@@ -86,17 +85,32 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
         </span>
       )}
 
-      <div className="flex flex-col gap-0.5 text-xs" style={{ color: colors.text }}>
-        <p className="text-xs font-bold truncate" style={{ color: colors.text }}>
+      <button
+        type="button"
+        className={`drag-handle absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-600 shadow-sm transition-all ${
+          draggable ? 'cursor-grab hover:text-gray-800 hover:shadow-md' : 'cursor-not-allowed opacity-20'
+        }`}
+        onClick={event => event.stopPropagation()}
+        {...dragHandleProps}
+        disabled={!draggable}
+        aria-label="Reordenar"
+      >
+        <svg viewBox="0 0 20 20" className="h-[10px] w-[10px]" fill="currentColor">
+          <path d="M7 4h6v2H7V4zm0 5h6v2H7V9zm0 5h6v2H7v-2z" />
+        </svg>
+      </button>
+
+      <div className="flex flex-col gap-[2px] text-[10.5px] leading-[1.1]" style={{ color: colors.text }}>
+        <p className="text-[10.5px] font-bold truncate" style={{ color: colors.text }}>
           {course.code}
         </p>
-        <p className="text-xs font-medium leading-tight line-clamp-2" style={{ color: colors.text }}>
+        <p className="text-[10.5px] font-medium leading-tight line-clamp-2" style={{ color: colors.text }}>
           {course.name}
         </p>
-        <div className="flex items-center justify-between text-xs font-semibold" style={{ color: colors.text }}>
+        <div className="flex items-center justify-between text-[10.5px] font-semibold" style={{ color: colors.text }}>
           <span>{specialCount === 'electiva-prof' ? '3' : `${course.credits}`}</span>
           {status === 'completed' && (
-            <span className="text-base font-bold" style={{ color: colors.text }}>✓</span>
+            <span className="text-sm font-bold" style={{ color: colors.text }}>✓</span>
           )}
         </div>
       </div>

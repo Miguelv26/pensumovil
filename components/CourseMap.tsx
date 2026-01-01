@@ -100,7 +100,7 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
       </div>
       <div
         ref={setNodeRef}
-        className={`flex flex-row gap-1 px-2 pb-2 pt-1 overflow-x-auto sm:overflow-x-hidden transition-all duration-200 min-h-[96px] sm:min-h-[120px] ${
+        className={`flex flex-row gap-1 px-2 pb-2 pt-1 overflow-x-auto sm:overflow-x-hidden transition-all duration-200 min-h-[90px] sm:min-h-[90px] ${
           isOver 
             ? 'bg-gradient-to-r from-indigo-100 to-blue-100 ring-2 ring-indigo-500 ring-inset shadow-inner' 
             : 'bg-transparent'
@@ -112,7 +112,7 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
               {children}
             </>
           ) : (
-            <div className={`rounded-md border-2 border-dashed py-3 px-4 text-center flex flex-col items-center justify-center gap-0.5 w-full min-h-[80px] sm:min-h-[100px] transition-all ${
+            <div className={`rounded-md border-2 border-dashed py-3 px-4 text-center flex flex-col items-center justify-center gap-0.5 w-full min-h-[80px] sm:min-h-[80px] transition-all ${
               isOver 
                 ? 'border-indigo-400 bg-indigo-50 scale-105' 
                 : 'border-slate-300 bg-slate-50'
@@ -194,8 +194,8 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
     useSensor(TouchSensor, { 
       activationConstraint: { 
-        delay: 3000,
-        tolerance: 50
+        delay: 5000,
+        tolerance: 10
       } 
     }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
