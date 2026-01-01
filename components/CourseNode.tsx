@@ -6,10 +6,26 @@ import { CSS } from '@dnd-kit/utilities'
 import { Course, CourseStatus } from '@/lib/types'
 
 const STATUS_COLORS: Record<CourseStatus, { bg: string; border: string; text: string }> = {
-  completed: { bg: '#D1FAE5', border: '#10B981', text: '#065F46' },
-  unlocked: { bg: '#DBEAFE', border: '#3B82F6', text: '#1E40AF' },
-  locked: { bg: '#F3F4F6', border: '#9CA3AF', text: '#6B7280' },
-  'incomplete-electiva': { bg: '#FEF3C7', border: '#F59E0B', text: '#92400E' },
+  completed: {
+    bg: 'var(--status-completed-bg)',
+    border: 'var(--status-completed-border)',
+    text: 'var(--status-completed-text)',
+  },
+  unlocked: {
+    bg: 'var(--status-unlocked-bg)',
+    border: 'var(--status-unlocked-border)',
+    text: 'var(--status-unlocked-text)',
+  },
+  locked: {
+    bg: 'var(--status-locked-bg)',
+    border: 'var(--status-locked-border)',
+    text: 'var(--status-locked-text)',
+  },
+  'incomplete-electiva': {
+    bg: 'var(--status-electiva-bg)',
+    border: 'var(--status-electiva-border)',
+    text: 'var(--status-electiva-text)',
+  },
 }
 
 type CourseNodeProps = {

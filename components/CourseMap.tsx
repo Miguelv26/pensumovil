@@ -53,6 +53,8 @@ export type CourseMapProps = {
   curriculumVersion: CurriculumVersion
   courses: Course[]
   onBack?: () => void
+  theme: 'light' | 'dark'
+  onToggleTheme: () => void
 }
 
 type SemesterColumnProps = {
@@ -72,7 +74,7 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
 
   return (
     <div
-      className="flex flex-col gap-1 rounded-lg border border-slate-300 bg-gradient-to-b from-white to-slate-50 shadow-sm"
+      className="semester-card flex flex-col gap-1 rounded-lg border border-slate-300 shadow-sm"
       style={width ? { width: '100%', maxWidth: width, margin: '0 auto' } : undefined}
     >
       <div className="flex items-center justify-between border-b border-slate-300 bg-gradient-to-r from-indigo-600 to-blue-600 px-3 py-1.5 rounded-t-lg">
@@ -100,7 +102,7 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
       </div>
       <div
         ref={setNodeRef}
-        className={`flex flex-row gap-1 px-2 pb-2 pt-1 overflow-x-auto sm:overflow-x-hidden transition-all duration-200 min-h-[90px] sm:min-h-[90px] ${
+        className={`semester-drop flex flex-row gap-1 px-2 pb-2 pt-1 overflow-x-auto sm:overflow-x-hidden transition-all duration-200 min-h-[90px] sm:min-h-[90px] ${
           isOver 
             ? 'bg-gradient-to-r from-indigo-100 to-blue-100 ring-2 ring-indigo-500 ring-inset shadow-inner' 
             : 'bg-transparent'
@@ -128,7 +130,7 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
   )
 }
 
-export default function CourseMap({ indexes, curriculumVersion, courses, onBack }: CourseMapProps) {
+export default function CourseMap({ indexes, curriculumVersion, courses, onBack, theme, onToggleTheme }: CourseMapProps) {
   const [completedCourses, setCompletedCourses] = useState<Set<string>>(new Set())
   const [mounted, setMounted] = useState(false)
   const [optionalChoices, setOptionalChoices] = useState<Map<string, OptionalCourseChoice>>(new Map())
@@ -258,16 +260,16 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
 
         const replacedBy = replacedByMap.get(course.code)
         if (replacedBy && completedCourses.has(replacedBy)) {
-          // Count the replacement course's credits in this semester (e.g., Precálculo homologado como CLE)
-          const replacement = indexes.courseMap.get(replacedBy)
-          const replacementChoice = optionalChoices.get(replacedBy)
-          if (replacement) {
-            if (replacementChoice?.countAs === 'electiva-prof') {
-              total += 3
-            } else {
-              total += replacement.credits ?? 0
-            }
-          }
+              {theme === 'dark' ? (
+                <svg className="h-3.5 w-3.5 text-amber-300" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path fill="none" d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.07-7.07-1.41 1.41M8.34 15.66l-1.41 1.41m0-12.14 1.41 1.41m10.73 10.72-1.41-1.41" />
+                </svg>
+              ) : (
+                <svg className="h-3.5 w-3.5 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              )}
           return
         }
 
@@ -582,7 +584,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
   return (
     <div className="h-[100svh] bg-slate-100 p-1 md:p-2 flex flex-col overflow-hidden">
       <div className="mx-auto flex max-w-full flex-col gap-2 flex-1 overflow-y-auto">
-        <div className="flex items-center justify-between gap-1">
+        <div className="top-bar flex items-center justify-between gap-1">
           {onBack && (
             <button
               onClick={onBack}
@@ -617,6 +619,26 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
           </button>
           <div className="flex gap-1 ml-auto">
             <button
+              onClick={onToggleTheme}
+              className={`flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold shadow transition border
+                ${theme === 'dark'
+                  ? 'bg-slate-900 border-slate-700 text-amber-200 hover:bg-slate-800'
+                  : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100'}`}
+              title="Cambiar tema claro/oscuro"
+            >
+              <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                {theme === 'dark' ? (
+                  <>
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.36 6.36-1.42-1.42M8.05 8.05 6.64 6.64m10.72 0-1.41 1.41M8.05 15.95 6.64 17.36" />
+                  </>
+                ) : (
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                )}
+              </svg>
+              <span className="hidden sm:inline">{theme === 'dark' ? 'Claro' : 'Oscuro'}</span>
+            </button>
+            <button
               onClick={resetLayout}
               className="flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-700 shadow hover:bg-indigo-100 transition"
               title="Restablecer orden"
@@ -630,7 +652,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
                 saveCompletedCourses(empty, curriculumVersion)
                 setCompletedCourses(empty)
               }}
-              className="flex items-center gap-1 rounded-md border border-red-200 bg-red-50 px-2 py-1 text-xs font-medium text-red-700 shadow hover:bg-red-100 transition"
+              className="danger-soft flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium shadow transition"
               title="Limpiar todos"
             >
               <span className="hidden sm:inline">Limpiar todos</span>
