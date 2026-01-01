@@ -115,15 +115,15 @@ export function saveHomologations(homologations: Map<string, string>, version: C
   }
 }
 
-export function addHomologation(oldCourseCode: string, newCourseCode: string, version: CurriculumVersion): void {
+export function addHomologation(newCourseCode: string, oldCourseCode: string, version: CurriculumVersion): void {
   const homologations = getHomologations(version)
-  homologations.set(oldCourseCode, newCourseCode)
+  homologations.set(newCourseCode, oldCourseCode)
   saveHomologations(homologations, version)
 }
 
-export function removeHomologation(oldCourseCode: string, version: CurriculumVersion): void {
+export function removeHomologation(newCourseCode: string, version: CurriculumVersion): void {
   const homologations = getHomologations(version)
-  homologations.delete(oldCourseCode)
+  homologations.delete(newCourseCode)
   saveHomologations(homologations, version)
 }
 

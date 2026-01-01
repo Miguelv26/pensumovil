@@ -41,28 +41,36 @@ Haz clic en un curso AZUL para marcarlo como completado
 - Ejemplo: Si "Algoritmos" requiere "Programación" (Sem 2), no puedes poner Algoritmos en Sem 1
 - Los cursos CBU, CLE, ELEC y EP pueden moverse libremente
 
-### Panel de Información
+### Panel Flotante de Créditos
 
-Haz clic en el botón **"Info"** para ver:
+En la **esquina inferior izquierda** verás un panel que muestra:
 
-| Sección | Información |
-|---------|-------------|
+| Información | Descripción |
+|-------------|-------------|
 | **Créditos** | Cuántos créditos completaste vs el total |
-| **Progreso** | Cantidad de cursos: completados, disponibles, bloqueados |
-| **Instrucciones** | Recordatorio de cómo usar la app |
-| **Restablecer** | Botón para volver al layout original |
+| **Barra de progreso** | Visualización del porcentaje completado |
+| **Colapsar** | Haz clic en X para mostrar solo el número de créditos |
 
-### Homologaciones (Panel Izquierdo)
+### Homologaciones
+
+Haz clic en el botón **"Homologaciones"** en la barra superior para abrir un modal con:
 
 **Cursos Adicionales**
-- Marca cursos que ya completaste fuera del plan actual
-- Homologalos para que cuenten en tu progreso
-- Suma sus créditos al total
+- Marca cursos que completaste fuera del plan actual
+- Homologa cursos para que cuenten en tu progreso
+- Sus créditos se suman al total
 
 **Materias Homologables del Pensum**
-- Cursos del plan nuevo que equivalen a cursos antiguos
+- Cursos del plan actual que equivalen a cursos del plan antiguo
 - Útil si cambiaste de pensum
-- Expande la sección para ver detalles
+- Expande cada sección para ver detalles y elegir homologaciones
+
+### Dudas sobre Electivas
+
+El botón **"Dudas sobre electivas"** en la barra superior te lleva a:
+- Información oficial sobre CLE (Cursos de Libre Elección)
+- Guía de electivas profesionales
+- Enlaces a recursos de la universidad
 
 ## 📊 Significado de Colores
 

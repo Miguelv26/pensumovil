@@ -18,7 +18,7 @@ export default function HelpPanel() {
 
       {/* Help Panel */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 bg-white rounded-lg shadow-2xl w-96 max-h-96 overflow-y-auto z-40 p-6 border-l-4 border-blue-600">
+        <div className="fixed bottom-24 right-6 bg-white rounded-lg shadow-2xl w-110 max-h-100 overflow-y-auto z-40 p-6 border-l-4 border-blue-600">
           <div className="flex justify-between items-center mb-4">
             <h3 className="text-lg font-bold text-gray-900">¿Cómo usar PensuMovil?</h3>
             <button
@@ -33,31 +33,37 @@ export default function HelpPanel() {
             {/* Step 1 */}
             <div>
               <h4 className="font-semibold text-gray-900 mb-1">1️⃣ Selecciona tu pensum</h4>
-              <p className="text-gray-600">Elige entre "Pensum Antiguo" o "Pensum 2025". Se mostrarán todos los cursos ordenados por semestres.</p>
+              <p className="text-gray-900">Elige entre "Pensum Antiguo" o "Pensum 2025". Se mostrarán todos los cursos ordenados por semestres.</p>
             </div>
 
             {/* Step 2 */}
             <div>
               <h4 className="font-semibold text-gray-900 mb-1">2️⃣ Marca cursos como completados</h4>
-              <p className="text-gray-600">Haz clic en un curso <span className="font-semibold text-blue-600">azul</span> para marcarlo como completado. Se pondrá <span className="font-semibold text-green-600">verde</span> y desbloqueará los cursos que dependen de él.</p>
+              <p className="text-gray-900">Haz clic en un curso <span className="font-semibold text-blue-600">azul</span> para marcarlo como completado. Se pondrá <span className="font-semibold text-green-600">verde</span> y desbloqueará los cursos que dependen de él.</p>
             </div>
 
-            {/* Step 3 - NEW */}
+            {/* Step 3 */}
             <div>
               <h4 className="font-semibold text-gray-900 mb-1">3️⃣ Arrastra cursos entre semestres</h4>
-              <p className="text-gray-600">Presiona el ícono <span className="font-semibold">⋮</span> en un curso y arrastra para moverlo a otro semestre. Los prerrequisitos se validan automáticamente.</p>
+              <p className="text-gray-900">Presiona el ícono <span className="font-semibold">⋮</span> en un curso y arrastra para moverlo a otro semestre. Los prerrequisitos se validan automáticamente.</p>
             </div>
 
             {/* Step 4 */}
             <div>
               <h4 className="font-semibold text-gray-900 mb-1">4️⃣ Monitorea tu progreso</h4>
-              <p className="text-gray-600">Haz clic en "Info" para ver créditos completados, cursos disponibles, bloqueados, y opciones de homologación.</p>
+              <p className="text-gray-900">El panel flotante en la esquina inferior izquierda muestra tus créditos completados y progreso. Colapsalo haciendo clic en X para ver solo el número de créditos.</p>
             </div>
 
-            {/* Step 5 - NEW */}
+            {/* Step 5 */}
             <div>
               <h4 className="font-semibold text-gray-900 mb-1">5️⃣ Gestiona homologaciones</h4>
-              <p className="text-gray-600">En el panel izquierdo, marca cursos completados fuera del plan y homologalos. Gestiona equivalencias entre versiones del pensum.</p>
+              <p className="text-gray-900">Usa el botón "Homologaciones" en la barra superior para marcar cursos completados fuera del plan y gestionar equivalencias.</p>
+            </div>
+
+            {/* Step 6 */}
+            <div>
+              <h4 className="font-semibold text-gray-900 mb-1">6️⃣ Consulta dudas sobre electivas</h4>
+              <p className="text-gray-900">El botón "Dudas sobre electivas" te lleva a información oficial sobre CLES, electivas de ciencias e ingeniería, y electivas profesionales.</p>
             </div>
 
             {/* Colors */}
@@ -79,17 +85,30 @@ export default function HelpPanel() {
               </div>
             </div>
 
+            <div className="border-t pt-4 mt-4">
+              <h4 className="font-semibold text-gray-900 mb-2">Significado de anotaciones:</h4>
+                <p className="text-amber-700">
+                  <span className="font-bold">?</span> = Materia opcional (elige una)
+                </p>
+                <p className="text-purple-700">
+                  <span className="font-bold">CLE</span> = Cuenta como CLE
+                </p>
+                <p className="text-green-700">
+                  <span className="font-bold">ELEC</span> = Cuenta como Electiva Prof.
+                </p>
+            </div>            
+
+
             {/* Extra tip */}
-            <div className="bg-blue-50 p-3 rounded border-l-2 border-blue-500 space-y-2">
-              <p className="text-xs text-blue-900">
-                <strong>Tips:</strong>
-              </p>
-              <ul className="text-xs text-blue-900 space-y-1 list-disc list-inside">
+            <div className="border-t pt-4 mt-4">
+            <h4 className="font-semibold text-gray-900 mb-2">Tips:</h4> 
+              <ul className="text-gray-900 list-disc list-inside">
                 <li>Arrastra cursos sin afectar el pensum oficial</li>
                 <li>No puedes mover cursos antes de sus requisitos</li>
+                <li>Usa "Limpiar todos" para desmarcar cursos completados</li>
                 <li>Usa "Restablecer orden" para volver al layout original</li>
-                <li>Usa "Limpiar todos" para desmarcar todos los cursos completados</li>
-                <li>En caso de bugs/errores, usa el botón "Resetear todos los datos" que está en el menú principal</li>
+                <li>En caso de bugs, usa el botón "Restablecer todo"</li>
+                <li>Tus cambios se guardan automáticamente en local</li>
               </ul>
             </div>
           </div>

@@ -96,12 +96,24 @@ c:\Users\Miguel\Desktop\PREREQP
 - Modal para confirmar homologaciones
 - Mapeo bidireccional de cursos
 
-### ✅ Panel de Información
-- **Colapsable**: Ahorra espacio en pantalla
+### ✅ Panel Flotante de Créditos
+- **Posición**: Esquina inferior izquierda (siempre visible)
+- **Colapsable**: Haz clic en X para mostrar solo el número de créditos
 - **Créditos**: Visualización con barra de progreso
-- **Estadísticas**: Cantidad de cursos en cada estado
-- **Instrucciones**: Guía de cómo usar la app
-- **Botones**: Restablecer orden, limpiar progreso
+- **Animaciones**: Transiciones suaves al colapsar/expandir
+
+### ✅ Modales de Información
+- **Modal de Homologaciones**: Pantalla completa con cursos adicionales y materias homologables
+- **Modal de Dudas sobre Electivas**: Enlaces oficiales a información sobre CLE y electivas profesionales
+- **Backdrop blur**: Efecto de desenfoque para mejor enfoque visual
+- **Navegación intuitiva**: Cerrar con X o haciendo clic fuera del modal
+
+### ✅ Barra Superior de Controles
+- **"Limpiar todos"**: Desmarca todos los cursos completados
+- **"Restablecer orden"**: Vuelve al layout original de semestres
+- **"Restablecer todo"**: Reset completo con confirmación (limpia todo: progreso, layout, homologaciones)
+- **"Homologaciones"**: Abre modal de gestión de homologaciones
+- **"Dudas sobre electivas"**: Abre modal con información oficial sobre electivas
 
 ### ✅ Diseño Responsive
 - **PC (100% zoom)**: Vista completa con scroll vertical

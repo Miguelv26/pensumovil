@@ -73,7 +73,7 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
 
       {homologatedBy && (
         <span className="absolute top-1/2 -right-1 -translate-y-1/2 rounded px-1 py-0.5 text-xs font-bold text-white shadow-sm bg-blue-600 text-xs" title={`Homologado con ${homologatedBy}`}>
-          🔄
+          → {homologatedBy}
         </span>
       )}
 

@@ -332,6 +332,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
     saveCompletedCourses(newCompleted, curriculumVersion)
     setCompletedCourses(newCompleted)
 
+    // Save the homologation mapping (new -> old) for display purposes
     addHomologation(homologationCourse.code, selectedOldCode, curriculumVersion)
     setHomologations(getHomologations(curriculumVersion))
 
@@ -349,7 +350,8 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
     saveCompletedCourses(newCompleted, curriculumVersion)
     setCompletedCourses(newCompleted)
 
-    addHomologation(selectedOldCode, reverseHomologationCourse.code, curriculumVersion)
+    // Save the homologation mapping (new -> old)
+    addHomologation(reverseHomologationCourse.code, selectedOldCode, curriculumVersion)
     setHomologations(getHomologations(curriculumVersion))
 
     setShowReverseHomologationModal(false)

@@ -62,13 +62,21 @@ La aplicación está organizada en 4 capas principales:
   - Selecciones de cursos optativos
   - Homologaciones
   - Layout personalizado (posición de cursos en semestres)
-  - Visibilidad del panel lateral
-  - Modales de elección de electivas y homologaciones
+  - Estado colapsado del panel de créditos (`creditsCollapsed`)
+  - Visibilidad de modales (homologaciones, dudas sobre electivas)
 - **Funcionalidad Drag & Drop**:
   - Integra @dnd-kit para arrastrar y soltar
   - Valida movimientos según prerrequisitos
   - Persiste cambios de layout en localStorage
   - Gestiona sensores de ratón y teclado
+- **Nuevas características UI**:
+  - Panel flotante de créditos (bottom-left, colapsable)
+  - Modal de homologaciones (pantalla completa con backdrop blur)
+  - Modal de ayuda sobre electivas (con enlaces oficiales)
+  - Botones consolidados en barra superior:
+    - "Limpiar todos" - Limpia cursos completados
+    - "Restablecer orden" - Restaura layout original
+    - "Restablecer todo" - Reset completo con confirmación
 - Gestiona transiciones entre semestres con validación de prerrequisitos
 
 #### `CourseNode.tsx`

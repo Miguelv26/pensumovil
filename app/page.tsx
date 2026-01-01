@@ -19,6 +19,10 @@ export default function HomePage() {
   }, [])
 
   const handleResetData = () => {
+    if (!confirm('¿Estás seguro de que deseas restablecer TODOS los datos? Se perderán todos tus cursos completados, homologaciones y el orden personalizado.')) {
+      return
+    }
+    
     // Clear all localStorage entries
     const version: CurriculumVersion = '2025'
     localStorage.removeItem(`prereq-radar-completed-courses-${version}`)
@@ -27,7 +31,8 @@ export default function HomePage() {
     localStorage.removeItem(`prereq-radar-completed-courses-old`)
     localStorage.removeItem(`prereq-radar-optional-choices-old`)
     localStorage.removeItem(`prereq-radar-homologations-old`)
-    setShowResetConfirm(false)
+    localStorage.removeItem(`prereq-radar-layout-courses-old`)
+    localStorage.removeItem(`prereq-radar-layout-courses-2025`)
     window.location.reload()
   }
 
@@ -62,7 +67,7 @@ export default function HomePage() {
               }}
               className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-6 px-8 rounded-xl shadow-lg transition-all duration-200 hover:scale-105 text-xl"
             >
-              📚 Ver Pensum Antiguo (antes de 2025-2)
+              Ver Pensum Antiguo (antes de 2025-2)
             </button>
             
             <button
@@ -72,48 +77,25 @@ export default function HomePage() {
               }}
               className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-6 px-8 rounded-xl shadow-lg transition-all duration-200 hover:scale-105 text-xl"
             >
-              ✨ Ver Pensum Nuevo (2025-2 en adelante)
+              Ver Pensum Nuevo (2025-2 en adelante)
             </button>
 
             <button
               onClick={() => setViewMode('homologations')}
               className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-6 px-8 rounded-xl shadow-lg transition-all duration-200 hover:scale-105 text-xl"
             >
-              🔄 Ver Homologaciones entre Pensums
+              Ver Homologaciones entre Pensums
             </button>
           </div>
           
-          <p className="text-gray-500 text-sm text-center mt-8">
-            💡 Los cursos completados se guardan por separado para cada pensum
-          </p>
           
           <div className="mt-6 pt-6 border-t">
-            {showResetConfirm ? (
-              <div className="space-y-3">
-                <p className="text-red-600 font-semibold text-sm">¿Estás seguro? Se borrará todo el progreso.</p>
-                <div className="flex gap-3">
-                  <button
-                    onClick={handleResetData}
-                    className="flex-1 bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition-colors"
-                  >
-                    Sí, borrar todo
-                  </button>
-                  <button
-                    onClick={() => setShowResetConfirm(false)}
-                    className="flex-1 bg-gray-400 hover:bg-gray-500 text-white font-semibold py-2 px-4 rounded-lg text-sm transition-colors"
-                  >
-                    Cancelar
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <button
-                onClick={() => setShowResetConfirm(true)}
-                className="w-full bg-gray-400 hover:bg-gray-500 text-white font-semibold py-2 px-4 rounded-lg text-sm transition-colors"
-              >
-                🔄 Resetear todos los datos
-              </button>
-            )}
+            <button
+              onClick={handleResetData}
+              className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition-colors"
+            >
+              Restablecer todo
+            </button>
           </div>
         </div>
       </div>
