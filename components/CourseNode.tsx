@@ -69,7 +69,7 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
           }`}
           title={specialCount === 'cle' ? 'Contado como CLE' : 'Contado como Electiva Profesional'}
         >
-          {specialCount === 'cle' ? 'C' : 'E'}
+          {specialCount === 'cle' ? 'CLE' : 'ELEC'}
         </span>
       )}
 

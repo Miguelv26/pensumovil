@@ -239,13 +239,38 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
     const credits = new Map<number, number>()
     semesterOrder.forEach(semester => {
       const coursesInSemester = laidOutCoursesBySemester[semester] ?? []
+
+      // En semestre 6 del pensum viejo solo cuenta uno de Web vs. Sistemas Empresariales (bolsa web-empresarial)
+      const webEmpresarialPreferred = (() => {
+        const webGroup = coursesInSemester.filter(c => c.optionalGroup === 'web-empresarial')
+        if (webGroup.length === 0) return null
+        return webGroup.find(c => completedCourses.has(c.code)) ?? webGroup[0]
+      })()
+
       let total = 0
       coursesInSemester.forEach(course => {
         if (course.optionalGroup === 'additional-courses') return
-        const replacedBy = replacedByMap.get(course.code)
-        if (replacedBy && completedCourses.has(replacedBy)) {
+
+        if (course.optionalGroup === 'web-empresarial' && webEmpresarialPreferred && course.code !== webEmpresarialPreferred.code) {
+          // Solo se cuenta una de las dos (la elegida o la primera de la bolsa)
           return
         }
+
+        const replacedBy = replacedByMap.get(course.code)
+        if (replacedBy && completedCourses.has(replacedBy)) {
+          // Count the replacement course's credits in this semester (e.g., Precálculo homologado como CLE)
+          const replacement = indexes.courseMap.get(replacedBy)
+          const replacementChoice = optionalChoices.get(replacedBy)
+          if (replacement) {
+            if (replacementChoice?.countAs === 'electiva-prof') {
+              total += 3
+            } else {
+              total += replacement.credits ?? 0
+            }
+          }
+          return
+        }
+
         const choice = optionalChoices.get(course.code)
         if (choice?.countAs === 'electiva-prof' && completedCourses.has(course.code)) {
           total += 3
@@ -256,7 +281,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
       credits.set(semester, total)
     })
     return credits
-  }, [semesterOrder, laidOutCoursesBySemester, replacedByMap, optionalChoices, completedCourses])
+  }, [semesterOrder, laidOutCoursesBySemester, replacedByMap, optionalChoices, completedCourses, indexes.courseMap])
 
   const availableCLEs = useMemo(() => {
     return Array.from(indexes.courseMap.values()).filter(c => c.code.startsWith('CLE-'))
