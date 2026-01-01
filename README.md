@@ -8,6 +8,7 @@ Aplicación web interactiva para visualizar y gestionar el plan de estudios univ
 - **Arrastrar y Soltar (Drag & Drop)**: Reordena cursos dentro de un semestre o muévelos entre semestres
 - **Validación de Prerrequisitos**: No permite mover cursos a semestres anteriores a sus requisitos previos
 - **Seguimiento de Progreso**: Marca cursos completados, visualiza créditos acumulados y estado de cada curso
+- **Checkbox por Semestre**: Marca o desmarca todos los cursos de un semestre al instante con un solo click
 - **Panel de Créditos Flotante**: Panel colapsable en la esquina inferior izquierda que siempre muestra tu progreso
 - **Homologaciones**: Modal en pantalla completa para gestionar cursos adicionales y equivalencias
 - **Dudas sobre Electivas**: Acceso rápido a información oficial sobre CLE y electivas profesionales

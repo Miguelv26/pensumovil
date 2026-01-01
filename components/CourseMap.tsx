@@ -57,17 +57,38 @@ type SemesterColumnProps = {
   courseCodes: string[]
   hasCourses: boolean
   children: ReactNode
+  onMarkSemesterComplete?: (semester: number) => void
+  isComplete?: boolean
 }
 
-function SemesterColumn({ semester, credits, courseCodes, hasCourses, children }: SemesterColumnProps) {
+function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, onMarkSemesterComplete, isComplete }: SemesterColumnProps) {
   const containerId = `semester-${semester}`
   const { setNodeRef, isOver } = useDroppable({ id: containerId })
 
   return (
     <div className="flex flex-col gap-1 rounded-lg border border-slate-300 bg-gradient-to-b from-white to-slate-50 shadow-sm">
       <div className="flex items-center justify-between border-b border-slate-300 bg-gradient-to-r from-indigo-600 to-blue-600 px-3 py-1.5 rounded-t-lg">
-        <span className="text-xs font-bold text-white">S{semester}</span>
-        <span className="text-xs font-bold text-indigo-100 bg-indigo-700/40 px-1.5 py-0.5 rounded text-xs">{credits}cr</span>
+        <span className="text-xs font-bold text-white">Semestre {semester}</span>
+        <div className="flex items-center gap-1.5">
+          <span className="text-xs font-bold text-indigo-100 bg-indigo-700/40 px-1.5 py-0.5 rounded text-xs">{credits} Créditos</span>
+          {onMarkSemesterComplete && (
+            <button
+              onClick={() => onMarkSemesterComplete(semester)}
+              className={`flex items-center justify-center w-5 h-5 border-2 rounded transition-all ${
+                isComplete 
+                  ? 'bg-green-400 border-green-500 hover:bg-green-500' 
+                  : 'border-slate-300 hover:border-slate-400'
+              }`}
+              title="Marcar semestre completo"
+            >
+              {isComplete ? (
+                <svg className="h-3.5 w-3.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                </svg>
+              ) : null}
+            </button>
+          )}
+        </div>
       </div>
       <div
         ref={setNodeRef}
@@ -277,6 +298,26 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
     }
   }, [curriculumVersion, indexes, completedCourses, optionalChoices])
 
+  const handleMarkSemesterComplete = useCallback((semester: number) => {
+    const semesterCourses = laidOutCoursesBySemester[semester] ?? []
+    const newCompleted = new Set(completedCourses)
+    const isCurrentlyComplete = semesterCourses.every(course => completedCourses.has(course.code))
+    
+    semesterCourses.forEach(course => {
+      // Incluir todos los cursos excepto los que tienen optionalGroup (pero sí incluir ELEC)
+      if (!course.optionalGroup || course.code.startsWith('ELEC')) {
+        if (isCurrentlyComplete) {
+          newCompleted.delete(course.code)
+        } else {
+          newCompleted.add(course.code)
+        }
+      }
+    })
+    
+    saveCompletedCourses(newCompleted, curriculumVersion)
+    setCompletedCourses(newCompleted)
+  }, [laidOutCoursesBySemester, completedCourses, curriculumVersion])
+
   const handleCourseCardClick = useCallback((course: Course) => {
     const status = courseStatuses.get(course.code) ?? 'locked'
     if (status !== 'locked' || course.isHomologable) {
@@ -457,7 +498,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
   }
 
   return (
-    <div className="h-screen bg-slate-100 p-1 md:p-2 flex flex-col overflow-hidden">
+    <div className="h-[100svh] bg-slate-100 p-1 md:p-2 flex flex-col overflow-hidden">
       <div className="mx-auto flex max-w-full flex-col gap-2 flex-1 overflow-y-auto">
         <div className="flex items-center justify-between gap-1">
           {onBack && (
@@ -499,7 +540,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
               title="Restablecer orden"
             >
               <span className="hidden sm:inline">Restablecer orden</span>
-              <span className="sm:hidden">Reset</span>
+              <span className="sm:hidden">Restablecer orden</span>
             </button>
             <button
               onClick={() => {
@@ -511,7 +552,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
               title="Limpiar todos"
             >
               <span className="hidden sm:inline">Limpiar todos</span>
-              <span className="sm:hidden">Clear</span>
+              <span className="sm:hidden">Limpiar todos</span>
             </button>
           </div>
         </div>
@@ -525,6 +566,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
                 {semesterOrder.map(semester => {
                   const semesterCourses = laidOutCoursesBySemester[semester] ?? []
                   const courseCodes = semesterCourses.map(course => course.code)
+                  const isComplete = semesterCourses.every(course => completedCourses.has(course.code))
                   return (
     <div key={semester} className="flex-shrink-0 min-w-fit">
                     <SemesterColumn
@@ -533,6 +575,8 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
                       credits={semesterCredits.get(semester) ?? 0}
                       courseCodes={courseCodes}
                       hasCourses={semesterCourses.length > 0}
+                      onMarkSemesterComplete={handleMarkSemesterComplete}
+                      isComplete={isComplete}
                     >
                       {semesterCourses.map(course => {
                         const status = courseStatuses.get(course.code) ?? 'locked'
@@ -624,7 +668,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
             </svg>
-            <span className="hidden sm:inline">Estadísticas: {Math.round((completedCredits / totalCredits) * 100)}% completado</span>
+            <span>{Math.round((completedCredits / totalCredits) * 100)}%</span>
           </button>
         </div>
       </div>

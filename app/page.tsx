@@ -50,7 +50,7 @@ export default function HomePage() {
   // Show curriculum selector if not selected yet
   if (viewMode === 'selector') {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+      <div className="flex items-center justify-center min-h-[100svh] bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
         <div className="bg-white rounded-2xl shadow-2xl p-12 max-w-2xl w-full">
           <h1 className="text-4xl font-bold mb-4 text-gray-900 text-center">
             PensuMovil

@@ -18,7 +18,7 @@ export default function HelpPanel() {
 
       {/* Help Panel */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 bg-white rounded-lg shadow-2xl w-90 max-h-100 overflow-y-auto z-40 p-6 border-l-4 border-blue-600">
+        <div className="fixed bottom-24 right-6 bg-white rounded-lg shadow-2xl w-95 max-h-100 overflow-y-auto z-40 p-6 border-l-4 border-blue-600">
           <div className="flex justify-between items-center mb-4">
             <h3 className="text-lg font-bold text-gray-900">¿Cómo usar PensuMovil?</h3>
             <button
@@ -33,7 +33,7 @@ export default function HelpPanel() {
             {/* Step 1 */}
             <div>
               <h4 className="font-semibold text-gray-900 mb-1">1️⃣ Selecciona tu pensum</h4>
-              <p className="text-gray-900">Elige entre "Pensum Antiguo" o "Pensum 2025". Se mostrarán todos los cursos ordenados por semestres.</p>
+              <p className="text-gray-900">Elige entre "Pensum Antiguo" o "Pensum 2025-2". Se mostrarán todos los cursos ordenados por semestres.</p>
             </div>
 
             {/* Step 2 */}
@@ -44,26 +44,32 @@ export default function HelpPanel() {
 
             {/* Step 3 */}
             <div>
-              <h4 className="font-semibold text-gray-900 mb-1">3️⃣ Arrastra cursos entre semestres</h4>
-              <p className="text-gray-900">Presiona el ícono <span className="font-semibold">⋮</span> en un curso y arrastra para moverlo a otro semestre. Los prerrequisitos se validan automáticamente.</p>
+              <h4 className="font-semibold text-gray-900 mb-1">3️⃣ Marca semestres completos rápidamente</h4>
+              <p className="text-gray-900">En la barra de cada semestre, encontrarás un checkbox. Haz click para marcar o desmarcar todos los cursos del semestre al instante. La caja se pone verde cuando está completo.</p>
             </div>
 
             {/* Step 4 */}
             <div>
-              <h4 className="font-semibold text-gray-900 mb-1">4️⃣ Monitorea tu progreso</h4>
-              <p className="text-gray-900">El panel flotante en la esquina inferior izquierda muestra tus créditos completados y progreso. Haz clic en el botón para expandir o colapsar la información detallada.</p>
+              <h4 className="font-semibold text-gray-900 mb-1">4️⃣ Arrastra cursos entre semestres</h4>
+              <p className="text-gray-900">Presiona el ícono <span className="font-semibold">⋮</span> en un curso y arrastra para moverlo a otro semestre. Los prerrequisitos se validan automáticamente.</p>
             </div>
 
             {/* Step 5 */}
             <div>
-              <h4 className="font-semibold text-gray-900 mb-1">5️⃣ Gestiona homologaciones</h4>
-              <p className="text-gray-900">Usa el botón "Homologaciones" en la barra superior para marcar cursos completados fuera del plan y gestionar equivalencias.</p>
+              <h4 className="font-semibold text-gray-900 mb-1">5️⃣ Monitorea tu progreso</h4>
+              <p className="text-gray-900">El panel flotante en la esquina inferior izquierda muestra tu progreso. Haz clic en el botón con el ícono <svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg> para expandir o colapsar la información detallada.</p>
             </div>
 
             {/* Step 6 */}
             <div>
-              <h4 className="font-semibold text-gray-900 mb-1">6️⃣ Consulta dudas sobre electivas</h4>
-              <p className="text-gray-900">El botón "Dudas sobre electivas" te lleva a información oficial sobre CLES, electivas de ciencias e ingeniería, y electivas profesionales.</p>
+              <h4 className="font-semibold text-gray-900 mb-1">6️⃣ Gestiona homologaciones</h4>
+              <p className="text-gray-900">Usa el botón "<svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg> Homologaciones" en la barra superior para marcar cursos completados fuera del plan y gestionar equivalencias.</p>
+            </div>
+
+            {/* Step 7 */}
+            <div>
+              <h4 className="font-semibold text-gray-900 mb-1">7️⃣ Consulta dudas sobre electivas</h4>
+              <p className="text-gray-900">El botón "<svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Dudas sobre electivas"  te lleva a información oficial sobre CLES, electivas de ciencias e ingeniería, y electivas profesionales.</p>
             </div>
 
             {/* Colors */}
@@ -76,11 +82,11 @@ export default function HelpPanel() {
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-4 h-4 bg-blue-200 border border-blue-500 rounded"></div>
-                  <span>Disponible (prerreqs listos)</span>
+                  <span>Disponible (prerrequisitos listos)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-4 h-4 bg-gray-300 border border-gray-400 rounded"></div>
-                  <span>Bloqueado (faltan prerreqs)</span>
+                  <span>Bloqueado (faltan prerrequisitos)</span>
                 </div>
               </div>
             </div>
@@ -96,8 +102,7 @@ export default function HelpPanel() {
                 <p className="text-green-700">
                   <span className="font-bold">ELEC</span> = Cuenta como Electiva Prof.
                 </p>
-            </div>            
-
+            </div>
 
             {/* Extra tip */}
             <div className="border-t pt-4 mt-4">

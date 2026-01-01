@@ -53,7 +53,7 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
       } ${isLocked ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'} ${isOver ? 'ring-1 ring-indigo-400' : ''}`}
       onClick={onClick}
     >
-      {course.isOptional && (
+      {course.isOptional && !course.code.startsWith('ELEC') && (
         <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-white shadow-sm" title="Materia opcional">
           ?
         </span>
