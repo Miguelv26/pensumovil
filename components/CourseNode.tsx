@@ -30,18 +30,20 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
 
   const colors = STATUS_COLORS[status]
   const isLocked = status === 'locked'
-  const dragHandleProps = useMemo(() => (draggable ? { ...listeners, ...attributes } : {}), [draggable, listeners, attributes])
-
-  // Debug log
-  if (homologatedBy) {
-    console.log(`CourseNode ${course.code}: homologatedBy = ${homologatedBy}`)
-  }
-
+  
   const style: CSSProperties = {
     transform: CSS.Transform.toString(transform),
     transition,
     background: colors.bg,
     border: `2px solid ${colors.border}`,
+    touchAction: 'none',
+  }
+
+  const handleClick = (e: React.MouseEvent) => {
+    // Solo abrir modal si no está dragging
+    if (!isDragging) {
+      onClick()
+    }
   }
 
   return (
@@ -50,8 +52,10 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
       style={{ ...style, minWidth: '140px', maxWidth: '140px' }}
       className={`flex-shrink-0 relative flex flex-col gap-0.5 rounded-md border border-slate-300 p-2 shadow-sm transition-all ${
         isDragging ? 'z-10 border-dashed opacity-50 shadow-md scale-95' : 'hover:shadow-md'
-      } ${isLocked ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'} ${isOver ? 'ring-1 ring-indigo-400' : ''}`}
-      onClick={onClick}
+      } ${isLocked ? 'opacity-40 cursor-not-allowed' : draggable ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'} ${isOver ? 'ring-1 ring-indigo-400' : ''}`}
+      onClick={handleClick}
+      data-dnd-draggable={draggable ? 'true' : 'false'}
+      {...(draggable ? { ...listeners, ...attributes } : {})}
     >
       {course.isOptional && !course.code.startsWith('ELEC') && (
         <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-white shadow-sm" title="Materia opcional">
@@ -82,22 +86,7 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
         </span>
       )}
 
-      <button
-        type="button"
-        className={`absolute top-1 right-1 flex h-6 w-6 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-600 shadow-sm transition-all ${
-          draggable ? 'cursor-grab hover:text-gray-800 hover:shadow-md' : 'cursor-not-allowed opacity-20'
-        }`}
-        onClick={event => event.stopPropagation()}
-        {...dragHandleProps}
-        disabled={!draggable}
-        aria-label="Reordenar"
-      >
-        <svg viewBox="0 0 20 20" className="h-3 w-3" fill="currentColor">
-          <path d="M7 4h6v2H7V4zm0 5h6v2H7V9zm0 5h6v2H7v-2z" />
-        </svg>
-      </button>
-
-      <div className="flex flex-col gap-0.5 text-xs pr-6" style={{ color: colors.text }}>
+      <div className="flex flex-col gap-0.5 text-xs" style={{ color: colors.text }}>
         <p className="text-xs font-bold truncate" style={{ color: colors.text }}>
           {course.code}
         </p>
@@ -106,12 +95,11 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
         </p>
         <div className="flex items-center justify-between text-xs font-semibold" style={{ color: colors.text }}>
           <span>{specialCount === 'electiva-prof' ? '3' : `${course.credits}`}</span>
+          {status === 'completed' && (
+            <span className="text-base font-bold" style={{ color: colors.text }}>✓</span>
+          )}
         </div>
       </div>
-      
-      {status === 'completed' && (
-        <span className="absolute bottom-1 right-1 text-base font-bold" style={{ color: colors.text }}>✓</span>
-      )}
     </div>
   )
 }

@@ -22,3 +22,24 @@ body {
 .banner {
   @apply w-full text-sm p-3 rounded-md mb-4;
 }
+
+/* Enable touch drag on draggable elements */
+[data-dnd-draggable="true"] {
+  touch-action: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Hide scrollbar but allow scrolling */
+.hide-scrollbar {
+  -ms-overflow-style: none !important;  /* IE and Edge */
+  scrollbar-width: none !important;  /* Firefox */
+  overflow-y: hidden !important;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none !important;  /* Chrome, Safari and Opera */
+  width: 0 !important;
+  height: 0 !important;
+}

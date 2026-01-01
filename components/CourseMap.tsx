@@ -4,12 +4,16 @@ import { useMemo, useCallback, useState, useEffect, type ReactNode } from 'react
 import {
   DndContext,
   PointerSensor,
+  TouchSensor,
   useSensor,
   useSensors,
   KeyboardSensor,
   DragEndEvent,
+  DragStartEvent,
+  DragOverEvent,
   closestCenter,
   useDroppable,
+  DragOverlay,
 } from '@dnd-kit/core'
 import { SortableContext, verticalListSortingStrategy, horizontalListSortingStrategy } from '@dnd-kit/sortable'
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable'
@@ -59,14 +63,18 @@ type SemesterColumnProps = {
   children: ReactNode
   onMarkSemesterComplete?: (semester: number) => void
   isComplete?: boolean
+  width?: number
 }
 
-function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, onMarkSemesterComplete, isComplete }: SemesterColumnProps) {
+function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, onMarkSemesterComplete, isComplete, width }: SemesterColumnProps) {
   const containerId = `semester-${semester}`
   const { setNodeRef, isOver } = useDroppable({ id: containerId })
 
   return (
-    <div className="flex flex-col gap-1 rounded-lg border border-slate-300 bg-gradient-to-b from-white to-slate-50 shadow-sm">
+    <div
+      className="flex flex-col gap-1 rounded-lg border border-slate-300 bg-gradient-to-b from-white to-slate-50 shadow-sm"
+      style={width ? { width: '100%', maxWidth: width, margin: '0 auto' } : undefined}
+    >
       <div className="flex items-center justify-between border-b border-slate-300 bg-gradient-to-r from-indigo-600 to-blue-600 px-3 py-1.5 rounded-t-lg">
         <span className="text-xs font-bold text-white">Semestre {semester}</span>
         <div className="flex items-center gap-1.5">
@@ -92,16 +100,26 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
       </div>
       <div
         ref={setNodeRef}
-        className={`flex flex-row gap-1 px-2 pb-2 pt-1 overflow-x-auto transition-all duration-200 ${
-          isOver ? 'bg-indigo-50 ring-1 ring-indigo-400 ring-inset' : 'bg-transparent'
+        className={`flex flex-row gap-1 px-2 pb-2 pt-1 overflow-x-auto sm:overflow-x-hidden transition-all duration-200 min-h-[96px] sm:min-h-[120px] ${
+          isOver 
+            ? 'bg-gradient-to-r from-indigo-100 to-blue-100 ring-2 ring-indigo-500 ring-inset shadow-inner' 
+            : 'bg-transparent'
         }`}
       >
         <SortableContext id={containerId} items={courseCodes} strategy={horizontalListSortingStrategy}>
           {hasCourses ? (
-            children
+            <>
+              {children}
+            </>
           ) : (
-            <div className="rounded-md border border-dashed border-slate-300 bg-slate-50 py-3 px-4 text-center flex flex-col items-center gap-0.5 m-auto text-xs w-full">
-              <span className="text-xs font-semibold text-slate-500">+</span>
+            <div className={`rounded-md border-2 border-dashed py-3 px-4 text-center flex flex-col items-center justify-center gap-0.5 w-full min-h-[80px] sm:min-h-[100px] transition-all ${
+              isOver 
+                ? 'border-indigo-400 bg-indigo-50 scale-105' 
+                : 'border-slate-300 bg-slate-50'
+            }`}>
+              <span className={`text-xs font-semibold ${isOver ? 'text-indigo-600' : 'text-slate-500'}`}>
+                {isOver ? '↓ Soltar aquí' : '+'}
+              </span>
             </div>
           )}
         </SortableContext>
@@ -126,6 +144,8 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
   const [reverseHomologationCourse, setReverseHomologationCourse] = useState<Course | null>(null)
   const [homologableCoursesCollapsed, setHomologableCoursesCollapsed] = useState(true)
   const [showElectivasInfo, setShowElectivasInfo] = useState(false)
+  const [activeDragId, setActiveDragId] = useState<string | null>(null)
+  const [overId, setOverId] = useState<string | null>(null)
 
   useEffect(() => {
     setMounted(true)
@@ -172,6 +192,12 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
+    useSensor(TouchSensor, { 
+      activationConstraint: { 
+        delay: 3000,
+        tolerance: 50
+      } 
+    }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   )
 
@@ -247,6 +273,24 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
   const additionalCourses = useMemo(() => {
     return Array.from(indexes.courseMap.values()).filter(c => c.optionalGroup === 'additional-courses')
   }, [indexes])
+
+  const maxCoursesPerSemester = useMemo(() => {
+    return Math.max(0, ...semesterOrder.map(sem => (laidOutCoursesBySemester[sem]?.length ?? 0)))
+  }, [semesterOrder, laidOutCoursesBySemester])
+
+  const semesterWidth = useMemo(() => {
+    // Each card is 140px wide; gap ~8px; include padding and a small drop spacer
+    const cardWidth = 140
+    const gap = 8
+    const paddingX = 16 // px-2 each side
+    const dropSpacer = 0 // drop zone + trailing spacer, minimized
+
+    if (maxCoursesPerSemester === 0) return 320
+
+    const totalCards = maxCoursesPerSemester * cardWidth
+    const totalGaps = Math.max(0, maxCoursesPerSemester - 1) * gap
+    return Math.max(320, totalCards + totalGaps + paddingX + dropSpacer)
+  }, [maxCoursesPerSemester])
 
   const homologableCourses = useMemo(() => {
     const newCourseCodesWithHomologations = Object.keys(homologationsData.newToOld)
@@ -414,8 +458,21 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
     setReverseHomologationCourse(null)
   }, [])
 
+  const handleDragStart = useCallback((event: DragStartEvent) => {
+    setActiveDragId(String(event.active.id))
+  }, [])
+
+  const handleDragOver = useCallback((event: DragOverEvent) => {
+    setOverId(event.over ? String(event.over.id) : null)
+  }, [])
+
   const handleDragEnd = useCallback((event: DragEndEvent) => {
     const { active, over } = event
+    
+    // Limpiar estados visuales
+    setActiveDragId(null)
+    setOverId(null)
+    
     if (!over) return
 
     const activeId = String(active.id)
@@ -561,14 +618,26 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
 
         <div className="flex gap-2 flex-1 overflow-hidden min-h-0 flex-col lg:flex-row">
           <main className="flex-1 overflow-y-auto min-h-0">
-            <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+            <DndContext 
+              sensors={sensors} 
+              collisionDetection={closestCenter} 
+              onDragStart={handleDragStart}
+              onDragOver={handleDragOver}
+              onDragEnd={handleDragEnd}
+            >
               <div className="flex flex-col gap-2">
                 {semesterOrder.map(semester => {
                   const semesterCourses = laidOutCoursesBySemester[semester] ?? []
                   const courseCodes = semesterCourses.map(course => course.code)
                   const isComplete = semesterCourses.every(course => completedCourses.has(course.code))
+                  const isOverThisSemester = overId === `semester-${semester}` || 
+                    semesterCourses.some(c => c.code === overId)
                   return (
-    <div key={semester} className="flex-shrink-0 min-w-fit">
+    <div
+      key={semester}
+      className="flex-shrink-0"
+      style={{ width: '100%', maxWidth: semesterWidth, margin: '0 auto' }}
+    >
                     <SemesterColumn
                       key={semester}
                       semester={semester}
@@ -577,6 +646,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
                       hasCourses={semesterCourses.length > 0}
                       onMarkSemesterComplete={handleMarkSemesterComplete}
                       isComplete={isComplete}
+                      width={semesterWidth}
                     >
                       {semesterCourses.map(course => {
                         const status = courseStatuses.get(course.code) ?? 'locked'
@@ -609,6 +679,36 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
                   )
                 })}
               </div>
+              <DragOverlay dropAnimation={null}>
+                {activeDragId ? (() => {
+                  const course = indexes.courseMap.get(activeDragId)
+                  if (!course) return null
+                  const status = courseStatuses.get(activeDragId) ?? 'locked'
+                  const choice = optionalChoices.get(activeDragId)
+                  const specialCount = choice && choice.countAs !== 'regular' ? choice.countAs : null
+                  const replacedBy = replacedByMap.get(activeDragId)
+                  let homologatedBy: string | undefined
+                  if (completedCourses.has(activeDragId)) {
+                    const mapping = homologations.get(activeDragId)
+                    if (mapping) {
+                      homologatedBy = mapping
+                    }
+                  }
+                  return (
+                    <div style={{ cursor: 'grabbing', transform: 'scale(1.05)', opacity: 0.9 }}>
+                      <CourseNode
+                        course={course}
+                        status={status}
+                        specialCount={specialCount}
+                        replacedBy={replacedBy}
+                        homologatedBy={homologatedBy}
+                        draggable={false}
+                        onClick={() => {}}
+                      />
+                    </div>
+                  )
+                })() : null}
+              </DragOverlay>
             </DndContext>
           </main>
         </div>
