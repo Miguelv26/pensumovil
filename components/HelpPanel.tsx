@@ -13,7 +13,7 @@ export default function HelpPanel() {
     setTheme(next)
 
     const handleThemeChange = () => {
-      const isDark = document.documentElement.classList.contains('theme-dark')
+      const isDark = document.documentElement.classList.contains('dark')
       setTheme(isDark ? 'dark' : 'light')
     }
 
@@ -40,7 +40,7 @@ export default function HelpPanel() {
 
       {/* Help Panel */}
       {isOpen && (
-        <div className={`fixed bottom-24 right-6 rounded-lg shadow-2xl w-95 max-h-100 overflow-y-auto z-40 p-6 border-l-4 ${
+        <div className={`fixed bottom-24 right-6 rounded-lg shadow-2xl w-90 max-h-100 overflow-y-auto z-40 p-6 border-l-4 ${
           theme === 'dark'
             ? 'bg-slate-900 border-blue-500 text-gray-100'
             : 'bg-white border-blue-600 text-gray-700'

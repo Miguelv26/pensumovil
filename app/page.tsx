@@ -23,8 +23,10 @@ export default function HomePage() {
     setTheme(next)
     if (next === 'dark') {
       document.documentElement.classList.add('theme-dark')
+      document.documentElement.classList.add('dark')
     } else {
       document.documentElement.classList.remove('theme-dark')
+      document.documentElement.classList.remove('dark')
     }
   }, [])
 
@@ -33,8 +35,10 @@ export default function HomePage() {
     setTheme(next)
     if (next === 'dark') {
       document.documentElement.classList.add('theme-dark')
+      document.documentElement.classList.add('dark')
     } else {
       document.documentElement.classList.remove('theme-dark')
+      document.documentElement.classList.remove('dark')
     }
     localStorage.setItem('prereq-radar-theme', next)
   }

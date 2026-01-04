@@ -848,6 +848,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
           availableCientificas={availableCientificas}
           onChoice={handleOptionalChoice}
           onClose={() => setShowModal(false)}
+          theme={theme}
         />
       )}
 
@@ -857,6 +858,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
           newCourseName={homologationCourse.name}
           onConfirm={handleHomologationConfirm}
           onClose={closeHomologationModal}
+          theme={theme}
         />
       )}
 
@@ -867,12 +869,14 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
           onConfirm={handleReverseHomologationConfirm}
           onClose={closeReverseHomologationModal}
           alreadyHomologated={new Set(homologations.keys())}
+          theme={theme}
         />
       )}
 
       {showElectivasInfo && (
         <ElectivasInfoModal
           onClose={() => setShowElectivasInfo(false)}
+          theme={theme}
         />
       )}
 
@@ -884,6 +888,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
           onCourseToggle={handleCourseToggle}
           onHomologableToggle={handleHomologableToggle}
           onClose={() => setShowHomologationsModal(false)}
+          theme={theme}
         />
       )}
     </div>

@@ -9,7 +9,7 @@ Una aplicación web moderna para visualizar, gestionar y reorganizar planes de e
 - Carga automática de datos desde JSON
 - Visualización clara de semestres y cursos
 
-### Drag & Drop Avanzado
+### Drag & Drop Avanzado (Beta)
 - Arrastra cursos dentro de un semestre para reordenarlos
 - Mueve cursos entre semestres libremente
 - Validación automática de restricciones de prerrequisitos (Beta)
