@@ -275,5 +275,4 @@ Para reportar bugs o solicitar features, abre un issue en GitHub o envía un cor
 
 **Última actualización**: Enero 2026  
 **Versión**: 2.0.0  
-**Estado**: ✅ Production Ready
 **Creado por**: Miguel Angel Velandia
