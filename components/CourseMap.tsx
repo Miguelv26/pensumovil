@@ -267,16 +267,6 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
 
         const replacedBy = replacedByMap.get(course.code)
         if (replacedBy && completedCourses.has(replacedBy)) {
-              {theme === 'dark' ? (
-                <svg className="h-3.5 w-3.5 text-amber-300" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="4" />
-                  <path fill="none" d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.07-7.07-1.41 1.41M8.34 15.66l-1.41 1.41m0-12.14 1.41 1.41m10.73 10.72-1.41-1.41" />
-                </svg>
-              ) : (
-                <svg className="h-3.5 w-3.5 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                </svg>
-              )}
           return
         }
 
@@ -327,6 +317,8 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
   }, [maxCoursesPerSemester])
 
   const homologableCourses = useMemo(() => {
+    if (curriculumVersion !== 'old') return []
+
     const newCourseCodesWithHomologations = Object.keys(homologationsData.newToOld)
     return newCurriculumData.courses
       .filter(c => newCourseCodesWithHomologations.includes(c.code) && c.optionalGroup !== 'additional-courses')
@@ -336,7 +328,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
         if (semA !== semB) return semA - semB
         return a.code.localeCompare(b.code)
       })
-  }, [])
+  }, [curriculumVersion])
 
   const handleCourseToggle = useCallback((courseCode: string) => {
     const course = indexes.courseMap.get(courseCode)
@@ -404,6 +396,8 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
   }, [courseStatuses, handleCourseToggle])
 
   const handleHomologableToggle = useCallback((courseCode: string) => {
+    if (curriculumVersion !== 'old') return
+
     const newCompleted = new Set(completedCourses)
 
     if (newCompleted.has(courseCode)) {
@@ -411,23 +405,16 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
       removeHomologation(courseCode, curriculumVersion)
       setHomologations(getHomologations(curriculumVersion))
 
-      if (curriculumVersion === 'old') {
-        const oldCourseCode = Array.from(homologations.entries()).find(([, newCode]) => newCode === courseCode)?.[0]
-        if (oldCourseCode) {
-          newCompleted.delete(oldCourseCode)
-        }
+      const oldCourseCode = Array.from(homologations.entries()).find(([, newCode]) => newCode === courseCode)?.[0]
+      if (oldCourseCode) {
+        newCompleted.delete(oldCourseCode)
       }
     } else {
       const course = newCurriculumData.courses.find(c => c.code === courseCode)
       if (!course) return
 
-      if (curriculumVersion === '2025') {
-        setHomologationCourse(course)
-        setShowHomologationModal(true)
-      } else {
-        setReverseHomologationCourse(course)
-        setShowReverseHomologationModal(true)
-      }
+      setReverseHomologationCourse(course)
+      setShowReverseHomologationModal(true)
       return
     }
 
@@ -888,6 +875,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
           onCourseToggle={handleCourseToggle}
           onHomologableToggle={handleHomologableToggle}
           onClose={() => setShowHomologationsModal(false)}
+          curriculumVersion={curriculumVersion}
           theme={theme}
         />
       )}

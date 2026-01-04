@@ -19,8 +19,8 @@
       "semester": 1
     },
     {
-      "code": "ELEC",
-      "name": "Electiva Científica e Ingeniería",
+      "code": "ELEC-CIEN-1",
+      "name": "Electiva Científica 1",
       "credits": 3,
       "prereq": [],
       "coreq": [],
@@ -370,8 +370,8 @@
       "semester": 7
     },
     {
-      "code": "ELEC-2",
-      "name": "Electiva Científica e Ingeniería",
+      "code": "ELEC-CIEN-2",
+      "name": "Electiva Científica 2",
       "credits": 3,
       "prereq": [],
       "coreq": [],
