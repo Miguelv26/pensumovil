@@ -48,6 +48,13 @@ const STATUS_COLORS: Record<CourseStatus, { bg: string; border: string; text: st
   'incomplete-electiva': { bg: '#FEF3C7', border: '#F59E0B', text: '#92400E' },
 }
 
+const STATUS_COLORS_DARK: Record<CourseStatus, { bg: string; border: string; text: string }> = {
+  completed: { bg: '#064E3B', border: '#10B981', text: '#D1FAE5' },
+  unlocked: { bg: '#0C2D5C', border: '#60A5FA', text: '#DBEAFE' },
+  locked: { bg: '#374151', border: '#6B7280', text: '#E5E7EB' },
+  'incomplete-electiva': { bg: '#5A3A1A', border: '#F59E0B', text: '#FEF3C7' },
+}
+
 export type CourseMapProps = {
   indexes: Indexes
   curriculumVersion: CurriculumVersion
@@ -763,14 +770,22 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
         {/* Info Panel Desplegable en esquina inferior izquierda */}
         <div className="fixed bottom-2 left-2 z-40">
           {!infoPanelCollapsed && (
-            <div className="rounded-lg border border-gray-200 bg-white shadow-lg p-3 mb-2 max-w-sm">
-              <div className="rounded-lg border-2 border-indigo-300 bg-gradient-to-r from-indigo-50 to-blue-50 p-3 text-center mb-3">
-                <div className="text-xs font-semibold text-indigo-700">Créditos Completados</div>
-                <div className="text-2xl font-bold text-indigo-900">{completedCredits}</div>
-                <div className="mt-1 text-xs text-indigo-600">de {totalCredits} créditos totales</div>
-                <div className="mt-2 h-2 w-full rounded-full bg-indigo-200">
+            <div className={`rounded-lg border shadow-lg p-3 mb-2 max-w-sm ${
+              theme === 'dark' 
+                ? 'border-gray-700 bg-slate-900' 
+                : 'border-gray-200 bg-white'
+            }`}>
+              <div className={`rounded-lg border-2 p-3 text-center mb-3 ${
+                theme === 'dark'
+                  ? 'border-indigo-600 bg-gradient-to-r from-indigo-900/30 to-blue-900/30'
+                  : 'border-indigo-300 bg-gradient-to-r from-indigo-50 to-blue-50'
+              }`}>
+                <div className={`text-xs font-semibold ${theme === 'dark' ? 'text-indigo-300' : 'text-indigo-700'}`}>Créditos Completados</div>
+                <div className={`text-2xl font-bold ${theme === 'dark' ? 'text-indigo-200' : 'text-indigo-900'}`}>{completedCredits}</div>
+                <div className={`mt-1 text-xs ${theme === 'dark' ? 'text-indigo-400' : 'text-indigo-600'}`}>de {totalCredits} créditos totales</div>
+                <div className={`mt-2 h-2 w-full rounded-full ${theme === 'dark' ? 'bg-indigo-900/50' : 'bg-indigo-200'}`}>
                   <div
-                    className="h-2 rounded-full bg-indigo-600 transition-all"
+                    className={`h-2 rounded-full transition-all ${theme === 'dark' ? 'bg-indigo-500' : 'bg-indigo-600'}`}
                     style={{ width: `${(completedCredits / totalCredits) * 100}%` }}
                   />
                 </div>
@@ -780,28 +795,28 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
                 <div className="flex items-center gap-2">
                   <span
                     className="h-4 w-4 rounded-sm border-2"
-                    style={{ background: STATUS_COLORS.completed.bg, borderColor: STATUS_COLORS.completed.border }}
+                    style={{ background: (theme === 'dark' ? STATUS_COLORS_DARK : STATUS_COLORS).completed.bg, borderColor: (theme === 'dark' ? STATUS_COLORS_DARK : STATUS_COLORS).completed.border }}
                   />
-                  <span className="text-gray-700">
-                    Completados: <strong className="text-gray-900">{completedCount}</strong>
+                  <span className={theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}>
+                    Completados: <strong className={theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}>{completedCount}</strong>
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span
                     className="h-4 w-4 rounded-sm border-2"
-                    style={{ background: STATUS_COLORS.unlocked.bg, borderColor: STATUS_COLORS.unlocked.border }}
+                    style={{ background: (theme === 'dark' ? STATUS_COLORS_DARK : STATUS_COLORS).unlocked.bg, borderColor: (theme === 'dark' ? STATUS_COLORS_DARK : STATUS_COLORS).unlocked.border }}
                   />
-                  <span className="text-gray-700">
-                    Disponibles: <strong className="text-gray-900">{unlockedCount}</strong>
+                  <span className={theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}>
+                    Disponibles: <strong className={theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}>{unlockedCount}</strong>
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span
                     className="h-4 w-4 rounded-sm border-2"
-                    style={{ background: STATUS_COLORS.locked.bg, borderColor: STATUS_COLORS.locked.border }}
+                    style={{ background: (theme === 'dark' ? STATUS_COLORS_DARK : STATUS_COLORS).locked.bg, borderColor: (theme === 'dark' ? STATUS_COLORS_DARK : STATUS_COLORS).locked.border }}
                   />
-                  <span className="text-gray-700">
-                    Bloqueados: <strong className="text-gray-900">{lockedCount}</strong>
+                  <span className={theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}>
+                    Bloqueados: <strong className={theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}>{lockedCount}</strong>
                   </span>
                 </div>
               </div>
@@ -809,7 +824,11 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
           )}
           <button
             onClick={() => setInfoPanelCollapsed(!infoPanelCollapsed)}
-            className="flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 shadow-md hover:bg-indigo-100 transition"
+            className={`flex items-center gap-1 rounded-md border px-3 py-2 text-xs font-semibold shadow-md hover:transition ${
+              theme === 'dark'
+                ? 'border-indigo-600 bg-indigo-900/40 text-indigo-300 hover:bg-indigo-900/60'
+                : 'border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
+            }`}
             title={infoPanelCollapsed ? 'Mostrar estadísticas' : 'Ocultar estadísticas'}
           >
             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
