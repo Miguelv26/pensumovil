@@ -35,6 +35,8 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
     onClose()
   }
 
+  const isAdditionalCourse = course.optionalGroup === 'additional-courses'
+
   return (
     <div className="fixed inset-0 backdrop-blur-sm flex items-center justify-center z-50" onClick={onClose}>
       <div style={{
@@ -49,251 +51,398 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
         <div style={{
           color: theme === 'dark' ? '#e2e8f0' : '#374151',
         }} className="mb-6">
-          <p className="mb-4">
-            Has seleccionado:
-          </p>
-          <ul className="list-disc list-inside mb-4 space-y-2">
-            <li className="font-semibold">{course.name} ({course.code})</li>
-            {otherCourse && <li className="font-semibold">{otherCourse.name} ({otherCourse.code})</li>}
-          </ul>
-          <p className="mb-4">
-            {course.optionalGroup === 'additional-courses' 
-              ? 'Elige cómo homologar este curso (CLE o Electiva Científica):'
+          <p className="mb-3 font-semibold">Has seleccionado:</p>
+          <div style={{
+            backgroundColor: theme === 'dark' ? 'rgba(59, 130, 246, 0.1)' : '#f0f9ff',
+            borderColor: theme === 'dark' ? '#3b82f6' : '#bfdbfe',
+          }} className="p-4 border rounded-lg mb-6">
+            <div style={{
+              color: theme === 'dark' ? '#93c5fd' : '#1e40af',
+            }} className="font-bold text-sm">{course.name}</div>
+            <div style={{
+              color: theme === 'dark' ? '#bfdbfe' : '#3b82f6',
+            }} className="text-sm font-semibold">{course.code} • {course.credits} créditos</div>
+            {otherCourse && (
+              <>
+                <div style={{
+                  color: theme === 'dark' ? '#9ca3af' : '#6b7280',
+                }} className="text-xs mt-2">y</div>
+                <div style={{
+                  color: theme === 'dark' ? '#93c5fd' : '#1e40af',
+                }} className="font-bold text-sm mt-1">{otherCourse.name}</div>
+                <div style={{
+                  color: theme === 'dark' ? '#bfdbfe' : '#3b82f6',
+                }} className="text-sm font-semibold">{otherCourse.code} • {otherCourse.credits} créditos</div>
+              </>
+            )}
+          </div>
+
+          <p style={{
+            color: theme === 'dark' ? '#e2e8f0' : '#374151',
+          }} className="mb-4 font-semibold">
+            {isAdditionalCourse 
+              ? 'Elige cómo homologar este curso:'
               : 'Elige cómo deseas contar este curso:'}
           </p>
         </div>
 
         <div className="space-y-3 mb-6">
-          {/* Bolsa adicional (Precálculo): permite CLE o Electiva Científica */}
-          {course.optionalGroup === 'additional-courses' ? (
+          {isAdditionalCourse ? (
             <>
-              <div style={{
-                borderColor: theme === 'dark' ? '#b45309' : '#fb923c',
-              }} className="border-2 rounded-lg overflow-hidden">
-                <button
-                  onClick={() => {
-                    setSelectedOption('cientifica')
-                    if (!selectedReplacement && availableCientificas.length > 0) {
-                      setSelectedReplacement(availableCientificas[0].code)
-                    }
-                  }}
+              {/* Electiva Científica option */}
+              <div>
+                <label
+                  className="flex items-start p-4 border-2 rounded-lg transition-all cursor-pointer"
                   style={{
-                    backgroundColor: selectedOption === 'cientifica' 
-                      ? (theme === 'dark' ? 'rgba(217, 119, 6, 0.3)' : '#fed7aa')
-                      : (theme === 'dark' ? 'rgba(217, 119, 6, 0.1)' : '#fef3c7'),
-                    color: theme === 'dark' ? '#fcd34d' : '#92400e',
+                    borderColor: selectedOption === 'cientifica'
+                      ? (theme === 'dark' ? '#f59e0b' : '#fb923c')
+                      : (theme === 'dark' ? '#6b7280' : '#e5e7eb'),
+                    backgroundColor: selectedOption === 'cientifica'
+                      ? (theme === 'dark' ? 'rgba(217, 119, 6, 0.1)' : '#fef3c7')
+                      : (theme === 'dark' ? 'rgba(107, 114, 128, 0.05)' : '#fafafa'),
                   }}
-                  className={`w-full p-4 text-left transition-colors`}
                 >
-                  <div className="font-bold">
-                    Contar {course.name} como Electiva Científica
+                  <input
+                    type="radio"
+                    name="option"
+                    value="cientifica"
+                    checked={selectedOption === 'cientifica'}
+                    onChange={() => {
+                      setSelectedOption('cientifica')
+                      if (!selectedReplacement && availableCientificas.length > 0) {
+                        setSelectedReplacement(availableCientificas[0].code)
+                      }
+                    }}
+                    className="mt-1 w-4 h-4 cursor-pointer"
+                  />
+                  <div className="ml-3 flex-1">
+                    <div style={{
+                      color: theme === 'dark' ? '#fcd34d' : '#92400e',
+                    }} className="font-bold">Electiva Científica</div>
+                    <div style={{
+                      color: theme === 'dark' ? '#cbd5e1' : '#6b7280',
+                    }} className="text-sm mt-1">
+                      Contará como Electiva Científica ({course.credits} créditos)
+                    </div>
                   </div>
-                  <div style={{
-                    color: theme === 'dark' ? '#cbd5e1' : '#6b7280',
-                  }} className="text-sm mt-1">
-                    Contará como Electiva Científica ({course.credits} créditos)
-                  </div>
-                </button>
-                
+                </label>
+
                 {selectedOption === 'cientifica' && availableCientificas.length > 0 && (
                   <div style={{
-                    backgroundColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.05)' : '#fef3c7',
-                  }} className="px-4 pb-4">
+                    backgroundColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.08)' : '#fffbeb',
+                    borderColor: theme === 'dark' ? 'rgba(245, 158, 11, 0.3)' : '#fef3c7',
+                  }} className="mt-2 p-4 border rounded-lg ml-8">
                     <label style={{
                       color: theme === 'dark' ? '#f1f5f9' : '#374151',
-                    }} className="block text-sm font-semibold mb-2">
-                      Selecciona cuál reemplazar:
+                    }} className="block text-sm font-semibold mb-3">
+                      ¿Cuál Electiva Científica reemplaza?
                     </label>
-                    <select
-                      value={selectedReplacement}
-                      onChange={(e) => setSelectedReplacement(e.target.value)}
-                      style={{
-                        backgroundColor: theme === 'dark' ? '#1e293b' : '#ffffff',
-                        color: theme === 'dark' ? '#f1f5f9' : '#1f2937',
-                        borderColor: theme === 'dark' ? '#b45309' : '#fb923c',
-                      }}
-                      className="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
-                    >
-                      {availableCientificas.map(cien => (
-                        <option key={cien.code} value={cien.code}>
-                          {cien.name} ({cien.code}) - {cien.credits} créditos
-                        </option>
+                    <div className="space-y-2">
+                      {availableCientificas.map((cien) => (
+                        <label key={cien.code} className="flex items-center p-2 border rounded transition-all cursor-pointer"
+                          style={{
+                            borderColor: selectedReplacement === cien.code
+                              ? (theme === 'dark' ? '#f59e0b' : '#fb923c')
+                              : (theme === 'dark' ? '#4b5563' : '#d1d5db'),
+                            backgroundColor: selectedReplacement === cien.code
+                              ? (theme === 'dark' ? 'rgba(217, 119, 6, 0.15)' : '#fed7aa')
+                              : (theme === 'dark' ? 'rgba(217, 119, 6, 0.05)' : '#fef3c7'),
+                          }}
+                        >
+                          <input
+                            type="radio"
+                            name="cientifica-replacement"
+                            value={cien.code}
+                            checked={selectedReplacement === cien.code}
+                            onChange={() => setSelectedReplacement(cien.code)}
+                            className="w-4 h-4 cursor-pointer"
+                          />
+                          <div className="ml-2 flex-1">
+                            <div style={{
+                              color: selectedReplacement === cien.code
+                                ? (theme === 'dark' ? '#fcd34d' : '#92400e')
+                                : (theme === 'dark' ? '#cbd5e1' : '#6b7280'),
+                            }} className="text-sm font-semibold">
+                              {cien.code} • {cien.credits} créditos
+                            </div>
+                            <div style={{
+                              color: theme === 'dark' ? '#a1a5b0' : '#9ca3af',
+                            }} className="text-xs">
+                              {cien.name}
+                            </div>
+                          </div>
+                        </label>
                       ))}
-                    </select>
+                    </div>
                   </div>
                 )}
               </div>
 
-              <div style={{
-                borderColor: theme === 'dark' ? '#7c3aed' : '#d8b4fe',
-              }} className="border-2 rounded-lg overflow-hidden">
-                <button
-                  onClick={() => {
-                    setSelectedOption('cle')
-                    if (!selectedReplacement && availableCLEs.length > 0) {
-                      setSelectedReplacement(availableCLEs[0].code)
-                    }
-                  }}
+              {/* CLE option */}
+              <div>
+                <label
+                  className="flex items-start p-4 border-2 rounded-lg transition-all cursor-pointer"
                   style={{
-                    backgroundColor: selectedOption === 'cle' 
-                      ? (theme === 'dark' ? 'rgba(124, 58, 237, 0.3)' : '#e9d5ff')
-                      : (theme === 'dark' ? 'rgba(124, 58, 237, 0.1)' : '#f3e8ff'),
-                    color: theme === 'dark' ? '#d8b4fe' : '#7e22ce',
+                    borderColor: selectedOption === 'cle'
+                      ? (theme === 'dark' ? '#a78bfa' : '#d8b4fe')
+                      : (theme === 'dark' ? '#6b7280' : '#e5e7eb'),
+                    backgroundColor: selectedOption === 'cle'
+                      ? (theme === 'dark' ? 'rgba(124, 58, 237, 0.1)' : '#f3e8ff')
+                      : (theme === 'dark' ? 'rgba(107, 114, 128, 0.05)' : '#fafafa'),
                   }}
-                  className={`w-full p-4 text-left transition-colors`}
                 >
-                  <div className="font-bold">
-                    Contar {course.name} como CLE
+                  <input
+                    type="radio"
+                    name="option"
+                    value="cle"
+                    checked={selectedOption === 'cle'}
+                    onChange={() => {
+                      setSelectedOption('cle')
+                      if (!selectedReplacement && availableCLEs.length > 0) {
+                        setSelectedReplacement(availableCLEs[0].code)
+                      }
+                    }}
+                    className="mt-1 w-4 h-4 cursor-pointer"
+                  />
+                  <div className="ml-3 flex-1">
+                    <div style={{
+                      color: theme === 'dark' ? '#d8b4fe' : '#7e22ce',
+                    }} className="font-bold">Curso de Libre Elección</div>
+                    <div style={{
+                      color: theme === 'dark' ? '#cbd5e1' : '#6b7280',
+                    }} className="text-sm mt-1">
+                      Contará como CLE ({course.credits} créditos)
+                    </div>
                   </div>
-                  <div style={{
-                    color: theme === 'dark' ? '#cbd5e1' : '#6b7280',
-                  }} className="text-sm mt-1">
-                    Contará como Curso de Libre Elección ({course.credits} créditos)
-                  </div>
-                </button>
-                
+                </label>
+
                 {selectedOption === 'cle' && availableCLEs.length > 0 && (
                   <div style={{
-                    backgroundColor: theme === 'dark' ? 'rgba(124, 58, 237, 0.05)' : '#f3e8ff',
-                  }} className="px-4 pb-4">
+                    backgroundColor: theme === 'dark' ? 'rgba(124, 58, 237, 0.08)' : '#faf5ff',
+                    borderColor: theme === 'dark' ? 'rgba(167, 139, 250, 0.3)' : '#f3e8ff',
+                  }} className="mt-2 p-4 border rounded-lg ml-8">
                     <label style={{
                       color: theme === 'dark' ? '#f1f5f9' : '#374151',
-                    }} className="block text-sm font-semibold mb-2">
-                      Reemplaza a:
+                    }} className="block text-sm font-semibold mb-3">
+                      ¿Cuál CLE reemplaza?
                     </label>
-                    <select
-                      value={selectedReplacement}
-                      onChange={(e) => setSelectedReplacement(e.target.value)}
-                      style={{
-                        backgroundColor: theme === 'dark' ? '#1e293b' : '#ffffff',
-                        color: theme === 'dark' ? '#f1f5f9' : '#1f2937',
-                        borderColor: theme === 'dark' ? '#7c3aed' : '#d8b4fe',
-                      }}
-                      className="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
-                    >
-                      {availableCLEs.map(cle => (
-                        <option key={cle.code} value={cle.code}>
-                          {cle.name} ({cle.code}) - {cle.credits} créditos
-                        </option>
+                    <div className="space-y-2">
+                      {availableCLEs.map((cle) => (
+                        <label key={cle.code} className="flex items-center p-2 border rounded transition-all cursor-pointer"
+                          style={{
+                            borderColor: selectedReplacement === cle.code
+                              ? (theme === 'dark' ? '#a78bfa' : '#d8b4fe')
+                              : (theme === 'dark' ? '#4b5563' : '#d1d5db'),
+                            backgroundColor: selectedReplacement === cle.code
+                              ? (theme === 'dark' ? 'rgba(124, 58, 237, 0.15)' : '#ede9fe')
+                              : (theme === 'dark' ? 'rgba(124, 58, 237, 0.05)' : '#faf5ff'),
+                          }}
+                        >
+                          <input
+                            type="radio"
+                            name="cle-replacement"
+                            value={cle.code}
+                            checked={selectedReplacement === cle.code}
+                            onChange={() => setSelectedReplacement(cle.code)}
+                            className="w-4 h-4 cursor-pointer"
+                          />
+                          <div className="ml-2 flex-1">
+                            <div style={{
+                              color: selectedReplacement === cle.code
+                                ? (theme === 'dark' ? '#d8b4fe' : '#7e22ce')
+                                : (theme === 'dark' ? '#cbd5e1' : '#6b7280'),
+                            }} className="text-sm font-semibold">
+                              {cle.code} • {cle.credits} créditos
+                            </div>
+                            <div style={{
+                              color: theme === 'dark' ? '#a1a5b0' : '#9ca3af',
+                            }} className="text-xs">
+                              {cle.name}
+                            </div>
+                          </div>
+                        </label>
                       ))}
-                    </select>
+                    </div>
                   </div>
                 )}
               </div>
             </>
           ) : (
             <>
-              {/* Para otros cursos opcionales */}
-              <div style={{
-                borderColor: theme === 'dark' ? '#16a34a' : '#86efac',
-              }} className="border-2 rounded-lg overflow-hidden">
-                <button
-                  onClick={() => {
-                    setSelectedOption('electiva-prof')
-                    if (!selectedReplacement && availableElectivas.length > 0) {
-                      setSelectedReplacement(availableElectivas[0].code)
-                    }
-                  }}
+              {/* Electiva Profesional option */}
+              <div>
+                <label
+                  className="flex items-start p-4 border-2 rounded-lg transition-all cursor-pointer"
                   style={{
-                    backgroundColor: selectedOption === 'electiva-prof' 
-                      ? (theme === 'dark' ? 'rgba(34, 197, 94, 0.3)' : '#dcfce7')
-                      : (theme === 'dark' ? 'rgba(34, 197, 94, 0.1)' : '#f0fdf4'),
-                    color: theme === 'dark' ? '#86efac' : '#166534',
+                    borderColor: selectedOption === 'electiva-prof'
+                      ? (theme === 'dark' ? '#22c55e' : '#86efac')
+                      : (theme === 'dark' ? '#6b7280' : '#e5e7eb'),
+                    backgroundColor: selectedOption === 'electiva-prof'
+                      ? (theme === 'dark' ? 'rgba(34, 197, 94, 0.1)' : '#f0fdf4')
+                      : (theme === 'dark' ? 'rgba(107, 114, 128, 0.05)' : '#fafafa'),
                   }}
-                  className={`w-full p-4 text-left transition-colors`}
                 >
-                  <div className="font-bold">
-                    Contar {course.name} como Electiva Profesional
+                  <input
+                    type="radio"
+                    name="option"
+                    value="electiva-prof"
+                    checked={selectedOption === 'electiva-prof'}
+                    onChange={() => {
+                      setSelectedOption('electiva-prof')
+                      if (!selectedReplacement && availableElectivas.length > 0) {
+                        setSelectedReplacement(availableElectivas[0].code)
+                      }
+                    }}
+                    className="mt-1 w-4 h-4 cursor-pointer"
+                  />
+                  <div className="ml-3 flex-1">
+                    <div style={{
+                      color: theme === 'dark' ? '#86efac' : '#166534',
+                    }} className="font-bold">Electiva Profesional</div>
+                    <div style={{
+                      color: theme === 'dark' ? '#cbd5e1' : '#6b7280',
+                    }} className="text-sm mt-1">
+                      Solo 3 de {course.credits} créditos contarán (faltará 1 crédito)
+                    </div>
                   </div>
-                  <div style={{
-                    color: theme === 'dark' ? '#cbd5e1' : '#6b7280',
-                  }} className="text-sm mt-1">
-                    Solo 3 de {course.credits} créditos contarán para electiva profesional (faltará 1 crédito)
-                  </div>
-                </button>
-                
+                </label>
+
                 {selectedOption === 'electiva-prof' && availableElectivas.length > 0 && (
                   <div style={{
-                    backgroundColor: theme === 'dark' ? 'rgba(34, 197, 94, 0.05)' : '#f0fdf4',
-                  }} className="px-4 pb-4">
+                    backgroundColor: theme === 'dark' ? 'rgba(34, 197, 94, 0.08)' : '#f0fdf4',
+                    borderColor: theme === 'dark' ? 'rgba(34, 197, 94, 0.3)' : '#dcfce7',
+                  }} className="mt-2 p-4 border rounded-lg ml-8">
                     <label style={{
                       color: theme === 'dark' ? '#f1f5f9' : '#374151',
-                    }} className="block text-sm font-semibold mb-2">
-                      Reemplaza a:
+                    }} className="block text-sm font-semibold mb-3">
+                      ¿Cuál Electiva Profesional reemplaza?
                     </label>
-                    <select
-                      value={selectedReplacement}
-                      onChange={(e) => setSelectedReplacement(e.target.value)}
-                      style={{
-                        backgroundColor: theme === 'dark' ? '#1e293b' : '#ffffff',
-                        color: theme === 'dark' ? '#f1f5f9' : '#1f2937',
-                        borderColor: theme === 'dark' ? '#16a34a' : '#86efac',
-                      }}
-                      className="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
-                    >
-                      {availableElectivas.map(elec => (
-                        <option key={elec.code} value={elec.code}>
-                          {elec.name} ({elec.code}) - {elec.credits} créditos
-                        </option>
+                    <div className="space-y-2">
+                      {availableElectivas.map((elec) => (
+                        <label key={elec.code} className="flex items-center p-2 border rounded transition-all cursor-pointer"
+                          style={{
+                            borderColor: selectedReplacement === elec.code
+                              ? (theme === 'dark' ? '#22c55e' : '#86efac')
+                              : (theme === 'dark' ? '#4b5563' : '#d1d5db'),
+                            backgroundColor: selectedReplacement === elec.code
+                              ? (theme === 'dark' ? 'rgba(34, 197, 94, 0.15)' : '#dcfce7')
+                              : (theme === 'dark' ? 'rgba(34, 197, 94, 0.05)' : '#f0fdf4'),
+                          }}
+                        >
+                          <input
+                            type="radio"
+                            name="electiva-replacement"
+                            value={elec.code}
+                            checked={selectedReplacement === elec.code}
+                            onChange={() => setSelectedReplacement(elec.code)}
+                            className="w-4 h-4 cursor-pointer"
+                          />
+                          <div className="ml-2 flex-1">
+                            <div style={{
+                              color: selectedReplacement === elec.code
+                                ? (theme === 'dark' ? '#86efac' : '#166534')
+                                : (theme === 'dark' ? '#cbd5e1' : '#6b7280'),
+                            }} className="text-sm font-semibold">
+                              {elec.code} • {elec.credits} créditos
+                            </div>
+                            <div style={{
+                              color: theme === 'dark' ? '#a1a5b0' : '#9ca3af',
+                            }} className="text-xs">
+                              {elec.name}
+                            </div>
+                          </div>
+                        </label>
                       ))}
-                    </select>
+                    </div>
                   </div>
                 )}
               </div>
 
-              <div style={{
-                borderColor: theme === 'dark' ? '#7c3aed' : '#d8b4fe',
-              }} className="border-2 rounded-lg overflow-hidden">
-                <button
-                  onClick={() => {
-                    setSelectedOption('cle')
-                    if (!selectedReplacement && availableCLEs.length > 0) {
-                      setSelectedReplacement(availableCLEs[0].code)
-                    }
-                  }}
+              {/* CLE option */}
+              <div>
+                <label
+                  className="flex items-start p-4 border-2 rounded-lg transition-all cursor-pointer"
                   style={{
-                    backgroundColor: selectedOption === 'cle' 
-                      ? (theme === 'dark' ? 'rgba(124, 58, 237, 0.3)' : '#e9d5ff')
-                      : (theme === 'dark' ? 'rgba(124, 58, 237, 0.1)' : '#f3e8ff'),
-                    color: theme === 'dark' ? '#d8b4fe' : '#7e22ce',
+                    borderColor: selectedOption === 'cle'
+                      ? (theme === 'dark' ? '#a78bfa' : '#d8b4fe')
+                      : (theme === 'dark' ? '#6b7280' : '#e5e7eb'),
+                    backgroundColor: selectedOption === 'cle'
+                      ? (theme === 'dark' ? 'rgba(124, 58, 237, 0.1)' : '#f3e8ff')
+                      : (theme === 'dark' ? 'rgba(107, 114, 128, 0.05)' : '#fafafa'),
                   }}
-                  className={`w-full p-4 text-left transition-colors`}
                 >
-                  <div className="font-bold">
-                    Contar {course.name} como CLE
+                  <input
+                    type="radio"
+                    name="option"
+                    value="cle"
+                    checked={selectedOption === 'cle'}
+                    onChange={() => {
+                      setSelectedOption('cle')
+                      if (!selectedReplacement && availableCLEs.length > 0) {
+                        setSelectedReplacement(availableCLEs[0].code)
+                      }
+                    }}
+                    className="mt-1 w-4 h-4 cursor-pointer"
+                  />
+                  <div className="ml-3 flex-1">
+                    <div style={{
+                      color: theme === 'dark' ? '#d8b4fe' : '#7e22ce',
+                    }} className="font-bold">Curso de Libre Elección</div>
+                    <div style={{
+                      color: theme === 'dark' ? '#cbd5e1' : '#6b7280',
+                    }} className="text-sm mt-1">
+                      Contará como CLE ({course.credits} créditos)
+                    </div>
                   </div>
-                  <div style={{
-                    color: theme === 'dark' ? '#cbd5e1' : '#6b7280',
-                  }} className="text-sm mt-1">
-                    Contará como Curso de Libre Elección ({course.credits} créditos)
-                  </div>
-                </button>
-                
+                </label>
+
                 {selectedOption === 'cle' && availableCLEs.length > 0 && (
                   <div style={{
-                    backgroundColor: theme === 'dark' ? 'rgba(124, 58, 237, 0.05)' : '#f3e8ff',
-                  }} className="px-4 pb-4">
+                    backgroundColor: theme === 'dark' ? 'rgba(124, 58, 237, 0.08)' : '#faf5ff',
+                    borderColor: theme === 'dark' ? 'rgba(167, 139, 250, 0.3)' : '#f3e8ff',
+                  }} className="mt-2 p-4 border rounded-lg ml-8">
                     <label style={{
                       color: theme === 'dark' ? '#f1f5f9' : '#374151',
-                    }} className="block text-sm font-semibold mb-2">
-                      Reemplaza a:
+                    }} className="block text-sm font-semibold mb-3">
+                      ¿Cuál CLE reemplaza?
                     </label>
-                    <select
-                      value={selectedReplacement}
-                      onChange={(e) => setSelectedReplacement(e.target.value)}
-                      style={{
-                        backgroundColor: theme === 'dark' ? '#1e293b' : '#ffffff',
-                        color: theme === 'dark' ? '#f1f5f9' : '#1f2937',
-                        borderColor: theme === 'dark' ? '#7c3aed' : '#d8b4fe',
-                      }}
-                      className="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
-                    >
-                      {availableCLEs.map(cle => (
-                        <option key={cle.code} value={cle.code}>
-                          {cle.name} ({cle.code}) - {cle.credits} créditos
-                        </option>
+                    <div className="space-y-2">
+                      {availableCLEs.map((cle) => (
+                        <label key={cle.code} className="flex items-center p-2 border rounded transition-all cursor-pointer"
+                          style={{
+                            borderColor: selectedReplacement === cle.code
+                              ? (theme === 'dark' ? '#a78bfa' : '#d8b4fe')
+                              : (theme === 'dark' ? '#4b5563' : '#d1d5db'),
+                            backgroundColor: selectedReplacement === cle.code
+                              ? (theme === 'dark' ? 'rgba(124, 58, 237, 0.15)' : '#ede9fe')
+                              : (theme === 'dark' ? 'rgba(124, 58, 237, 0.05)' : '#faf5ff'),
+                          }}
+                        >
+                          <input
+                            type="radio"
+                            name="cle-replacement"
+                            value={cle.code}
+                            checked={selectedReplacement === cle.code}
+                            onChange={() => setSelectedReplacement(cle.code)}
+                            className="w-4 h-4 cursor-pointer"
+                          />
+                          <div className="ml-2 flex-1">
+                            <div style={{
+                              color: selectedReplacement === cle.code
+                                ? (theme === 'dark' ? '#d8b4fe' : '#7e22ce')
+                                : (theme === 'dark' ? '#cbd5e1' : '#6b7280'),
+                            }} className="text-sm font-semibold">
+                              {cle.code} • {cle.credits} créditos
+                            </div>
+                            <div style={{
+                              color: theme === 'dark' ? '#a1a5b0' : '#9ca3af',
+                            }} className="text-xs">
+                              {cle.name}
+                            </div>
+                          </div>
+                        </label>
                       ))}
-                    </select>
+                    </div>
                   </div>
                 )}
               </div>

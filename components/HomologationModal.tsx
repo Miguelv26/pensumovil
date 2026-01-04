@@ -9,6 +9,8 @@ type HomologationModalProps = {
   newCourseName: string
   onConfirm: (selectedOldCode: string) => void
   onClose: () => void
+  completedCourses: Set<string>
+  alreadyHomologated: Set<string>
   theme: 'light' | 'dark'
 }
 
@@ -17,6 +19,8 @@ export default function HomologationModal({
   newCourseName,
   onConfirm, 
   onClose,
+  completedCourses,
+  alreadyHomologated,
   theme
 }: HomologationModalProps) {
   const [selectedOldCode, setSelectedOldCode] = useState<string>('')
@@ -36,6 +40,16 @@ export default function HomologationModal({
   
   const getOldCourseName = (code: string) => 
     (homologationsData.oldCourseNames as Record<string, string>)?.[code] || code
+
+  // Check if a course is unavailable
+  const isUnavailable = (code: string) => 
+    completedCourses.has(code) || alreadyHomologated.has(code)
+  
+  const getUnavailableReason = (code: string) => {
+    if (completedCourses.has(code)) return 'Esta materia ya se vio o fue homologada por otra materia'
+    if (alreadyHomologated.has(code)) return 'Ya usada para otra homologación'
+    return ''
+  }
 
   const handleConfirm = () => {
     if (selectedOldCode) {
@@ -74,17 +88,24 @@ export default function HomologationModal({
           
           {oldEquivalents.length > 0 ? (
             <div className="space-y-2 mb-6">
-              {oldEquivalents.map((oldCode) => (
+              {oldEquivalents.map((oldCode) => {
+                const unavailable = isUnavailable(oldCode)
+                const reason = getUnavailableReason(oldCode)
+                return (
                 <label
                   key={oldCode}
-                  className="flex items-start p-4 border-2 rounded-lg cursor-pointer transition-all"
+                  className={`flex items-start p-4 border-2 rounded-lg transition-all ${unavailable ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}
                   style={{
                     borderColor: selectedOldCode === oldCode 
                       ? (theme === 'dark' ? '#60a5fa' : '#3b82f6')
-                      : (theme === 'dark' ? '#475569' : '#bfdbfe'),
+                      : unavailable
+                        ? (theme === 'dark' ? '#4b5563' : '#d1d5db')
+                        : (theme === 'dark' ? '#475569' : '#bfdbfe'),
                     backgroundColor: selectedOldCode === oldCode 
                       ? (theme === 'dark' ? 'rgba(30, 58, 138, 0.3)' : '#dbeafe')
-                      : (theme === 'dark' ? 'rgba(30, 144, 255, 0.05)' : '#f0f9ff'),
+                      : unavailable
+                        ? (theme === 'dark' ? 'rgba(107, 114, 128, 0.2)' : '#f3f4f6')
+                        : (theme === 'dark' ? 'rgba(30, 144, 255, 0.05)' : '#f0f9ff'),
                   }}
                 >
                   <input
@@ -93,18 +114,28 @@ export default function HomologationModal({
                     value={oldCode}
                     checked={selectedOldCode === oldCode}
                     onChange={(e) => setSelectedOldCode(e.target.value)}
-                    className="mt-1 w-4 h-4 cursor-pointer"
+                    disabled={unavailable}
+                    className={`mt-1 w-4 h-4 ${unavailable ? 'cursor-not-allowed' : 'cursor-pointer'}`}
                   />
                   <div className="ml-3 flex-1">
                     <div style={{
-                      color: theme === 'dark' ? '#93c5fd' : '#1e3a8a',
+                      color: unavailable
+                        ? (theme === 'dark' ? '#a1a5b0' : '#4b5563')
+                        : (theme === 'dark' ? '#93c5fd' : '#1e3a8a'),
                     }} className="font-bold">{oldCode}</div>
                     <div style={{
-                      color: theme === 'dark' ? '#bfdbfe' : '#1e40af',
+                      color: unavailable
+                        ? (theme === 'dark' ? '#9ca3b8' : '#6b7280')
+                        : (theme === 'dark' ? '#bfdbfe' : '#1e40af'),
                     }} className="text-sm mt-1">{getOldCourseName(oldCode)}</div>
+                    {unavailable && (
+                      <div style={{
+                        color: theme === 'dark' ? '#fcd34d' : '#92400e',
+                      }} className="text-xs mt-2">⚠️ {reason}</div>
+                    )}
                   </div>
                 </label>
-              ))}
+              )})}
             </div>
           ) : (
             <p style={{

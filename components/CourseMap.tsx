@@ -158,10 +158,22 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
 
   useEffect(() => {
     setMounted(true)
-    setCompletedCourses(getCompletedCourses(curriculumVersion))
+    const completed = getCompletedCourses(curriculumVersion)
+    const homologs = getHomologations(curriculumVersion)
+    setCompletedCourses(completed)
     setOptionalChoices(getOptionalChoices(curriculumVersion))
-    setHomologations(getHomologations(curriculumVersion))
+    setHomologations(homologs)
   }, [curriculumVersion])
+
+  // Create inverse mapping for old curriculum: oldCourse -> newCourse
+  const inverseHomologations = useMemo(() => {
+    if (curriculumVersion !== 'old') return new Map()
+    const inverse = new Map<string, string>()
+    homologations.forEach((oldCode, newCode) => {
+      inverse.set(oldCode, newCode)
+    })
+    return inverse
+  }, [homologations, curriculumVersion])
 
   const courseStatuses = useMemo(() => calculateCourseStatuses(completedCourses, indexes), [completedCourses, indexes])
 
@@ -403,6 +415,9 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
     if (newCompleted.has(courseCode)) {
       newCompleted.delete(courseCode)
       removeHomologation(courseCode, curriculumVersion)
+      // Also remove from the other version
+      const otherVersion = curriculumVersion === 'old' ? '2025' : 'old'
+      removeHomologation(courseCode, otherVersion)
       setHomologations(getHomologations(curriculumVersion))
 
       const oldCourseCode = Array.from(homologations.entries()).find(([, newCode]) => newCode === courseCode)?.[0]
@@ -443,8 +458,12 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
     saveCompletedCourses(newCompleted, curriculumVersion)
     setCompletedCourses(newCompleted)
 
-    // Save the homologation mapping (new -> old) for display purposes
+    // Save the homologation mapping (new -> old) in BOTH versions
     addHomologation(homologationCourse.code, selectedOldCode, curriculumVersion)
+    // Also save in the other version so it's visible when switching pensums
+    const otherVersion = curriculumVersion === 'old' ? '2025' : 'old'
+    addHomologation(homologationCourse.code, selectedOldCode, otherVersion)
+
     setHomologations(getHomologations(curriculumVersion))
 
     setShowHomologationModal(false)
@@ -453,17 +472,32 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
 
   const handleReverseHomologationConfirm = useCallback((selectedOldCode: string) => {
     if (!reverseHomologationCourse) return
-    const newCompleted = new Set(completedCourses)
 
+    console.log('🔄 Confirmando homologación inversa:', {
+      newCourse: reverseHomologationCourse.code,
+      oldCourse: selectedOldCode,
+      curriculumVersion
+    })
+
+    const newCompleted = new Set(completedCourses)
     newCompleted.add(reverseHomologationCourse.code)
     newCompleted.add(selectedOldCode)
 
     saveCompletedCourses(newCompleted, curriculumVersion)
     setCompletedCourses(newCompleted)
 
-    // Save the homologation mapping (new -> old)
+    // Save the homologation mapping (new -> old) in BOTH versions
     addHomologation(reverseHomologationCourse.code, selectedOldCode, curriculumVersion)
-    setHomologations(getHomologations(curriculumVersion))
+    console.log('✅ Homologación guardada en versión:', curriculumVersion)
+    
+    // Also save in the other version so it's visible when switching pensums
+    const otherVersion = curriculumVersion === 'old' ? '2025' : 'old'
+    addHomologation(reverseHomologationCourse.code, selectedOldCode, otherVersion)
+    console.log('✅ Homologación guardada también en versión:', otherVersion)
+    
+    const updatedHomologations = getHomologations(curriculumVersion)
+    console.log('📊 Homologaciones después de guardar:', Array.from(updatedHomologations.entries()))
+    setHomologations(updatedHomologations)
 
     setShowReverseHomologationModal(false)
     setReverseHomologationCourse(null)
@@ -695,11 +729,14 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
                         const specialCount = choice && choice.countAs !== 'regular' ? choice.countAs : null
                         const replacedBy = replacedByMap.get(course.code)
                         let homologatedBy: string | undefined
-                        if (completedCourses.has(course.code)) {
-                          const mapping = homologations.get(course.code)
-                          if (mapping) {
-                            homologatedBy = mapping
-                            console.log(`Badge para ${course.code}: homologado con ${mapping}`)
+                        
+                        // Show homologation badge when viewing old curriculum
+                        // using inverse mapping: oldCourse -> newCourse
+                        if (curriculumVersion === 'old' && completedCourses.has(course.code)) {
+                          const newCourseCode = inverseHomologations.get(course.code)
+                          if (newCourseCode) {
+                            homologatedBy = newCourseCode
+                            console.log(`✓ Badge para ${course.code}: homologado por ${newCourseCode}`)
                           }
                         }
                         return (
@@ -729,10 +766,10 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
                   const specialCount = choice && choice.countAs !== 'regular' ? choice.countAs : null
                   const replacedBy = replacedByMap.get(activeDragId)
                   let homologatedBy: string | undefined
-                  if (completedCourses.has(activeDragId)) {
-                    const mapping = homologations.get(activeDragId)
-                    if (mapping) {
-                      homologatedBy = mapping
+                  if (curriculumVersion === 'old' && completedCourses.has(activeDragId)) {
+                    const newCourseCode = inverseHomologations.get(activeDragId)
+                    if (newCourseCode) {
+                      homologatedBy = newCourseCode
                     }
                   }
                   return (
@@ -845,6 +882,8 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
           newCourseName={homologationCourse.name}
           onConfirm={handleHomologationConfirm}
           onClose={closeHomologationModal}
+          completedCourses={completedCourses}
+          alreadyHomologated={new Set(homologations.keys())}
           theme={theme}
         />
       )}
@@ -855,6 +894,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
           newCourseName={reverseHomologationCourse.name}
           onConfirm={handleReverseHomologationConfirm}
           onClose={closeReverseHomologationModal}
+          completedCourses={completedCourses}
           alreadyHomologated={new Set(homologations.keys())}
           theme={theme}
         />
