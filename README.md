@@ -1,187 +1,279 @@
-# Pensu Móvil
+# PensuMovil - Planificador de Cursos Interactivo
 
-Aplicación web interactiva para visualizar y gestionar el plan de estudios universitario con arrastrar y soltar, validación de prerrequisitos, y seguimiento de progreso.
+Una aplicación web moderna para visualizar, gestionar y reorganizar planes de estudios universitarios con soporte para drag & drop, validación de prerrequisitos, homologaciones y seguimiento de progreso. Por ahora solo está para el Departamento de Ingenería de Sistemas y Computacions (DISC) en la Universidad de Los Andes.
 
-## Características
+## Características Principales
 
-- **Selector de Plan**: Cambia entre diferentes versiones del plan de estudios
-- **Arrastrar y Soltar (Drag & Drop)**: Reordena cursos dentro de un semestre o muévelos entre semestres
-- **Validación de Prerrequisitos**: No permite mover cursos a semestres anteriores a sus requisitos previos
-- **Seguimiento de Progreso**: Marca cursos completados, visualiza créditos acumulados y estado de cada curso
-- **Checkbox por Semestre**: Marca o desmarca todos los cursos de un semestre al instante con un solo click
-- **Panel de Créditos Flotante**: Panel colapsable en la esquina inferior izquierda que siempre muestra tu progreso
-- **Homologaciones**: Modal en pantalla completa para gestionar cursos adicionales y equivalencias
-- **Dudas sobre Electivas**: Acceso rápido a información oficial sobre CLE y electivas profesionales
-- **Cursos Optativos**: Selecciona entre opciones de cursos (CLE, Electivas Profesionales)
-- **Diseño Responsive**: Funciona perfectamente en PC, tablet y celular
-- **Persistencia Local**: Tu progreso se guarda automáticamente en el navegador
-- **Sin Backend**: Todos los datos se cargan localmente desde JSON
+### Gestión de Planes de Estudio
+- Selector de múltiples versiones del plan de estudios
+- Carga automática de datos desde JSON
+- Visualización clara de semestres y cursos
 
-## Stack Técnico
+### Drag & Drop Avanzado
+- Arrastra cursos dentro de un semestre para reordenarlos
+- Mueve cursos entre semestres libremente
+- Validación automática de restricciones de prerrequisitos (Beta)
+- Persistencia de cambios en localStorage
+- Visual feedback durante el arrastre
 
-- **Next.js 16** (App Router)
-- **TypeScript**
-- **Tailwind CSS v4**
-- **@dnd-kit**: Drag and drop profesional
-- **React 19**
+### Validación de Prerrequisitos (Beta)
+- No permite mover cursos a semestres anteriores a sus requisitos
+- Cursos especiales (CBU, CLE, ELEC, EP) pueden moverse libremente
+- Alertas amigables cuando se intenta un movimiento inválido
+- Cálculo automático de dependencias
 
-## Instalación y Ejecución
+### Seguimiento de Progreso
+- Marca cursos como completados con un clic
+- Visualización en tiempo real de créditos completados
+- Barra de progreso animada
+- Panel flotante colapsable con estadísticas
+- Contador de cursos: completados, disponibles, bloqueados
 
-### 1. Instalar dependencias
+### Homologaciones
+- Modal para gestionar cursos adicionales completados fuera del plan
+- Equivalencias entre versiones del pensum
+- Interfaz intuitiva para mapear cursos
+- Confirmación de cambios
 
+### Panel de Control
+- Limpiar todos los cursos completados
+- Restablecer orden original de semestres
+- Reset completo con confirmación
+- Modo oscuro/claro automático
+
+### Diseño "Responsive"
+- Funciona perfectamente en PC, tablet y celular
+- Scroll adaptable según el dispositivo
+- Interfaces optimizadas para cada tamaño
+
+### Persistencia Automática
+- Guarda cursos completados
+- Mantiene reorganización personalizada
+- Preserva selecciones de electivas
+- Sincroniza homologaciones
+
+### Tema Oscuro
+- Modo oscuro/claro automático según preferencias del sistema
+- Transiciones suaves entre temas
+- Todos los componentes adaptados al tema
+
+## Inicio Rápido
+
+### Instalación
 ```bash
+# Clonar el repositorio
+git clone https://github.com/Miguelv26/pensuMovil.git
+cd pensuMovil
+
+# Instalar dependencias
 npm install
 ```
 
-### 2. Ejecutar servidor de desarrollo
-
+### Ejecución en Desarrollo
 ```bash
 npm run dev
 ```
+Accede a [http://localhost:3000](http://localhost:3000)
 
-La app estará disponible en [http://localhost:3000](http://localhost:3000).
-
-### 3. Build para producción
-
+### Build para Producción
 ```bash
 npm run build
 npm start
 ```
 
-### 4. Desplegar a GitHub Pages
-
-### Desplegar a GitHub Pages
-
-```bash
-npm run deploy
-```
-
-## Estructura de Carpetas
+## Estructura del Proyecto
 
 ```
 .
 ├── app/
-│   ├── globals.css              # Estilos globales
-│   ├── layout.tsx               # Layout raíz
+│   ├── globals.css              # Estilos globales y configuración de tema
+│   ├── layout.tsx               # Layout raíz con HelpPanel
 │   └── page.tsx                 # Página principal
 ├── components/
-│   ├── CourseMap.tsx            # Mapa de cursos con React Flow
-│   ├── CourseNode.tsx           # Nodo individual del grafo
+│   ├── CourseMap.tsx            # Componente principal con drag & drop
+│   ├── CourseNode.tsx           # Tarjeta de curso draggable
 │   ├── CourseSearch.tsx         # Búsqueda de cursos
 │   ├── CurriculumSelector.tsx   # Selector de plan de estudios
-│   ├── GraphView.tsx            # Vista del grafo
-│   ├── OptionalCourseModal.tsx  # Modal para cursos optativos
+│   ├── ElectivasInfoModal.tsx   # Modal con info de electivas
+│   ├── GraphView.tsx            # Vista de grafo de dependencias
+│   ├── HelpPanel.tsx            # Panel de ayuda flotante
+│   ├── HomologationModal.tsx    # Modal de homologaciones
+│   ├── HomologationsCoursesModal.tsx # Modal de cursos adicionales
+│   ├── HomologationsViewer.tsx  # Visor de homologaciones
+│   ├── OptionalCourseModal.tsx  # Modal de cursos optativos
+│   ├── ReverseHomologationModal.tsx # Modal de homologación inversa
 │   └── SidePanel.tsx            # Panel lateral con detalles
 ├── data/
 │   ├── courses-2025.json        # Plan de estudios 2025
-│   └── courses-old.json         # Plan de estudios anterior
+│   ├── courses-old.json         # Plan de estudios anterior
+│   └── homologations.json       # Equivalencias entre planes
 ├── lib/
-│   ├── curriculum.ts            # Gestión de versiones del plan
-│   ├── graph.ts                 # Lógica de grafos (BFS, índices)
-│   ├── storage.ts               # Persistencia local (progreso)
-│   ├── types.ts                 # Tipos TypeScript
+│   ├── curriculum.ts            # Gestión de versiones
+│   ├── graph.ts                 # Lógica de grafos y requisitos
+│   ├── homologations.ts         # Lógica de homologaciones
+│   ├── storage.ts               # Persistencia en localStorage
+│   ├── types.ts                 # Definiciones de tipos TypeScript
+│   ├── useCourseLayout.ts       # Hook para layout personalizado
 │   └── validate.ts              # Validación de datos
+├── __tests__/
+│   └── homologations.test.ts    # Tests unitarios
 ├── package.json
 ├── tsconfig.json
-├── tailwind.config.ts
-├── postcss.config.js
-├── next.config.mjs
-└── README.md
+├── tailwind.config.ts           # Configuración de Tailwind CSS
+├── postcss.config.js            # Configuración de PostCSS
+├── next.config.mjs              # Configuración de Next.js
+└── README.md                    # Esta documentación
 ```
 
 ## Cómo Usar
 
-### Pasos Básicos
+### 1. Seleccionar Plan de Estudios
+Al abrir la aplicación, elige entre:
+- **Pensum Antiguo**: Plan previo a 2025
+- **Pensum 2025**: Plan actualizado 2025-2
 
-1. **Selecciona tu pensum**
-   - Elige entre "Pensum Antiguo" o "Pensum 2025"
-   - Se mostrarán todos los cursos organizados por semestres
-   
-2. **Marca cursos como completados**
-   - Haz clic en un curso **disponible (azul)** para marcarlo como completado
-   - Los cursos en **gris** están bloqueados porque aún necesitas completar sus prerrequisitos
-   - Los cursos en **verde** ya están completados
-   
-3. **Reorganiza tu plan de estudios**
-   - **Arrastra cursos dentro de un semestre** para reordenarlos
-   - **Arrastra entre semestres** para mover un curso a otra ubicación
-   - ⚠️ **Restricción de prerrequisitos**: No puedes mover un curso a un semestre anterior al de sus cursos requisitos
-   - Los cursos CBU, CLE, ELEC y EP pueden moverse libremente
-   
-4. **Panel de Créditos Flotante**
-   - Panel en la esquina inferior izquierda que muestra:
-     - Créditos completados vs totales con barra de progreso
-     - Se puede colapsar/expandir con el botón X
-     - Cuando está colapsado, muestra solo el número de créditos
-   
-5. **Homologaciones**
-   - **Botón "Homologaciones"** en la barra superior abre un modal con:
-     - Cursos Adicionales: Marca cursos completados fuera del plan actual
-     - Materias Homologables: Solo en pensum antiguo, para equivalencias con el plan 2025
-     - Vista en pantalla completa con fondo transparente para mejor visualización
-   
-6. **Dudas sobre Electivas**
-   - **Botón "Dudas sobre electivas"** en la barra superior
-   - Información oficial sobre CLE y electivas profesionales
-   - Enlaces directos a recursos de la universidad
+### 2. Marcar Cursos Completados
+- Haz clic en un curso **azul** (disponible) para marcarlo completado
+- El curso se pone **verde** y desbloquea dependientes
+- El click desmarca si ya estaba completado
 
-7. **Cursos Optativos**
-   - Los cursos con **?** son opcionales (excepto electivas científicas)
-   - Si seleccionas múltiples opciones del mismo grupo, elige cómo contarlos (CLE o Electiva)
+### 3. Reorganizar Cursos
+- Busca el ícono **⋮** en cada tarjeta
+- Presiona y arrastra a otro semestre
+- El sistema valida automáticamente:
+  - Cursos libres (CBU, CLE, ELEC, EP) → van a cualquier semestre
+  - Cursos con requisitos → solo después de sus prerequisitos
+  - Intento inválido → alerta amigable
 
-### Significado de Colores
+### 4. Monitorear Progreso
+- Panel en esquina inferior izquierda muestra:
+  - Créditos completados vs totales
+  - Barra de progreso animada
+  - Estadísticas de cursos (completados, disponibles, bloqueados)
+- Haz clic en el botón para expandir/colapsar
 
-- 🟢 **Verde**: Curso completado
-- 🔵 **Azul**: Disponible para tomar (prerrequisitos listos)
-- ⚪ **Gris**: Bloqueado (faltan prerrequisitos)
-- 🟡 **Amarillo**: Electiva completada
+### 5. Gestionar Homologaciones
+- Clic en botón **"Homologaciones"** en barra superior
+- **Cursos Adicionales**: Marca cursos completados fuera del plan
+- **Materias Homologables**: Equivalencias entre planes
+- Los créditos se suman automáticamente
 
-### Controles
+### 6. Obtener Ayuda
+- Botón **"?"** en esquina inferior derecha
+- Información sobre CLE y electivas profesionales
+- Guía completa con ejemplos y tips
 
-- **Arrastra**: Arrastra el ícono ⋮ en cada curso para reorganizar
-- **Pensum**: Vuelve al selector inicial
-- **Homologaciones**: Abre modal de homologaciones y cursos adicionales
-- **Dudas sobre electivas**: Muestra información sobre CLE y electivas
-- **Limpiar todos**: Borra solo los cursos completados
-- **Restablecer orden**: Vuelve al layout original del pensum
-- **Restablecer todo**: Borra TODOS los datos (cursos, homologaciones, layout)
-- **Panel de créditos**: Click en X para colapsar, click en el número para expandir
-- **?**: Ayuda flotante en la esquina inferior derecha
+### 7. Marcar Semestres Completos
+- Checkbox en encabezado de cada semestre
+- Marca/desmarca todos los cursos del semestre
+- Cambio se guarda automáticamente
+
+## Significado de Colores
+
+| Color | Significado | Acción |
+|-------|-----------|--------|
+| 🟢 **Verde** | Completado | Desmarcar si es necesario |
+| 🔵 **Azul** | Disponible | Clic para marcar completado |
+| ⚪ **Gris** | Bloqueado | Completar requisitos primero |
+| 🏷️ **Badge**  | Homologado | Curso validado como equivalente |
+
+## Tecnologías Utilizadas
+
+- **Next.js 16** - Framework React con App Router
+- **React 19** - Biblioteca de UI
+- **TypeScript** - Type safety
+- **Tailwind CSS v4** - Estilos y responsividad
+- **@dnd-kit** - Drag and drop profesional
+- **@xyflow/react** - Visualización de grafos interactivos
+- **PostCSS** - Procesamiento avanzado de CSS
+- **Autoprefixer** - Prefijos CSS automáticos
+
+
+## Almacenamiento Local
+
+Los siguientes datos se guardan automáticamente:
+- Cursos marcados como completados
+- Posición personalizada de cursos en semestres
+- Selecciones de cursos optativos
+- Homologaciones y cursos adicionales
+- Preferencia de tema (claro/oscuro)
+
+Todos los datos se almacenan en localStorage del navegador. Cambiar de navegador o borrar cookies borrará los datos.
+
+## Tipos de Cursos
+
+| Tipo | Símbolo | Características |
+|------|---------|-----------------|
+| CBU | - | Curso Base Universitario, puede reordenarse libremente |
+| CLE | CLE | Competencia en Lengua Extranjera |
+| ELEC | ELEC | Electiva Profesional |
+| EP | EP | Electiva Profesional especializada |
+| Opcional | ? | Elige entre opciones disponibles |
 
 ## Estructura de Datos
 
-Cada curso tiene el siguiente formato:
+Cada curso tiene este formato:
 
 ```json
 {
   "code": "ISIS1105",
   "name": "Elementos de Programación",
   "credits": 4,
+  "semester": 1,
   "prereq": [],
   "coreq": [],
-  "optional": false
+  "tags": ["CBU"],
+  "optional": false,
+  "optionalGroup": null
 }
 ```
 
-## Almacenamiento Local
+## Modo Oscuro
 
-La aplicación guarda automáticamente:
-- Cursos marcados como completados
-- Selecciones de cursos optativos
-- Progreso general en el navegador
+La aplicación detecta automáticamente:
+- Preferencias del sistema operativo
+- Tema almacenado en localStorage
+- Botón de toggle en barra superior
 
-## Tecnologías Principales
+El tema se aplica a todos los componentes incluyendo:
+- Panel de créditos completados
+- Panel de ayuda
+- Modales
+- Tablas y estadísticas
 
-- **Next.js 16**: Framework React con App Router
-- **React 19**: UI interactiva
-- **TypeScript**: Type safety
-- **Tailwind CSS v4**: Estilos
-- **React Flow**: Visualización de grafos interactivos
-- **LocalStorage API**: Persistencia de datos
+## Despliegue
+
+### GitHub Pages
+```bash
+npm run deploy
+```
+
+### Netlify / Vercel
+```bash
+npm run build
+# Sube la carpeta 'out' o 'build' según el servicio
+```
+
+## Contribuciones
+
+Las contribuciones son bienvenidas. Por favor:
+1. Fork el proyecto
+2. Crea una rama para tu feature
+3. Commit tus cambios
+4. Push a la rama
+5. Abre un Pull Request
 
 ## Licencia
 
-Código abierto para fines educativos.
-=======
-# pensuMovil_v1
->>>>>>> e335a32d6282eed6768c83e13d13b0eef1680bb6
+Este proyecto está disponible bajo licencia de código abierto para fines educativos.
+
+## Contacto
+
+Para reportar bugs o solicitar features, abre un issue en GitHub o envía un correo a ma.velandia2@uniandes.edu.co.
+
+---
+
+**Última actualización**: Enero 2026  
+**Versión**: 2.0.0  
+**Estado**: ✅ Production Ready
+**Creado por**: Miguel Angel Velandia
