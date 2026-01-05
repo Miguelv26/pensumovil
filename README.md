@@ -86,23 +86,29 @@ npm start
 ```
 .
 ├── app/
-│   ├── globals.css              # Estilos globales y configuración de tema
-│   ├── layout.tsx               # Layout raíz con HelpPanel
-│   └── page.tsx                 # Página principal
+│   ├── globals.css                  # Estilos globales y configuración de tema
+│   ├── layout.tsx                   # Layout raíz de la aplicación
+│   ├── page.tsx                     # Menú principal (selección de pensum u homologaciones)
+│   ├── antiguo/
+│   │   └── page.tsx                 # Vista del pensum antiguo (antes de 2025-2)
+│   ├── nuevo/
+│   │   └── page.tsx                 # Vista del pensum nuevo (2025-2 en adelante)
+│   └── homologaciones/
+│       └── page.tsx                 # Vista independiente de homologaciones
 ├── components/
-│   ├── CourseMap.tsx            # Componente principal con drag & drop
-│   ├── CourseNode.tsx           # Tarjeta de curso draggable
-│   ├── CourseSearch.tsx         # Búsqueda de cursos
-│   ├── CurriculumSelector.tsx   # Selector de plan de estudios
-│   ├── ElectivasInfoModal.tsx   # Modal con info de electivas
-│   ├── GraphView.tsx            # Vista de grafo de dependencias
-│   ├── HelpPanel.tsx            # Panel de ayuda flotante
-│   ├── HomologationModal.tsx    # Modal de homologaciones
+│   ├── CourseMap.tsx                 # Componente principal con drag & drop
+│   ├── CourseNode.tsx                # Tarjeta de curso draggable
+│   ├── CurriculumSelector.tsx        # Selector de plan de estudios
+│   ├── ElectivasInfoModal.tsx        # Modal con info de electivas
+│   ├── GraphView.tsx                 # Vista de grafo de dependencias
+│   ├── HelpPanel.tsx                 # Panel de ayuda flotante
+│   ├── HomologationModal.tsx         # Modal de homologaciones
 │   ├── HomologationsCoursesModal.tsx # Modal de cursos adicionales
-│   ├── HomologationsViewer.tsx  # Visor de homologaciones
-│   ├── OptionalCourseModal.tsx  # Modal de cursos optativos
-│   ├── ReverseHomologationModal.tsx # Modal de homologación inversa
-│   └── SidePanel.tsx            # Panel lateral con detalles
+│   ├── HomologationsViewer.tsx       # Visor de homologaciones
+│   ├── OptionalCourseModal.tsx       # Modal de cursos optativos
+│   ├── PensumShell.tsx               # Shell común para vistas de pensum (tema, reset, navegación)
+│   ├── ReverseHomologationModal.tsx  # Modal de homologación inversa
+│   └── SidePanel.tsx                 # Panel lateral con detalles
 ├── data/
 │   ├── courses-2025.json        # Plan de estudios 2025
 │   ├── courses-old.json         # Plan de estudios anterior
