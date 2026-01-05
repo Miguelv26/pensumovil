@@ -98,17 +98,14 @@ npm start
 ├── components/
 │   ├── CourseMap.tsx                 # Componente principal con drag & drop
 │   ├── CourseNode.tsx                # Tarjeta de curso draggable
-│   ├── CurriculumSelector.tsx        # Selector de plan de estudios
 │   ├── ElectivasInfoModal.tsx        # Modal con info de electivas
-│   ├── GraphView.tsx                 # Vista de grafo de dependencias
 │   ├── HelpPanel.tsx                 # Panel de ayuda flotante
 │   ├── HomologationModal.tsx         # Modal de homologaciones
 │   ├── HomologationsCoursesModal.tsx # Modal de cursos adicionales
 │   ├── HomologationsViewer.tsx       # Visor de homologaciones
 │   ├── OptionalCourseModal.tsx       # Modal de cursos optativos
 │   ├── PensumShell.tsx               # Shell común para vistas de pensum (tema, reset, navegación)
-│   ├── ReverseHomologationModal.tsx  # Modal de homologación inversa
-│   └── SidePanel.tsx                 # Panel lateral con detalles
+│   └── ReverseHomologationModal.tsx  # Modal de homologación inversa
 ├── data/
 │   ├── courses-2025.json        # Plan de estudios 2025
 │   ├── courses-old.json         # Plan de estudios anterior
@@ -119,8 +116,7 @@ npm start
 │   ├── homologations.ts         # Lógica de homologaciones
 │   ├── storage.ts               # Persistencia en localStorage
 │   ├── types.ts                 # Definiciones de tipos TypeScript
-│   ├── useCourseLayout.ts       # Hook para layout personalizado
-│   └── validate.ts              # Validación de datos
+│   └── useCourseLayout.ts       # Hook para layout personalizado
 ├── __tests__/
 │   └── homologations.test.ts    # Tests unitarios
 ├── package.json

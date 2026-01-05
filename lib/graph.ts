@@ -152,32 +152,3 @@ export function calculateCourseStatuses(
 
   return statusMap
 }
-
-/**
- * Builds a full graph with all courses and their positions organized by semester
- */
-export function buildFullGraph(
-  indexes: Indexes,
-  courseStatuses: Map<string, CourseStatus>
-): { nodes: Array<{ id: string; status: CourseStatus }>; edges: Array<{ id: string; source: string; target: string }> } {
-  const { courseMap } = indexes
-  const nodes: Array<{ id: string; status: CourseStatus }> = []
-  const edges: Array<{ id: string; source: string; target: string }> = []
-
-  // Add all nodes
-  for (const code of courseMap.keys()) {
-    const status = courseStatuses.get(code) ?? 'locked'
-    nodes.push({ id: code, status })
-  }
-
-  // Add all edges
-  for (const [code, course] of courseMap.entries()) {
-    for (const prereqCode of course.prereq) {
-      if (courseMap.has(prereqCode)) {
-        edges.push({ id: `${prereqCode}->${code}`, source: prereqCode, target: code })
-      }
-    }
-  }
-
-  return { nodes, edges }
-}
