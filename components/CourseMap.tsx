@@ -870,6 +870,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
           availableCLEs={availableCLEs}
           availableElectivas={availableElectivas}
           availableCientificas={availableCientificas}
+          completedCourses={completedCourses}
           onChoice={handleOptionalChoice}
           onClose={() => setShowModal(false)}
           theme={theme}

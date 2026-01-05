@@ -9,12 +9,13 @@ type OptionalCourseModalProps = {
   availableCLEs: Course[]
   availableElectivas: Course[]
   availableCientificas: Course[]
+  completedCourses: Set<string>
   onChoice: (courseCode: string, countAs: 'regular' | 'electiva-prof' | 'cle', replacesCourse?: string) => void
   onClose: () => void
   theme: 'light' | 'dark'
 }
 
-export default function OptionalCourseModal({ course, otherCourse, availableCLEs, availableElectivas, availableCientificas, onChoice, onClose, theme }: OptionalCourseModalProps) {
+export default function OptionalCourseModal({ course, otherCourse, availableCLEs, availableElectivas, availableCientificas, completedCourses, onChoice, onClose, theme }: OptionalCourseModalProps) {
   const [selectedOption, setSelectedOption] = useState<'regular' | 'electiva-prof' | 'cle' | 'cientifica' | null>(null)
   const [selectedReplacement, setSelectedReplacement] = useState<string>('')
 
@@ -138,8 +139,10 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                       ¿Cuál Electiva Científica reemplaza?
                     </label>
                     <div className="space-y-2">
-                      {availableCientificas.map((cien) => (
-                        <label key={cien.code} className="flex items-center p-2 border rounded transition-all cursor-pointer"
+                      {availableCientificas.map((cien) => {
+                        const isCompleted = completedCourses.has(cien.code)
+                        return (
+                        <label key={cien.code} className={`flex items-center p-2 border rounded transition-all ${isCompleted ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}`}
                           style={{
                             borderColor: selectedReplacement === cien.code
                               ? (theme === 'dark' ? '#f59e0b' : '#fb923c')
@@ -154,8 +157,9 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                             name="cientifica-replacement"
                             value={cien.code}
                             checked={selectedReplacement === cien.code}
-                            onChange={() => setSelectedReplacement(cien.code)}
-                            className="w-4 h-4 cursor-pointer"
+                            onChange={() => !isCompleted && setSelectedReplacement(cien.code)}
+                            disabled={isCompleted}
+                            className={`w-4 h-4 ${isCompleted ? 'cursor-not-allowed' : 'cursor-pointer'}`}
                           />
                           <div className="ml-2 flex-1">
                             <div style={{
@@ -164,6 +168,9 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                                 : (theme === 'dark' ? '#cbd5e1' : '#6b7280'),
                             }} className="text-sm font-semibold">
                               {cien.code} • {cien.credits} créditos
+                              {isCompleted && (
+                                <span style={{ color: theme === 'dark' ? '#ef4444' : '#dc2626' }} className="ml-2 text-xs"> Ya completado</span>
+                              )}
                             </div>
                             <div style={{
                               color: theme === 'dark' ? '#a1a5b0' : '#9ca3af',
@@ -172,7 +179,8 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                             </div>
                           </div>
                         </label>
-                      ))}
+                      )})
+                      }
                     </div>
                   </div>
                 )}
@@ -227,8 +235,10 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                       ¿Cuál CLE reemplaza?
                     </label>
                     <div className="space-y-2">
-                      {availableCLEs.map((cle) => (
-                        <label key={cle.code} className="flex items-center p-2 border rounded transition-all cursor-pointer"
+                      {availableCLEs.map((cle) => {
+                        const isCompleted = completedCourses.has(cle.code)
+                        return (
+                        <label key={cle.code} className={`flex items-center p-2 border rounded transition-all ${isCompleted ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}`}
                           style={{
                             borderColor: selectedReplacement === cle.code
                               ? (theme === 'dark' ? '#a78bfa' : '#d8b4fe')
@@ -243,8 +253,9 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                             name="cle-replacement"
                             value={cle.code}
                             checked={selectedReplacement === cle.code}
-                            onChange={() => setSelectedReplacement(cle.code)}
-                            className="w-4 h-4 cursor-pointer"
+                            onChange={() => !isCompleted && setSelectedReplacement(cle.code)}
+                            disabled={isCompleted}
+                            className={`w-4 h-4 ${isCompleted ? 'cursor-not-allowed' : 'cursor-pointer'}`}
                           />
                           <div className="ml-2 flex-1">
                             <div style={{
@@ -253,6 +264,9 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                                 : (theme === 'dark' ? '#cbd5e1' : '#6b7280'),
                             }} className="text-sm font-semibold">
                               {cle.code} • {cle.credits} créditos
+                              {isCompleted && (
+                                <span style={{ color: theme === 'dark' ? '#ef4444' : '#dc2626' }} className="ml-2 text-xs"> Ya completado</span>
+                              )}
                             </div>
                             <div style={{
                               color: theme === 'dark' ? '#a1a5b0' : '#9ca3af',
@@ -261,7 +275,7 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                             </div>
                           </div>
                         </label>
-                      ))}
+                      )})}
                     </div>
                   </div>
                 )}
@@ -318,8 +332,10 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                       ¿Cuál Electiva Profesional reemplaza?
                     </label>
                     <div className="space-y-2">
-                      {availableElectivas.map((elec) => (
-                        <label key={elec.code} className="flex items-center p-2 border rounded transition-all cursor-pointer"
+                      {availableElectivas.map((elec) => {
+                        const isCompleted = completedCourses.has(elec.code)
+                        return (
+                        <label key={elec.code} className={`flex items-center p-2 border rounded transition-all ${isCompleted ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}`}
                           style={{
                             borderColor: selectedReplacement === elec.code
                               ? (theme === 'dark' ? '#22c55e' : '#86efac')
@@ -334,8 +350,9 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                             name="electiva-replacement"
                             value={elec.code}
                             checked={selectedReplacement === elec.code}
-                            onChange={() => setSelectedReplacement(elec.code)}
-                            className="w-4 h-4 cursor-pointer"
+                            onChange={() => !isCompleted && setSelectedReplacement(elec.code)}
+                            disabled={isCompleted}
+                            className={`w-4 h-4 ${isCompleted ? 'cursor-not-allowed' : 'cursor-pointer'}`}
                           />
                           <div className="ml-2 flex-1">
                             <div style={{
@@ -344,6 +361,9 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                                 : (theme === 'dark' ? '#cbd5e1' : '#6b7280'),
                             }} className="text-sm font-semibold">
                               {elec.code} • {elec.credits} créditos
+                              {isCompleted && (
+                                <span style={{ color: theme === 'dark' ? '#ef4444' : '#dc2626' }} className="ml-2 text-xs"> Ya completado</span>
+                              )}
                             </div>
                             <div style={{
                               color: theme === 'dark' ? '#a1a5b0' : '#9ca3af',
@@ -352,7 +372,8 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                             </div>
                           </div>
                         </label>
-                      ))}
+                      )})
+                      }
                     </div>
                   </div>
                 )}
@@ -407,8 +428,10 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                       ¿Cuál CLE reemplaza?
                     </label>
                     <div className="space-y-2">
-                      {availableCLEs.map((cle) => (
-                        <label key={cle.code} className="flex items-center p-2 border rounded transition-all cursor-pointer"
+                      {availableCLEs.map((cle) => {
+                        const isCompleted = completedCourses.has(cle.code)
+                        return (
+                        <label key={cle.code} className={`flex items-center p-2 border rounded transition-all ${isCompleted ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}`}
                           style={{
                             borderColor: selectedReplacement === cle.code
                               ? (theme === 'dark' ? '#a78bfa' : '#d8b4fe')
@@ -423,8 +446,9 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                             name="cle-replacement"
                             value={cle.code}
                             checked={selectedReplacement === cle.code}
-                            onChange={() => setSelectedReplacement(cle.code)}
-                            className="w-4 h-4 cursor-pointer"
+                            onChange={() => !isCompleted && setSelectedReplacement(cle.code)}
+                            disabled={isCompleted}
+                            className={`w-4 h-4 ${isCompleted ? 'cursor-not-allowed' : 'cursor-pointer'}`}
                           />
                           <div className="ml-2 flex-1">
                             <div style={{
@@ -433,6 +457,9 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                                 : (theme === 'dark' ? '#cbd5e1' : '#6b7280'),
                             }} className="text-sm font-semibold">
                               {cle.code} • {cle.credits} créditos
+                              {isCompleted && (
+                                <span style={{ color: theme === 'dark' ? '#ef4444' : '#dc2626' }} className="ml-2 text-xs"> Ya completado</span>
+                              )}
                             </div>
                             <div style={{
                               color: theme === 'dark' ? '#a1a5b0' : '#9ca3af',
@@ -441,7 +468,8 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                             </div>
                           </div>
                         </label>
-                      ))}
+                      )})
+                      }
                     </div>
                   </div>
                 )}
