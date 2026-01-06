@@ -88,13 +88,14 @@ npm start
 ├── app/
 │   ├── globals.css                  # Estilos globales y configuración de tema
 │   ├── layout.tsx                   # Layout raíz de la aplicación
-│   ├── page.tsx                     # Menú principal (selección de pensum u homologaciones)
-│   ├── antiguo/
-│   │   └── page.tsx                 # Vista del pensum antiguo (antes de 2025-2)
-│   ├── nuevo/
-│   │   └── page.tsx                 # Vista del pensum nuevo (2025-2 en adelante)
-│   └── homologaciones/
-│       └── page.tsx                 # Vista independiente de homologaciones
+│   └── pensumovil/
+│       ├── page.tsx                 # Menú principal (selección de pensum u homologaciones)
+│       ├── antiguo/
+│       │   └── page.tsx             # Vista del pensum antiguo (antes de 2025-2)
+│       ├── nuevo/
+│       │   └── page.tsx             # Vista del pensum nuevo (2025-2 en adelante)
+│       └── homologaciones/
+│           └── page.tsx             # Vista independiente de homologaciones
 ├── components/
 │   ├── CourseMap.tsx                 # Componente principal con drag & drop
 │   ├── CourseNode.tsx                # Tarjeta de curso draggable
@@ -121,7 +122,8 @@ npm start
 ├── tsconfig.json
 ├── tailwind.config.ts           # Configuración de Tailwind CSS
 ├── postcss.config.js            # Configuración de PostCSS
-├── next.config.mjs              # Configuración de Next.js
+├── next.config.js               # Configuración de Next.js (legacy)
+├── next.config.mjs              # Configuración de Next.js (ES modules)
 └── README.md                    # Esta documentación
 ```
 
