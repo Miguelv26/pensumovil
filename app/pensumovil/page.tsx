@@ -104,21 +104,21 @@ export default function HomePage() {
 
         <div className="space-y-4">
           <button
-            onClick={() => router.push('/antiguo')}
+            onClick={() => router.push('/pensumovil/antiguo')}
             className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-6 px-8 rounded-xl shadow-lg transition-all duration-200 hover:scale-105 text-xl"
           >
             Ver Pensum Antiguo (antes de 2025-2)
           </button>
 
           <button
-            onClick={() => router.push('/nuevo')}
+            onClick={() => router.push('/pensumovil/nuevo')}
             className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-6 px-8 rounded-xl shadow-lg transition-all duration-200 hover:scale-105 text-xl"
           >
             Ver Pensum Nuevo (2025-2 en adelante)
           </button>
 
           <button
-            onClick={() => router.push('/homologaciones')}
+            onClick={() => router.push('/pensumovil/homologaciones')}
             className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-6 px-8 rounded-xl shadow-lg transition-all duration-200 hover:scale-105 text-xl"
           >
             Ver Homologaciones entre Pensums
