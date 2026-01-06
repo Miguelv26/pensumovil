@@ -29,7 +29,7 @@ export default function ElectivasInfoModal({ onClose, theme }: ElectivasInfoModa
           <h2 style={{
             color: theme === 'dark' ? '#f1f5f9' : '#1f2937',
           }} className="text-2xl font-bold">
-            Información sobre Electivas
+            Información sobre el pensum y electivas
           </h2>
           <button
             onClick={onClose}
@@ -142,6 +142,75 @@ export default function ElectivasInfoModal({ onClose, theme }: ElectivasInfoModa
                 className="inline-flex items-center gap-2 px-4 py-2 text-white rounded-lg transition hover:opacity-90 text-sm font-semibold mt-2"
               >
                 Más información sobre CLE
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          {/* CURSOS TIPO E Y EPSILON */}
+          <div style={{
+            backgroundColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.1)' : '#fef3c7',
+            borderColor: theme === 'dark' ? '#d97706' : '#fcd34d',
+          }} className="p-4 rounded-lg border-2">
+            <h3 style={{
+              color: theme === 'dark' ? '#fcd34d' : '#92400e',
+            }} className="text-lg font-bold mb-2 flex items-center gap-2">
+              <span>Cursos Tipo E y Cursos Tipo Épsilon</span>
+            </h3>
+            <div style={{
+              color: theme === 'dark' ? '#fed7aa' : '#78350f',
+            }} className="text-sm space-y-4">
+              <div className="space-y-1">
+                <div className="font-semibold text-base" style={{
+                  color: theme === 'dark' ? '#fbbf24' : '#b45309',
+                }}>
+                  Obligatorio: Mínimo 2 cursos tipo E
+                </div>
+                <div className="font-semibold text-base" style={{
+                  color: theme === 'dark' ? '#fbbf24' : '#b45309',
+                }}>
+                  Obligatorio: Mínimo 2 créditos en curso(s) tipo Épsilon
+                </div>
+              </div>
+              
+              <div className="border-t pt-3" style={{
+                borderColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.3)' : 'rgba(217, 119, 6, 0.3)',
+              }}>
+                <h4 className="font-semibold mb-1">¿Qué son los cursos tipo E?</h4>
+                <p className="mb-2">
+                  Cursos que incorporan la producción de textos en los objetivos pedagógicos. Los textos forman parte explícita de la metodología y son el centro del proceso de evaluación. Su objetivo es que mejores tus competencias analítica, reflexiva, argumentativa y de pensamiento crítico.
+                </p>
+                <p className="text-xs bg-opacity-50 p-2 rounded italic" style={{
+                  backgroundColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.2)' : 'rgba(217, 119, 6, 0.2)',
+                }}>
+                  <strong>Ejemplo:</strong> "TI en las Organizaciones" cuenta como Tipo E para estudiantes del pensum antiguo que lograron verla.
+                </p>
+              </div>
+
+              <div>
+                <h4 className="font-semibold mb-1">¿Qué son los cursos tipo Épsilon?</h4>
+                <p className="mb-2">
+                  Cursos de cualquier disciplina que incluyen al menos un objetivo de formación ética de manera explícita en el programa. Estos cursos presentan actividades de enseñanza y aprendizaje orientadas al desarrollo del objetivo de formación ética, que será evaluada en el logro de dicho objetivo.
+                </p>
+                <p className="text-xs bg-opacity-50 p-2 rounded italic" style={{
+                  backgroundColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.2)' : 'rgba(217, 119, 6, 0.2)',
+                }}>
+                  <strong>Ejemplo:</strong> "Introducción a la Programación" cuenta como Tipo Épsilon para ambos pensum.
+                </p>
+              </div>
+
+              <a
+                href="https://ofertadecursos.uniandes.edu.co"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  backgroundColor: theme === 'dark' ? '#d97706' : '#f59e0b',
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2 text-white rounded-lg transition hover:opacity-90 text-sm font-semibold"
+              >
+                Revisa la oferta de cursos
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
