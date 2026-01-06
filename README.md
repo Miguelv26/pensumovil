@@ -117,8 +117,6 @@ npm start
 │   ├── storage.ts               # Persistencia en localStorage
 │   ├── types.ts                 # Definiciones de tipos TypeScript
 │   └── useCourseLayout.ts       # Hook para layout personalizado
-├── __tests__/
-│   └── homologations.test.ts    # Tests unitarios
 ├── package.json
 ├── tsconfig.json
 ├── tailwind.config.ts           # Configuración de Tailwind CSS
