@@ -2,6 +2,7 @@
   "name": "PensuMovil",
   "version": "0.1.0",
   "private": false,
+  "homepage": "https://miguelv26.github.io/pensumovil",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
