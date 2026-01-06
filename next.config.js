@@ -1,8 +1,10 @@
 /** @type {import('next').NextConfig} */
+const isProd = process.env.NODE_ENV === 'production';
 const nextConfig= {
   output: "export",
   images: { unoptimized: true },
   trailingSlash: true,
-  basePath: '/pensumovil',
+  basePath: isProd ? '/pensumovil' : '',
 };
+
 module.exports = nextConfig;
