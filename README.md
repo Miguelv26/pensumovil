@@ -88,14 +88,13 @@ npm start
 ├── app/
 │   ├── globals.css                  # Estilos globales y configuración de tema
 │   ├── layout.tsx                   # Layout raíz de la aplicación
-│   └── pensumovil/
-│       ├── page.tsx                 # Menú principal (selección de pensum u homologaciones)
-│       ├── antiguo/
-│       │   └── page.tsx             # Vista del pensum antiguo (antes de 2025-2)
-│       ├── nuevo/
-│       │   └── page.tsx             # Vista del pensum nuevo (2025-2 en adelante)
-│       └── homologaciones/
-│           └── page.tsx             # Vista independiente de homologaciones
+│   ├── page.tsx                     # Menú principal (selección de pensum u homologaciones)
+│   ├── antiguo/
+│   │   └── page.tsx                 # Vista del pensum antiguo (antes de 2025-2)
+│   ├── nuevo/
+│   │   └── page.tsx                 # Vista del pensum nuevo (2025-2 en adelante)
+│   └── homologaciones/
+│       └── page.tsx                 # Vista independiente de homologaciones
 ├── components/
 │   ├── CourseMap.tsx                 # Componente principal con drag & drop
 │   ├── CourseNode.tsx                # Tarjeta de curso draggable
