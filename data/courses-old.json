@@ -65,10 +65,8 @@
       "code": "ESCR-1102",
       "name": "Escritura Universitaria 2",
       "credits": 2,
-      "prereq": [
-        "ESCR-1101"
-      ],
-      "coreq": [],
+      "prereq": [],
+      "coreq": ["ESCR-1101"],
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
@@ -159,10 +157,8 @@
       "code": "FISI-1518",
       "name": "Física 1",
       "credits": 3,
-      "prereq": [
-        "MATE-1203"
-      ],
-      "coreq": [],
+      "prereq": [],
+      "coreq": ["MATE-1203"],
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
@@ -202,7 +198,7 @@
         "ISIS-1225",
         "ISIS-1107"
       ],
-      "coreq": [],
+      "coreq": ["ESCR-1102"],
       "tags": [
         "Programación y Software"
       ],

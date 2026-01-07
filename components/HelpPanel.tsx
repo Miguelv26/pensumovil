@@ -77,7 +77,12 @@ export default function HelpPanel() {
             {/* Step 4 */}
             <div>
               <h4 className={`font-semibold mb-1 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>4️⃣ Arrastra cursos entre semestres</h4>
-              <p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>Presiona el ícono <span className="font-semibold">⋮</span> en un curso y arrastra para moverlo a otro semestre. Los prerrequisitos se validan automáticamente.</p>
+              <p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>
+                Presiona el ícono <span className="font-semibold">⋮</span> en un curso y arrastra para moverlo a otro semestre.
+                La validación considera <span className="font-semibold">prerrequisitos</span> y <span className="font-semibold">correquisitos</span>:
+                los prerrequisitos deben quedar antes; los correquisitos pueden ir al mismo semestre o después, nunca antes.
+                Si un movimiento no es válido, verás una alerta con el <span className="font-semibold">curso específico que bloquea</span>.
+              </p>
             </div>
 
             {/* Step 5 */}
@@ -89,13 +94,13 @@ export default function HelpPanel() {
             {/* Step 6 */}
             <div>
               <h4 className={`font-semibold mb-1 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>6️⃣ Gestiona homologaciones</h4>
-              <p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>Usa el botón "<svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg> Homologaciones" en la barra superior para marcar cursos completados fuera del plan y gestionar equivalencias.</p>
+              <p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>Usa el botón <svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg> en la barra superior para marcar cursos completados fuera del plan y gestionar equivalencias.</p>
             </div>
 
             {/* Step 7 */}
             <div>
               <h4 className={`font-semibold mb-1 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>7️⃣ Consulta dudas sobre electivas</h4>
-              <p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>El botón "<svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Dudas (Electivas y pensum)"  te lleva a información oficial sobre CLES, electivas de ciencias e ingeniería, electivas profesionales e información adicional del pensum (Cursos Tipo E y Tipo Épsilon).</p>
+              <p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>El botón <svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> te lleva a información oficial sobre CLES, electivas de ciencias e ingeniería, electivas profesionales e información adicional del pensum (Cursos Tipo E y Tipo Épsilon).</p>
             </div>
 
             {/* Colors */}
@@ -136,18 +141,28 @@ export default function HelpPanel() {
                 <p className={`${theme === 'dark' ? 'text-green-400' : 'text-green-700'}`}>
                   <span className="font-bold">ELEC</span> = Cuenta como Electiva Prof.
                 </p>
+                <p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>
+                  <span
+                    className="inline-block align-middle rounded px-2 py-0.5 text-xs font-bold text-white bg-blue-600 shadow-sm mr-2"
+                    title="Homologado con [código nuevo]"
+                  >
+                    → XXXX-XXXX
+                  </span>
+                  = Este curso está siendo <span className="font-semibold">homologado</span> por el curso del pensum nuevo mostrado dentro del badge.
+                </p>
             </div>
 
-            {/* Extra tip */}
+            {/* Semestres y tips */}
             <div className={`border-t pt-4 mt-4 ${theme === 'dark' ? 'border-gray-700' : ''}`}>
-            <h4 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>Tips:</h4> 
+              <h4 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>Semestres y tips:</h4>
               <ul className={`list-disc list-inside ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
-                <li>Arrastra cursos sin afectar el pensum oficial</li>
-                <li>No puedes mover cursos antes de sus requisitos</li>
-                <li>Usa "Limpiar todos" para desmarcar cursos completados</li>
-                <li>Usa "Restablecer orden" para volver al layout original</li>
-                <li>En caso de bugs, usa el botón "Restablecer todo" que está en el menú principal</li>
-                <li>Tus cambios se guardan automáticamente en local</li>
+                <li>Botón <span className="font-semibold">+</span> para agregar semestres manualmente en caso de ser necesario.</li>
+                <li>Elimina semestres personalizados cuando estén vacíos.</li>
+                <li><span className="font-semibold">Intersemestrales:</span> Haz clic en el título del semestre para marcarlo como "Intersemestral". Cambiará a color <span className={`font-semibold ${theme === 'dark' ? 'text-emerald-400' : 'text-emerald-600'}`}>esmeralda</span> y la numeración se ajustará automáticamente (saltando el intersemestral). No afecta la lógica académica.</li>
+                <li>El límite depende del pensum: <span className="font-semibold">21 créditos</span> para el Pensum de 2025-2 y <span className="font-semibold">25 créditos</span> para el Pensum Antiguo (Teniendo en cuenta que ese límite tiene sus reglas que están específicadas en la sección de dudas). Si te pasas, se bloquea y te indica el semestre.</li>
+                <li>Ten cuidado al mover cursos ya que pueden moverse otros cursos automáticamente para mantener el orden de prerrequisitos.</li>
+                <li>Usa "Limpiar todos" para desmarcar cursos completados y "Restablecer orden" para volver al layout original.</li>
+                <li>Tus cambios se guardan automáticamente en local.</li>
               </ul>
             </div>
           </div>

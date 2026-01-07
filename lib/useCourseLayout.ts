@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { arrayMove } from '@dnd-kit/sortable'
 import { Course } from './types'
 
-const LAYOUT_VERSION = 1
+const LAYOUT_VERSION = 2
 const STORAGE_PREFIX = 'prereq-radar-layout-'
 
 type LayoutEntry = { semester: number; index: number }
@@ -13,6 +13,9 @@ type LayoutState = Record<string, LayoutEntry>
 type StoredLayout = {
   version: number
   byCourse: LayoutState
+  extraSemesters?: number[]
+  hiddenSemesters?: number[]
+  intersemestrals?: number[]
 }
 
 function readLayout(layoutKey: string): StoredLayout | null {
@@ -24,13 +27,15 @@ function readLayout(layoutKey: string): StoredLayout | null {
     const parsed = JSON.parse(raw) as StoredLayout
     if (!parsed || typeof parsed !== 'object') return null
     if (parsed.version !== LAYOUT_VERSION || typeof parsed.byCourse !== 'object') return null
+    if (parsed.extraSemesters && !Array.isArray(parsed.extraSemesters)) return null
+    if (parsed.hiddenSemesters && !Array.isArray(parsed.hiddenSemesters)) return null
     return parsed
   } catch {
     return null
   }
 }
 
-function persistLayout(layoutKey: string, layout: LayoutState): void {
+function persistLayout(layoutKey: string, layout: LayoutState, extraSemesters: number[], hiddenSemesters: number[], intersemestrals: number[]): void {
   if (typeof window === 'undefined') return
 
   try {
@@ -42,6 +47,9 @@ function persistLayout(layoutKey: string, layout: LayoutState): void {
     const payload: StoredLayout = {
       version: LAYOUT_VERSION,
       byCourse: layout,
+      extraSemesters,
+      hiddenSemesters,
+      intersemestrals,
     }
     localStorage.setItem(`${STORAGE_PREFIX}${layoutKey}`, JSON.stringify(payload))
   } catch {
@@ -153,6 +161,65 @@ function rebuildLayout(
   return next
 }
 
+type EnforcedOrders = {
+  orders: Map<number, string[]>
+  moves: Array<{ code: string; from: number; to: number }>
+}
+
+function enforcePrereqOrdering(
+  orders: Map<number, string[]>,
+  courseByCode: Map<string, Course>
+): EnforcedOrders {
+  const next = new Map<number, string[]>(
+    Array.from(orders.entries()).map(([semester, codes]) => [semester, [...codes]])
+  )
+
+  const moves: Array<{ code: string; from: number; to: number }> = []
+
+  const currentSemester = new Map<string, number>()
+  next.forEach((codes, semester) => {
+    codes.forEach(code => currentSemester.set(code, semester))
+  })
+
+  let changed = true
+  while (changed) {
+    changed = false
+
+    for (const [code, semester] of Array.from(currentSemester.entries())) {
+      const course = courseByCode.get(code)
+      if (!course || !course.prereq?.length) continue
+
+      let maxPrereqSemester = -Infinity
+      for (const prereqCode of course.prereq) {
+        const prereqSemester = currentSemester.get(prereqCode)
+        if (prereqSemester === undefined) continue
+        if (prereqSemester > maxPrereqSemester) {
+          maxPrereqSemester = prereqSemester
+        }
+      }
+
+      if (maxPrereqSemester === -Infinity) continue
+
+      const requiredSemester = maxPrereqSemester + 1
+      if (semester <= maxPrereqSemester) {
+        const fromList = next.get(semester) ?? []
+        next.set(semester, fromList.filter(item => item !== code))
+
+        const toList = next.get(requiredSemester) ?? []
+        toList.push(code)
+        next.set(requiredSemester, toList)
+
+        moves.push({ code, from: semester, to: requiredSemester })
+
+        currentSemester.set(code, requiredSemester)
+        changed = true
+      }
+    }
+  }
+
+  return { orders: next, moves }
+}
+
 function clamp(value: number, min: number, max: number): number {
   if (value < min) return min
   if (value > max) return max
@@ -164,76 +231,178 @@ export function useCourseLayout(courses: Course[], layoutKey: string) {
   const allowedCodes = useMemo(() => new Set(defaults.semesterByCourse.keys()), [defaults])
 
   const [layout, setLayout] = useState<LayoutState>(() => ({}))
+  const [customSemesters, setCustomSemesters] = useState<number[]>([])
+  const [hiddenSemesters, setHiddenSemesters] = useState<number[]>([])
+  const [intersemestrals, setIntersemestrals] = useState<number[]>([])
 
   useEffect(() => {
     const stored = readLayout(layoutKey)
     if (!stored) {
       setLayout({})
+      setCustomSemesters([])
+      setHiddenSemesters([])
+      setIntersemestrals([])
       return
     }
     setLayout(cleanLayout(stored.byCourse, allowedCodes))
+    setCustomSemesters(Array.from(new Set((stored.extraSemesters ?? []).filter(n => typeof n === 'number'))))
+    setHiddenSemesters(Array.from(new Set((stored.hiddenSemesters ?? []).filter(n => typeof n === 'number'))))
+    setIntersemestrals(Array.from(new Set((stored.intersemestrals ?? []).filter(n => typeof n === 'number'))))
   }, [layoutKey, allowedCodes])
 
   useEffect(() => {
-    persistLayout(layoutKey, cleanLayout(layout, allowedCodes))
-  }, [layout, layoutKey, allowedCodes])
+    persistLayout(layoutKey, cleanLayout(layout, allowedCodes), customSemesters, hiddenSemesters, intersemestrals)
+  }, [layout, customSemesters, hiddenSemesters, intersemestrals, layoutKey, allowedCodes])
 
   const laidOutCoursesBySemester = useMemo(() => {
-    const orders = deriveOrders(courses, layout, defaults)
     const courseByCode = new Map(courses.map(course => [course.code, course]))
+    const enforcedOrders = enforcePrereqOrdering(deriveOrders(courses, layout, defaults), courseByCode).orders
     const record: Record<number, Course[]> = {}
-    orders.forEach((codes, semester) => {
+    enforcedOrders.forEach((codes, semester) => {
       record[semester] = codes
         .map(code => courseByCode.get(code))
         .filter((course): course is Course => !!course)
     })
+
+    customSemesters.forEach(semester => {
+      if (!record[semester]) {
+        record[semester] = []
+      }
+    })
     return record
-  }, [courses, layout, defaults])
+  }, [courses, layout, defaults, customSemesters])
 
   const moveCourse = useCallback(
     (courseCode: string, targetSemester: number, targetIndex: number) => {
-      setLayout(prev => {
-        const sanitized = cleanLayout(prev, allowedCodes)
-        const orders = deriveOrders(courses, sanitized, defaults)
-        const currentSemester = (() => {
-          const layoutEntry = sanitized[courseCode]
-          if (layoutEntry) return layoutEntry.semester
-          return defaults.semesterByCourse.get(courseCode)
-        })()
+      const sanitized = cleanLayout(layout, allowedCodes)
+      const orders = deriveOrders(courses, sanitized, defaults)
+      const courseByCode = new Map(courses.map(course => [course.code, course]))
+      const currentSemester = (() => {
+        const layoutEntry = sanitized[courseCode]
+        if (layoutEntry) return layoutEntry.semester
+        return defaults.semesterByCourse.get(courseCode)
+      })()
 
-        if (currentSemester === undefined) {
-          return sanitized
+      if (currentSemester === undefined) {
+        return
+      }
+
+      const sourceList = [...(orders.get(currentSemester) ?? [])]
+      const targetList = currentSemester === targetSemester
+        ? sourceList
+        : [...(orders.get(targetSemester) ?? [])]
+
+      const activeIndex = sourceList.indexOf(courseCode)
+      if (activeIndex === -1) {
+        return
+      }
+
+      if (currentSemester === targetSemester) {
+        const boundedIndex = clamp(targetIndex, 0, sourceList.length - 1)
+        const reordered = arrayMove(sourceList, activeIndex, boundedIndex)
+        orders.set(currentSemester, reordered)
+      } else {
+        const updatedSource = sourceList.filter(code => code !== courseCode)
+        orders.set(currentSemester, updatedSource)
+
+        const insertion = targetList
+        const boundedIndex = clamp(targetIndex, 0, insertion.length)
+        insertion.splice(boundedIndex, 0, courseCode)
+        orders.set(targetSemester, insertion)
+      }
+
+      const enforcedResult = enforcePrereqOrdering(orders, courseByCode)
+
+        if (enforcedResult.moves.length > 0 && typeof window !== 'undefined') {
+        const summary = enforcedResult.moves
+          .map(move => {
+            const c = courseByCode.get(move.code)
+            const label = c ? `${c.code} - ${c.name}` : move.code
+            return `${label}: Sem ${move.from} → Sem ${move.to}`
+          })
+          .join('\n')
+
+        const proceed = window.confirm(
+          `Para mantener el orden de prerrequisitos se moverán automáticamente estas materias:\n\n${summary}\n\n¿Quieres continuar?`
+        )
+
+        if (!proceed) {
+          return
         }
+      }
 
-        const sourceList = [...(orders.get(currentSemester) ?? [])]
-        const targetList = currentSemester === targetSemester
-          ? sourceList
-          : [...(orders.get(targetSemester) ?? [])]
-
-        const activeIndex = sourceList.indexOf(courseCode)
-        if (activeIndex === -1) {
-          return sanitized
-        }
-
-        if (currentSemester === targetSemester) {
-          const boundedIndex = clamp(targetIndex, 0, sourceList.length - 1)
-          const reordered = arrayMove(sourceList, activeIndex, boundedIndex)
-          orders.set(currentSemester, reordered)
-        } else {
-          const updatedSource = sourceList.filter(code => code !== courseCode)
-          orders.set(currentSemester, updatedSource)
-
-          const insertion = targetList
-          const boundedIndex = clamp(targetIndex, 0, insertion.length)
-          insertion.splice(boundedIndex, 0, courseCode)
-          orders.set(targetSemester, insertion)
-        }
-
-        return rebuildLayout(orders, defaults)
+      const creditTotals = Array.from(enforcedResult.orders.entries()).map(([semester, codes]) => {
+        const total = codes.reduce((sum, code) => {
+          const c = courseByCode.get(code)
+          return c ? sum + (c.credits ?? 0) : sum
+        }, 0)
+        return { semester, total }
       })
+
+      const maxPerSemester = layoutKey.includes('2025') ? 21 : 25
+      const overLimit = creditTotals.filter(item => item.total > maxPerSemester)
+      if (overLimit.length > 0 && typeof window !== 'undefined') {
+        const msg = overLimit
+          .map(item => `Semestre ${item.semester}: ${item.total} créditos (máx ${maxPerSemester})`)
+          .join('\n')
+        alert(`No se puede aplicar el cambio porque se supera el límite de créditos (${layoutKey.includes('2025') ? 'Pensum 2025: 21' : 'Pensum antiguo: 25'}):\n\n${msg}`)
+        return
+      }
+
+      setLayout(rebuildLayout(enforcedResult.orders, defaults))
     },
-    [allowedCodes, courses, defaults]
+    [layout, allowedCodes, courses, defaults]
   )
+
+  const addCustomSemester = useCallback((semester: number) => {
+    if (typeof semester !== 'number' || Number.isNaN(semester)) return
+    setCustomSemesters(prev => {
+      const next = Array.from(new Set([...prev, Math.floor(semester)]))
+      next.sort((a, b) => a - b)
+      return next
+    })
+  }, [])
+
+  const removeCustomSemester = useCallback((semester: number) => {
+    setCustomSemesters(prev => prev.filter(s => s !== semester))
+  }, [])
+
+  const addNextCustomSemester = useCallback(() => {
+    const lastBase = Math.max(0, ...(defaults.semesters.length ? defaults.semesters : [0]))
+    const lastCustom = Math.max(0, ...(customSemesters.length ? customSemesters : [0]))
+    const last = Math.max(lastBase, lastCustom)
+    let next = last + 1
+    setCustomSemesters(prev => {
+      const candidate = Math.floor(next)
+      if (prev.includes(candidate)) return prev
+      const merged = [...prev, candidate]
+      merged.sort((a, b) => a - b)
+      return merged
+    })
+  }, [defaults.semesters, customSemesters])
+
+  const hideSemester = useCallback((semester: number) => {
+    if (typeof semester !== 'number' || Number.isNaN(semester)) return
+    setHiddenSemesters(prev => {
+      const next = Array.from(new Set([...prev, Math.floor(semester)]))
+      next.sort((a, b) => a - b)
+      return next 
+    })
+  }, [])
+
+  const showSemester = useCallback((semester: number) => {
+    setHiddenSemesters(prev => prev.filter(s => s !== semester))
+  }, [])
+
+  const toggleIntersemestral = useCallback((semester: number) => {
+    if (typeof semester !== 'number' || Number.isNaN(semester)) return
+    setIntersemestrals(prev => {
+      if (prev.includes(semester)) return prev.filter(s => s !== semester)
+      const next = [...prev, Math.floor(semester)]
+      next.sort((a, b) => a - b)
+      return next
+    })
+  }, [])
 
   const resetLayout = useCallback(() => {
     if (typeof window !== 'undefined') {
@@ -245,6 +414,15 @@ export function useCourseLayout(courses: Course[], layoutKey: string) {
   return {
     laidOutCoursesBySemester,
     moveCourse,
+    customSemesters,
+    addCustomSemester,
+    addNextCustomSemester,
+    removeCustomSemester,
+    hiddenSemesters,
+    hideSemester,
+    showSemester,
+    intersemestrals,
+    toggleIntersemestral,
     resetLayout,
   }
 }

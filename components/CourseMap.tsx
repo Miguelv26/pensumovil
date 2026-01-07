@@ -73,9 +73,15 @@ type SemesterColumnProps = {
   onMarkSemesterComplete?: (semester: number) => void
   isComplete?: boolean
   width?: number
+  isCustom?: boolean
+  onRemoveSemester?: (semester: number) => void
+  theme?: 'light' | 'dark'
+  isIntersemestral?: boolean
+  onToggleIntersemestral?: (semester: number) => void
+  label?: string
 }
 
-function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, onMarkSemesterComplete, isComplete, width }: SemesterColumnProps) {
+function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, onMarkSemesterComplete, isComplete, width, isCustom, onRemoveSemester, theme, isIntersemestral, onToggleIntersemestral, label }: SemesterColumnProps) {
   const containerId = `semester-${semester}`
   const { setNodeRef, isOver } = useDroppable({ id: containerId })
 
@@ -84,10 +90,28 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
       className="semester-card flex flex-col gap-1 rounded-lg border border-slate-300 shadow-sm"
       style={width ? { width: '100%', maxWidth: width, margin: '0 auto' } : undefined}
     >
-      <div className="flex items-center justify-between border-b border-slate-300 bg-gradient-to-r from-indigo-600 to-blue-600 px-3 py-1.5 rounded-t-lg">
-        <span className="text-xs font-bold text-white">Semestre {semester}</span>
+      <div className={`flex items-center justify-between border-b border-slate-300 px-3 py-1.5 rounded-t-lg ${
+        isIntersemestral ? 'bg-gradient-to-r from-emerald-600 to-teal-600' : 'bg-gradient-to-r from-indigo-600 to-blue-600'
+      }`}>
+        {onToggleIntersemestral ? (
+          <button
+            onClick={() => onToggleIntersemestral(semester)}
+            className={`text-xs font-bold rounded focus:outline-none focus:ring-2 focus:ring-offset-1 underline decoration-dotted underline-offset-2 transition-colors ${
+              theme === 'dark'
+                ? 'text-white/90 hover:text-white focus:ring-sky-400 focus:ring-offset-slate-900'
+                : 'text-white hover:text-white focus:ring-sky-300 focus:ring-offset-white'
+            }`}
+            title={isIntersemestral ? 'Quitar intersemestral' : 'Marcar como intersemestral'}
+          >
+            {label ?? (isIntersemestral ? 'Intersemestral' : `Semestre ${semester}`)}
+          </button>
+        ) : (
+          <span className="text-xs font-bold text-white">{label ?? (isIntersemestral ? 'Intersemestral' : `Semestre ${semester}`)}</span>
+        )}
         <div className="flex items-center gap-1.5">
-          <span className="text-xs font-bold text-indigo-100 bg-indigo-700/40 px-1.5 py-0.5 rounded text-xs">{credits} Créditos</span>
+          <span className={`text-xs font-bold px-1.5 py-0.5 rounded text-xs ${
+            isIntersemestral ? 'text-emerald-100 bg-emerald-700/40' : 'text-indigo-100 bg-indigo-700/40'
+          }`}>{credits} Créditos</span>
           {onMarkSemesterComplete && (
             <button
               onClick={() => onMarkSemesterComplete(semester)}
@@ -105,14 +129,34 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
               ) : null}
             </button>
           )}
+          {onRemoveSemester && isCustom && (
+            <button
+              onClick={() => onRemoveSemester(semester)}
+              aria-label="Eliminar semestre"
+              className={`flex items-center justify-center w-6 h-6 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 ${
+                theme === 'dark'
+                  ? 'bg-red-900/30 text-red-200 border border-red-500/60 hover:bg-red-800/50 hover:text-red-100 focus:ring-red-500/60 focus:ring-offset-0'
+                  : 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-300 focus:ring-offset-white'
+              }`}
+              title="Eliminar este semestre"
+            >
+              <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 6h18M9 6v12M15 6v12M4 6l1 14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2l1-14" />
+              </svg>
+            </button>
+          )}
         </div>
       </div>
       <div
         ref={setNodeRef}
         className={`semester-drop flex flex-row gap-1 px-2 pb-2 pt-1 overflow-x-auto sm:overflow-x-hidden transition-all duration-200 min-h-[90px] sm:min-h-[90px] ${
           isOver 
-            ? 'bg-gradient-to-r from-indigo-100 to-blue-100 ring-2 ring-indigo-500 ring-inset shadow-inner' 
-            : 'bg-transparent'
+            ? (isIntersemestral
+                ? 'bg-gradient-to-r from-emerald-100 to-teal-100 ring-2 ring-emerald-500 ring-inset shadow-inner'
+                : 'bg-gradient-to-r from-indigo-100 to-blue-100 ring-2 ring-indigo-500 ring-inset shadow-inner')
+            : (isIntersemestral
+                ? (theme === 'dark' ? 'bg-emerald-900/10' : 'bg-emerald-50/40')
+                : 'bg-transparent')
         }`}
       >
         <SortableContext id={containerId} items={courseCodes} strategy={horizontalListSortingStrategy}>
@@ -123,10 +167,10 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
           ) : (
             <div className={`rounded-md border-2 border-dashed py-3 px-4 text-center flex flex-col items-center justify-center gap-0.5 w-full min-h-[80px] sm:min-h-[80px] transition-all ${
               isOver 
-                ? 'border-indigo-400 bg-indigo-50 scale-105' 
+                ? (isIntersemestral ? 'border-emerald-400 bg-emerald-50 scale-105' : 'border-indigo-400 bg-indigo-50 scale-105')
                 : 'border-slate-300 bg-slate-50'
             }`}>
-              <span className={`text-xs font-semibold ${isOver ? 'text-indigo-600' : 'text-slate-500'}`}>
+              <span className={`text-xs font-semibold ${isOver ? (isIntersemestral ? 'text-emerald-600' : 'text-indigo-600') : 'text-slate-500'}`}>
                 {isOver ? '↓ Soltar aquí' : '+'}
               </span>
             </div>
@@ -178,7 +222,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
   const courseStatuses = useMemo(() => calculateCourseStatuses(completedCourses, indexes), [completedCourses, indexes])
 
   const layoutKey = curriculumVersion === 'old' ? 'courses-old' : 'courses-2025'
-  const { laidOutCoursesBySemester, moveCourse, resetLayout } = useCourseLayout(courses, layoutKey)
+  const { laidOutCoursesBySemester, moveCourse, resetLayout, addNextCustomSemester, customSemesters, removeCustomSemester, intersemestrals, toggleIntersemestral } = useCourseLayout(courses, layoutKey)
 
   const baseSemesters = useMemo(() => {
     const semesters = new Set<number>()
@@ -202,6 +246,20 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
     return Array.from(union).sort((a, b) => a - b)
   }, [baseSemesters, laidOutCoursesBySemester])
 
+  const displayLabelBySemester = useMemo(() => {
+    let count = 0
+    const map = new Map<number, string>()
+    semesterOrder.forEach(sem => {
+      if (intersemestrals?.includes(sem)) {
+        map.set(sem, 'Intersemestral')
+      } else {
+        count += 1
+        map.set(sem, `Semestre ${count}`)
+      }
+    })
+    return map
+  }, [semesterOrder, intersemestrals])
+
   const semesterByCourse = useMemo(() => {
     const map = new Map<string, number>()
     semesterOrder.forEach(semester => {
@@ -222,29 +280,70 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   )
 
-  const canMoveCourse = useCallback((course: Course, targetSemester: number): boolean => {
+  const handleAddSemester = useCallback(() => {
+    addNextCustomSemester()
+  }, [addNextCustomSemester])
+
+  const handleRemoveSemester = useCallback((semester: number) => {
+    const coursesInSemester = laidOutCoursesBySemester[semester] ?? []
+    if (coursesInSemester.length > 0) {
+      alert('Para eliminar este semestre primero mueve sus cursos a otro semestre.')
+      return
+    }
+    const isCustom = customSemesters.includes(semester)
+    if (isCustom) {
+      removeCustomSemester(semester)
+    } else {
+      alert('No puedes eliminar semestres base.')
+    }
+  }, [laidOutCoursesBySemester, customSemesters, removeCustomSemester])
+
+  const getSemester = useCallback(
+    (code: string): number | null => {
+      if (semesterByCourse.has(code)) return semesterByCourse.get(code) ?? null
+      const course = indexes.courseMap.get(code)
+      if (typeof course?.semester === 'number' && !Number.isNaN(course.semester)) return course.semester
+      return null
+    },
+    [semesterByCourse, indexes.courseMap]
+  )
+
+  type MoveValidationResult = {
+    allowed: boolean
+    prereqBlockers: string[]
+    coreqBlockers: string[]
+  }
+
+  const canMoveCourse = useCallback((course: Course, targetSemester: number): MoveValidationResult => {
     // CBU, CLE, ELEC, Constitución, XXXX - pueden ir a cualquier lado
-    if (course.code.startsWith('CBU')) return true
-    if (course.code.startsWith('CLE')) return true
-    if (course.code.startsWith('ELEC')) return true
-    if (course.code.startsWith('EP')) return true
-    if (course.code.includes('CONSTITUCIÓN')) return true
-    if (course.code.includes('XXXX')) return true
+    if (course.code.startsWith('CBU')) return { allowed: true, prereqBlockers: [], coreqBlockers: [] }
+    if (course.code.startsWith('CLE')) return { allowed: true, prereqBlockers: [], coreqBlockers: [] }
+    if (course.code.startsWith('ELEC')) return { allowed: true, prereqBlockers: [], coreqBlockers: [] }
+    if (course.code.includes('CONSTITUCIÓN')) return { allowed: true, prereqBlockers: [], coreqBlockers: [] }
+    if (course.code.includes('XXXX')) return { allowed: true, prereqBlockers: [], coreqBlockers: [] }
 
-    // Para otros cursos con requisitos: no pueden moverse a semestre <= requisitos
-    if (!course.prereq || course.prereq.length === 0) return true
+    const prereqData = course.prereq?.map(prereqCode => ({
+      code: prereqCode,
+      semester: getSemester(prereqCode) ?? 0,
+    })) ?? []
 
-    // Buscar el semestre más alto de todos los requisitos
-    const maxPrereqSemester = Math.max(
-      ...course.prereq.map(prereqCode => {
-        const prereqCourse = indexes.courseMap.get(prereqCode)
-        return prereqCourse?.semester ?? 0
-      })
-    )
+    const coreqData = course.coreq?.map(coreqCode => ({
+      code: coreqCode,
+      semester: getSemester(coreqCode) ?? 0,
+    })) ?? []
 
-    // No puede moverse a un semestre <= al máximo requisito
-    return targetSemester > maxPrereqSemester
-  }, [indexes.courseMap])
+    const prereqBlockers = prereqData
+      .filter(item => targetSemester <= item.semester)
+      .map(item => item.code)
+
+    const coreqBlockers = coreqData
+      .filter(item => targetSemester < item.semester)
+      .map(item => item.code)
+
+    const allowed = prereqBlockers.length === 0 && coreqBlockers.length === 0
+
+    return { allowed, prereqBlockers, coreqBlockers }
+  }, [getSemester, indexes.courseMap])
 
   const replacedByMap = useMemo(() => {
     const map = new Map<string, string>()
@@ -557,8 +656,26 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
 
     // Validar requisitos
     const activeCourse = indexes.courseMap.get(activeId)
-    if (activeCourse && !canMoveCourse(activeCourse, targetSemester)) {
-      alert(`No puedes mover "${activeCourse.code}" a un semestre anterior a sus requisitos.`)
+    const validation = activeCourse ? canMoveCourse(activeCourse, targetSemester) : { allowed: true, prereqBlockers: [], coreqBlockers: [] }
+
+    if (!validation.allowed && activeCourse) {
+      const formatList = (codes: string[]) => codes
+        .map(code => {
+          const c = indexes.courseMap.get(code)
+          return c ? `${c.code} - ${c.name}` : code
+        })
+        .join(', ')
+
+      const parts: string[] = [`No puedes mover "${activeCourse.code}" al semestre ${targetSemester}.`]
+
+      if (validation.prereqBlockers.length) {
+        parts.push(`Debe ir después de: ${formatList(validation.prereqBlockers)}.`)
+      }
+      if (validation.coreqBlockers.length) {
+        parts.push(`Debe ir al menos en el mismo semestre que: ${formatList(validation.coreqBlockers)}.`)
+      }
+
+      alert(parts.join(' '))
       return
     }
 
@@ -647,6 +764,20 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
           </button>
           <div className="flex gap-1 ml-auto">
             <button
+              onClick={handleAddSemester}
+              className={`flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold shadow transition border ${
+                theme === 'dark'
+                  ? 'bg-slate-900 border-emerald-700 text-emerald-200 hover:bg-slate-800'
+                  : 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'
+              }`}
+              title="Agregar un semestre manualmente"
+            >
+              <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              <span className="hidden sm:inline">Agregar semestre</span>
+            </button>
+            <button
               onClick={onToggleTheme}
               className={`flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold shadow transition border
                 ${theme === 'dark'
@@ -707,6 +838,8 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
                   const isComplete = semesterCourses.every(course => completedCourses.has(course.code))
                   const isOverThisSemester = overId === `semester-${semester}` || 
                     semesterCourses.some(c => c.code === overId)
+                  const isCustom = !baseSemesters.includes(semester) && customSemesters.includes(semester)
+                  const isInter = Array.isArray(intersemestrals) && intersemestrals.includes(semester)
                   return (
     <div
       key={semester}
@@ -719,6 +852,12 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
                       credits={semesterCredits.get(semester) ?? 0}
                       courseCodes={courseCodes}
                       hasCourses={semesterCourses.length > 0}
+                      isCustom={isCustom}
+                      onRemoveSemester={handleRemoveSemester}
+                      theme={theme}
+                      isIntersemestral={isInter}
+                      onToggleIntersemestral={toggleIntersemestral}
+                      label={displayLabelBySemester.get(semester)}
                       onMarkSemesterComplete={handleMarkSemesterComplete}
                       isComplete={isComplete}
                       width={semesterWidth}

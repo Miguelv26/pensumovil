@@ -53,8 +53,8 @@
       "code": "ESCR-1102",
       "name": "Escritura Universitaria II",
       "credits": 2,
-      "prereq": ["ESCR-1101"],
-      "coreq": [],
+      "prereq": [],
+      "coreq": ["ESCR-1101"],
       "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
       "semester": 1
     },
@@ -146,7 +146,7 @@
       "name": "Inteligencia Artificial",
       "credits": 3,
       "prereq": ["ISIS-1225", "MATE-1203"],
-      "coreq": [],
+      "coreq": ["ESCR-1102"],
       "tags": ["Inteligencia Artificial (IA)"],
       "semester": 3
     },
@@ -273,12 +273,12 @@
       "name": "Aprendizaje de Máquina",
       "credits": 3,
       "prereq": ["ISIS-1511", "IIND-2106"],
-      "coreq": [],
+      "coreq": ["RLEC"],
       "tags": ["Inteligencia Artificial (IA)"],
       "semester": 5
     },
     {
-      "code": "ELE-ING",
+      "code": "ELEC-ING",
       "name": "Electiva de Ingeniería",
       "credits": 2,
       "prereq": [],
@@ -324,15 +324,6 @@
       "semester": 6
     },
     {
-      "code": "ISIS-2214",
-      "name": "Tecnologías Emergentes para Ingeniería de Software",
-      "credits": 3,
-      "prereq": ["ISIS-2213", "ISIS-2611", "ESCR-1102", "RLEC"],
-      "coreq": [],
-      "tags": ["Programación y Software"],
-      "semester": 6
-    },
-    {
       "code": "ISIS-3311",
       "name": "Ciberseguridad",
       "credits": 3,
@@ -350,7 +341,15 @@
       "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
       "semester": 6
     },
-
+    {
+      "code": "ELEC-CIEN-2",
+      "name": "Electiva Científica 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Complemento de Ingeniería"],
+      "semester": 6
+    },
     {
       "code": "ISIS-3211",
       "name": "Fábricas de Software Globales",
@@ -364,18 +363,18 @@
       "code": "EP-1",
       "name": "Electiva Profesional",
       "credits": 4,
-      "prereq": [],
+      "prereq": ["ISIS-2011"],
       "coreq": [],
       "tags": ["Electivas Profesionales"],
       "semester": 7
     },
     {
-      "code": "ELEC-CIEN-2",
-      "name": "Electiva Científica 2",
+      "code": "ISIS-3212",
+      "name": "Tecnologías Emergentes para Ingeniería de Software",
       "credits": 3,
-      "prereq": [],
+      "prereq": ["ISIS-2213", "ISIS-2611", "ESCR-1102", "RLEC"],
       "coreq": [],
-      "tags": ["Complemento de Ingeniería"],
+      "tags": ["Programación y Software"],
       "semester": 7
     },
     {
@@ -429,7 +428,7 @@
       "code": "EP-2",
       "name": "Electiva Profesional",
       "credits": 4,
-      "prereq": [],
+      "prereq": ["ISIS-2011"],
       "coreq": [],
       "tags": ["Electivas Profesionales"],
       "semester": 8
@@ -438,7 +437,7 @@
       "code": "EP-3",
       "name": "Electiva Profesional",
       "credits": 4,
-      "prereq": [],
+      "prereq": ["ISIS-2011"],
       "coreq": [],
       "tags": ["Electivas Profesionales"],
       "semester": 8

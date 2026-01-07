@@ -149,6 +149,73 @@ export default function ElectivasInfoModal({ onClose, theme }: ElectivasInfoModa
             </div>
           </div>
 
+          {/* Extracreditación */}
+          <div style={{
+            backgroundColor: theme === 'dark' ? 'rgba(2, 132, 199, 0.12)' : '#e0f2fe',
+            borderColor: theme === 'dark' ? '#0ea5e9' : '#bae6fd',
+          }} className="p-4 rounded-lg border-2">
+            <h3 style={{
+              color: theme === 'dark' ? '#7dd3fc' : '#075985',
+            }} className="text-lg font-bold mb-2 flex items-center gap-2">
+              <span>Extracreditación</span>
+            </h3>
+            <div className="space-y-2 text-sm" style={{ color: theme === 'dark' ? '#d1f4ff' : '#0c4a6e' }}>
+              <p className="font-semibold">¿Por qué cambia el límite de créditos entre pensum?</p>
+              <p>
+                <span className="font-semibold">Programas reformados (Pensum 2025-2)</span>: Según <span className="font-semibold">RGEP Art. 98</span>,
+                a partir del tercer semestre y con <span className="font-semibold">promedio acumulado ≥ 4.0</span>,
+                el estudiante podrá tomar <span className="font-semibold">hasta 21 créditos</span>.
+              </p>
+              <p>
+                <span className="font-semibold">Programas no reformados (antes de 2025-2)</span>: Los estudiantes con
+                <span className="font-semibold"> promedio acumulado ≥ 4.0</span> podrán tomar <span className="font-semibold">hasta 25 créditos</span>.
+              </p>
+              <p className="text-xs opacity-80">
+                Nota: Este planificador refleja estos topes por pensum para ayudarte a organizar tu horario, pero no
+                gestiona ni valida promedios o condiciones de extracreditación.
+              </p>
+            </div>
+          </div>
+
+          {/* Intersemestrales */}
+          <div style={{
+            backgroundColor: theme === 'dark' ? 'rgba(6, 182, 212, 0.1)' : '#cffafe',
+            borderColor: theme === 'dark' ? '#06b6d4' : '#a5f3fc',
+          }} className="p-4 rounded-lg border-2">
+            <h3 style={{
+              color: theme === 'dark' ? '#67e8f9' : '#155e75',
+            }} className="text-lg font-bold mb-2 flex items-center gap-2">
+              <span>Intersemestrales</span>
+            </h3>
+            <div className="space-y-2 text-sm" style={{ color: theme === 'dark' ? '#a5f3fc' : '#0e7490' }}>
+              <p>
+                Los cursos intersemestrales son espacios académicos ofrecidos durante los periodos intermedios entre semestres regulares.
+                Están diseñados para estudiantes que deseen <span className="font-semibold">adelantar o nivelar materias</span>,
+                optimizando el tiempo disponible y facilitando la continuidad de su proceso formativo.
+              </p>
+              <p className="text-xs opacity-80">
+                <span className="font-semibold">En el planificador:</span> Puedes marcar cualquier semestre como "Intersemestral"
+                haciendo clic en su título. Esto cambiará su color a <span className="font-semibold" style={{
+                  color: theme === 'dark' ? '#10b981' : '#059669'
+                }}>esmeralda</span> y ajustará la numeración automáticamente.
+              </p>
+              <a
+                href="https://sistemas.uniandes.edu.co/es/isis-activos/oferta-cursos"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  backgroundColor: theme === 'dark' ? '#0891b2' : '#06b6d4',
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2 text-white rounded-lg transition hover:opacity-90 text-sm font-semibold mt-2"
+              >
+                Más información sobre intersemestrales
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
           {/* CURSOS TIPO E Y EPSILON */}
           <div style={{
             backgroundColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.1)' : '#fef3c7',

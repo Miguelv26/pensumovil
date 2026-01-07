@@ -16,11 +16,12 @@ Una aplicación web moderna para visualizar, gestionar y reorganizar planes de e
 - Persistencia de cambios en localStorage
 - Visual feedback durante el arrastre
 
-### Validación de Prerrequisitos (Beta)
-- No permite mover cursos a semestres anteriores a sus requisitos
-- Cursos especiales (CBU, CLE, ELEC, EP) pueden moverse libremente
-- Alertas amigables cuando se intenta un movimiento inválido
-- Cálculo automático de dependencias
+### Validación de Requisitos (Beta)
+- Prerrequisitos: no puedes ubicar un curso antes del máximo semestre de sus prereqs
+- Correquisitos: puedes tomarlo al tiempo (mismo semestre) o después; nunca antes
+- Cursos especiales (CBU, CLE, ELEC) pueden moverse libremente; EP exige `ISIS-2007`
+- Alertas detalladas indican exactamente qué curso bloquea el movimiento
+- La validación usa el layout actual (no solo el pensum base)
 
 ### Seguimiento de Progreso
 - Marca cursos como completados con un clic
@@ -40,6 +41,25 @@ Una aplicación web moderna para visualizar, gestionar y reorganizar planes de e
 - Restablecer orden original de semestres
 - Reset completo con confirmación
 - Modo oscuro/claro automático
+
+### Gestión de Semestres
+- Botón "+" para crear semestres manuales; salta de 13 a 14 automáticamente
+- Elimina semestres personalizados cuando estén vacíos
+
+### Intersemestrales
+- Haz clic en el título del semestre para marcarlo como "Intersemestral"
+- Los intersemestrales tienen un color **esmeralda/teal** distinto al **índigo/azul** normal
+- La numeración de semestres **salta** los intersemestrales automáticamente (ej: Sem 1, Intersemestral, Sem 2)
+- No afecta la lógica académica: límites de créditos, prerrequisitos y drag & drop funcionan igual
+- Tu selección de intersemestrales se guarda automáticamente
+
+### Límites de Créditos
+- El límite depende del pensum: **21** para el Pensum 2025 y **25** para el Pensum Antiguo.
+- Si alguna propuesta supera el límite, se bloquea e indica qué semestre excede.
+
+### Auto-ordenamiento de dependientes (con confirmación)
+- Si mueves un prerrequisito, el sistema puede mover automáticamente los cursos dependientes hacia adelante para respetar el orden.
+- Antes de aplicar, se muestra un resumen de cambios para confirmar.
 
 ### Diseño "Responsive"
 - Funciona perfectamente en PC, tablet y celular
