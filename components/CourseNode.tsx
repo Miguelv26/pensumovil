@@ -96,7 +96,7 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
       )}
 
       {replacedBy && (
-        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded px-1 py-0.5 text-xs font-bold text-white shadow-sm bg-orange-600 z-30 min-w-[80px]" title={`Reemplazado por ${replacedBy}`}>
+        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded px-1 py-0.5 text-xs font-bold text-white shadow-sm bg-orange-600 z-30 min-w-[90px]" title={`Reemplazado por ${replacedBy}`}>
           → {replacedBy}
         </span>
       )}

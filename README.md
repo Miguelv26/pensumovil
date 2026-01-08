@@ -45,6 +45,7 @@ Una aplicación web moderna para visualizar, gestionar y reorganizar planes de e
 ### Gestión de Semestres
 - Botón "+" para crear semestres manuales; salta de 13 a 14 automáticamente
 - Elimina semestres personalizados cuando estén vacíos
+- Mueve semestres vacíos con los botones **◀** y **▶** en el encabezado para reordenarlos visualmente
 
 ### Intersemestrales
 - Haz clic en el título del semestre para marcarlo como "Intersemestral"
@@ -65,6 +66,7 @@ Una aplicación web moderna para visualizar, gestionar y reorganizar planes de e
 - Funciona perfectamente en PC, tablet y celular
 - Scroll adaptable según el dispositivo
 - Interfaces optimizadas para cada tamaño
+- En móviles, botones de control usan símbolos: **↻** (restablecer orden) y **∅** (limpiar todos)
 
 ### Persistencia Automática
 - Guarda cursos completados

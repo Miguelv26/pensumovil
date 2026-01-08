@@ -79,9 +79,11 @@ type SemesterColumnProps = {
   isIntersemestral?: boolean
   onToggleIntersemestral?: (semester: number) => void
   label?: string
+  onMoveLeft?: (semester: number) => void
+  onMoveRight?: (semester: number) => void
 }
 
-function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, onMarkSemesterComplete, isComplete, width, isCustom, onRemoveSemester, theme, isIntersemestral, onToggleIntersemestral, label }: SemesterColumnProps) {
+function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, onMarkSemesterComplete, isComplete, width, isCustom, onRemoveSemester, theme, isIntersemestral, onToggleIntersemestral, label, onMoveLeft, onMoveRight }: SemesterColumnProps) {
   const containerId = `semester-${semester}`
   const { setNodeRef, isOver } = useDroppable({ id: containerId })
 
@@ -112,6 +114,36 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
           <span className={`text-xs font-bold px-1.5 py-0.5 rounded text-xs ${
             isIntersemestral ? 'text-emerald-100 bg-emerald-700/40' : 'text-indigo-100 bg-indigo-700/40'
           }`}>{credits} Créditos</span>
+          {isCustom && !hasCourses && onMoveLeft && onMoveRight && (
+            <div className="flex items-center gap-1">
+              <button
+                onClick={() => onMoveLeft(semester)}
+                className={`flex items-center justify-center w-6 h-6 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 ${
+                  theme === 'dark'
+                    ? 'bg-slate-800 text-indigo-200 border border-indigo-600/60 hover:bg-slate-700 focus:ring-indigo-600/60'
+                    : 'bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 focus:ring-indigo-300 focus:ring-offset-white'
+                }`}
+                title="Mover semestre a la izquierda"
+              >
+                <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <button
+                onClick={() => onMoveRight(semester)}
+                className={`flex items-center justify-center w-6 h-6 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 ${
+                  theme === 'dark'
+                    ? 'bg-slate-800 text-indigo-200 border border-indigo-600/60 hover:bg-slate-700 focus:ring-indigo-600/60'
+                    : 'bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 focus:ring-indigo-300 focus:ring-offset-white'
+                }`}
+                title="Mover semestre a la derecha"
+              >
+                <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          )}
           {onMarkSemesterComplete && (
             <button
               onClick={() => onMarkSemesterComplete(semester)}
@@ -222,7 +254,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
   const courseStatuses = useMemo(() => calculateCourseStatuses(completedCourses, indexes), [completedCourses, indexes])
 
   const layoutKey = curriculumVersion === 'old' ? 'courses-old' : 'courses-2025'
-  const { laidOutCoursesBySemester, moveCourse, resetLayout, addNextCustomSemester, customSemesters, removeCustomSemester, intersemestrals, toggleIntersemestral } = useCourseLayout(courses, layoutKey)
+  const { laidOutCoursesBySemester, moveCourse, resetLayout, addNextCustomSemester, customSemesters, removeCustomSemester, intersemestrals, toggleIntersemestral, renameCustomSemester } = useCourseLayout(courses, layoutKey)
 
   const baseSemesters = useMemo(() => {
     const semesters = new Set<number>()
@@ -298,6 +330,23 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
     }
   }, [laidOutCoursesBySemester, customSemesters, removeCustomSemester])
 
+  // Mover semestres personalizados vacíos ajustando su número para el orden visual
+  const moveEmptySemesterLeft = useCallback((semester: number) => {
+    const idx = semesterOrder.indexOf(semester)
+    if (idx <= 0) return
+    const left = semesterOrder[idx - 1]
+    const newValue = left - 0.1
+    renameCustomSemester(semester, newValue)
+  }, [semesterOrder, renameCustomSemester])
+
+  const moveEmptySemesterRight = useCallback((semester: number) => {
+    const idx = semesterOrder.indexOf(semester)
+    if (idx === -1 || idx >= semesterOrder.length - 1) return
+    const right = semesterOrder[idx + 1]
+    const newValue = right + 0.1
+    renameCustomSemester(semester, newValue)
+  }, [semesterOrder, renameCustomSemester])
+
   const getSemester = useCallback(
     (code: string): number | null => {
       if (semesterByCourse.has(code)) return semesterByCourse.get(code) ?? null
@@ -371,18 +420,28 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
       coursesInSemester.forEach(course => {
         if (course.optionalGroup === 'additional-courses') return
 
+        // Solo contar cursos que están completados
+        if (!completedCourses.has(course.code)) return
+
         if (course.optionalGroup === 'web-empresarial' && webEmpresarialPreferred && course.code !== webEmpresarialPreferred.code) {
           // Solo se cuenta una de las dos (la elegida o la primera de la bolsa)
           return
         }
 
-        const replacedBy = replacedByMap.get(course.code)
-        if (replacedBy && completedCourses.has(replacedBy)) {
-          return
-        }
-
         const choice = optionalChoices.get(course.code)
-        if (choice?.countAs === 'electiva-prof' && completedCourses.has(course.code)) {
+        
+        // Si la materia está homologando otra O está siendo homologada, cuenta como 3
+        const isHomologating = homologations.has(course.code) // curso nuevo homologando uno viejo
+        const isHomologated = inverseHomologations.has(course.code) // curso viejo siendo homologado
+        
+        // Verificar si este curso está siendo reemplazado por otro que fue elegido
+        const replacingCourse = replacedByMap.get(course.code) // obtiene el curso que reemplaza a este
+        const isBeingReplaced = replacingCourse && completedCourses.has(replacingCourse)
+        
+        if (isHomologating || isHomologated || isBeingReplaced) {
+          total += 3
+        } else if (choice?.countAs === 'electiva-prof') {
+          // Electiva profesional cuenta como 3
           total += 3
         } else {
           total += course.credits ?? 0
@@ -391,7 +450,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
       credits.set(semester, total)
     })
     return credits
-  }, [semesterOrder, laidOutCoursesBySemester, replacedByMap, optionalChoices, completedCourses, indexes.courseMap])
+  }, [semesterOrder, laidOutCoursesBySemester, replacedByMap, optionalChoices, completedCourses, indexes.courseMap, homologations, inverseHomologations])
 
   const availableCLEs = useMemo(() => {
     return Array.from(indexes.courseMap.values()).filter(c => c.code.startsWith('CLE-'))
@@ -708,13 +767,21 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
         return total
       }
 
+      // Si la materia está homologando o siendo homologada, cuenta como 3
+      const isHomologating = homologations.has(courseCode)
+      const isHomologated = inverseHomologations.has(courseCode)
+      
+      if (isHomologating || isHomologated) {
+        return total + 3
+      }
+
       if (choice?.countAs === 'electiva-prof') {
         return total + 3
       }
 
       return total + (course.credits || 0)
     }, 0)
-  }, [completedCourses, indexes, optionalChoices, replacedByMap])
+  }, [completedCourses, indexes, optionalChoices, replacedByMap, homologations, inverseHomologations])
 
   const totalCredits = 134
 
@@ -802,8 +869,8 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
               className="flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-700 shadow hover:bg-indigo-100 transition"
               title="Restablecer orden"
             >
-              <span className="hidden sm:inline">Restablecer orden</span>
-              <span className="sm:hidden">Restablecer orden</span>
+              <span className="hidden sm:inline">↻ Restablecer orden</span>
+              <span className="sm:hidden" aria-hidden="false" role="img">↻</span>
             </button>
             <button
               onClick={() => {
@@ -814,8 +881,8 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
               className="danger-soft flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium shadow transition"
               title="Limpiar todos"
             >
-              <span className="hidden sm:inline">Limpiar todos</span>
-              <span className="sm:hidden">Limpiar todos</span>
+              <span className="hidden sm:inline">∅ Limpiar todos</span>
+              <span className="sm:hidden" aria-hidden="false" role="img">∅</span>
             </button>
           </div>
         </div>
@@ -861,6 +928,8 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
                       onMarkSemesterComplete={handleMarkSemesterComplete}
                       isComplete={isComplete}
                       width={semesterWidth}
+                      onMoveLeft={isCustom && semesterCourses.length === 0 ? moveEmptySemesterLeft : undefined}
+                      onMoveRight={isCustom && semesterCourses.length === 0 ? moveEmptySemesterRight : undefined}
                     >
                       {semesterCourses.map(course => {
                         const status = courseStatuses.get(course.code) ?? 'locked'

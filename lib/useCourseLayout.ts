@@ -367,6 +367,36 @@ export function useCourseLayout(courses: Course[], layoutKey: string) {
     setCustomSemesters(prev => prev.filter(s => s !== semester))
   }, [])
 
+  // Renombra un semestre personalizado (solo debe usarse cuando está vacío)
+  const renameCustomSemester = useCallback((oldSemester: number, newSemester: number) => {
+    if (typeof oldSemester !== 'number' || Number.isNaN(oldSemester)) return
+    if (typeof newSemester !== 'number' || Number.isNaN(newSemester)) return
+
+    setCustomSemesters(prev => {
+      const filtered = prev.filter(s => s !== oldSemester)
+      const next = Array.from(new Set([...filtered, newSemester]))
+      next.sort((a, b) => a - b)
+      return next
+    })
+
+    // Actualizar intersemestrales/ocultos si aplican
+    setIntersemestrals(prev => {
+      if (!prev.includes(oldSemester)) return prev
+      const updated = prev.filter(s => s !== oldSemester)
+      const next = Array.from(new Set([...updated, newSemester]))
+      next.sort((a, b) => a - b)
+      return next
+    })
+
+    setHiddenSemesters(prev => {
+      if (!prev.includes(oldSemester)) return prev
+      const updated = prev.filter(s => s !== oldSemester)
+      const next = Array.from(new Set([...updated, newSemester]))
+      next.sort((a, b) => a - b)
+      return next
+    })
+  }, [])
+
   const addNextCustomSemester = useCallback(() => {
     const lastBase = Math.max(0, ...(defaults.semesters.length ? defaults.semesters : [0]))
     const lastCustom = Math.max(0, ...(customSemesters.length ? customSemesters : [0]))
@@ -397,8 +427,9 @@ export function useCourseLayout(courses: Course[], layoutKey: string) {
   const toggleIntersemestral = useCallback((semester: number) => {
     if (typeof semester !== 'number' || Number.isNaN(semester)) return
     setIntersemestrals(prev => {
+      // Usar el número exacto del semestre (incluye decimales en semestres personalizados)
       if (prev.includes(semester)) return prev.filter(s => s !== semester)
-      const next = [...prev, Math.floor(semester)]
+      const next = [...prev, semester]
       next.sort((a, b) => a - b)
       return next
     })
@@ -418,6 +449,7 @@ export function useCourseLayout(courses: Course[], layoutKey: string) {
     addCustomSemester,
     addNextCustomSemester,
     removeCustomSemester,
+    renameCustomSemester,
     hiddenSemesters,
     hideSemester,
     showSemester,
