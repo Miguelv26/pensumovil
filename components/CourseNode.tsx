@@ -90,14 +90,14 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
       )}
 
       {homologatedBy && (
-        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded px-3 py-0.5 text-xs font-bold text-white shadow-lg bg-blue-600 z-30 min-w-[80px] text-center whitespace-nowrap" title={`Homologado con ${homologatedBy}`}>
-          → {homologatedBy}
+        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded px-1 py-0.5 text-xs font-bold text-white shadow-sm bg-blue-600 z-30 min-w-[90px]" title={`Homologado con ${homologatedBy}`}>
+          → {homologatedBy} (3/{`${course.credits}`} créditos)
         </span>
       )}
 
       {replacedBy && (
         <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded px-1 py-0.5 text-xs font-bold text-white shadow-sm bg-orange-600 z-30 min-w-[90px]" title={`Reemplazado por ${replacedBy}`}>
-          → {replacedBy}
+          → {replacedBy}    (3/{`${course.credits}`} créditos)
         </span>
       )}
 

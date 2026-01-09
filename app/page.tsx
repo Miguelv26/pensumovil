@@ -99,7 +99,7 @@ export default function HomePage() {
       </button>
 
       <div className="menu-card rounded-2xl shadow-2xl p-12 max-w-2xl w-full">
-        <h1 className="menu-logo text-4xl font-bold mb-4 text-center">PensuMovil</h1>
+        <h1 className="menu-logo text-4xl font-bold mb-4 text-center">PensuMovil (DISC)</h1>
         <p className="text-white-600 text-center mb-8 text-lg">¿Qué deseas hacer?</p>
 
         <div className="space-y-4">
@@ -107,21 +107,21 @@ export default function HomePage() {
             onClick={() => router.push('/antiguo')}
             className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-6 px-8 rounded-xl shadow-lg transition-all duration-200 hover:scale-105 text-xl"
           >
-            Ver Pensum Antiguo (antes de 2025-2)
+            Ver Pensum DISC Antiguo (antes de 2025-2)
           </button>
 
           <button
             onClick={() => router.push('/nuevo')}
             className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-6 px-8 rounded-xl shadow-lg transition-all duration-200 hover:scale-105 text-xl"
           >
-            Ver Pensum Nuevo (2025-2 en adelante)
+            Ver Pensum DISC Nuevo (2025-2 en adelante)
           </button>
 
           <button
             onClick={() => router.push('/homologaciones')}
             className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-6 px-8 rounded-xl shadow-lg transition-all duration-200 hover:scale-105 text-xl"
           >
-            Ver Homologaciones entre Pensums
+            Ver Homologaciones entre Pensums DISC
           </button>
         </div>
 

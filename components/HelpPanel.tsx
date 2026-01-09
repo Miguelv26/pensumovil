@@ -148,7 +148,17 @@ export default function HelpPanel() {
                   >
                     → XXXX-XXXX
                   </span>
-                  = Este curso está siendo <span className="font-semibold">homologado</span> por el curso del pensum nuevo mostrado dentro del badge.
+                  = Este curso está siendo <span className="font-semibold">homologado</span> por un curso del pensum nuevo. El curso nuevo y sus créditos válidos se muestran dentro del badge.
+                </p>
+                
+                <p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>
+                  <span
+                    className="inline-block align-middle rounded px-2 py-0.5 text-xs font-bold text-white bg-orange-600 shadow-sm mr-2"
+                    title="Reemplazado con [código]"
+                  >
+                    → XXXX-XXXX
+                  </span>
+                  = Este curso está siendo <span className="font-semibold">reemplazado</span> por un curso. El curso que está reemplazando al otro y sus créditos válidos son mostrados dentro del badge.
                 </p>
             </div>
 
