@@ -15,6 +15,8 @@ type HomologationsCoursesModalProps = {
   theme: 'light' | 'dark'
 }
 
+import { useTheme } from "@/lib/themeContext";
+
 export default function HomologationsCoursesModal({
   additionalCourses,
   homologableCourses,
@@ -22,9 +24,9 @@ export default function HomologationsCoursesModal({
   onCourseToggle,
   onHomologableToggle,
   onClose,
-  curriculumVersion,
-  theme
-}: HomologationsCoursesModalProps) {
+  curriculumVersion
+}: Omit<HomologationsCoursesModalProps, 'theme'>) {
+  const { theme } = useTheme();
   // Handle ESC key to close modal
   useEffect(() => {
     const handleEscKey = (e: KeyboardEvent) => {

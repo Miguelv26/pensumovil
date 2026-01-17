@@ -99,62 +99,7 @@ export default function HelpPanelIsis2025() {
 								<h4 className={`font-semibold mb-1 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>7️⃣ Consulta dudas sobre electivas</h4>
 								<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>El botón <svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> te lleva a información oficial sobre CLES, electivas de ciencias e ingeniería, electivas profesionales e información adicional del pensum (Cursos Tipo E y Tipo Épsilon).</p>
 							</div>
-							{/* Colors */}
-							<div className={`border-t pt-4 mt-4 ${theme === 'dark' ? 'border-gray-700' : ''}`}>
-								<h4 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>Significado de colores:</h4>
-								<div className="space-y-2">
-									<div className="flex items-center gap-2">
-										<div className="w-4 h-4 bg-green-500 border-2 border-green-600 rounded"></div>
-										<span>Completado</span>
-									</div>
-									<div className="flex items-center gap-2">
-										<div className={`w-4 h-4 rounded border-2 ${
-											theme === 'dark'
-												? 'bg-blue-900 border-blue-400'
-												: 'bg-blue-200 border-blue-500'
-										}`}></div>
-										<span>Disponible (prerrequisitos listos)</span>
-									</div>
-									<div className="flex items-center gap-2">
-										<div className={`w-4 h-4 rounded border-2 ${
-											theme === 'dark'
-												? 'bg-gray-600 border-gray-500'
-												: 'bg-gray-300 border-gray-400'
-										}`}></div>
-										<span>Bloqueado (faltan prerrequisitos)</span>
-									</div>
-								</div>
-							</div>
-							<div className={`border-t pt-4 mt-4 ${theme === 'dark' ? 'border-gray-700' : ''}`}>
-								<h4 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>Significado de anotaciones (Pensum Antiguo):</h4>
-									<p className={`${theme === 'dark' ? 'text-amber-400' : 'text-amber-700'}`}>
-										<span className="font-bold">?</span> = Materia opcional (elige una)
-									</p>
-									<p className={`${theme === 'dark' ? 'text-purple-400' : 'text-purple-700'}`}>
-										<span className="font-bold">CLE</span> = Cuenta como CLE
-									</p>
-									<p className={`${theme === 'dark' ? 'text-green-400' : 'text-green-700'}`}>
-										<span className="font-bold">ELEC</span> = Cuenta como Electiva Prof.
-									</p>
-									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>
-										<span
-											className="inline-block align-middle rounded px-2 py-0.5 text-xs font-bold text-white bg-blue-600 shadow-sm mr-2"
-											title="Homologado con [código nuevo]"
-										>
-											→ XXXX-XXXX
-										</span>
-										= Este curso está siendo <span className="font-semibold">homologado</span> por un curso del pensum nuevo. El curso nuevo y sus créditos válidos se muestran dentro del badge.
-									</p>
-									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>
-										<span
-											className="inline-block align-middle rounded px-2 py-0.5 text-xs font-bold text-white bg-orange-600 shadow-sm mr-2"
-											title="Reemplazado con [código]"
-										>
-											→ XXXX-XXXX
-										</span>
-										= Este curso está siendo <span className="font-semibold">reemplazado</span> por un curso. El curso que está reemplazando al otro y sus créditos válidos son mostrados dentro del badge.
-									</p>
-							</div>
+
 							{/* Semestres y tips */}
 							<div className={`border-t pt-4 mt-4 ${theme === 'dark' ? 'border-gray-700' : ''}`}>
 								<h4 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>Semestres y tips:</h4>

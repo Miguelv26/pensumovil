@@ -29,6 +29,7 @@ import {
   getHomologations,
   addHomologation,
   removeHomologation,
+  saveHomologations,
 } from '@/lib/storage'
 import { CurriculumVersion } from '@/lib/curriculum'
 import CourseNode from './CourseNode'
@@ -60,8 +61,6 @@ export type CourseMapProps = {
   curriculumVersion: CurriculumVersion
   courses: Course[]
   onBack?: () => void
-  theme: 'light' | 'dark'
-  onToggleTheme?: () => void
 }
 
 type SemesterColumnProps = {
@@ -214,7 +213,11 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
 }
 
 
-export default function CourseMap({ indexes, curriculumVersion, courses, onBack, onToggleTheme }: Omit<CourseMapProps, 'theme'>) {
+
+import { useTheme } from "@/lib/themeContext";
+
+export default function CourseMap({ indexes, curriculumVersion, courses, onBack }: CourseMapProps) {
+  const { theme } = useTheme();
   const [completedCourses, setCompletedCourses] = useState<Set<string>>(new Set())
   const [mounted, setMounted] = useState(false)
   const [optionalChoices, setOptionalChoices] = useState<Map<string, OptionalCourseChoice>>(new Map())
@@ -232,13 +235,6 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
   const [showElectivasInfo, setShowElectivasInfo] = useState(false)
   const [activeDragId, setActiveDragId] = useState<string | null>(null)
   const [overId, setOverId] = useState<string | null>(null)
-
-  // Detecta el tema global leyendo la clase theme-dark
-  const [theme, setTheme] = useState<'light' | 'dark'>('light')
-  useEffect(() => {
-    const isDark = document.documentElement.classList.contains('theme-dark')
-    setTheme(isDark ? 'dark' : 'light')
-  })
 
   useEffect(() => {
     setMounted(true)
@@ -832,9 +828,36 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
             title="Información sobre el pensum y electivas"
           >
             <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m-1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <span>Dudas (Electivas y pensum)</span>
+          </button>
+          <button
+            onClick={() => {
+              resetLayout();
+              const empty = new Set<string>();
+              saveCompletedCourses(empty, curriculumVersion);
+              setCompletedCourses(empty);
+              // Reset optional choices
+              const emptyChoices = new Map();
+              saveOptionalChoices(emptyChoices, curriculumVersion);
+              setOptionalChoices(emptyChoices);
+              // Reset homologations
+              const emptyHomologations = new Map();
+              // Correct function name is saveHomologations (imported from storage)
+              saveHomologations(emptyHomologations, curriculumVersion);
+              setHomologations(emptyHomologations);
+            }}
+            className="flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-700 shadow hover:bg-blue-100 transition"
+            title="Formatear pensum (restaurar estado original)"
+          >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 2v6h-6" />
+              <path d="M3 12a9 9 0 0 1 15-7.7l3 2.1" />
+              <path d="M3 22v-6h6" />
+              <path d="M21 12a9 9 0 0 1-15 7.7l-3-2.1" />
+            </svg>
+            <span>Formatear</span>
           </button>
           <div className="flex gap-1 ml-auto">
             <button

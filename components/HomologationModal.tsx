@@ -14,15 +14,17 @@ type HomologationModalProps = {
   theme: 'light' | 'dark'
 }
 
+import { useTheme } from "@/lib/themeContext";
+
 export default function HomologationModal({ 
   newCourseCode, 
   newCourseName,
   onConfirm, 
   onClose,
   completedCourses,
-  alreadyHomologated,
-  theme
-}: HomologationModalProps) {
+  alreadyHomologated
+}: Omit<HomologationModalProps, 'theme'>) {
+  const { theme } = useTheme();
   const [selectedOldCode, setSelectedOldCode] = useState<string>('')
   const oldEquivalents = getOldEquivalents(newCourseCode)
 

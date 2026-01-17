@@ -7,7 +7,10 @@ type ElectivasInfoModalProps = {
   theme: 'light' | 'dark'
 }
 
-export default function ElectivasInfoModal({ onClose, theme }: ElectivasInfoModalProps) {
+import { useTheme } from "@/lib/themeContext";
+
+export default function ElectivasInfoModal({ onClose }: Omit<ElectivasInfoModalProps, 'theme'>) {
+  const { theme } = useTheme();
   // Handle ESC key to close modal
   useEffect(() => {
     const handleEscKey = (e: KeyboardEvent) => {

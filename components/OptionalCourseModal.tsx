@@ -15,7 +15,10 @@ type OptionalCourseModalProps = {
   theme: 'light' | 'dark'
 }
 
-export default function OptionalCourseModal({ course, otherCourse, availableCLEs, availableElectivas, availableCientificas, completedCourses, onChoice, onClose, theme }: OptionalCourseModalProps) {
+import { useTheme } from "@/lib/themeContext";
+
+export default function OptionalCourseModal({ course, otherCourse, availableCLEs, availableElectivas, availableCientificas, completedCourses, onChoice, onClose }: Omit<OptionalCourseModalProps, 'theme'>) {
+  const { theme } = useTheme();
   const [selectedOption, setSelectedOption] = useState<'regular' | 'electiva-prof' | 'cle' | 'cientifica' | null>(null)
   const [selectedReplacement, setSelectedReplacement] = useState<string>('')
 

@@ -8,13 +8,17 @@ export const metadata: Metadata = {
   description: 'Visualiza prerrequisitos y dependencias de cursos',
 }
 
+import { ThemeProvider } from "@/lib/themeContext";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
       <body className="m-0 p-0 overflow-hidden">
-        <ThemeToggle />
-        {children}
+        <ThemeProvider>
+          <ThemeToggle />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
-  )
+  );
 }

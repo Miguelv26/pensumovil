@@ -1,34 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
 
+import { useTheme } from "../lib/themeContext";
+
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<string>("light");
-
-
-  // Aplica el tema guardado en cada render
-  useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    const current = saved === "dark" ? "dark" : "light";
-    setTheme(current);
-    if (current === "dark") {
-      document.documentElement.classList.add("theme-dark");
-    } else {
-      document.documentElement.classList.remove("theme-dark");
-    }
-  });
-
-
-  const toggleTheme = () => {
-    const newTheme = theme === "dark" ? "light" : "dark";
-    setTheme(newTheme);
-    localStorage.setItem("theme", newTheme);
-    if (newTheme === "dark") {
-      document.documentElement.classList.add("theme-dark");
-    } else {
-      document.documentElement.classList.remove("theme-dark");
-    }
-  };
-
+  const { theme, toggleTheme } = useTheme();
   return (
     <button
       onClick={toggleTheme}

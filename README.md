@@ -121,7 +121,9 @@ npm start
 │   ├── CourseMap.tsx                 # Componente principal con drag & drop
 │   ├── CourseNode.tsx                # Tarjeta de curso draggable
 │   ├── ElectivasInfoModal.tsx        # Modal con info de electivas
-│   ├── HelpPanel.tsx                 # Panel de ayuda flotante
+│   ├── help/
+│   │   ├── HelpPanelIsis2025.tsx     # Panel de ayuda para Pensum 2025
+│   │   └── HelpPanelIsisOld.tsx      # Panel de ayuda para Pensum Antiguo
 │   ├── HomologationModal.tsx         # Modal de homologaciones
 │   ├── HomologationsCoursesModal.tsx # Modal de cursos adicionales
 │   ├── HomologationsViewer.tsx       # Visor de homologaciones

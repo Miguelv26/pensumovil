@@ -14,15 +14,17 @@ type ReverseHomologationModalProps = {
   theme: 'light' | 'dark'
 }
 
+import { useTheme } from "@/lib/themeContext";
+
 export default function ReverseHomologationModal({ 
   newCourseCode, 
   newCourseName,
   onConfirm, 
   onClose,
   completedCourses,
-  alreadyHomologated,
-  theme
-}: ReverseHomologationModalProps) {
+  alreadyHomologated
+}: Omit<ReverseHomologationModalProps, 'theme'>) {
+  const { theme } = useTheme();
   const [selectedOldCode, setSelectedOldCode] = useState<string>('')
   const [selectedEP, setSelectedEP] = useState<string>('') // For ISIS-3XXX selection
   const oldEquivalents = getOldEquivalents(newCourseCode)
