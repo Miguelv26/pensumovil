@@ -131,7 +131,6 @@ export default function PensumShell({ mode, curriculumVersion, onBack, onBackHre
       curriculumVersion={curriculumVersion}
       courses={dataset.courses}
       onBack={(onBack || onBackHref) ? handleBack : undefined}
-      theme={theme}
       onToggleTheme={toggleTheme}
     />
   )

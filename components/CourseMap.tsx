@@ -911,7 +911,6 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
                       hasCourses={semesterCourses.length > 0}
                       isCustom={isCustom}
                       onRemoveSemester={handleRemoveSemester}
-                      theme={theme}
                       isIntersemestral={isInter}
                       onToggleIntersemestral={toggleIntersemestral}
                       label={displayLabelBySemester.get(semester)}
