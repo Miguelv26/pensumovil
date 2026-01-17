@@ -4,20 +4,29 @@ import { useEffect, useState } from "react";
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<string>("light");
 
+
+  // Aplica el tema guardado en cada render
   useEffect(() => {
-    // Leer preferencia guardada
     const saved = localStorage.getItem("theme");
-    if (saved === "dark" || saved === "light") {
-      setTheme(saved);
-      document.documentElement.classList.toggle("theme-dark", saved === "dark");
+    const current = saved === "dark" ? "dark" : "light";
+    setTheme(current);
+    if (current === "dark") {
+      document.documentElement.classList.add("theme-dark");
+    } else {
+      document.documentElement.classList.remove("theme-dark");
     }
-  }, []);
+  });
+
 
   const toggleTheme = () => {
     const newTheme = theme === "dark" ? "light" : "dark";
     setTheme(newTheme);
     localStorage.setItem("theme", newTheme);
-    document.documentElement.classList.toggle("theme-dark", newTheme === "dark");
+    if (newTheme === "dark") {
+      document.documentElement.classList.add("theme-dark");
+    } else {
+      document.documentElement.classList.remove("theme-dark");
+    }
   };
 
   return (
@@ -27,7 +36,19 @@ export default function ThemeToggle() {
       aria-label="Cambiar tema"
       type="button"
     >
-      {theme === "dark" ? "🌙 Oscuro" : "☀️ Claro"}
+      <span className="flex items-center gap-2">
+        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          {theme === "dark" ? (
+            <>
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.36 6.36-1.42-1.42M8.05 8.05 6.64 6.64m10.72 0-1.41 1.41M8.05 15.95 6.64 17.36" />
+            </>
+          ) : (
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          )}
+        </svg>
+        <span className="hidden sm:inline">{theme === "dark" ? "Claro" : "Oscuro"}</span>
+      </span>
     </button>
   );
 }
