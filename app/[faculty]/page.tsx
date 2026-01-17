@@ -38,7 +38,7 @@ export default async function FacultyPage({
 
         <div className="mt-8 text-center">
           <Link href=".." className="text-blue-600 hover:underline">
-             Volver
+            ← Volver
           </Link>
         </div>
       </div>
