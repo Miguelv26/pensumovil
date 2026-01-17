@@ -29,7 +29,7 @@ export default async function CareerMenuPage({
             <Link
               key={v.id}
               href={`./${v.id}`}
-              className="block w-full rounded-xl bg-amber-600 px-5 py-4 text-center text-white font-semibold hover:bg-amber-700"
+              className="block w-full rounded-xl bg-blue-600 px-5 py-4 text-center text-white font-semibold hover:bg-blue-700"
             >
               {v.label}
             </Link>
@@ -37,9 +37,14 @@ export default async function CareerMenuPage({
         </div>
 
         <div className="mt-8 text-center">
-          <Link href=".." className="text-blue-600 hover:underline">
-            ← Volver
-          </Link>
+            <Link
+              href=".."
+              className="fixed top-6 left-6 z-50 group flex items-center gap-2 px-5 py-2 rounded-full bg-blue-600 text-white font-bold shadow-lg transition-all duration-200 hover:scale-105 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              style={{ textDecoration: 'none' }}
+            >
+              <span className="inline-block transition-transform group-hover:-translate-x-1">←</span>
+              <span>Volver</span>
+            </Link>
         </div>
       </div>
     </div>

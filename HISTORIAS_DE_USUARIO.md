@@ -18,7 +18,7 @@
 12. Restablecer orden de semestres.
 13. Limpiar todos los cursos.
 14. Tener un botón para aclarar mis dudas sobre el pensum y electivas.
-15. Ver la aplicacion bien en mi teléfono, tablet o computador (Responsive).
+
 16. Contar créditos correctamente sin errores para casos especiales (Homologaciones o Caso WEB/EMPRESARIAL) 
 17. Mover semestres vacíos con botones.
 

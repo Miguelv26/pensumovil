@@ -67,7 +67,7 @@ export default function HomologationsCoursesModal({
               backgroundColor: theme === 'dark' ? 'rgba(124, 45, 18, 0.2)' : '#fef3c7',
               borderColor: theme === 'dark' ? '#92400e' : '#f59e0b',
             }} className="rounded-lg border-2 p-4">
-              <div className="mb-3 flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
+              <div className="mb-3 flex flex-col gap-1">
                 <h3 style={{
                   color: theme === 'dark' ? '#fcd34d' : '#92400e',
                 }} className="text-sm font-bold">Cursos adicionales</h3>
@@ -126,7 +126,7 @@ export default function HomologationsCoursesModal({
               backgroundColor: theme === 'dark' ? 'rgba(30, 58, 138, 0.2)' : '#eff6ff',
               borderColor: theme === 'dark' ? '#1e40af' : '#3b82f6',
             }} className="rounded-lg border-2 p-4">
-              <div className="mb-3 flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
+              <div className="mb-3 flex flex-col gap-1">
                 <h3 style={{
                   color: theme === 'dark' ? '#93c5fd' : '#1e40af',
                 }} className="text-sm font-bold">Materias homologables</h3>

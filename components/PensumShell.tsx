@@ -6,6 +6,8 @@ import HomologationsViewer from '@/components/HomologationsViewer'
 import { buildIndexes } from '@/lib/graph'
 import { getCurriculum, CurriculumVersion } from '@/lib/curriculum'
 import Link from 'next/link'
+import HelpPanelIsis2025 from '@/components/help/HelpPanelIsis2025'
+import HelpPanelIsisOld from '@/components/help/HelpPanelIsisOld'
 
 
 type Props = {
@@ -45,25 +47,30 @@ export default function PensumShell({ mode, curriculumVersion, onBack, onBackHre
 
   if (mode === 'homologations') {
     return (
-      <div className="min-h-screen bg-gray-100 p-2 md:p-4 overflow-x-auto">
-        <div className="flex items-center gap-2 mb-4">
-          {onBackHref ? (
-            <Link
-              href={onBackHref}
-              className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-2 px-3 md:px-4 text-sm md:text-base rounded-lg transition-all duration-200 inline-block"
-            >
-              ← Volver al menú
-            </Link>
-          ) : onBack ? (
-            <button
-              onClick={onBack}
-              className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-2 px-3 md:px-4 text-sm md:text-base rounded-lg transition-all duration-200"
-            >
-              ← Volver al menú
-            </button>
-          ) : null}
-        </div>
-
+      <div className="min-h-screen bg-gray-100 p-4 overflow-x-auto">
+        {(onBackHref || onBack) && (
+          <div>
+            {onBackHref ? (
+              <Link
+                href={onBackHref}
+                className="fixed top-6 left-6 z-50 group flex items-center gap-2 px-5 py-2 rounded-full bg-blue-600 text-white font-bold shadow-lg transition-all duration-200 hover:scale-105 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                style={{ textDecoration: 'none' }}
+              >
+                <span className="inline-block transition-transform group-hover:-translate-x-1">←</span>
+                <span>Volver</span>
+              </Link>
+            ) : (
+              <button
+                onClick={onBack}
+                className="fixed top-6 left-6 z-50 group flex items-center gap-2 px-5 py-2 rounded-full bg-blue-600 text-white font-bold shadow-lg transition-all duration-200 hover:scale-105 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                style={{ textDecoration: 'none' }}
+              >
+                <span className="inline-block transition-transform group-hover:-translate-x-1">←</span>
+                <span>Volver</span>
+              </button>
+            )}
+          </div>
+        )}
         <HomologationsViewer />
       </div>
     )
@@ -82,13 +89,17 @@ export default function PensumShell({ mode, curriculumVersion, onBack, onBackHre
     if (onBackHref) window.location.href = onBackHref;
   };
 
+  // Render HelpPanel only in coursemap mode
   return (
-    <CourseMap
-      indexes={indexes}
-      curriculumVersion={curriculumVersion}
-      courses={dataset.courses}
-      onBack={(onBack || onBackHref) ? handleBack : undefined}
-      // ...existing code...
-    />
+    <>
+      <CourseMap
+        indexes={indexes}
+        curriculumVersion={curriculumVersion}
+        courses={dataset.courses}
+        onBack={(onBack || onBackHref) ? handleBack : undefined}
+        // ...existing code...
+      />
+      {curriculumVersion === '2025' ? <HelpPanelIsis2025 /> : <HelpPanelIsisOld />}
+    </>
   )
 }

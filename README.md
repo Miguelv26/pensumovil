@@ -62,7 +62,7 @@ Una aplicación web moderna para visualizar, gestionar y reorganizar planes de e
 - Si mueves un prerrequisito, el sistema puede mover automáticamente los cursos dependientes hacia adelante para respetar el orden.
 - Antes de aplicar, se muestra un resumen de cambios para confirmar.
 
-### Diseño "Responsive"
+### Diseño solo para PC
 - Funciona perfectamente en PC, tablet y celular
 - Scroll adaptable según el dispositivo
 - Interfaces optimizadas para cada tamaño

@@ -73,7 +73,7 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
       data-dnd-draggable={draggable ? 'true' : 'false'}
     >
       {course.isOptional && !course.code.startsWith('ELEC') && (
-        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-amber-500 text-[10px] font-bold text-white shadow-sm" title="Materia opcional">
+        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-500 text-[10px] font-bold text-white shadow-sm" title="Materia opcional">
           ?
         </span>
       )}
