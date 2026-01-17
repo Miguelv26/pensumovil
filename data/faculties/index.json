@@ -1,0 +1,19 @@
+{
+  "faculties": [
+    {
+      "id": "ingenieria",
+      "name": "Facultad de Ingeniería",
+      "careers": [
+        {
+          "id": "isis",
+          "name": "Ingeniería de Sistemas (ISIS)",
+          "views": [
+            { "id": "nuevo", "label": "Pensum DISC Nuevo (2025-2 en adelante)" },
+            { "id": "antiguo", "label": "Pensum DISC Antiguo (antes de 2025-2)" },
+            { "id": "homologaciones", "label": "Homologaciones entre Pensums DISC" }
+          ]
+        }
+      ]
+    }
+  ]
+}

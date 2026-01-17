@@ -5,14 +5,17 @@ import CourseMap from '@/components/CourseMap'
 import HomologationsViewer from '@/components/HomologationsViewer'
 import { buildIndexes } from '@/lib/graph'
 import { getCurriculum, CurriculumVersion } from '@/lib/curriculum'
+import Link from 'next/link'
+
 
 type Props = {
   mode: 'coursemap' | 'homologations'
   curriculumVersion?: CurriculumVersion
   onBack?: () => void
+  onBackHref?: string;
 }
 
-export default function PensumShell({ mode, curriculumVersion, onBack }: Props) {
+export default function PensumShell({ mode, curriculumVersion, onBack, onBackHref }: Props) {
   const [mounted, setMounted] = useState(false)
   const [theme, setTheme] = useState<'light' | 'dark'>('light')
 
@@ -87,7 +90,14 @@ export default function PensumShell({ mode, curriculumVersion, onBack }: Props) 
     return (
       <div className="min-h-screen bg-gray-100 p-2 md:p-4 overflow-x-auto">
         <div className="flex items-center gap-2 mb-4">
-          {onBack ? (
+          {onBackHref ? (
+            <Link
+              href={onBackHref}
+              className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-2 px-3 md:px-4 text-sm md:text-base rounded-lg transition-all duration-200 inline-block"
+            >
+              ← Volver al menú
+            </Link>
+          ) : onBack ? (
             <button
               onClick={onBack}
               className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-2 px-3 md:px-4 text-sm md:text-base rounded-lg transition-all duration-200"
@@ -110,13 +120,17 @@ export default function PensumShell({ mode, curriculumVersion, onBack }: Props) 
       </div>
     )
   }
+  const handleBack = () => {
+    if (onBack) return onBack();
+    if (onBackHref) window.location.href = onBackHref;
+  };
 
   return (
     <CourseMap
       indexes={indexes}
       curriculumVersion={curriculumVersion}
       courses={dataset.courses}
-      onBack={onBack}
+      onBack={(onBack || onBackHref) ? handleBack : undefined}
       theme={theme}
       onToggleTheme={toggleTheme}
     />
