@@ -213,7 +213,8 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
   )
 }
 
-export default function CourseMap({ indexes, curriculumVersion, courses, onBack, theme, onToggleTheme }: CourseMapProps) {
+
+export default function CourseMap({ indexes, curriculumVersion, courses, onBack, onToggleTheme }: Omit<CourseMapProps, 'theme'>) {
   const [completedCourses, setCompletedCourses] = useState<Set<string>>(new Set())
   const [mounted, setMounted] = useState(false)
   const [optionalChoices, setOptionalChoices] = useState<Map<string, OptionalCourseChoice>>(new Map())
@@ -231,6 +232,13 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
   const [showElectivasInfo, setShowElectivasInfo] = useState(false)
   const [activeDragId, setActiveDragId] = useState<string | null>(null)
   const [overId, setOverId] = useState<string | null>(null)
+
+  // Detecta el tema global leyendo la clase theme-dark
+  const [theme, setTheme] = useState<'light' | 'dark'>('light')
+  useEffect(() => {
+    const isDark = document.documentElement.classList.contains('theme-dark')
+    setTheme(isDark ? 'dark' : 'light')
+  })
 
   useEffect(() => {
     setMounted(true)
@@ -838,6 +846,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack,
                   : 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'
               }`}
               title="Agregar un semestre manualmente"
+              key={theme} // fuerza el re-render al cambiar tema
             >
               <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 5v14M5 12h14" />

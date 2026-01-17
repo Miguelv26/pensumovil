@@ -32,9 +32,13 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="fixed top-4 right-4 z-50 bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-200 rounded-full px-4 py-2 shadow hover:bg-gray-300 dark:hover:bg-gray-700 transition"
+      className={`fixed top-4 right-4 z-50 rounded-full px-4 py-2 shadow transition
+        ${theme === 'dark'
+          ? 'bg-gray-800 text-gray-200 hover:bg-gray-700 border border-gray-700'
+          : 'bg-gray-200 text-gray-800 hover:bg-gray-300 border border-gray-300'}`}
       aria-label="Cambiar tema"
       type="button"
+      key={theme}
     >
       <span className="flex items-center gap-2">
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
