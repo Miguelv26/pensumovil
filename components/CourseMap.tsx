@@ -61,7 +61,7 @@ export type CourseMapProps = {
   courses: Course[]
   onBack?: () => void
   theme: 'light' | 'dark'
-  onToggleTheme: () => void
+  onToggleTheme?: () => void
 }
 
 type SemesterColumnProps = {

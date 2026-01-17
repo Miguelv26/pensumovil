@@ -16,43 +16,7 @@ type Props = {
 }
 
 export default function PensumShell({ mode, curriculumVersion, onBack, onBackHref }: Props) {
-  const [mounted, setMounted] = useState(false)
-  const [theme, setTheme] = useState<'light' | 'dark'>('light')
 
-  useEffect(() => {
-    setMounted(true)
-    const storedTheme = typeof window !== 'undefined' ? localStorage.getItem('prereq-radar-theme') : null
-    const prefersDark =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-color-scheme: dark)').matches
-
-    const next = storedTheme === 'dark' || (!storedTheme && prefersDark) ? 'dark' : 'light'
-    setTheme(next)
-
-    if (next === 'dark') {
-      document.documentElement.classList.add('theme-dark')
-      document.documentElement.classList.add('dark')
-    } else {
-      document.documentElement.classList.remove('theme-dark')
-      document.documentElement.classList.remove('dark')
-    }
-  }, [])
-
-  const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark'
-    setTheme(next)
-
-    if (next === 'dark') {
-      document.documentElement.classList.add('theme-dark')
-      document.documentElement.classList.add('dark')
-    } else {
-      document.documentElement.classList.remove('theme-dark')
-      document.documentElement.classList.remove('dark')
-    }
-
-    localStorage.setItem('prereq-radar-theme', next)
-  }
 
   const handleResetData = () => {
     if (
@@ -78,13 +42,6 @@ export default function PensumShell({ mode, curriculumVersion, onBack, onBackHre
   const dataset = useMemo(() => (curriculumVersion ? getCurriculum(curriculumVersion) : null), [curriculumVersion])
   const indexes = useMemo(() => (dataset ? buildIndexes(dataset.courses) : null), [dataset])
 
-  if (!mounted) {
-    return (
-      <div className="flex items-center justify-center h-screen bg-gray-100">
-        <p className="text-gray-500 text-xl">Cargando...</p>
-      </div>
-    )
-  }
 
   if (mode === 'homologations') {
     return (
@@ -131,7 +88,7 @@ export default function PensumShell({ mode, curriculumVersion, onBack, onBackHre
       curriculumVersion={curriculumVersion}
       courses={dataset.courses}
       onBack={(onBack || onBackHref) ? handleBack : undefined}
-      onToggleTheme={toggleTheme}
+      // ...existing code...
     />
   )
 }
