@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react'
 import { getOldEquivalents } from '@/lib/homologations'
-import homologationsData from '@/data/homologations.json'
+import homologationsData from '@/data/faculties/ingenieria/isis/homologations-isis.json'
 
 type ReverseHomologationModalProps = {
   newCourseCode: string

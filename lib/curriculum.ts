@@ -1,5 +1,5 @@
-import oldCurriculum from '@/data/courses-old.json'
-import newCurriculum from '@/data/courses-2025.json'
+import oldCurriculum from '@/data/faculties/ingenieria/isis/courses-isis-old.json'
+import newCurriculum from '@/data/faculties/ingenieria/isis/courses-isis-2025.json'
 import { CoursesDataset } from '@/lib/types'
 
 export type CurriculumVersion = 'old' | '2025'

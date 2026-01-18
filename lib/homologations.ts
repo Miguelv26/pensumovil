@@ -1,4 +1,4 @@
-import homologationsData from '@/data/homologations.json'
+import homologationsData from '@/data/faculties/ingenieria/isis/homologations-isis.json'
 
 export type Homologations = {
   newToOld: Record<string, string[]>

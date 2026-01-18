@@ -38,8 +38,8 @@ import HomologationModal from './HomologationModal'
 import ReverseHomologationModal from './ReverseHomologationModal'
 import ElectivasInfoModal from './ElectivasInfoModal'
 import HomologationsCoursesModal from './HomologationsCoursesModal'
-import homologationsData from '@/data/homologations.json'
-import newCurriculumData from '@/data/courses-2025.json'
+import homologationsData from '@/data/faculties/ingenieria/isis/homologations-isis.json'
+import newCurriculumData from '@/data/faculties/ingenieria/isis/courses-isis-2025.json'
 import { useCourseLayout } from '@/lib/useCourseLayout'
 
 const STATUS_COLORS: Record<CourseStatus, { bg: string; border: string; text: string }> = {
@@ -830,7 +830,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
             <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m-1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <span>Dudas (Electivas y pensum)</span>
+            <span>Dudas sobre el pensum</span>
           </button>
           <button
             onClick={() => {

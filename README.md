@@ -108,15 +108,26 @@ npm start
 ```
 .
 ├── app/
-│   ├── globals.css                  # Estilos globales y configuración de tema
-│   ├── layout.tsx                   # Layout raíz de la aplicación
-│   ├── page.tsx                     # Menú principal (selección de pensum u homologaciones)
+│   ├── globals.css                        # Estilos globales y configuración de tema
+│   ├── layout.tsx                         # Layout raíz de la aplicación
+│   ├── page.tsx                           # Menú principal (selección de pensum u homologaciones)
 │   ├── antiguo/
-│   │   └── page.tsx                 # Vista del pensum antiguo (antes de 2025-2)
+│   │   └── page.tsx                       # Vista del pensum antiguo (antes de 2025-2)
 │   ├── nuevo/
-│   │   └── page.tsx                 # Vista del pensum nuevo (2025-2 en adelante)
-│   └── homologaciones/
-│       └── page.tsx                 # Vista independiente de homologaciones
+│   │   └── page.tsx                       # Vista del pensum nuevo (2025-2 en adelante)
+│   ├── homologaciones/
+│   │   └── page.tsx                       # Vista independiente de homologaciones
+│   ├── pensumovil/
+│   │   └── [faculty]/
+│   │       └── [career]/
+│   │           ├── page.tsx               # Vista de carrera específica
+│   │           └── [view]/
+│   │               └── page.tsx           # Vista detallada de la carrera
+│   └── pensumovil/
+│       └── [faculty]/
+│           └── [career]/
+│               └── [view]/
+│                   └── page.tsx           # Vista detallada de la carrera (rutas anidadas)
 ├── components/
 │   ├── CourseMap.tsx                 # Componente principal con drag & drop
 │   ├── CourseNode.tsx                # Tarjeta de curso draggable
@@ -131,9 +142,12 @@ npm start
 │   ├── PensumShell.tsx               # Shell común para vistas de pensum (tema, reset, navegación)
 │   └── ReverseHomologationModal.tsx  # Modal de homologación inversa
 ├── data/
-│   ├── courses-2025.json        # Plan de estudios 2025
-│   ├── courses-old.json         # Plan de estudios anterior
-│   └── homologations.json       # Equivalencias entre planes
+│   └── faculties/
+│       └── ingenieria/
+│           └── isis/
+│               ├── courses-isis-2025.json        # Plan de estudios 2025 (ISIS)
+│               ├── courses-isis-old.json         # Plan de estudios anterior (ISIS)
+│               └── homologations-isis.json       # Equivalencias entre planes (ISIS)
 ├── lib/
 │   ├── curriculum.ts            # Gestión de versiones
 │   ├── graph.ts                 # Lógica de grafos y requisitos
