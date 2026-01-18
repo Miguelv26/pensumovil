@@ -14,7 +14,7 @@ export default function PensuMovilFacultiesPage() {
           {faculties.map(f => (
             <Link
               key={f.id}
-              href={`./${f.id}`}
+              href={`/${f.id}`}
               className="block w-full rounded-xl bg-blue-600 px-5 py-4 text-center text-white font-semibold hover:bg-blue-700"
             >
               {f.name}
