@@ -28,7 +28,7 @@ export default async function FacultyPage({
           {faculty.careers.map((c) => (
             <Link
               key={c.id}
-              href={`/${c.id}`}
+              href={`/${facultyId}/${c.id}`}
               className="block w-full rounded-xl bg-indigo-600 px-5 py-4 text-center text-white font-semibold hover:bg-indigo-700"
             >
               {c.name}

@@ -28,7 +28,7 @@ export default async function CareerMenuPage({
           {career.views.map((v) => (
             <Link
               key={v.id}
-              href={`/${v.id}`}
+              href={`/pensumovil/${faculty}/${careerId}/${v.id}`}
               className="block w-full rounded-xl bg-blue-600 px-5 py-4 text-center text-white font-semibold hover:bg-blue-700"
             >
               {v.label}
