@@ -1,20 +1,25 @@
-import homologationsData from '@/data/faculties/ingenieria/isis/homologations-isis.json'
+import { homologationsFiles } from "@/lib/dataRegistry";
 
 export type Homologations = {
-  newToOld: Record<string, string[]>
-  oldToNew: Record<string, string[]>
-  oldCourseNames?: Record<string, string>
-  newCourseNames?: Record<string, string>
+  newToOld: Record<string, string[]>;
+  oldToNew: Record<string, string[]>;
+  oldCourseNames?: Record<string, string>;
+  newCourseNames?: Record<string, string>;
+};
+
+export function getHomologationsDataset(faculty: string, career: string, file: string): Homologations {
+  const key = `${faculty}/${career}/${file}`;
+  const ds = homologationsFiles[key];
+  if (!ds) throw new Error(`Homologaciones no registradas: ${key}`);
+  return ds;
 }
 
-const data: Homologations = homologationsData as any
-
-export function getOldEquivalents(newCode: string): string[] {
-  return data.newToOld[newCode] ?? []
+export function getOldEquivalents(data: Homologations, newCode: string): string[] {
+  return data.newToOld[newCode] ?? [];
 }
 
-export function getNewEquivalents(oldCode: string): string[] {
-  return data.oldToNew[oldCode] ?? []
+export function getNewEquivalents(data: Homologations, oldCode: string): string[] {
+  return data.oldToNew[oldCode] ?? [];
 }
 
 export interface HomologationResult {

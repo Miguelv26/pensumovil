@@ -1,6 +1,8 @@
 import PensumShell from "@/components/PensumShell";
 import { getAllViewRoutes } from "@/lib/catalog";
 import { resolveView } from "@/lib/viewRegistry";
+import { getCoursesDataset } from "@/lib/curriculum";
+import { getHomologationsDataset } from "@/lib/homologations";
 
 export function generateStaticParams() {
   return getAllViewRoutes();
@@ -13,8 +15,9 @@ export default async function CareerViewPage({
 }) {
   const { faculty, career, view } = await params;
   const backTo = `/${faculty}/${career}`;
+  const storageKey = `${faculty}-${career}-${view}`;
 
-  const def = resolveView(view);
+  const def = resolveView(faculty, career, view);
 
   if (!def) {
     return (
@@ -25,14 +28,17 @@ export default async function CareerViewPage({
   }
 
   if (def.kind === "homologations") {
-    return <PensumShell mode="homologations" onBackHref={backTo} />;
+    const homologationsData = getHomologationsDataset(faculty, career, def.file);
+    return <PensumShell mode="homologations" homologationsData={homologationsData} storageKey={storageKey} onBackHref={backTo} />;
   }
 
   // coursemap
+  const dataset = getCoursesDataset(faculty, career, def.file);
   return (
     <PensumShell
       mode="coursemap"
-      curriculumVersion={def.curriculumVersion}
+      dataset={dataset}
+      storageKey={storageKey}
       onBackHref={backTo}
     />
   );

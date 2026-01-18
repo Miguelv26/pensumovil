@@ -1,0 +1,15 @@
+import isis2025 from "@/data/faculties/ingenieria/isis/courses-isis-2025.json";
+import isisOld from "@/data/faculties/ingenieria/isis/courses-isis-old.json";
+import isisHomologations from "@/data/faculties/ingenieria/isis/homologations-isis.json";
+
+import type { CoursesDataset } from "@/lib/types";
+import type { Homologations } from "@/lib/homologations";
+
+export const coursesFiles: Record<string, CoursesDataset> = {
+  "ingenieria/isis/courses-isis-2025.json": isis2025 as any,
+  "ingenieria/isis/courses-isis-old.json": isisOld as any,
+};
+
+export const homologationsFiles: Record<string, Homologations> = {
+  "ingenieria/isis/homologations-isis.json": isisHomologations as any,
+};

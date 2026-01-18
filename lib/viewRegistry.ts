@@ -1,14 +1,19 @@
+import { getCareerViews } from "@/lib/catalog";
+
 export type ViewKind = "coursemap" | "homologations";
 
-export type ViewDefinition =
-  | { kind: "coursemap"; curriculumVersion: "old" | "2025" }
-  | { kind: "homologations" };
+export type ResolvedView =
+  | { kind: "coursemap"; file: string }
+  | { kind: "homologations"; file: string };
 
-export function resolveView(viewId: string): ViewDefinition | null {
-  // SISTEMAS (por ahora). Luego puedes añadir más ids o hacerlo 100% data-driven con JSON.
-  if (viewId === "nuevo") return { kind: "coursemap", curriculumVersion: "2025" };
-  if (viewId === "antiguo") return { kind: "coursemap", curriculumVersion: "old" };
-  if (viewId === "homologaciones") return { kind: "homologations" };
+export function resolveView(facultyId: string, careerId: string, viewId: string): ResolvedView | null {
+  const views = getCareerViews(facultyId, careerId);
+  const v = views.find(x => x.id === viewId) as any;
+  if (!v) return null;
+
+  if (v.kind === "coursemap") return { kind: "coursemap", file: v.file };
+  if (v.kind === "homologations") return { kind: "homologations", file: v.file };
 
   return null;
 }
+

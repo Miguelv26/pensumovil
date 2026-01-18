@@ -1,8 +1,7 @@
 'use client'
 
 import { useState, useMemo, useEffect } from 'react'
-import { getOldEquivalents } from '@/lib/homologations'
-import homologationsData from '@/data/faculties/ingenieria/isis/homologations-isis.json'
+import { getOldEquivalents, type Homologations } from '@/lib/homologations'
 
 type ReverseHomologationModalProps = {
   newCourseCode: string
@@ -11,6 +10,7 @@ type ReverseHomologationModalProps = {
   onClose: () => void
   completedCourses: Set<string>
   alreadyHomologated: Set<string> // Set of old courses already used for homologation
+  homologationsData: Homologations
   theme: 'light' | 'dark'
 }
 
@@ -22,12 +22,13 @@ export default function ReverseHomologationModal({
   onConfirm, 
   onClose,
   completedCourses,
-  alreadyHomologated
+  alreadyHomologated,
+  homologationsData
 }: Omit<ReverseHomologationModalProps, 'theme'>) {
   const { theme } = useTheme();
   const [selectedOldCode, setSelectedOldCode] = useState<string>('')
   const [selectedEP, setSelectedEP] = useState<string>('') // For ISIS-3XXX selection
-  const oldEquivalents = getOldEquivalents(newCourseCode)
+  const oldEquivalents = getOldEquivalents(homologationsData, newCourseCode)
 
   const availableEPs = [
     { code: 'EP-1', name: 'Electiva Profesional 1', credits: 3 },
@@ -50,7 +51,7 @@ export default function ReverseHomologationModal({
   }, [onClose])
   
   const getOldCourseName = (code: string) => 
-    (homologationsData.oldCourseNames as Record<string, string>)?.[code] || code
+    homologationsData.oldCourseNames?.[code] || code
 
   // Check if a course is unavailable
   const isUnavailable = (code: string) => 

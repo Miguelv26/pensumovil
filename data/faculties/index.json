@@ -8,9 +8,24 @@
           "id": "isis",
           "name": "Ingeniería de Sistemas (ISIS)",
           "views": [
-            { "id": "nuevo", "label": "Pensum DISC Nuevo (2025-2 en adelante)" },
-            { "id": "antiguo", "label": "Pensum DISC Antiguo (antes de 2025-2)" },
-            { "id": "homologaciones", "label": "Homologaciones entre Pensums DISC" }
+            {
+              "id": "nuevo",
+              "label": "Pensum DISC Nuevo (2025-2 en adelante)",
+              "kind": "coursemap",
+              "file": "courses-isis-2025.json"
+            },
+            {
+              "id": "antiguo",
+              "label": "Pensum DISC Antiguo (antes de 2025-2)",
+              "kind": "coursemap",
+              "file": "courses-isis-old.json"
+            },
+            {
+              "id": "homologaciones",
+              "label": "Homologaciones entre Pensums DISC",
+              "kind": "homologations",
+              "file": "homologations-isis.json"
+            }
           ]
         }
       ]

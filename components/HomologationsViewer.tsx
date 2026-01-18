@@ -1,12 +1,21 @@
 'use client'
 
 import { useState, useMemo, useEffect } from 'react'
-import { getOldEquivalents } from '@/lib/homologations'
-import homologationsData from '@/data/faculties/ingenieria/isis/homologations-isis.json'
+import { getOldEquivalents, type Homologations } from '@/lib/homologations'
 
-export default function HomologationsViewer() {
+type Props = {
+  data?: Homologations
+  storageKey?: string
+}
+
+export default function HomologationsViewer({ data }: Props) {
   const [selectedNew, setSelectedNew] = useState<string>('')
   const [isDark, setIsDark] = useState(false)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     const updateTheme = () => {
@@ -45,12 +54,20 @@ export default function HomologationsViewer() {
         arrow: '#2563eb',
       }
 
-  const newCourses = useMemo(() => Object.keys(homologationsData.newToOld).sort(), [])
+  const newCourses = useMemo(() => (data ? Object.keys(data.newToOld).sort() : []), [data])
 
-  const oldEquivalents = selectedNew ? getOldEquivalents(selectedNew) : []
+  const oldEquivalents = selectedNew && data ? getOldEquivalents(data, selectedNew) : []
 
-  const getNewCourseName = (code: string) => (homologationsData.newCourseNames as Record<string, string>)?.[code] || code
-  const getOldCourseName = (code: string) => (homologationsData.oldCourseNames as Record<string, string>)?.[code] || code
+  const getNewCourseName = (code: string) => data?.newCourseNames?.[code] || code
+  const getOldCourseName = (code: string) => data?.oldCourseNames?.[code] || code
+
+  if (!data) {
+    return <div className="p-6">Cargando homologaciones...</div>
+  }
+
+  if (!mounted) {
+    return <div className="p-6">Inicializando...</div>
+  }
 
   return (
     <div className="w-full max-w-4xl mx-auto p-4">

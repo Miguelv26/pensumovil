@@ -1,8 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { getOldEquivalents } from '@/lib/homologations'
-import homologationsData from '@/data/faculties/ingenieria/isis/homologations-isis.json'
+import { getOldEquivalents, type Homologations } from '@/lib/homologations'
 
 type HomologationModalProps = {
   newCourseCode: string
@@ -11,6 +10,7 @@ type HomologationModalProps = {
   onClose: () => void
   completedCourses: Set<string>
   alreadyHomologated: Set<string>
+  homologationsData: Homologations
   theme: 'light' | 'dark'
 }
 
@@ -22,11 +22,12 @@ export default function HomologationModal({
   onConfirm, 
   onClose,
   completedCourses,
-  alreadyHomologated
+  alreadyHomologated,
+  homologationsData
 }: Omit<HomologationModalProps, 'theme'>) {
   const { theme } = useTheme();
   const [selectedOldCode, setSelectedOldCode] = useState<string>('')
-  const oldEquivalents = getOldEquivalents(newCourseCode)
+  const oldEquivalents = getOldEquivalents(homologationsData, newCourseCode)
 
   // Handle ESC key to close modal
   useEffect(() => {
@@ -41,7 +42,7 @@ export default function HomologationModal({
   }, [onClose])
   
   const getOldCourseName = (code: string) => 
-    (homologationsData.oldCourseNames as Record<string, string>)?.[code] || code
+    homologationsData.oldCourseNames?.[code] || code
 
   // Check if a course is unavailable
   const isUnavailable = (code: string) => 

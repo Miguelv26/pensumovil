@@ -31,16 +31,16 @@ import {
   removeHomologation,
   saveHomologations,
 } from '@/lib/storage'
-import { CurriculumVersion } from '@/lib/curriculum'
 import CourseNode from './CourseNode'
 import OptionalCourseModal from './OptionalCourseModal'
 import HomologationModal from './HomologationModal'
 import ReverseHomologationModal from './ReverseHomologationModal'
 import ElectivasInfoModal from './ElectivasInfoModal'
 import HomologationsCoursesModal from './HomologationsCoursesModal'
-import homologationsData from '@/data/faculties/ingenieria/isis/homologations-isis.json'
+import defaultHomologationsData from '@/data/faculties/ingenieria/isis/homologations-isis.json'
 import newCurriculumData from '@/data/faculties/ingenieria/isis/courses-isis-2025.json'
 import { useCourseLayout } from '@/lib/useCourseLayout'
+import type { Homologations } from '@/lib/homologations'
 
 const STATUS_COLORS: Record<CourseStatus, { bg: string; border: string; text: string }> = {
   completed: { bg: '#D1FAE5', border: '#10B981', text: '#065F46' },
@@ -58,8 +58,9 @@ const STATUS_COLORS_DARK: Record<CourseStatus, { bg: string; border: string; tex
 
 export type CourseMapProps = {
   indexes: Indexes
-  curriculumVersion: CurriculumVersion
+  storageKey: string
   courses: Course[]
+  homologationsData?: any
   onBack?: () => void
 }
 
@@ -216,7 +217,9 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
 
 import { useTheme } from "@/lib/themeContext";
 
-export default function CourseMap({ indexes, curriculumVersion, courses, onBack }: CourseMapProps) {
+export default function CourseMap({ indexes, storageKey, courses, homologationsData: homologationsDataProp, onBack }: CourseMapProps) {
+  // Use prop if provided, otherwise fall back to hardcoded data (for backward compatibility)
+  const homologationsData = (homologationsDataProp || defaultHomologationsData) as unknown as Homologations
   const { theme } = useTheme();
   const [completedCourses, setCompletedCourses] = useState<Set<string>>(new Set())
   const [mounted, setMounted] = useState(false)
@@ -238,27 +241,53 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
 
   useEffect(() => {
     setMounted(true)
-    const completed = getCompletedCourses(curriculumVersion)
-    const homologs = getHomologations(curriculumVersion)
-    setCompletedCourses(completed)
-    setOptionalChoices(getOptionalChoices(curriculumVersion))
-    setHomologations(homologs)
-  }, [curriculumVersion])
+    const completed = getCompletedCourses(storageKey)
+    
+    // Cargar cursos completados de AMBOS pensums para sincronización bidireccional
+    const isNewCurriculum = storageKey.includes('nuevo')
+    const thisVersionCompleted = getCompletedCourses(storageKey)
+    
+    // También cargar del otro pensum
+    const otherVersionKey = isNewCurriculum 
+      ? storageKey.replace('nuevo', 'antiguo')
+      : storageKey.replace('antiguo', 'nuevo')
+    const otherVersionCompleted = getCompletedCourses(otherVersionKey)
+    
+    // Combinar: cursos que estén completados en cualquier pensum
+    const mergedCompleted = new Set([...thisVersionCompleted, ...otherVersionCompleted])
+    
+    // Cargar homologaciones de AMBOS pensums
+    const thisVersionHomologs = getHomologations(storageKey)
+    const otherVersionHomologs = getHomologations(otherVersionKey)
+    
+    // Combinar ambas: merge de los mapas
+    const mergedHomologs = new Map(thisVersionHomologs)
+    otherVersionHomologs.forEach((value, key) => {
+      if (!mergedHomologs.has(key)) {
+        mergedHomologs.set(key, value)
+      }
+    })
+    
+    setCompletedCourses(mergedCompleted)
+    setOptionalChoices(getOptionalChoices(storageKey))
+    setHomologations(mergedHomologs)
+  }, [storageKey])
 
   // Create inverse mapping for old curriculum: oldCourse -> newCourse
   const inverseHomologations = useMemo(() => {
-    if (curriculumVersion !== 'old') return new Map()
+    if (!storageKey.includes('antiguo')) return new Map()
     const inverse = new Map<string, string>()
+    // homologations: Map<newCode, oldCode>
+    // necesitamos: Map<oldCode, newCode>
     homologations.forEach((oldCode, newCode) => {
       inverse.set(oldCode, newCode)
     })
     return inverse
-  }, [homologations, curriculumVersion])
+  }, [homologations, storageKey])
 
   const courseStatuses = useMemo(() => calculateCourseStatuses(completedCourses, indexes), [completedCourses, indexes])
 
-  const layoutKey = curriculumVersion === 'old' ? 'courses-old' : 'courses-2025'
-  const { laidOutCoursesBySemester, moveCourse, resetLayout, addNextCustomSemester, customSemesters, removeCustomSemester, intersemestrals, toggleIntersemestral, renameCustomSemester } = useCourseLayout(courses, layoutKey)
+  const { laidOutCoursesBySemester, moveCourse, resetLayout, addNextCustomSemester, customSemesters, removeCustomSemester, intersemestrals, toggleIntersemestral, renameCustomSemester } = useCourseLayout(courses, storageKey)
 
   const baseSemesters = useMemo(() => {
     const semesters = new Set<number>()
@@ -491,18 +520,25 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
   }, [maxCoursesPerSemester])
 
   const homologableCourses = useMemo(() => {
-    if (curriculumVersion !== 'old') return []
+    if (!storageKey.includes('antiguo')) return []
 
-    const newCourseCodesWithHomologations = Object.keys(homologationsData.newToOld)
-    return newCurriculumData.courses
-      .filter(c => newCourseCodesWithHomologations.includes(c.code) && c.optionalGroup !== 'additional-courses')
-      .sort((a, b) => {
-        const semA = a.semester ?? 99
-        const semB = b.semester ?? 99
-        if (semA !== semB) return semA - semB
-        return a.code.localeCompare(b.code)
+    // Get all courses from the new curriculum that can be homologated
+    // These are courses in homologationsData.newToOld that have equivalents
+    const homologableList: Course[] = []
+    
+    if (homologationsData && homologationsData.newToOld) {
+      // For each course in newToOld, check if it's a valid new curriculum course
+      Object.keys(homologationsData.newToOld).forEach(newCourseCode => {
+        // Find this course in newCurriculumData
+        const newCourse = newCurriculumData.courses.find(c => c.code === newCourseCode)
+        if (newCourse && !completedCourses.has(newCourseCode)) {
+          homologableList.push(newCourse)
+        }
       })
-  }, [curriculumVersion])
+    }
+    
+    return homologableList
+  }, [storageKey, homologationsData, completedCourses])
 
   const handleCourseToggle = useCallback((courseCode: string) => {
     const course = indexes.courseMap.get(courseCode)
@@ -516,7 +552,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
         const newChoices = new Map(optionalChoices)
         newChoices.delete(courseCode)
         setOptionalChoices(newChoices)
-        saveOptionalChoices(newChoices, curriculumVersion)
+        saveOptionalChoices(newChoices, storageKey)
       } else {
         newCompleted.add(courseCode)
 
@@ -534,13 +570,13 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
         }
       }
 
-      saveCompletedCourses(newCompleted, curriculumVersion)
+      saveCompletedCourses(newCompleted, storageKey)
       setCompletedCourses(newCompleted)
     } else {
-      const newCompleted = toggleCourseCompletion(courseCode, curriculumVersion)
+      const newCompleted = toggleCourseCompletion(courseCode, storageKey)
       setCompletedCourses(newCompleted)
     }
-  }, [curriculumVersion, indexes, completedCourses, optionalChoices])
+  }, [storageKey, indexes, completedCourses, optionalChoices])
 
   const handleMarkSemesterComplete = useCallback((semester: number) => {
     const semesterCourses = laidOutCoursesBySemester[semester] ?? []
@@ -558,9 +594,9 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
       }
     })
     
-    saveCompletedCourses(newCompleted, curriculumVersion)
+    saveCompletedCourses(newCompleted, storageKey)
     setCompletedCourses(newCompleted)
-  }, [laidOutCoursesBySemester, completedCourses, curriculumVersion])
+  }, [laidOutCoursesBySemester, completedCourses, storageKey])
 
   const handleCourseCardClick = useCallback((course: Course) => {
     const status = courseStatuses.get(course.code) ?? 'locked'
@@ -570,100 +606,131 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
   }, [courseStatuses, handleCourseToggle])
 
   const handleHomologableToggle = useCallback((courseCode: string) => {
-    if (curriculumVersion !== 'old') return
+    if (!storageKey.includes('antiguo')) return
 
     const newCompleted = new Set(completedCourses)
 
     if (newCompleted.has(courseCode)) {
       newCompleted.delete(courseCode)
-      removeHomologation(courseCode, curriculumVersion)
-      // Also remove from the other version
-      const otherVersion = curriculumVersion === 'old' ? '2025' : 'old'
-      removeHomologation(courseCode, otherVersion)
-      setHomologations(getHomologations(curriculumVersion))
+      
+      // Remover de AMBOS pensums
+      removeHomologation(courseCode, storageKey)
+      const isNewCurriculum = storageKey.includes('nuevo')
+      const otherVersionKey = isNewCurriculum 
+        ? storageKey.replace('nuevo', 'antiguo')
+        : storageKey.replace('antiguo', 'nuevo')
+      removeHomologation(courseCode, otherVersionKey)
+      
+      // Recargar con merge de ambos
+      const thisVersionHomologs = getHomologations(storageKey)
+      const otherVersionHomologs = getHomologations(otherVersionKey)
+      const mergedHomologs = new Map(thisVersionHomologs)
+      otherVersionHomologs.forEach((value, key) => {
+        if (!mergedHomologs.has(key)) {
+          mergedHomologs.set(key, value)
+        }
+      })
+      setHomologations(mergedHomologs)
 
       const oldCourseCode = Array.from(homologations.entries()).find(([, newCode]) => newCode === courseCode)?.[0]
       if (oldCourseCode) {
         newCompleted.delete(oldCourseCode)
       }
     } else {
-      const course = newCurriculumData.courses.find(c => c.code === courseCode)
-      if (!course) return
-
-      setReverseHomologationCourse(course)
-      setShowReverseHomologationModal(true)
+      // Abrir el modal de ReverseHomologationModal para seleccionar la materia vieja
+      const newCourse = newCurriculumData.courses.find(c => c.code === courseCode)
+      if (newCourse) {
+        setReverseHomologationCourse(newCourse)
+        setShowReverseHomologationModal(true)
+        setShowHomologationsModal(false)
+      }
       return
     }
 
-    saveCompletedCourses(newCompleted, curriculumVersion)
+    saveCompletedCourses(newCompleted, storageKey)
     setCompletedCourses(newCompleted)
-  }, [completedCourses, curriculumVersion, homologations])
+  }, [completedCourses, storageKey, homologations, setReverseHomologationCourse, setShowReverseHomologationModal, setShowHomologationsModal])
 
   const handleOptionalChoice = useCallback((courseCode: string, countAs: 'regular' | 'electiva-prof' | 'cle', replacesCourse?: string) => {
     const newChoices = new Map(optionalChoices)
     newChoices.set(courseCode, { courseCode, countAs, replacesCourse })
     setOptionalChoices(newChoices)
-    saveOptionalChoices(newChoices, curriculumVersion)
+    saveOptionalChoices(newChoices, storageKey)
 
     if (replacesCourse && countAs !== 'regular') {
       const newCompleted = new Set(completedCourses)
       newCompleted.add(replacesCourse)
       setCompletedCourses(newCompleted)
-      saveCompletedCourses(newCompleted, curriculumVersion)
+      saveCompletedCourses(newCompleted, storageKey)
     }
-  }, [optionalChoices, curriculumVersion, completedCourses])
+  }, [optionalChoices, storageKey, completedCourses])
 
   const handleHomologationConfirm = useCallback((selectedOldCode: string) => {
     if (!homologationCourse) return
     const newCompleted = new Set(completedCourses)
     newCompleted.add(homologationCourse.code)
-    saveCompletedCourses(newCompleted, curriculumVersion)
+    saveCompletedCourses(newCompleted, storageKey)
     setCompletedCourses(newCompleted)
 
-    // Save the homologation mapping (new -> old) in BOTH versions
-    addHomologation(homologationCourse.code, selectedOldCode, curriculumVersion)
-    // Also save in the other version so it's visible when switching pensums
-    const otherVersion = curriculumVersion === 'old' ? '2025' : 'old'
-    addHomologation(homologationCourse.code, selectedOldCode, otherVersion)
+    // Guardar la homologación en AMBOS pensums para sincronización bidireccional
+    addHomologation(homologationCourse.code, selectedOldCode, storageKey)
+    
+    // También guardar en el otro pensum
+    const isNewCurriculum = storageKey.includes('nuevo')
+    const otherVersionKey = isNewCurriculum 
+      ? storageKey.replace('nuevo', 'antiguo')
+      : storageKey.replace('antiguo', 'nuevo')
+    addHomologation(homologationCourse.code, selectedOldCode, otherVersionKey)
 
-    setHomologations(getHomologations(curriculumVersion))
+    // Recargar con merge de ambos
+    const thisVersionHomologs = getHomologations(storageKey)
+    const otherVersionHomologs = getHomologations(otherVersionKey)
+    const mergedHomologs = new Map(thisVersionHomologs)
+    otherVersionHomologs.forEach((value, key) => {
+      if (!mergedHomologs.has(key)) {
+        mergedHomologs.set(key, value)
+      }
+    })
+    setHomologations(mergedHomologs)
 
     setShowHomologationModal(false)
     setHomologationCourse(null)
-  }, [homologationCourse, completedCourses, curriculumVersion])
+  }, [homologationCourse, completedCourses, storageKey])
 
   const handleReverseHomologationConfirm = useCallback((selectedOldCode: string) => {
     if (!reverseHomologationCourse) return
-
-    console.log('🔄 Confirmando homologación inversa:', {
-      newCourse: reverseHomologationCourse.code,
-      oldCourse: selectedOldCode,
-      curriculumVersion
-    })
 
     const newCompleted = new Set(completedCourses)
     newCompleted.add(reverseHomologationCourse.code)
     newCompleted.add(selectedOldCode)
 
-    saveCompletedCourses(newCompleted, curriculumVersion)
+    saveCompletedCourses(newCompleted, storageKey)
     setCompletedCourses(newCompleted)
 
-    // Save the homologation mapping (new -> old) in BOTH versions
-    addHomologation(reverseHomologationCourse.code, selectedOldCode, curriculumVersion)
-    console.log('✅ Homologación guardada en versión:', curriculumVersion)
+    // Guardar la homologación en AMBOS pensums para sincronización bidireccional
+    addHomologation(reverseHomologationCourse.code, selectedOldCode, storageKey)
     
-    // Also save in the other version so it's visible when switching pensums
-    const otherVersion = curriculumVersion === 'old' ? '2025' : 'old'
-    addHomologation(reverseHomologationCourse.code, selectedOldCode, otherVersion)
-    console.log('✅ Homologación guardada también en versión:', otherVersion)
+    // También guardar en el otro pensum
+    const isNewCurriculum = storageKey.includes('nuevo')
+    const otherVersionKey = isNewCurriculum 
+      ? storageKey.replace('nuevo', 'antiguo')
+      : storageKey.replace('antiguo', 'nuevo')
+    addHomologation(reverseHomologationCourse.code, selectedOldCode, otherVersionKey)
     
-    const updatedHomologations = getHomologations(curriculumVersion)
-    console.log('📊 Homologaciones después de guardar:', Array.from(updatedHomologations.entries()))
-    setHomologations(updatedHomologations)
+    // Recargar con merge de ambos
+    const thisVersionHomologs = getHomologations(storageKey)
+    const otherVersionHomologs = getHomologations(otherVersionKey)
+    const mergedHomologs = new Map(thisVersionHomologs)
+    otherVersionHomologs.forEach((value, key) => {
+      if (!mergedHomologs.has(key)) {
+        mergedHomologs.set(key, value)
+      }
+    })
+    setHomologations(mergedHomologs)
 
     setShowReverseHomologationModal(false)
     setReverseHomologationCourse(null)
-  }, [reverseHomologationCourse, completedCourses, curriculumVersion])
+  }, [reverseHomologationCourse, completedCourses, storageKey])
 
   const closeHomologationModal = useCallback(() => {
     setShowHomologationModal(false)
@@ -836,16 +903,16 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
             onClick={() => {
               resetLayout();
               const empty = new Set<string>();
-              saveCompletedCourses(empty, curriculumVersion);
+              saveCompletedCourses(empty, storageKey);
               setCompletedCourses(empty);
               // Reset optional choices
               const emptyChoices = new Map();
-              saveOptionalChoices(emptyChoices, curriculumVersion);
+              saveOptionalChoices(emptyChoices, storageKey);
               setOptionalChoices(emptyChoices);
               // Reset homologations
               const emptyHomologations = new Map();
               // Correct function name is saveHomologations (imported from storage)
-              saveHomologations(emptyHomologations, curriculumVersion);
+              saveHomologations(emptyHomologations, storageKey);
               setHomologations(emptyHomologations);
             }}
             className="flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-700 shadow hover:bg-blue-100 transition"
@@ -887,7 +954,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
             <button
               onClick={() => {
                 const empty = new Set<string>()
-                saveCompletedCourses(empty, curriculumVersion)
+                saveCompletedCourses(empty, storageKey)
                 setCompletedCourses(empty)
               }}
               className="danger-soft flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium shadow transition"
@@ -951,11 +1018,10 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
                         
                         // Show homologation badge when viewing old curriculum
                         // using inverse mapping: oldCourse -> newCourse
-                        if (curriculumVersion === 'old' && completedCourses.has(course.code)) {
+                        if (storageKey.includes('antiguo') && completedCourses.has(course.code)) {
                           const newCourseCode = inverseHomologations.get(course.code)
                           if (newCourseCode) {
                             homologatedBy = newCourseCode
-                            console.log(`✓ Badge para ${course.code}: homologado por ${newCourseCode}`)
                           }
                         }
                         return (
@@ -985,7 +1051,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
                   const specialCount = choice && choice.countAs !== 'regular' ? choice.countAs : null
                   const replacedBy = replacedByMap.get(activeDragId)
                   let homologatedBy: string | undefined
-                  if (curriculumVersion === 'old' && completedCourses.has(activeDragId)) {
+                  if (storageKey.includes('antiguo') && completedCourses.has(activeDragId)) {
                     const newCourseCode = inverseHomologations.get(activeDragId)
                     if (newCourseCode) {
                       homologatedBy = newCourseCode
@@ -1103,6 +1169,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
           onClose={closeHomologationModal}
           completedCourses={completedCourses}
           alreadyHomologated={new Set(homologations.keys())}
+          homologationsData={homologationsData as any}
         />
       )}
 
@@ -1114,6 +1181,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
           onClose={closeReverseHomologationModal}
           completedCourses={completedCourses}
           alreadyHomologated={new Set(homologations.keys())}
+          homologationsData={homologationsData as any}
         />
       )}
 
@@ -1131,7 +1199,7 @@ export default function CourseMap({ indexes, curriculumVersion, courses, onBack 
           onCourseToggle={handleCourseToggle}
           onHomologableToggle={handleHomologableToggle}
           onClose={() => setShowHomologationsModal(false)}
-          curriculumVersion={curriculumVersion}
+          storageKey={storageKey}
         />
       )}
     </div>

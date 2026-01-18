@@ -1,9 +1,7 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
-import PensumShell from '@/components/PensumShell'
+import { redirect } from 'next/navigation'
 
 export default function HomologacionesPage() {
-  const router = useRouter()
-  return <PensumShell mode="homologations" onBack={() => router.push('/ingenieria/isis')} />
+  redirect('/ingenieria/isis/homologaciones')
 }
