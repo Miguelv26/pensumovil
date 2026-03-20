@@ -116,10 +116,10 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
 
   return (
     <div
-      className="semester-card flex flex-col gap-1 rounded-lg border border-slate-300 shadow-sm"
+      className="semester-card flex min-w-[18rem] flex-col gap-1 rounded-lg border border-slate-300 shadow-sm sm:min-w-0"
       style={width ? { width: '100%', maxWidth: width, margin: '0 auto' } : undefined}
     >
-      <div className={`flex items-center justify-between border-b border-slate-300 px-3 py-1.5 rounded-t-lg ${
+      <div className={`flex flex-wrap items-center justify-between gap-1 border-b border-slate-300 px-2 py-1.5 sm:flex-nowrap sm:gap-0 sm:px-3 rounded-t-lg ${
         isIntersemestral ? 'bg-gradient-to-r from-emerald-600 to-teal-600' : 'bg-gradient-to-r from-indigo-600 to-blue-600'
       }`}>
         {onToggleIntersemestral ? (
@@ -137,7 +137,7 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
         ) : (
           <span className="text-xs font-bold text-white">{label ?? (isIntersemestral ? 'Intersemestral' : `Semestre ${semester}`)}</span>
         )}
-        <div className="flex items-center gap-1.5">
+        <div className="ml-auto flex items-center gap-1.5 sm:ml-0">
           <span className={`text-xs font-bold px-1.5 py-0.5 rounded text-xs ${
             isIntersemestral ? 'text-emerald-100 bg-emerald-700/40' : 'text-indigo-100 bg-indigo-700/40'
           }`}>{credits} Créditos</span>
@@ -208,7 +208,7 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
       </div>
       <div
         ref={setNodeRef}
-        className={`semester-drop flex flex-row gap-1 px-2 pb-2 pt-1 overflow-x-auto transition-all duration-200 min-h-[90px] ${
+        className={`semester-drop flex flex-row gap-1 px-2 pb-2 pt-1 overflow-x-auto overscroll-x-contain transition-all duration-200 min-h-[90px] ${
           isOver 
             ? (isIntersemestral
                 ? 'bg-gradient-to-r from-emerald-100 to-teal-100 ring-2 ring-emerald-500 ring-inset shadow-inner'
@@ -860,15 +860,15 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
       {onBack && (
         <button
           onClick={onBack}
-          className="fixed top-6 left-6 z-50 group flex items-center gap-2 px-5 py-2 rounded-full bg-blue-600 text-white font-bold shadow-lg transition-all duration-200 hover:scale-105 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          className="fixed top-3 left-3 z-50 group flex items-center gap-1.5 px-3 py-1.5 text-sm sm:top-6 sm:left-6 sm:gap-2 sm:px-5 sm:py-2 sm:text-base rounded-full bg-blue-600 text-white font-bold shadow-lg transition-all duration-200 hover:scale-105 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400"
           style={{ textDecoration: 'none' }}
           title="Cambiar pensum"
         >
           <span className="inline-block transition-transform group-hover:-translate-x-1">←</span>
-          <span>Volver</span>
+          <span className="hidden sm:inline">Volver</span>
         </button>
       )}
-      <div className="mx-auto flex max-w-full flex-col gap-2 flex-1 overflow-y-auto">
+      <div className="mx-auto flex max-w-full flex-col gap-2 flex-1 overflow-y-auto overflow-x-hidden">
         <CourseMapToolbar
           theme={theme}
           onOpenHomologations={() => setShowHomologationsModal(true)}
@@ -908,10 +908,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
           }
         />
 
-
-
         <div className="flex gap-2 flex-1 overflow-hidden min-h-0 flex-col">
-          <main className="flex-1 overflow-y-auto min-h-0">
+          <main className="flex-1 min-h-0 overflow-y-auto overflow-x-auto overscroll-x-contain sm:overflow-x-hidden sm:overscroll-x-auto">
             <DndContext 
               sensors={sensors} 
               collisionDetection={closestCenter} 
@@ -919,7 +917,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
               onDragOver={handleDragOver}
               onDragEnd={handleDragEnd}
             >
-              <div className="flex flex-col gap-2">
+              <div className="flex min-w-full flex-col gap-2">
                 {semesterOrder.map(semester => {
                   const semesterCourses = laidOutCoursesBySemester[semester] ?? []
                   const courseCodes = semesterCourses.map(course => course.code)
@@ -1019,9 +1017,9 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
         </div>
 
         {/* Info Panel Desplegable en esquina inferior izquierda */}
-        <div className="fixed bottom-2 left-2 z-40">
+        <div className="fixed bottom-2 left-2 z-40 max-w-[calc(100vw-1rem)]">
           {!infoPanelCollapsed && (
-            <div className={`rounded-lg border shadow-lg p-3 mb-2 max-w-sm ${
+            <div className={`rounded-lg border shadow-lg p-3 mb-2 w-full max-w-sm ${
               theme === 'dark' 
                 ? 'border-gray-700 bg-slate-900' 
                 : 'border-gray-200 bg-white'

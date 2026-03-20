@@ -65,8 +65,8 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
   return (
     <div
       ref={setNodeRef}
-      style={{ ...style, minWidth: '132px', maxWidth: '132px' }}
-      className={`flex-shrink-0 relative flex flex-col gap-[2px] rounded-md border border-slate-300 p-[6px] shadow-sm transition-all ${
+      style={style}
+      className={`relative flex min-w-[112px] max-w-[112px] flex-shrink-0 flex-col gap-[2px] rounded-md border border-slate-300 p-1.5 shadow-sm transition-all sm:min-w-[132px] sm:max-w-[132px] sm:p-[6px] ${
         isDragging ? 'z-10 border-dashed opacity-50 shadow-md scale-95' : 'hover:shadow-md'
       } ${isLocked ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'} ${isOver ? 'ring-1 ring-indigo-400' : ''}`}
       onClick={handleClick}
@@ -103,7 +103,7 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
 
       <button
         type="button"
-        className={`drag-handle absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-600 shadow-sm transition-all ${
+        className={`drag-handle absolute right-1 top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-600 shadow-sm transition-all sm:h-4 sm:w-4 ${
           draggable ? 'cursor-grab hover:text-gray-800 hover:shadow-md' : 'cursor-not-allowed opacity-20'
         }`}
         onClick={event => event.stopPropagation()}
@@ -116,14 +116,14 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
         </svg>
       </button>
 
-      <div className="flex flex-col gap-[2px] text-[10.5px] leading-[1.1]" style={{ color: colors.text }}>
-        <p className="text-[10.5px] font-bold truncate" style={{ color: colors.text }}>
+      <div className="flex flex-col gap-[2px] text-[10px] leading-[1.1] sm:text-[10.5px]" style={{ color: colors.text }}>
+        <p className="text-[10px] font-bold sm:text-[10.5px] sm:truncate" style={{ color: colors.text }}>
           {course.code}
         </p>
-        <p className="text-[10.5px] font-medium leading-tight line-clamp-2" style={{ color: colors.text }}>
+        <p className="line-clamp-2 text-[10px] font-medium leading-tight sm:text-[10.5px]" style={{ color: colors.text }}>
           {course.name}
         </p>
-        <div className="flex items-center justify-between text-[10.5px] font-semibold" style={{ color: colors.text }}>
+        <div className="flex items-center justify-between text-[10px] font-semibold sm:text-[10.5px]" style={{ color: colors.text }}>
           <span>{specialCount === 'electiva-prof' ? '3' : `${course.credits}`}</span>
           {status === 'completed' && (
             <span className="text-sm font-bold" style={{ color: colors.text }}>✓</span>

@@ -43,14 +43,14 @@ export default function HomologationsCoursesModal({
   }, [onClose])
 
   return (
-    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 flex items-center justify-center z-40" onClick={onClose}>
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/30 p-2 backdrop-blur-sm sm:p-4" onClick={onClose}>
       <div style={{
         backgroundColor: theme === 'dark' ? '#0f172a' : '#ffffff',
-      }} className="rounded-xl shadow-2xl p-6 max-w-3xl mx-4 max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between mb-4">
+      }} className="mx-2 sm:mx-4 max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-xl p-4 shadow-2xl sm:p-6" onClick={(e) => e.stopPropagation()}>
+        <div className="mb-4 flex items-start justify-between gap-2">
           <h2 style={{
             color: theme === 'dark' ? '#f1f5f9' : '#1f2937',
-          }} className="text-2xl font-bold">
+          }} className="text-lg font-bold sm:text-2xl">
             Homologaciones y Cursos Adicionales
           </h2>
           <button
@@ -71,7 +71,7 @@ export default function HomologationsCoursesModal({
             <div style={{
               backgroundColor: theme === 'dark' ? 'rgba(124, 45, 18, 0.2)' : '#fef3c7',
               borderColor: theme === 'dark' ? '#92400e' : '#f59e0b',
-            }} className="rounded-lg border-2 p-4">
+            }} className="rounded-lg border-2 p-3 sm:p-4">
               <div className="mb-3 flex flex-col gap-1">
                 <h3 style={{
                   color: theme === 'dark' ? '#fcd34d' : '#92400e',
@@ -90,7 +90,7 @@ export default function HomologationsCoursesModal({
                         backgroundColor: theme === 'dark' ? '#1e293b' : '#ffffff',
                         borderColor: theme === 'dark' ? '#78350f' : '#fde68a',
                       }}
-                      className="flex items-center justify-between gap-2 rounded-lg border p-3 shadow-sm"
+                      className="flex flex-col items-stretch justify-between gap-2 rounded-lg border p-3 shadow-sm sm:flex-row sm:items-center"
                     >
                       <div className="min-w-0 flex-1">
                         <div style={{
@@ -115,7 +115,7 @@ export default function HomologationsCoursesModal({
                             ? (theme === 'dark' ? '#6366f1' : '#c7d2fe')
                             : 'transparent',
                         }}
-                        className={`flex-shrink-0 whitespace-nowrap rounded-md px-3 py-2 text-xs font-semibold transition border ${done ? 'border' : ''}`}
+                        className={`w-full flex-shrink-0 whitespace-nowrap rounded-md px-3 py-2 text-xs font-semibold transition border sm:w-auto ${done ? 'border' : ''}`}
                       >
                         {done ? 'Quitar homologación' : 'Homologar'}
                       </button>
@@ -130,7 +130,7 @@ export default function HomologationsCoursesModal({
             <div style={{
               backgroundColor: theme === 'dark' ? 'rgba(30, 58, 138, 0.2)' : '#eff6ff',
               borderColor: theme === 'dark' ? '#1e40af' : '#3b82f6',
-            }} className="rounded-lg border-2 p-4">
+            }} className="rounded-lg border-2 p-3 sm:p-4">
               <div className="mb-3 flex flex-col gap-1">
                 <h3 style={{
                   color: theme === 'dark' ? '#93c5fd' : '#1e40af',
@@ -149,7 +149,7 @@ export default function HomologationsCoursesModal({
                         backgroundColor: theme === 'dark' ? '#1e293b' : '#ffffff',
                         borderColor: theme === 'dark' ? '#0c4a6e' : '#bfdbfe',
                       }}
-                      className="flex items-center justify-between gap-2 rounded-lg border p-3 shadow-sm"
+                      className="flex flex-col items-stretch justify-between gap-2 rounded-lg border p-3 shadow-sm sm:flex-row sm:items-center"
                     >
                       <div className="min-w-0 flex-1">
                         <div style={{
@@ -174,7 +174,7 @@ export default function HomologationsCoursesModal({
                             ? (theme === 'dark' ? '#3b82f6' : '#c7d2fe')
                             : 'transparent',
                         }}
-                        className={`flex-shrink-0 whitespace-nowrap rounded-md px-3 py-2 text-xs font-semibold transition border ${done ? 'border' : ''}`}
+                        className={`w-full flex-shrink-0 whitespace-nowrap rounded-md px-3 py-2 text-xs font-semibold transition border sm:w-auto ${done ? 'border' : ''}`}
                       >
                         {done ? 'Quitar homologación' : 'Homologar'}
                       </button>
@@ -186,14 +186,14 @@ export default function HomologationsCoursesModal({
           )}
         </div>
 
-        <div className="flex justify-end mt-6">
+        <div className="mt-6 flex justify-end">
           <button
             onClick={onClose}
             style={{
               backgroundColor: theme === 'dark' ? '#1e293b' : '#e5e7eb',
               color: theme === 'dark' ? '#f1f5f9' : '#1f2937',
             }}
-            className="px-6 py-2 rounded-lg transition-opacity font-semibold hover:opacity-90"
+            className="w-full rounded-lg px-6 py-2 font-semibold transition-opacity hover:opacity-90 sm:w-auto"
           >
             Cerrar
           </button>

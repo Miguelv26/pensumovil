@@ -32,7 +32,7 @@ export default function CourseMapToolbar({
   extraCreditLabelOff,
 }: CourseMapToolbarProps) {
   return (
-    <div className="top-bar flex items-center justify-between gap-1">
+    <div className="top-bar flex flex-wrap items-center justify-start gap-1 sm:flex sm:items-center sm:justify-between sm:gap-1 sm:flex-nowrap">
       <button
         onClick={onOpenHomologations}
         className="flex items-center gap-1 rounded-md border border-gray-300 bg-white px-2 py-1 text-xs font-semibold text-gray-700 shadow hover:bg-gray-100 transition"
@@ -41,7 +41,8 @@ export default function CourseMapToolbar({
         <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
         </svg>
-        <span>Homologaciones</span>
+        <span className="hidden sm:inline">Homologaciones</span>
+        <span className="sm:hidden">Homolog.</span>
       </button>
       <button
         onClick={onOpenElectivasInfo}
@@ -51,7 +52,8 @@ export default function CourseMapToolbar({
         <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m-1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <span>Dudas sobre el pensum</span>
+        <span className="hidden sm:inline">Dudas sobre el pensum</span>
+        <span className="sm:hidden">Dudas</span>
       </button>
       <button
         onClick={onFormat}
@@ -69,17 +71,18 @@ export default function CourseMapToolbar({
       {showExtraCreditToggle && onToggleExtraCreditApproval && (
         <button
           onClick={onToggleExtraCreditApproval}
-          className={`flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-semibold shadow transition ${
+          className={`flex max-w-full items-center gap-1 rounded-md border px-2 py-1 text-xs font-semibold shadow transition sm:max-w-none ${
             extraCreditApproved
               ? 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100'
               : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
           }`}
           title={extraCreditToggleTitle ?? 'Extracreditación manual (semestres 3+): este toggle no calcula promedio automáticamente'}
         >
-          <span>{extraCreditApproved ? (extraCreditLabelOn ?? 'Extracréditos: 21 (manual)') : (extraCreditLabelOff ?? 'Extracréditos: base 18')}</span>
+          <span className="sm:hidden">{extraCreditApproved ? 'Extra: 21' : 'Extra: 18'}</span>
+          <span className="hidden sm:inline">{extraCreditApproved ? (extraCreditLabelOn ?? 'Extracréditos: 21 (manual)') : (extraCreditLabelOff ?? 'Extracréditos: base 18')}</span>
         </button>
       )}
-      <div className="flex gap-1 ml-auto">
+      <div className="ml-auto flex flex-wrap gap-1 sm:flex-nowrap">
         <button
           onClick={onAddSemester}
           className={`flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold shadow transition border ${
@@ -93,7 +96,8 @@ export default function CourseMapToolbar({
           <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 5v14M5 12h14" />
           </svg>
-          <span>Agregar semestre</span>
+          <span className="hidden sm:inline">Agregar semestre</span>
+          <span className="sm:hidden">Agregar</span>
         </button>
 
         <button
@@ -101,14 +105,16 @@ export default function CourseMapToolbar({
           className="flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-700 shadow hover:bg-indigo-100 transition"
           title="Restablecer orden"
         >
-          <span>↻ Restablecer orden</span>
+          <span className="hidden sm:inline">↻ Restablecer orden</span>
+          <span className="sm:hidden">↻ Orden</span>
         </button>
         <button
           onClick={onClearAll}
           className="danger-soft flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium shadow transition"
           title="Limpiar todos"
         >
-          <span>∅ Limpiar todos</span>
+          <span className="hidden sm:inline">∅ Limpiar todos</span>
+          <span className="sm:hidden">∅ Limpiar</span>
         </button>
       </div>
     </div>

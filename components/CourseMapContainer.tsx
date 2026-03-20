@@ -27,8 +27,8 @@ export default function CourseMapContainer({
 
   if (!indexes || !dataset || !storageKey) {
     return (
-      <div className="flex items-center justify-center h-screen bg-gray-100">
-        <p className="text-gray-500 text-xl">Cargando pensum...</p>
+      <div className="flex h-screen items-center justify-center bg-gray-100 px-4">
+        <p className="text-center text-base text-gray-500 sm:text-xl">Cargando pensum...</p>
       </div>
     )
   }

@@ -28,14 +28,14 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
   }, [onClose])
 
   return (
-    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 flex items-center justify-center z-50" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-2 backdrop-blur-sm sm:p-4" onClick={onClose}>
       <div style={{
         backgroundColor: theme === 'dark' ? '#0f172a' : '#ffffff',
-      }} className="rounded-xl shadow-2xl p-6 max-w-3xl mx-4 max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between mb-4">
+      }} className="mx-2 sm:mx-4 max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-xl p-4 shadow-2xl sm:p-6" onClick={(e) => e.stopPropagation()}>
+        <div className="mb-4 flex items-start justify-between gap-2">
           <h2 style={{
             color: theme === 'dark' ? '#f1f5f9' : '#1f2937',
-          }} className="text-2xl font-bold">
+          }} className="text-lg font-bold sm:text-2xl">
             Información sobre el pensum y electivas
           </h2>
           <button
@@ -54,15 +54,15 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
           </button>
         </div>
         
-        <div style={{ color: theme === 'dark' ? '#d1d5db' : '#374151' }} className="space-y-6">
+        <div style={{ color: theme === 'dark' ? '#d1d5db' : '#374151' }} className="space-y-4 sm:space-y-6">
           {/* Electivas Profesionales */}
           <div style={{
             backgroundColor: theme === 'dark' ? 'rgba(67, 56, 202, 0.1)' : '#eef2ff',
             borderColor: theme === 'dark' ? '#3730a3' : '#e0e7ff',
-          }} className="p-4 rounded-lg border-2">
+          }} className="rounded-lg border-2 p-3 sm:p-4">
             <h3 style={{
               color: theme === 'dark' ? '#a5b4fc' : '#312e81',
-            }} className="text-lg font-bold mb-2 flex items-center gap-2">
+            }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
               <span>Electivas Profesionales</span>
             </h3>
             <p style={{
@@ -77,7 +77,7 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
               style={{
                 backgroundColor: theme === 'dark' ? '#4338ca' : '#4f46e5',
               }}
-              className="inline-flex items-center gap-2 px-4 py-2 text-white rounded-lg transition hover:opacity-90 text-sm font-semibold"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
             >
               Ver electivas profesionales
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -90,10 +90,10 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
           <div style={{
             backgroundColor: theme === 'dark' ? 'rgba(109, 40, 217, 0.1)' : '#f3e8ff',
             borderColor: theme === 'dark' ? '#6d28d9' : '#e9d5ff',
-          }} className="p-4 rounded-lg border-2">
+          }} className="rounded-lg border-2 p-3 sm:p-4">
             <h3 style={{
               color: theme === 'dark' ? '#c4b5fd' : '#581c87',
-            }} className="text-lg font-bold mb-2 flex items-center gap-2">
+            }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
               <span>Electivas Científicas e Ingeniería</span>
             </h3>
             <p style={{
@@ -108,7 +108,7 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
               style={{
                 backgroundColor: theme === 'dark' ? '#7c3aed' : '#a855f7',
               }}
-              className="inline-flex items-center gap-2 px-4 py-2 text-white rounded-lg transition hover:opacity-90 text-sm font-semibold"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
             >
               Ver electivas científicas
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -121,10 +121,10 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
           <div style={{
             backgroundColor: theme === 'dark' ? 'rgba(34, 197, 94, 0.1)' : '#f0fdf4',
             borderColor: theme === 'dark' ? '#22c55e' : '#dcfce7',
-          }} className="p-4 rounded-lg border-2">
+          }} className="rounded-lg border-2 p-3 sm:p-4">
             <h3 style={{
               color: theme === 'dark' ? '#86efac' : '#15803d',
-            }} className="text-lg font-bold mb-2 flex items-center gap-2">
+            }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
               <span>CLE - Créditos de Libre Elección</span>
             </h3>
             <div style={{
@@ -146,7 +146,7 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
                 style={{
                   backgroundColor: theme === 'dark' ? '#16a34a' : '#22c55e',
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 text-white rounded-lg transition hover:opacity-90 text-sm font-semibold mt-2"
+                className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
               >
                 Más información sobre CLE
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -161,10 +161,10 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
             <div style={{
               backgroundColor: theme === 'dark' ? 'rgba(59, 130, 246, 0.12)' : '#eff6ff',
               borderColor: theme === 'dark' ? '#2563eb' : '#bfdbfe',
-            }} className="p-4 rounded-lg border-2">
+            }} className="rounded-lg border-2 p-3 sm:p-4">
               <h3 style={{
                 color: theme === 'dark' ? '#93c5fd' : '#1d4ed8',
-              }} className="text-lg font-bold mb-2 flex items-center gap-2">
+              }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
                 <span>CBU y requisito de comunicación</span>
               </h3>
               <div style={{
@@ -204,10 +204,10 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
           <div style={{
             backgroundColor: theme === 'dark' ? 'rgba(2, 132, 199, 0.12)' : '#e0f2fe',
             borderColor: theme === 'dark' ? '#0ea5e9' : '#bae6fd',
-          }} className="p-4 rounded-lg border-2">
+          }} className="rounded-lg border-2 p-3 sm:p-4">
             <h3 style={{
               color: theme === 'dark' ? '#7dd3fc' : '#075985',
-            }} className="text-lg font-bold mb-2 flex items-center gap-2">
+            }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
               <span>Extracreditación</span>
             </h3>
             <div className="space-y-2 text-sm" style={{ color: theme === 'dark' ? '#d1f4ff' : '#0c4a6e' }}>
@@ -234,10 +234,10 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
           <div style={{
             backgroundColor: theme === 'dark' ? 'rgba(6, 182, 212, 0.1)' : '#cffafe',
             borderColor: theme === 'dark' ? '#06b6d4' : '#a5f3fc',
-          }} className="p-4 rounded-lg border-2">
+          }} className="rounded-lg border-2 p-3 sm:p-4">
             <h3 style={{
               color: theme === 'dark' ? '#67e8f9' : '#155e75',
-            }} className="text-lg font-bold mb-2 flex items-center gap-2">
+            }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
               <span>Intersemestrales</span>
             </h3>
             <div className="space-y-2 text-sm" style={{ color: theme === 'dark' ? '#a5f3fc' : '#0e7490' }}>
@@ -259,7 +259,7 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
                 style={{
                   backgroundColor: theme === 'dark' ? '#0891b2' : '#06b6d4',
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 text-white rounded-lg transition hover:opacity-90 text-sm font-semibold mt-2"
+                className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
               >
                 Más información sobre intersemestrales
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -273,10 +273,10 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
           <div style={{
             backgroundColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.1)' : '#fef3c7',
             borderColor: theme === 'dark' ? '#d97706' : '#fcd34d',
-          }} className="p-4 rounded-lg border-2">
+          }} className="rounded-lg border-2 p-3 sm:p-4">
             <h3 style={{
               color: theme === 'dark' ? '#fcd34d' : '#92400e',
-            }} className="text-lg font-bold mb-2 flex items-center gap-2">
+            }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
               <span>Cursos Tipo E y Cursos Tipo Épsilon</span>
             </h3>
             <div style={{
@@ -331,7 +331,7 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
                 style={{
                   backgroundColor: theme === 'dark' ? '#d97706' : '#f59e0b',
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 text-white rounded-lg transition hover:opacity-90 text-sm font-semibold"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
               >
                 Revisa la oferta de cursos
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -342,14 +342,14 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
           </div>
         </div>
 
-        <div className="flex justify-end mt-6">
+        <div className="mt-6 flex justify-end">
           <button
             onClick={onClose}
             style={{
               backgroundColor: theme === 'dark' ? '#1e293b' : '#e5e7eb',
               color: theme === 'dark' ? '#f1f5f9' : '#1f2937',
             }}
-            className="px-6 py-2 rounded-lg transition-colors font-semibold hover:opacity-90"
+            className="w-full rounded-lg px-6 py-2 font-semibold transition-colors hover:opacity-90 sm:w-auto"
           >
             Cerrar
           </button>

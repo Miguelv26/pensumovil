@@ -76,13 +76,13 @@ export default function ReverseHomologationModal({
   }
 
   return (
-    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 flex items-center justify-center z-50" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-2 backdrop-blur-sm sm:p-4" onClick={onClose}>
       <div style={{
         backgroundColor: theme === 'dark' ? '#0f172a' : '#ffffff',
-      }} className="rounded-xl shadow-2xl p-6 max-w-2xl mx-4 max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+      }} className="mx-2 sm:mx-4 max-h-[90svh] w-full max-w-2xl overflow-y-auto rounded-xl p-4 shadow-2xl sm:p-6" onClick={(e) => e.stopPropagation()}>
         <h2 style={{
           color: theme === 'dark' ? '#f1f5f9' : '#1f2937',
-        }} className="text-2xl font-bold mb-4">
+        }} className="mb-4 text-xl font-bold sm:text-2xl">
           🔄 Homologar Curso
         </h2>
         
@@ -160,7 +160,7 @@ export default function ReverseHomologationModal({
                     <div style={{
                       backgroundColor: theme === 'dark' ? 'rgba(124, 58, 237, 0.1)' : '#f3e8ff',
                       borderColor: theme === 'dark' ? '#a78bfa' : '#d8b4fe',
-                    }} className="mt-3 p-4 border rounded-lg">
+                    }} className="mt-3 rounded-lg border p-3 sm:p-4">
                       <label style={{
                         color: theme === 'dark' ? '#f1f5f9' : '#374151',
                       }} className="block text-sm font-semibold mb-3">
@@ -223,14 +223,14 @@ export default function ReverseHomologationModal({
           )}
         </div>
 
-        <div className="flex justify-end gap-3">
+        <div className="flex flex-col-reverse justify-end gap-2 sm:flex-row sm:gap-3">
           <button
             onClick={onClose}
             style={{
               backgroundColor: theme === 'dark' ? '#1e293b' : '#e5e7eb',
               color: theme === 'dark' ? '#f1f5f9' : '#1f2937',
             }}
-            className="px-6 py-2 rounded-lg transition-opacity hover:opacity-90"
+            className="w-full rounded-lg px-6 py-2 transition-opacity hover:opacity-90 sm:w-auto"
           >
             Cancelar
           </button>
@@ -245,7 +245,7 @@ export default function ReverseHomologationModal({
                 ? '#ffffff'
                 : (theme === 'dark' ? '#9ca3af' : '#6b7280'),
             }}
-            className="px-6 py-2 rounded-lg transition-opacity disabled:cursor-not-allowed hover:opacity-90"
+            className="w-full rounded-lg px-6 py-2 transition-opacity disabled:cursor-not-allowed hover:opacity-90 sm:w-auto"
           >
             Confirmar Homologación
           </button>
