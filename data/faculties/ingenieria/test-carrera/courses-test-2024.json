@@ -1,0 +1,51 @@
+{
+  "courses": [
+    {
+      "code": "TEST-1001",
+      "name": "Introducción a TEST",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Fundamentos"],
+      "semester": 1
+    },
+    {
+      "code": "TEST-1002",
+      "name": "Matemáticas I",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Matemáticas"],
+      "semester": 1
+    },
+    {
+      "code": "TEST-2001",
+      "name": "TEST Avanzado",
+      "credits": 3,
+      "prereq": ["TEST-1001"],
+      "coreq": [],
+      "tags": ["Núcleo"],
+      "semester": 2
+    },
+    {
+      "code": "TEST-2002",
+      "name": "Matemáticas II",
+      "credits": 4,
+      "prereq": ["TEST-1002"],
+      "coreq": [],
+      "tags": ["Matemáticas"],
+      "semester": 2
+    },
+    {
+      "code": "TEST-ELEC-001",
+      "name": "Electiva de Prueba",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "tags": ["Electivas"],
+      "semester": 2,
+      "isOptional": true
+    }
+  ]
+}
+

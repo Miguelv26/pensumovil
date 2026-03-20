@@ -7,12 +7,19 @@ import type {
   CurriculumRuleset,
   CBUValidationRule,
 } from '@/lib/types'
+import { getCareerRulesetConfig, tryGetCareerRulesetConfig } from '@/lib/careerRulesetConfigRegistry'
+import { resolveCatalogView, deriveRulesetFromView, resolveCounterpartView } from '@/lib/careerCatalogResolver'
 
 type CreateCurriculumConfigParams = {
   viewId: string
   storageKey: string
   ruleset?: CurriculumRuleset
+  helpPanelId?: string
   counterpartViewId?: string
+  // NEW: Optional catalog metadata for declarative lookup. If not provided,
+  // falls back to legacy magic strings (viewId === 'nuevo', etc.)
+  faculty?: string
+  career?: string
 }
 
 const LEGACY_MAX_CREDITS_2025 = 21
@@ -139,10 +146,18 @@ export function countsTowardConfiguredLoadLimit({ course, curriculumConfig }: Re
   return true
 }
 
-function resolveRuleset({ viewId, storageKey, ruleset }: CreateCurriculumConfigParams): CurriculumRuleset {
+function resolveRuleset({ viewId, storageKey, ruleset, faculty, career }: CreateCurriculumConfigParams): CurriculumRuleset {
   if (ruleset) return ruleset
 
-  // LEGACY fallback for old callsites that still do not pass explicit ruleset metadata.
+  // NEW: Try to resolve from catalog first (declarative way)
+  if (faculty && career) {
+    const view = resolveCatalogView(faculty, career, viewId)
+    if (view) {
+      return deriveRulesetFromView(view) as CurriculumRuleset
+    }
+  }
+
+  // LEGACY fallback: magic strings for callsites not using catalog metadata yet
   if (viewId === '2026' || storageKey.includes('2026')) return 'isis-2026-2'
   if (viewId === 'nuevo' || storageKey.includes('nuevo')) return 'isis-2025'
   if (viewId === 'antiguo' || storageKey.includes('antiguo')) return 'isis-old'
@@ -150,9 +165,13 @@ function resolveRuleset({ viewId, storageKey, ruleset }: CreateCurriculumConfigP
 }
 
 function resolveHelpPanel(ruleset: CurriculumRuleset): CurriculumConfig['helpPanel'] {
-  if (ruleset === 'isis-2025') return 'isis-2025'
-  if (ruleset === 'isis-2026-2') return 'isis-2026-2'
-
+  // Lookup from registry (new way)
+  const config = tryGetCareerRulesetConfig(ruleset)
+  if (config?.helpPanelId) return config.helpPanelId
+  
+  // Fallback for legacy/unknown rulesets
+  if (ruleset === 'isis-2025') return 'isis-2025-reformed'
+  if (ruleset === 'isis-2026-2') return 'isis-2025-reformed'
   return 'isis-old'
 }
 
@@ -163,6 +182,11 @@ function resolveReformStatus(ruleset: CurriculumRuleset): CurriculumReformStatus
 }
 
 function resolveCreditCapPolicy(ruleset: CurriculumRuleset): CreditCapPolicy {
+  // Lookup from registry (new way)
+  const config = tryGetCareerRulesetConfig(ruleset)
+  if (config?.creditCapPolicy) return config.creditCapPolicy
+  
+  // Fallback for legacy/unknown rulesets
   if (ruleset === 'isis-old') {
     return {
       kind: 'none',
@@ -193,7 +217,15 @@ function resolveCreditCapPolicy(ruleset: CurriculumRuleset): CreditCapPolicy {
   }
 }
 
-function resolveCounterpartViewIdLegacy(viewId: string): string | undefined {
+function resolveCounterpartViewIdLegacy(viewId: string, faculty?: string, career?: string): string | undefined {
+  // NEW: Try to resolve from catalog first (declarative way)
+  if (faculty && career) {
+    const counterpart = resolveCounterpartView(faculty, career, viewId)
+    if (counterpart !== undefined) {
+      return counterpart
+    }
+  }
+
   // LEGACY fallback when counterpart metadata is not provided by the catalog/view.
   // 2026-2 is not a homologation/comparison view, so no counterpart.
   if (viewId === 'nuevo') return 'antiguo'
@@ -202,6 +234,11 @@ function resolveCounterpartViewIdLegacy(viewId: string): string | undefined {
 }
 
 function resolveCBUValidationRule(ruleset: CurriculumRuleset): CBUValidationRule | undefined {
+  // Lookup from registry (new way)
+  const config = tryGetCareerRulesetConfig(ruleset)
+  if (config?.cbuValidationRule) return config.cbuValidationRule
+  
+  // Fallback for legacy/unknown rulesets
   if (ruleset === 'isis-old') {
     // No CBU validation for old curriculum
     return undefined
@@ -233,15 +270,19 @@ function resolveCBUValidationRule(ruleset: CurriculumRuleset): CBUValidationRule
 /**
  * Minimal explicit config that mirrors current behavior.
  * It keeps legacy string-based inference as fallback.
+ * Prefers helpPanelId from catalog (declarative) if available.
  */
-export function createCurriculumConfig({ viewId, storageKey, ruleset, counterpartViewId }: CreateCurriculumConfigParams): CurriculumConfig {
-  const resolvedRuleset = resolveRuleset({ viewId, storageKey, ruleset, counterpartViewId })
+export function createCurriculumConfig({ viewId, storageKey, ruleset, helpPanelId, counterpartViewId, faculty, career }: CreateCurriculumConfigParams): CurriculumConfig {
+  const resolvedRuleset = resolveRuleset({ viewId, storageKey, ruleset, counterpartViewId, faculty, career })
   const reformStatus = resolveReformStatus(resolvedRuleset)
   const creditCapPolicy = resolveCreditCapPolicy(resolvedRuleset)
   const cbuValidationRule = resolveCBUValidationRule(resolvedRuleset)
   // Explicitly derived from resolved ruleset; avoids fragile view/storage string inference.
   const isNewCurriculum = resolvedRuleset !== 'isis-old'
   const isOldCurriculum = resolvedRuleset === 'isis-old'
+
+  // Use helpPanelId from catalog if available, otherwise derive from ruleset (fallback)
+  const resolvedHelpPanel = helpPanelId ?? resolveHelpPanel(resolvedRuleset)
 
   return {
     viewId,
@@ -255,8 +296,8 @@ export function createCurriculumConfig({ viewId, storageKey, ruleset, counterpar
     // Temporary compatibility value used by existing UI hooks.
     // Now resolved from explicit ruleset first (no fragile "includes('2025')" dependency).
     maxCreditsPerSemester: resolveLegacyMaxCreditsPerSemester({ ruleset: resolvedRuleset }),
-    helpPanel: resolveHelpPanel(resolvedRuleset),
-    counterpartViewId: counterpartViewId ?? resolveCounterpartViewIdLegacy(viewId),
+    helpPanel: resolvedHelpPanel,
+    counterpartViewId: counterpartViewId ?? resolveCounterpartViewIdLegacy(viewId, faculty, career),
   }
 }
 

@@ -32,7 +32,11 @@ export default async function CareerViewPage({
     viewId: view,
     storageKey,
     ruleset: def.kind === 'coursemap' ? def.ruleset : undefined,
+    helpPanelId: def.kind === 'coursemap' ? def.helpPanelId : undefined,
     counterpartViewId: def.kind === 'coursemap' ? def.counterpartViewId : undefined,
+    // NEW: Pass catalog metadata for declarative ruleset/counterpart resolution
+    faculty,
+    career,
   });
 
   if (def.kind === "homologations") {

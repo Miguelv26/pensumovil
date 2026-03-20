@@ -9,6 +9,7 @@ export type ResolvedView =
       id: string
       file: string
       ruleset?: CurriculumRuleset
+      helpPanelId?: string
       counterpartViewId?: string
       homologationsViewId?: string
       referenceCurriculumViewId?: string
@@ -32,6 +33,7 @@ export function resolveView(facultyId: string, careerId: string, viewId: string)
       id: v.id,
       file: v.file,
       ruleset: 'ruleset' in v ? (v.ruleset as CurriculumRuleset | undefined) : undefined,
+      helpPanelId: 'helpPanelId' in v ? (v.helpPanelId as string | undefined) : undefined,
       counterpartViewId: 'counterpartViewId' in v ? (v.counterpartViewId as string | undefined) : undefined,
       homologationsViewId: 'homologationsViewId' in v ? (v.homologationsViewId as string | undefined) : undefined,
       referenceCurriculumViewId: 'referenceCurriculumViewId' in v ? (v.referenceCurriculumViewId as string | undefined) : undefined,

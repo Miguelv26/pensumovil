@@ -5,8 +5,7 @@ import HomologationsViewer from '@/components/HomologationsViewer'
 import type { CoursesDataset, CurriculumConfig } from '@/lib/types'
 import type { Homologations } from '@/lib/homologations'
 import Link from 'next/link'
-import HelpPanelIsis2025 from '@/components/help/HelpPanelIsis2025'
-import HelpPanelIsisOld from '@/components/help/HelpPanelIsisOld'
+import { getHelpPanelComponent } from '@/lib/helpPanelRegistry'
 
 type Props = {
   mode: 'coursemap' | 'homologations'
@@ -37,10 +36,8 @@ export default function PensumShell({ mode, dataset, homologationsData, referenc
     )
   }
 
-  // Explicit config-driven help panel selection (no storageKey string inference).
-  const reformedHelpPanel =
-    curriculumConfig.helpPanel === 'isis-2025' ||
-    curriculumConfig.helpPanel === 'isis-2026-2'
+  // Explicit config-driven help panel selection (from registry).
+  const HelpPanelComponent = getHelpPanelComponent(curriculumConfig.helpPanel)
   
   return (
     <>
@@ -52,7 +49,7 @@ export default function PensumShell({ mode, dataset, homologationsData, referenc
         curriculumConfig={curriculumConfig}
         onBackHref={onBackHref}
       />
-      {reformedHelpPanel ? <HelpPanelIsis2025 ruleset={curriculumConfig.ruleset === 'isis-2026-2' ? 'isis-2026-2' : 'isis-2025'} /> : <HelpPanelIsisOld />}
+      {HelpPanelComponent && <HelpPanelComponent />}
     </>
   )
 }

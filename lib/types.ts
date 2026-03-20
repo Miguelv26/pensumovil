@@ -93,7 +93,7 @@ export type CurriculumConfig = {
   isNewCurriculum: boolean
   isOldCurriculum: boolean
   maxCreditsPerSemester: number
-  helpPanel: 'isis-2025' | 'isis-2026-2' | 'isis-old'
+  helpPanel: string | null
   counterpartViewId?: string
 }
 

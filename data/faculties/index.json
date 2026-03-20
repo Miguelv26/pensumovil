@@ -14,6 +14,7 @@
               "kind": "coursemap",
               "file": "courses-isis-2025.json",
               "ruleset": "isis-2025",
+              "helpPanelId": "isis-2025-reformed",
               "counterpartViewId": "antiguo",
               "homologationsViewId": "homologaciones",
               "referenceCurriculumViewId": "nuevo",
@@ -25,6 +26,7 @@
               "kind": "coursemap",
               "file": "courses-isis-2026.json",
               "ruleset": "isis-2026-2",
+              "helpPanelId": "isis-2025-reformed",
               "homologationsViewId": "homologaciones",
               "referenceCurriculumViewId": "nuevo"
             },
@@ -34,6 +36,7 @@
               "kind": "coursemap",
               "file": "courses-isis-old.json",
               "ruleset": "isis-old",
+              "helpPanelId": "isis-old",
               "counterpartViewId": "nuevo",
               "homologationsViewId": "homologaciones",
               "referenceCurriculumViewId": "nuevo"
@@ -45,8 +48,90 @@
               "file": "homologations-isis.json"
             }
           ]
+        },
+        {
+          "id": "test-carrera",
+          "name": "Carrera de Prueba (TEST)",
+          "views": [
+            {
+              "id": "2024",
+              "label": "Pensum de Prueba 2024",
+              "kind": "coursemap",
+              "file": "courses-test-2024.json",
+              "ruleset": "test-2024",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2024"
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "rulesets": {
+    "isis-2025": {
+      "id": "isis-2025",
+      "careerPrefix": "ISIS",
+      "threeHundredSeriesPattern": "ISIS-3",
+      "homologationRules": {
+        "professionalElectiveFromThreeHundred": {
+          "condition": "oldCourseCode.startsWith('ISIS-3')",
+          "newCredits": 3,
+          "warning": "⚠️ La materia {{oldCourseCode}} vale 4 créditos en el pensum antiguo, pero solo se homologan 3 créditos. Te faltará 1 crédito por completar.",
+          "isPartialHomologation": true
+        },
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "isis-2026-2": {
+      "id": "isis-2026-2",
+      "careerPrefix": "ISIS",
+      "threeHundredSeriesPattern": "ISIS-3",
+      "homologationRules": {
+        "professionaleElectiveFromThreeHundred": {
+          "condition": "oldCourseCode.startsWith('ISIS-3')",
+          "newCredits": 3,
+          "warning": "⚠️ La materia {{oldCourseCode}} vale 4 créditos en el pensum antiguo, pero solo se homologan 3 créditos. Te faltará 1 crédito por completar.",
+          "isPartialHomologation": true
+        },
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "isis-old": {
+      "id": "isis-old",
+      "careerPrefix": "ISIS",
+      "threeHundredSeriesPattern": "ISIS-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "test-2024": {
+      "id": "test-2024",
+      "careerPrefix": "TEST",
+      "threeHundredSeriesPattern": "TEST-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    }
+  }
 }
