@@ -99,7 +99,6 @@ export default function CourseMapToolbar({
             <path d="M12 5v14M5 12h14" />
           </svg>
           <span className="hidden sm:inline">Agregar semestre</span>
-          <span className="sm:hidden">+</span>
         </button>
 
         <button

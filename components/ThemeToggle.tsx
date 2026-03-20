@@ -1,14 +1,83 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 import { useTheme } from "../lib/themeContext";
 
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
+  const pathname = usePathname();
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const [hideInPensum, setHideInPensum] = useState(false);
+
+  // Pensum view pages follow /{faculty}/{career}/{view}
+  const isPensumView = /^\/[^/]+\/[^/]+\/[^/]+\/?$/.test(pathname);
+
+  useEffect(() => {
+    if (!isPensumView) {
+      setHideInPensum(false);
+      return;
+    }
+
+    const COLLISION_MARGIN = 8;
+
+    const intersects = (a: DOMRect, b: DOMRect) => {
+      return (
+        a.left - COLLISION_MARGIN < b.right &&
+        a.right + COLLISION_MARGIN > b.left &&
+        a.top - COLLISION_MARGIN < b.bottom &&
+        a.bottom + COLLISION_MARGIN > b.top
+      );
+    };
+
+    const updateVisibility = () => {
+      const button = buttonRef.current;
+      if (!button) {
+        setHideInPensum(false);
+        return;
+      }
+
+      const buttonRect = button.getBoundingClientRect();
+      const protectedElements = Array.from(
+        document.querySelectorAll('.top-bar, .semester-card, .course-node')
+      ) as HTMLElement[];
+
+      if (protectedElements.length === 0) {
+        setHideInPensum(false);
+        return;
+      }
+
+      const isColliding = protectedElements.some((el) => intersects(buttonRect, el.getBoundingClientRect()));
+      setHideInPensum(isColliding);
+    };
+
+    const scheduleUpdate = () => {
+      requestAnimationFrame(updateVisibility);
+    };
+
+    scheduleUpdate();
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
+    resizeObserver.observe(document.body);
+    const protectedElements = Array.from(
+      document.querySelectorAll('.top-bar, .semester-card, .course-node')
+    ) as HTMLElement[];
+    protectedElements.forEach((el) => resizeObserver.observe(el));
+
+    return () => {
+      window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('scroll', scheduleUpdate);
+      resizeObserver.disconnect();
+    };
+  }, [isPensumView, pathname]);
+
   return (
     <button
+      ref={buttonRef}
       onClick={toggleTheme}
-      className={`fixed bottom-4 right-3 sm:bottom-auto sm:top-4 sm:right-4 z-50 rounded-full px-3 py-2 sm:px-4 shadow transition
+      className={`fixed top-4 right-3 sm:right-4 z-50 rounded-full px-3 py-2 sm:px-4 shadow transition ${isPensumView && hideInPensum ? 'inline-flex opacity-0 pointer-events-none' : 'inline-flex'}
         ${theme === 'dark'
           ? 'bg-gray-800 text-gray-200 hover:bg-gray-700 border border-gray-700'
           : 'bg-gray-200 text-gray-800 hover:bg-gray-300 border border-gray-300'}`}

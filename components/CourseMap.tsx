@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useCallback, useState, useEffect, type ReactNode } from 'react'
+import { useMemo, useCallback, useState, useEffect, useRef, type ReactNode } from 'react'
 import {
   DndContext,
   PointerSensor,
@@ -268,6 +268,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
   const [overId, setOverId] = useState<string | null>(null)
   const [extraCreditApproved, setExtraCreditApproved] = useState(false)
   const [nonReformedHighLoadApproved, setNonReformedHighLoadApproved] = useState(false)
+  const [hideBackButton, setHideBackButton] = useState(false)
+  const backButtonRef = useRef<HTMLButtonElement | null>(null)
 
   const isOldCurriculum = isOldCurriculumProp ?? curriculumConfig?.isOldCurriculum ?? false
 
@@ -299,6 +301,66 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
     setExtraCreditApproved(getExtraCreditApproval(storageKey))
     setNonReformedHighLoadApproved(getNonReformedHighLoadApproval(storageKey))
   }, [storageKey, otherVersionKey])
+
+  useEffect(() => {
+    if (!onBack) {
+      setHideBackButton(false)
+      return
+    }
+
+    const COLLISION_MARGIN = 8
+
+    const intersects = (a: DOMRect, b: DOMRect) => {
+      return (
+        a.left - COLLISION_MARGIN < b.right &&
+        a.right + COLLISION_MARGIN > b.left &&
+        a.top - COLLISION_MARGIN < b.bottom &&
+        a.bottom + COLLISION_MARGIN > b.top
+      )
+    }
+
+    const updateVisibility = () => {
+      const button = backButtonRef.current
+      if (!button) {
+        setHideBackButton(false)
+        return
+      }
+
+      const buttonRect = button.getBoundingClientRect()
+      const protectedElements = Array.from(
+        document.querySelectorAll('.top-bar, .semester-card, .course-node')
+      ) as HTMLElement[]
+
+      if (protectedElements.length === 0) {
+        setHideBackButton(false)
+        return
+      }
+
+      const isColliding = protectedElements.some((el) => intersects(buttonRect, el.getBoundingClientRect()))
+      setHideBackButton(isColliding)
+    }
+
+    const scheduleUpdate = () => {
+      requestAnimationFrame(updateVisibility)
+    }
+
+    scheduleUpdate()
+    window.addEventListener('resize', scheduleUpdate)
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+
+    const resizeObserver = new ResizeObserver(scheduleUpdate)
+    resizeObserver.observe(document.body)
+    const protectedElements = Array.from(
+      document.querySelectorAll('.top-bar, .semester-card, .course-node')
+    ) as HTMLElement[]
+    protectedElements.forEach((el) => resizeObserver.observe(el))
+
+    return () => {
+      window.removeEventListener('resize', scheduleUpdate)
+      window.removeEventListener('scroll', scheduleUpdate)
+      resizeObserver.disconnect()
+    }
+  }, [onBack, mounted])
 
   // Create inverse mapping for old curriculum: oldCourse -> newCourse
   const inverseHomologations = useMemo(() => {
@@ -859,8 +921,9 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
     <div className="h-[100svh] bg-slate-100 p-1 flex flex-col overflow-hidden">
       {onBack && (
         <button
+          ref={backButtonRef}
           onClick={onBack}
-          className="fixed top-3 left-3 z-50 group flex items-center gap-1.5 px-3 py-1.5 text-sm sm:top-6 sm:left-6 sm:gap-2 sm:px-5 sm:py-2 sm:text-base rounded-full bg-blue-600 text-white font-bold shadow-lg transition-all duration-200 hover:scale-105 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          className={`fixed top-3 left-3 z-50 hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-sm sm:top-6 sm:left-6 sm:gap-2 sm:px-5 sm:py-2 sm:text-base rounded-full bg-blue-600 text-white font-bold shadow-lg transition-all duration-200 hover:scale-105 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 ${hideBackButton ? 'opacity-0 pointer-events-none' : ''}`}
           style={{ textDecoration: 'none' }}
           title="Cambiar pensum"
         >
@@ -894,17 +957,17 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
           extraCreditToggleTitle={
             curriculumConfig?.creditCapPolicy.kind === 'normative'
               ? 'Extracreditación manual (semestres 3+): este toggle no calcula promedio automáticamente'
-              : 'No reformado: habilitar manualmente condición para subir tope de 20 a 25 (promedio no se valida automáticamente)'
+              : 'Extracréditado: habilitar manualmente condición para subir tope de 20 a 25 (promedio no se valida automáticamente)'
           }
           extraCreditLabelOn={
             curriculumConfig?.creditCapPolicy.kind === 'normative'
-              ? 'Extracréditos: 21 (manual)'
-              : 'No reformado: 25 habilitado (manual)'
+              ? 'Extracréditado: 21'
+              : 'Extracréditado: 25'
           }
           extraCreditLabelOff={
             curriculumConfig?.creditCapPolicy.kind === 'normative'
-              ? 'Extracréditos: base 18'
-              : 'No reformado: base 20'
+              ? 'No extracréditado: 18'
+              : 'No extracréditado: 20'
           }
         />
 
