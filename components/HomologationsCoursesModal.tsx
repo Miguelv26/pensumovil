@@ -116,8 +116,11 @@ export default function HomologationsCoursesModal({
                             : 'transparent',
                         }}
                         className={`w-full flex-shrink-0 whitespace-nowrap rounded-md px-3 py-2 text-xs font-semibold transition border sm:w-auto ${done ? 'border' : ''}`}
+                        aria-label={done ? 'Quitar homologación' : 'Homologar'}
+                        title={done ? 'Quitar homologación' : 'Homologar'}
                       >
-                        {done ? 'Quitar homologación' : 'Homologar'}
+                        <span className="hidden sm:inline">{done ? 'Quitar homologación' : 'Homologar'}</span>
+                        <span className="sm:hidden">{done ? '∅' : '→'}</span>
                       </button>
                     </div>
                   )
@@ -175,8 +178,11 @@ export default function HomologationsCoursesModal({
                             : 'transparent',
                         }}
                         className={`w-full flex-shrink-0 whitespace-nowrap rounded-md px-3 py-2 text-xs font-semibold transition border sm:w-auto ${done ? 'border' : ''}`}
+                        aria-label={done ? 'Quitar homologación' : 'Homologar'}
+                        title={done ? 'Quitar homologación' : 'Homologar'}
                       >
-                        {done ? 'Quitar homologación' : 'Homologar'}
+                        <span className="hidden sm:inline">{done ? 'Quitar homologación' : 'Homologar'}</span>
+                        <span className="sm:hidden">{done ? '∅' : '→'}</span>
                       </button>
                     </div>
                   )
@@ -194,8 +200,11 @@ export default function HomologationsCoursesModal({
               color: theme === 'dark' ? '#f1f5f9' : '#1f2937',
             }}
             className="w-full rounded-lg px-6 py-2 font-semibold transition-opacity hover:opacity-90 sm:w-auto"
+            aria-label="Cerrar"
+            title="Cerrar"
           >
-            Cerrar
+            <span className="hidden sm:inline">Cerrar</span>
+            <span className="sm:hidden">✕</span>
           </button>
         </div>
       </div>

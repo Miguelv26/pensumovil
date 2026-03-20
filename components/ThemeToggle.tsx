@@ -8,11 +8,12 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className={`fixed top-4 right-4 z-50 rounded-full px-4 py-2 shadow transition
+      className={`fixed bottom-4 right-3 sm:bottom-auto sm:top-4 sm:right-4 z-50 rounded-full px-3 py-2 sm:px-4 shadow transition
         ${theme === 'dark'
           ? 'bg-gray-800 text-gray-200 hover:bg-gray-700 border border-gray-700'
           : 'bg-gray-200 text-gray-800 hover:bg-gray-300 border border-gray-300'}`}
       aria-label="Cambiar tema"
+      title={theme === "dark" ? "Cambiar a claro" : "Cambiar a oscuro"}
       type="button"
       key={theme}
     >
@@ -27,7 +28,7 @@ export default function ThemeToggle() {
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           )}
         </svg>
-        <span>{theme === "dark" ? "Claro" : "Oscuro"}</span>
+        <span className="hidden sm:inline">{theme === "dark" ? "Claro" : "Oscuro"}</span>
       </span>
     </button>
   );

@@ -37,28 +37,29 @@ export default function CourseMapToolbar({
         onClick={onOpenHomologations}
         className="flex items-center gap-1 rounded-md border border-gray-300 bg-white px-2 py-1 text-xs font-semibold text-gray-700 shadow hover:bg-gray-100 transition"
         title="Ver homologaciones y cursos adicionales"
+        aria-label="Homologaciones"
       >
         <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
         </svg>
         <span className="hidden sm:inline">Homologaciones</span>
-        <span className="sm:hidden">Homolog.</span>
       </button>
       <button
         onClick={onOpenElectivasInfo}
         className="flex items-center gap-1 rounded-md border border-purple-200 bg-purple-50 px-2 py-1 text-xs font-semibold text-purple-700 shadow hover:bg-purple-100 transition"
         title="Información sobre el pensum y electivas"
+        aria-label="Información del pensum"
       >
         <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m-1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <span className="hidden sm:inline">Dudas sobre el pensum</span>
-        <span className="sm:hidden">Dudas</span>
       </button>
       <button
         onClick={onFormat}
         className="flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-700 shadow hover:bg-blue-100 transition"
         title="Formatear pensum (restaurar estado original)"
+        aria-label="Formatear pensum"
       >
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M21 2v6h-6" />
@@ -66,7 +67,7 @@ export default function CourseMapToolbar({
           <path d="M3 22v-6h6" />
           <path d="M21 12a9 9 0 0 1-15 7.7l-3-2.1" />
         </svg>
-        <span>Formatear</span>
+        <span className="hidden sm:inline">Formatear</span>
       </button>
       {showExtraCreditToggle && onToggleExtraCreditApproval && (
         <button
@@ -91,30 +92,33 @@ export default function CourseMapToolbar({
               : 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'
           }`}
           title="Agregar un semestre manualmente"
+          aria-label="Agregar semestre"
           key={theme}
         >
           <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 5v14M5 12h14" />
           </svg>
           <span className="hidden sm:inline">Agregar semestre</span>
-          <span className="sm:hidden">Agregar</span>
+          <span className="sm:hidden">+</span>
         </button>
 
         <button
           onClick={onResetLayout}
           className="flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-700 shadow hover:bg-indigo-100 transition"
           title="Restablecer orden"
+          aria-label="Restablecer orden"
         >
           <span className="hidden sm:inline">↻ Restablecer orden</span>
-          <span className="sm:hidden">↻ Orden</span>
+          <span className="sm:hidden">↻</span>
         </button>
         <button
           onClick={onClearAll}
           className="danger-soft flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium shadow transition"
           title="Limpiar todos"
+          aria-label="Limpiar todos"
         >
           <span className="hidden sm:inline">∅ Limpiar todos</span>
-          <span className="sm:hidden">∅ Limpiar</span>
+          <span className="sm:hidden">∅</span>
         </button>
       </div>
     </div>
