@@ -1,10 +1,8 @@
 'use client'
 
-import { useMemo } from 'react'
-import CourseMap from '@/components/CourseMap'
+import CourseMapContainer from '@/components/CourseMapContainer'
 import HomologationsViewer from '@/components/HomologationsViewer'
-import { buildIndexes } from '@/lib/graph'
-import type { CoursesDataset } from '@/lib/types'
+import type { CoursesDataset, CurriculumConfig } from '@/lib/types'
 import type { Homologations } from '@/lib/homologations'
 import Link from 'next/link'
 import HelpPanelIsis2025 from '@/components/help/HelpPanelIsis2025'
@@ -14,13 +12,13 @@ type Props = {
   mode: 'coursemap' | 'homologations'
   dataset?: CoursesDataset
   homologationsData?: Homologations
+  referenceNewCurriculumCourses?: CoursesDataset['courses']
   storageKey?: string
+  curriculumConfig: CurriculumConfig
   onBackHref?: string
 }
 
-export default function PensumShell({ mode, dataset, homologationsData, storageKey, onBackHref }: Props) {
-  const indexes = useMemo(() => (dataset ? buildIndexes(dataset.courses) : null), [dataset])
-
+export default function PensumShell({ mode, dataset, homologationsData, referenceNewCurriculumCourses, storageKey, curriculumConfig, onBackHref }: Props) {
   if (mode === 'homologations') {
     return (
       <div className="min-h-screen bg-gray-100 p-4 overflow-x-auto">
@@ -39,28 +37,18 @@ export default function PensumShell({ mode, dataset, homologationsData, storageK
     )
   }
 
-  // coursemap
-  if (!indexes || !dataset || !storageKey) {
-    return (
-      <div className="flex items-center justify-center h-screen bg-gray-100">
-        <p className="text-gray-500 text-xl">Cargando pensum...</p>
-      </div>
-    )
-  }
-
-  const handleBack = onBackHref ? () => { window.location.href = onBackHref } : undefined
-
-  // Determine which help panel to show based on storageKey
-  const isNewCurriculum = storageKey.includes('nuevo')
+  // Explicit config-driven help panel selection (no storageKey string inference).
+  const isNewCurriculum = curriculumConfig.helpPanel === 'isis-2025'
   
   return (
     <>
-      <CourseMap
-        indexes={indexes}
-        storageKey={storageKey}
-        courses={dataset.courses}
+      <CourseMapContainer
+        dataset={dataset}
         homologationsData={homologationsData}
-        onBack={handleBack}
+        referenceNewCurriculumCourses={referenceNewCurriculumCourses}
+        storageKey={storageKey}
+        curriculumConfig={curriculumConfig}
+        onBackHref={onBackHref}
       />
       {isNewCurriculum ? <HelpPanelIsis2025 /> : <HelpPanelIsisOld />}
     </>

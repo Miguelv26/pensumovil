@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { Course } from '@/lib/types'
+import { Course, CurriculumConfig } from '@/lib/types'
 
 type HomologationsCoursesModalProps = {
   additionalCourses: Course[]
@@ -11,6 +11,7 @@ type HomologationsCoursesModalProps = {
   onHomologableToggle: (courseCode: string) => void
   onClose: () => void
   storageKey: string
+  curriculumConfig?: CurriculumConfig
   theme: 'light' | 'dark'
 }
 
@@ -23,9 +24,11 @@ export default function HomologationsCoursesModal({
   onCourseToggle,
   onHomologableToggle,
   onClose,
-  storageKey
+  storageKey,
+  curriculumConfig
 }: Omit<HomologationsCoursesModalProps, 'theme'>) {
   const { theme } = useTheme();
+  const isOldCurriculum = curriculumConfig?.isOldCurriculum ?? storageKey.includes('antiguo')
   // Handle ESC key to close modal
   useEffect(() => {
     const handleEscKey = (e: KeyboardEvent) => {
@@ -122,7 +125,7 @@ export default function HomologationsCoursesModal({
             </div>
           )}
 
-          {storageKey.includes('antiguo') && homologableCourses.length > 0 && (
+          {isOldCurriculum && homologableCourses.length > 0 && (
             <div style={{
               backgroundColor: theme === 'dark' ? 'rgba(30, 58, 138, 0.2)' : '#eff6ff',
               borderColor: theme === 'dark' ? '#1e40af' : '#3b82f6',

@@ -15,6 +15,19 @@ export type CoursesDataset = {
   courses: Course[]
 }
 
+export type CurriculumRuleset = 'isis-old' | 'isis-2025' | 'isis-2026-2'
+
+export type CurriculumConfig = {
+  viewId: string
+  storageKey: string
+  ruleset: CurriculumRuleset
+  isNewCurriculum: boolean
+  isOldCurriculum: boolean
+  maxCreditsPerSemester: number
+  helpPanel: 'isis-2025' | 'isis-old'
+  counterpartViewId?: string
+}
+
 export type ViewMode = 'Prereqs' | 'Dependents' | 'Both'
 
 export type Indexes = {

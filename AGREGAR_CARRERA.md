@@ -1,155 +1,164 @@
-# Cómo Agregar una Nueva Carrera
+# Cómo Agregar Una Nueva Carrera O Pensum
 
-Este sistema ahora es completamente **data-driven**. Para agregar una nueva carrera, solo necesitas:
+Esta guía refleja el estado real actual del proyecto.
 
-## Paso 1: Crear los archivos JSON de datos
+Objetivo: agregar carreras o pensums nuevos sin romper compatibilidad ni asumir que todo es automático.
 
-Crea la estructura de directorios y archivos JSON en `data/faculties/<facultad>/<carrera>/`:
+## Resumen Realista
 
-```
-data/faculties/
-  <facultad>/
-    <carrera>/
-      courses-<carrera>-<version>.json
-      homologations-<carrera>.json (si aplica)
-```
+Hoy el proyecto mezcla dos capas:
+- Capa configurable por datos:
+  - [data/faculties/index.json](data/faculties/index.json)
+  - datasets JSON en data/faculties/{faculty}/{career}
+- Capa con registro manual:
+  - [lib/dataRegistry.ts](lib/dataRegistry.ts)
 
-Por ejemplo, para Ingeniería Industrial (IIND):
-```
-data/faculties/
-  ingenieria/
-    iind/
-      courses-iind-2025.json
-      courses-iind-old.json
-      homologations-iind.json
-```
+Conclusión práctica: no basta con editar index.json; también hay que registrar imports en dataRegistry.ts.
 
-## Paso 2: Actualizar data/faculties/index.json
+## Paso 1: Crear Los JSON
 
-Agrega la nueva carrera al catálogo con sus vistas:
+Ubica los archivos en:
+- data/faculties/{faculty}/{career}/courses-{career}-{version}.json
+- data/faculties/{faculty}/{career}/homologations-{career}.json (si vas a usar vista de homologaciones)
 
-```json
+### Shape mínimo de cursos
+
+Archivo con forma:
+- objeto raíz con campo courses
+- courses es arreglo de cursos
+
+Cada curso debe incluir al menos:
+- code: string no vacío
+- name: string no vacío
+- credits: number
+- prereq: string[]
+- coreq: string[]
+- tags: string[]
+
+Campos opcionales usados por funcionalidades actuales:
+- semester: number o null
+- optionalGroup: string
+- isOptional: boolean
+- isHomologable: boolean
+
+Validación aplicada en carga:
+- Strict (rompe carga): shape mínimo inválido
+- Warning (no bloquea): inconsistencias no críticas
+
+Referencia de validación:
+- [lib/datasetValidation.ts](lib/datasetValidation.ts)
+
+### Shape mínimo de homologaciones
+
+Archivo con forma:
+- newToOld: Record<string, string[]>
+- oldToNew: Record<string, string[]>
+
+Opcionales:
+- oldCourseNames: Record<string, string>
+- newCourseNames: Record<string, string>
+
+Referencia:
+- [lib/homologations.ts](lib/homologations.ts)
+- [lib/datasetValidation.ts](lib/datasetValidation.ts)
+
+## Paso 2: Registrar Carrera Y Vistas En El Catálogo
+
+Edita [data/faculties/index.json](data/faculties/index.json) y agrega la carrera dentro de su facultad.
+
+Cada vista debe definir:
+- id
+- label
+- kind: coursemap u homologations
+- file: nombre del JSON dentro de data/faculties/{faculty}/{career}
+
+Ejemplo mínimo:
+
 {
-  "faculties": [
+  "id": "iind",
+  "name": "Ingeniería Industrial",
+  "views": [
     {
-      "id": "ingenieria",
-      "name": "Facultad de Ingeniería",
-      "careers": [
-        {
-          "id": "iind",
-          "name": "Ingeniería Industrial (IIND)",
-          "views": [
-            {
-              "id": "nuevo",
-              "label": "Pensum IIND Nuevo (2025-2 en adelante)",
-              "kind": "coursemap",
-              "file": "courses-iind-2025.json"
-            },
-            {
-              "id": "antiguo",
-              "label": "Pensum IIND Antiguo (antes de 2025-2)",
-              "kind": "coursemap",
-              "file": "courses-iind-old.json"
-            },
-            {
-              "id": "homologaciones",
-              "label": "Homologaciones entre Pensums IIND",
-              "kind": "homologations",
-              "file": "homologations-iind.json"
-            }
-          ]
-        }
-      ]
+      "id": "nuevo",
+      "label": "Pensum Nuevo",
+      "kind": "coursemap",
+      "file": "courses-iind-2025.json"
+    },
+    {
+      "id": "antiguo",
+      "label": "Pensum Antiguo",
+      "kind": "coursemap",
+      "file": "courses-iind-old.json"
+    },
+    {
+      "id": "homologaciones",
+      "label": "Homologaciones",
+      "kind": "homologations",
+      "file": "homologations-iind.json"
     }
   ]
 }
-```
 
-### Campos importantes:
+## Paso 3: Registrar Imports En dataRegistry.ts
 
-- **kind**: `"coursemap"` para visualización de pensum, `"homologations"` para homologaciones
-- **file**: nombre del archivo JSON en `data/faculties/<facultad>/<carrera>/`
+Edita [lib/dataRegistry.ts](lib/dataRegistry.ts):
+1. Importa los JSON nuevos.
+2. Agrega sus entradas en coursesFiles y homologationsFiles.
 
-## Paso 3: Registrar los imports en lib/dataRegistry.ts
+Formato de key obligatorio:
+- {faculty}/{career}/{file}
 
-Este es el **único paso que requiere tocar código**. Agrega los imports de los nuevos archivos JSON:
+Ejemplo:
+- ingenieria/iind/courses-iind-2025.json
+- ingenieria/iind/homologations-iind.json
 
-```typescript
-// Imports existentes
-import isis2025 from "@/data/faculties/ingenieria/isis/courses-isis-2025.json";
-import isisOld from "@/data/faculties/ingenieria/isis/courses-isis-old.json";
-import isisHomologations from "@/data/faculties/ingenieria/isis/homologations-isis.json";
+## Paso 4: Verificar Resolución De Rutas Y Vistas
 
-// ⭐ Agrega los nuevos imports
-import iind2025 from "@/data/faculties/ingenieria/iind/courses-iind-2025.json";
-import iindOld from "@/data/faculties/ingenieria/iind/courses-iind-old.json";
-import iindHomologations from "@/data/faculties/ingenieria/iind/homologations-iind.json";
+Las rutas canónicas son:
+- /{faculty}
+- /{faculty}/{career}
+- /{faculty}/{career}/{view}
 
-export const coursesFiles: Record<string, CoursesDataset> = {
-  "ingenieria/isis/courses-isis-2025.json": isis2025 as any,
-  "ingenieria/isis/courses-isis-old.json": isisOld as any,
-  // ⭐ Agrega las nuevas entradas
-  "ingenieria/iind/courses-iind-2025.json": iind2025 as any,
-  "ingenieria/iind/courses-iind-old.json": iindOld as any,
-};
+Resolver vistas usa:
+- [lib/viewRegistry.ts](lib/viewRegistry.ts)
 
-export const homologationsFiles: Record<string, Homologations> = {
-  "ingenieria/isis/homologations-isis.json": isisHomologations as any,
-  // ⭐ Agrega la nueva entrada
-  "ingenieria/iind/homologations-iind.json": iindHomologations as any,
-};
-```
+Compatibilidad legacy (redirect):
+- /pensumovil/*
 
-**Formato de las keys**: `"{faculty}/{career}/{file}"`
+## Paso 5: Probar
 
-## ✅ ¡Listo!
+Checklist mínima:
+1. npm run build
+2. Abrir /{faculty}/{career}
+3. Entrar a cada view declarada
+4. Confirmar que cursos cargan sin error de shape
+5. Confirmar homologaciones (si aplica)
+6. Confirmar persistencia de progreso tras recarga
 
-Ahora tu nueva carrera estará disponible automáticamente en:
-- `/ingenieria/iind` (lista de vistas)
-- `/ingenieria/iind/nuevo` (pensum nuevo)
-- `/ingenieria/iind/antiguo` (pensum antiguo)
-- `/ingenieria/iind/homologaciones` (homologaciones)
+## Dependencias Que Debes Conocer Antes De Cambiar IDs
 
-## Ventajas del Sistema Data-Driven
+Para mantener comportamiento actual sin tocar lógica extra, se recomienda conservar estos ids de vista:
+- nuevo
+- antiguo
+- homologaciones
 
-✅ **Sin hardcode**: No hay referencias a carreras específicas en el código
-✅ **Separación de datos**: Cada carrera tiene su localStorage independiente
-✅ **Escalable**: Fácil agregar nuevas facultades y carreras
-✅ **Flexible**: Puedes tener diferentes vistas por carrera
-✅ **Compatible con export**: Los imports estáticos funcionan con `output: "export"` de Next.js
+Motivo:
+- El emparejamiento nuevo-antiguo y parte de la configuración se apoya en esas convenciones en [lib/curriculumConfig.ts](lib/curriculumConfig.ts).
+- Si usas otros ids, puede requerirse ajuste adicional de configuración y flujos de homologación.
 
-## Estructura de Archivos JSON
+También existe dependencia de help panels ISIS:
+- [components/help/HelpPanelIsis2025.tsx](components/help/HelpPanelIsis2025.tsx)
+- [components/help/HelpPanelIsisOld.tsx](components/help/HelpPanelIsisOld.tsx)
 
-### courses-*.json
-```json
-{
-  "courses": [
-    {
-      "code": "IIND-1000",
-      "name": "Fundamentos de Ingeniería Industrial",
-      "credits": 3,
-      "semester": 1,
-      "prerequisites": []
-    }
-  ]
-}
-```
+Si agregas otra carrera y quieres paneles distintos, debes extender esa parte explícitamente.
 
-### homologations-*.json
-```json
-{
-  "newToOld": {
-    "IIND-2025": ["IIND-1000", "IIND-1001"]
-  },
-  "oldToNew": {
-    "IIND-1000": ["IIND-2025"],
-    "IIND-1001": ["IIND-2025"]
-  },
-  "oldCourseNames": {
-    "IIND-1000": "Curso Antiguo 1"
-  },
-  "newCourseNames": {
-    "IIND-2025": "Curso Nuevo 1"
-  }
-}
-```
+## Qué Sí Es Genérico Hoy
+- Catálogo de navegación por facultad/carrera/view.
+- Carga de datasets por file definido en el catálogo.
+- Validación de shape mínimo en runtime.
+- Persistencia versionada por storageKey con compatibilidad legacy.
+
+## Qué No Es Totalmente Genérico Todavía
+- Registro de JSON sigue siendo manual en dataRegistry.ts.
+- Convenciones de ids nuevo/antiguo/homologaciones siguen influyendo en comportamiento.
+- Ayudas y algunos textos siguen orientados a ISIS.

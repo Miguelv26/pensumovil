@@ -6,6 +6,10 @@ function getOptionalChoicesKey(storageKey: string): string {
   return `prereq-radar-optional-choices-${storageKey}`
 }
 
+function getVersionedStateKey(storageKey: string): string {
+  return `prereq-radar-state-${storageKey}`
+}
+
 export type OptionalCourseChoice = {
   courseCode: string
   countAs: 'regular' | 'electiva-prof' | 'cle' // 'regular' means it counts as its original type
@@ -17,18 +21,155 @@ export type HomologationMapping = {
   newCourseCode: string
 }
 
+type PersistedStateV1 = {
+  version: 1
+  completedCourses: string[]
+  optionalChoices: OptionalCourseChoice[]
+  homologations: HomologationMapping[]
+}
+
+const PERSISTED_STATE_VERSION = 1 as const
+const VALID_OPTIONAL_COUNT_AS: OptionalCourseChoice['countAs'][] = ['regular', 'electiva-prof', 'cle']
+
 function getHomologationsKey(storageKey: string): string {
   return `prereq-radar-homologations-${storageKey}`
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function sanitizeStringArray(value: unknown): string[] {
+  if (!Array.isArray(value)) return []
+  return value.filter((item): item is string => typeof item === 'string')
+}
+
+function sanitizeOptionalChoicesArray(value: unknown): OptionalCourseChoice[] {
+  if (!Array.isArray(value)) return []
+
+  const sanitized: OptionalCourseChoice[] = []
+  for (const item of value) {
+    if (!isRecord(item)) continue
+    if (typeof item.courseCode !== 'string') continue
+    if (!VALID_OPTIONAL_COUNT_AS.includes(item.countAs as OptionalCourseChoice['countAs'])) continue
+
+    sanitized.push({
+      courseCode: item.courseCode,
+      countAs: item.countAs as OptionalCourseChoice['countAs'],
+      replacesCourse: typeof item.replacesCourse === 'string' ? item.replacesCourse : undefined,
+    })
+  }
+
+  return sanitized
+}
+
+function sanitizeHomologationsArray(value: unknown): HomologationMapping[] {
+  if (!Array.isArray(value)) return []
+
+  const sanitized: HomologationMapping[] = []
+  for (const item of value) {
+    if (!isRecord(item)) continue
+    if (typeof item.newCourseCode !== 'string' || typeof item.oldCourseCode !== 'string') continue
+    sanitized.push({
+      newCourseCode: item.newCourseCode,
+      oldCourseCode: item.oldCourseCode,
+    })
+  }
+
+  return sanitized
+}
+
+function parseVersionedState(raw: string | null): PersistedStateV1 | null {
+  if (!raw) return null
+
+  try {
+    const parsed = JSON.parse(raw) as unknown
+    if (!isRecord(parsed) || parsed.version !== PERSISTED_STATE_VERSION) return null
+
+    return {
+      version: PERSISTED_STATE_VERSION,
+      completedCourses: sanitizeStringArray(parsed.completedCourses),
+      optionalChoices: sanitizeOptionalChoicesArray(parsed.optionalChoices),
+      homologations: sanitizeHomologationsArray(parsed.homologations),
+    }
+  } catch {
+    return null
+  }
+}
+
+function parseLegacyCompleted(raw: string | null): string[] {
+  if (!raw) return []
+  try {
+    return sanitizeStringArray(JSON.parse(raw) as unknown)
+  } catch {
+    return []
+  }
+}
+
+function parseLegacyOptionalChoices(raw: string | null): OptionalCourseChoice[] {
+  if (!raw) return []
+  try {
+    return sanitizeOptionalChoicesArray(JSON.parse(raw) as unknown)
+  } catch {
+    return []
+  }
+}
+
+function parseLegacyHomologations(raw: string | null): HomologationMapping[] {
+  if (!raw) return []
+  try {
+    return sanitizeHomologationsArray(JSON.parse(raw) as unknown)
+  } catch {
+    return []
+  }
+}
+
+function buildStateFromLegacy(storageKey: string): PersistedStateV1 {
+  const completedCourses = parseLegacyCompleted(localStorage.getItem(getStorageKey(storageKey)))
+  const optionalChoices = parseLegacyOptionalChoices(localStorage.getItem(getOptionalChoicesKey(storageKey)))
+  const homologations = parseLegacyHomologations(localStorage.getItem(getHomologationsKey(storageKey)))
+
+  return {
+    version: PERSISTED_STATE_VERSION,
+    completedCourses,
+    optionalChoices,
+    homologations,
+  }
+}
+
+function persistVersionedState(state: PersistedStateV1, storageKey: string): void {
+  localStorage.setItem(getVersionedStateKey(storageKey), JSON.stringify(state))
+}
+
+function persistLegacyFromState(state: PersistedStateV1, storageKey: string): void {
+  localStorage.setItem(getStorageKey(storageKey), JSON.stringify(state.completedCourses))
+  localStorage.setItem(getOptionalChoicesKey(storageKey), JSON.stringify(state.optionalChoices))
+  localStorage.setItem(getHomologationsKey(storageKey), JSON.stringify(state.homologations))
+}
+
+function readState(storageKey: string): PersistedStateV1 {
+  const versioned = parseVersionedState(localStorage.getItem(getVersionedStateKey(storageKey)))
+  if (versioned) return versioned
+
+  const migrated = buildStateFromLegacy(storageKey)
+
+  // Migración segura: se crea el estado versionado sin eliminar ni alterar las claves legacy.
+  persistVersionedState(migrated, storageKey)
+  return migrated
+}
+
+function saveState(storageKey: string, state: PersistedStateV1): void {
+  persistVersionedState(state, storageKey)
+  // Mantiene compatibilidad con builds/lectores legacy.
+  persistLegacyFromState(state, storageKey)
 }
 
 export function getCompletedCourses(storageKey: string): Set<string> {
   if (typeof window === 'undefined') return new Set()
   
   try {
-    const stored = localStorage.getItem(getStorageKey(storageKey))
-    if (!stored) return new Set()
-    const codes = JSON.parse(stored) as string[]
-    return new Set(codes)
+    const state = readState(storageKey)
+    return new Set(state.completedCourses)
   } catch {
     return new Set()
   }
@@ -38,8 +179,12 @@ export function saveCompletedCourses(completed: Set<string>, storageKey: string)
   if (typeof window === 'undefined') return
   
   try {
-    const codes = Array.from(completed)
-    localStorage.setItem(getStorageKey(storageKey), JSON.stringify(codes))
+    const current = readState(storageKey)
+    const nextState: PersistedStateV1 = {
+      ...current,
+      completedCourses: Array.from(completed),
+    }
+    saveState(storageKey, nextState)
   } catch {
     // Ignore storage errors
   }
@@ -49,10 +194,8 @@ export function getOptionalChoices(storageKey: string): Map<string, OptionalCour
   if (typeof window === 'undefined') return new Map()
   
   try {
-    const stored = localStorage.getItem(getOptionalChoicesKey(storageKey))
-    if (!stored) return new Map()
-    const choices = JSON.parse(stored) as OptionalCourseChoice[]
-    return new Map(choices.map(c => [c.courseCode, c]))
+    const state = readState(storageKey)
+    return new Map(state.optionalChoices.map(c => [c.courseCode, c]))
   } catch {
     return new Map()
   }
@@ -62,8 +205,12 @@ export function saveOptionalChoices(choices: Map<string, OptionalCourseChoice>, 
   if (typeof window === 'undefined') return
   
   try {
-    const choicesArray = Array.from(choices.values())
-    localStorage.setItem(getOptionalChoicesKey(storageKey), JSON.stringify(choicesArray))
+    const current = readState(storageKey)
+    const nextState: PersistedStateV1 = {
+      ...current,
+      optionalChoices: Array.from(choices.values()),
+    }
+    saveState(storageKey, nextState)
   } catch {
     // Ignore storage errors
   }
@@ -90,10 +237,8 @@ export function getHomologations(storageKey: string): Map<string, string> {
   if (typeof window === 'undefined') return new Map()
   
   try {
-    const stored = localStorage.getItem(getHomologationsKey(storageKey))
-    if (!stored) return new Map()
-    const mappings = JSON.parse(stored) as HomologationMapping[]
-    return new Map(mappings.map(m => [m.newCourseCode, m.oldCourseCode]))
+    const state = readState(storageKey)
+    return new Map(state.homologations.map(m => [m.newCourseCode, m.oldCourseCode]))
   } catch {
     return new Map()
   }
@@ -107,7 +252,12 @@ export function saveHomologations(homologations: Map<string, string>, storageKey
       oldCourseCode: oldCode,
       newCourseCode: newCode,
     }))
-    localStorage.setItem(getHomologationsKey(storageKey), JSON.stringify(mappingsArray))
+    const current = readState(storageKey)
+    const nextState: PersistedStateV1 = {
+      ...current,
+      homologations: mappingsArray,
+    }
+    saveState(storageKey, nextState)
   } catch {
     // Ignore storage errors
   }

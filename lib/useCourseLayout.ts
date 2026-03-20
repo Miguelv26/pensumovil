@@ -226,7 +226,9 @@ function clamp(value: number, min: number, max: number): number {
   return value
 }
 
-export function useCourseLayout(courses: Course[], layoutKey: string) {
+const DEFAULT_MAX_CREDITS_PER_SEMESTER = 25
+
+export function useCourseLayout(courses: Course[], layoutKey: string, maxCreditsPerSemester?: number) {
   const defaults = useMemo(() => buildDefaultIndex(courses), [courses])
   const allowedCodes = useMemo(() => new Set(defaults.semesterByCourse.keys()), [defaults])
 
@@ -339,19 +341,20 @@ export function useCourseLayout(courses: Course[], layoutKey: string) {
         return { semester, total }
       })
 
-      const maxPerSemester = layoutKey.includes('2025') ? 21 : 25
+      const maxPerSemester = maxCreditsPerSemester ?? DEFAULT_MAX_CREDITS_PER_SEMESTER
       const overLimit = creditTotals.filter(item => item.total > maxPerSemester)
       if (overLimit.length > 0 && typeof window !== 'undefined') {
         const msg = overLimit
           .map(item => `Semestre ${item.semester}: ${item.total} créditos (máx ${maxPerSemester})`)
           .join('\n')
-        alert(`No se puede aplicar el cambio porque se supera el límite de créditos (${layoutKey.includes('2025') ? 'Pensum 2025: 21' : 'Pensum antiguo: 25'}):\n\n${msg}`)
+        const curriculumLabel = maxPerSemester === 21 ? 'Pensum 2025: 21' : 'Pensum antiguo: 25'
+        alert(`No se puede aplicar el cambio porque se supera el límite de créditos (${curriculumLabel}):\n\n${msg}`)
         return
       }
 
       setLayout(rebuildLayout(enforcedResult.orders, defaults))
     },
-    [layout, allowedCodes, courses, defaults]
+    [layout, allowedCodes, courses, defaults, maxCreditsPerSemester]
   )
 
   const addCustomSemester = useCallback((semester: number) => {

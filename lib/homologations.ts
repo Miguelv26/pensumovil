@@ -1,4 +1,5 @@
 import { homologationsFiles } from "@/lib/dataRegistry";
+import { validateHomologationsDataset } from "@/lib/datasetValidation";
 
 export type Homologations = {
   newToOld: Record<string, string[]>;
@@ -11,6 +12,7 @@ export function getHomologationsDataset(faculty: string, career: string, file: s
   const key = `${faculty}/${career}/${file}`;
   const ds = homologationsFiles[key];
   if (!ds) throw new Error(`Homologaciones no registradas: ${key}`);
+  validateHomologationsDataset(ds, key);
   return ds;
 }
 
