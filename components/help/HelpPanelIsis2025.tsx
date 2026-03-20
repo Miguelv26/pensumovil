@@ -90,7 +90,7 @@ export default function HelpPanelIsis2025({ ruleset = 'isis-2025' }: HelpPanelIs
 								{/* Step 7 */}
 								<div>
 									<h4 className={`font-semibold mb-1 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>7️⃣ Consulta dudas sobre electivas</h4>
-									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>El botón <svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> te lleva a información oficial sobre CLES, electivas de ciencias e ingeniería, electivas profesionales e información adicional del pensum (Cursos Tipo E y Tipo Épsilon).</p>
+									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>El botón <svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> te lleva a información oficial sobre CLES, electivas de ciencias e ingeniería, electivas profesionales y reglas del pensum activo.</p>
 								</div>
 
 								{/* Semestres y tips */}

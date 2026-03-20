@@ -15,6 +15,7 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
   const { theme } = useTheme();
   const is2026Ruleset = curriculumConfig?.ruleset === 'isis-2026-2'
   const is2025Ruleset = curriculumConfig?.ruleset === 'isis-2025'
+  const isOldRuleset = curriculumConfig?.ruleset === 'isis-old'
   // Handle ESC key to close modal
   useEffect(() => {
     const handleEscKey = (e: KeyboardEvent) => {
@@ -213,7 +214,7 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
             <div className="space-y-2 text-sm" style={{ color: theme === 'dark' ? '#d1f4ff' : '#0c4a6e' }}>
               <p className="font-semibold">¿Por qué cambia el límite de créditos entre pensum?</p>
               <p>
-                <span className="font-semibold">Programas reformados (Pensum 2025-2 y 2026-2)</span>: El tope depende del semestre matriculado.
+                <span className="font-semibold">Programas reformados (De 2025-2 en adelante)</span>: El tope depende del semestre matriculado.
                 Referencia usada por el planificador: <span className="font-semibold">16 (1°), 18 (2°), 18 (3°+)</span> y
                 <span className="font-semibold"> hasta 21</span> solo con aprobación de extracreditación.
               </p>
@@ -269,77 +270,98 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
             </div>
           </div>
 
-          {/* CURSOS TIPO E Y EPSILON */}
-          <div style={{
-            backgroundColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.1)' : '#fef3c7',
-            borderColor: theme === 'dark' ? '#d97706' : '#fcd34d',
-          }} className="rounded-lg border-2 p-3 sm:p-4">
-            <h3 style={{
-              color: theme === 'dark' ? '#fcd34d' : '#92400e',
-            }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
-              <span>Cursos Tipo E y Cursos Tipo Épsilon</span>
-            </h3>
-            <div style={{
-              color: theme === 'dark' ? '#fed7aa' : '#78350f',
-            }} className="text-sm space-y-4">
-              <div className="space-y-1">
-                <div className="font-semibold text-base" style={{
-                  color: theme === 'dark' ? '#fbbf24' : '#b45309',
-                }}>
-                  Obligatorio: Mínimo 2 cursos tipo E
-                </div>
-                <div className="font-semibold text-base" style={{
-                  color: theme === 'dark' ? '#fbbf24' : '#b45309',
-                }}>
-                  Obligatorio: Mínimo 2 créditos en curso(s) tipo Épsilon
-                </div>
-                <p className="text-xs opacity-80">
-                  Referencia informativa: este módulo no calcula automáticamente el cumplimiento de Tipo E/Épsilon.
-                </p>
-              </div>
-              
-              <div className="border-t pt-3" style={{
-                borderColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.3)' : 'rgba(217, 119, 6, 0.3)',
-              }}>
-                <h4 className="font-semibold mb-1">¿Qué son los cursos tipo E?</h4>
-                <p className="mb-2">
-                  Cursos que incorporan la producción de textos en los objetivos pedagógicos. Los textos forman parte explícita de la metodología y son el centro del proceso de evaluación. Su objetivo es que mejores tus competencias analítica, reflexiva, argumentativa y de pensamiento crítico.
-                </p>
-                <p className="text-xs bg-opacity-50 p-2 rounded italic" style={{
-                  backgroundColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.2)' : 'rgba(217, 119, 6, 0.2)',
-                }}>
-                  <strong>Ejemplo:</strong> "TI en las Organizaciones" cuenta como Tipo E para estudiantes del pensum antiguo que lograron verla.
-                </p>
-              </div>
+          {!(is2025Ruleset || is2026Ruleset) && (
+            <>
+              {/* CURSOS TIPO E Y EPSILON */}
+              <div style={{
+                backgroundColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.1)' : '#fef3c7',
+                borderColor: theme === 'dark' ? '#d97706' : '#fcd34d',
+              }} className="rounded-lg border-2 p-3 sm:p-4">
+                <h3 style={{
+                  color: theme === 'dark' ? '#fcd34d' : '#92400e',
+                }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
+                  <span>Cursos Tipo E y Cursos Tipo Épsilon</span>
+                </h3>
+                <div style={{
+                  color: theme === 'dark' ? '#fed7aa' : '#78350f',
+                }} className="text-sm space-y-4">
+                  <div className="space-y-1">
+                    <div className="font-semibold text-base" style={{
+                      color: theme === 'dark' ? '#fbbf24' : '#b45309',
+                    }}>
+                      Obligatorio: Mínimo 2 cursos tipo E
+                    </div>
+                    <div className="font-semibold text-base" style={{
+                      color: theme === 'dark' ? '#fbbf24' : '#b45309',
+                    }}>
+                      Obligatorio: Mínimo 2 créditos en curso(s) tipo Épsilon
+                    </div>
+                    <p className="text-xs opacity-80">
+                      Referencia informativa: este módulo no calcula automáticamente el cumplimiento de Tipo E/Épsilon.
+                    </p>
+                    {isOldRuleset && (
+                      <div
+                        style={{
+                          backgroundColor: theme === 'dark' ? 'rgba(245, 158, 11, 0.16)' : '#ffedd5',
+                          borderColor: theme === 'dark' ? '#f59e0b' : '#fb923c',
+                          color: theme === 'dark' ? '#fde68a' : '#9a3412',
+                        }}
+                        className="mt-2 rounded-md border px-3 py-2"
+                      >
+                        <p className="text-xs font-bold uppercase tracking-wide">Importante</p>
+                        <p className="mt-1 text-sm font-medium">
+                          Si tienes al menos 100 créditos aprobados al momento de iniciar el semestre 2026-2, debes cumplir esta regla.
+                          Si no alcanzas 100 créditos aprobados, no te aplica.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                  
+                  <div className="border-t pt-3" style={{
+                    borderColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.3)' : 'rgba(217, 119, 6, 0.3)',
+                  }}>
+                    <h4 className="font-semibold mb-1">¿Qué son los cursos tipo E?</h4>
+                    <p className="mb-2">
+                      Cursos que incorporan la producción de textos en los objetivos pedagógicos. Los textos forman parte explícita de la metodología y son el centro del proceso de evaluación. Su objetivo es que mejores tus competencias analítica, reflexiva, argumentativa y de pensamiento crítico.
+                    </p>
+                    <p className="text-xs bg-opacity-50 p-2 rounded italic" style={{
+                      backgroundColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.2)' : 'rgba(217, 119, 6, 0.2)',
+                    }}>
+                      <strong>Ejemplo:</strong> "TI en las Organizaciones" cuenta como Tipo E para estudiantes del pensum antiguo que lograron verla.
+                    </p>
+                  </div>
 
-              <div>
-                <h4 className="font-semibold mb-1">¿Qué son los cursos tipo Épsilon?</h4>
-                <p className="mb-2">
-                  Cursos de cualquier disciplina que incluyen al menos un objetivo de formación ética de manera explícita en el programa. Estos cursos presentan actividades de enseñanza y aprendizaje orientadas al desarrollo del objetivo de formación ética, que será evaluada en el logro de dicho objetivo.
-                </p>
-                <p className="text-xs bg-opacity-50 p-2 rounded italic" style={{
-                  backgroundColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.2)' : 'rgba(217, 119, 6, 0.2)',
-                }}>
-                  <strong>Ejemplo:</strong> "Introducción a la Programación" cuenta como Tipo Épsilon para ambos pensum.
-                </p>
-              </div>
+                  <div>
+                    <h4 className="font-semibold mb-1">¿Qué son los cursos tipo Épsilon?</h4>
+                    <p className="mb-2">
+                      Cursos de cualquier disciplina que incluyen al menos un objetivo de formación ética de manera explícita en el programa. Estos cursos presentan actividades de enseñanza y aprendizaje orientadas al desarrollo del objetivo de formación ética, que será evaluada en el logro de dicho objetivo.
+                    </p>
+                    <p className="text-xs bg-opacity-50 p-2 rounded italic" style={{
+                      backgroundColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.2)' : 'rgba(217, 119, 6, 0.2)',
+                    }}>
+                      <strong>Ejemplo:</strong> "Introducción a la Programación" cuenta como Tipo Épsilon para ambos pensum.
+                    </p>
+                  </div>
 
-              <a
-                href="https://ofertadecursos.uniandes.edu.co"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  backgroundColor: theme === 'dark' ? '#d97706' : '#f59e0b',
-                }}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
-              >
-                Revisa la oferta de cursos
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
-            </div>
-          </div>
+                  <a
+                    href="https://ofertadecursos.uniandes.edu.co"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      backgroundColor: theme === 'dark' ? '#d97706' : '#f59e0b',
+                    }}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
+                  >
+                    Revisa la oferta de cursos
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </>
+          )}
+
         </div>
 
         <div className="mt-6 flex justify-end">

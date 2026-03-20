@@ -49,7 +49,7 @@ export default function PensumShell({ mode, dataset, homologationsData, referenc
         curriculumConfig={curriculumConfig}
         onBackHref={onBackHref}
       />
-      {HelpPanelComponent && <HelpPanelComponent />}
+      {HelpPanelComponent && <HelpPanelComponent ruleset={curriculumConfig.ruleset} />}
     </>
   )
 }

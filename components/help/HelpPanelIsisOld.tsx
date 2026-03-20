@@ -51,7 +51,7 @@ export default function HelpPanelIsisOld() {
 								{/* Step 1 */}
 								<div>
 									<h4 className={`font-semibold mb-1 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>1️⃣ Selecciona tu pensum</h4>
-									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>Elige entre "Pensum Antiguo" o "Pensum 2025-2". Se mostrarán todos los cursos ordenados por semestres.</p>
+									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>Elige entre "Pensum Antiguo", "Pensum 2025-2" o "Pensum 2026-2". Se mostrarán todos los cursos ordenados por semestres.</p>
 								</div>
 								{/* Step 2 */}
 								<div>
@@ -151,7 +151,7 @@ export default function HelpPanelIsisOld() {
 										<li>Botón <span className="font-semibold">+</span> para agregar semestres manualmente en caso de ser necesario.</li>
 										<li>Elimina semestres personalizados cuando estén vacíos.</li>
 										<li><span className="font-semibold">Intersemestrales:</span> Haz clic en el título del semestre para marcarlo como "Intersemestral". Cambiará a color <span className={`font-semibold ${theme === 'dark' ? 'text-emerald-400' : 'text-emerald-600'}`}>esmeralda</span> y la numeración se ajustará automáticamente (saltando el intersemestral). No afecta la lógica académica.</li>
-										<li>El límite depende del pensum: <span className="font-semibold">21 créditos</span> para el Pensum de 2025-2 y <span className="font-semibold">25 créditos</span> para el Pensum Antiguo (Teniendo en cuenta que ese límite tiene sus reglas que están específicadas en la sección de dudas). Si te pasas, se bloquea y te indica el semestre.</li>
+										<li>El límite depende del pensum: <span className="font-semibold">21 créditos</span> para pensums reformados (2025-2 y 2026-2) y <span className="font-semibold">25 créditos</span> para el Pensum Antiguo (teniendo en cuenta que ese límite tiene reglas descritas en la sección de dudas). Si te pasas, se bloquea y te indica el semestre.</li>
 										<li>Ten cuidado al mover cursos ya que pueden moverse otros cursos automáticamente para mantener el orden de prerrequisitos.</li>
 										<li>Usa <span className="font-semibold">∅</span> para desmarcar cursos completados y <span className="font-semibold">↻</span> para volver al layout original.</li>
 										<li>Semestres personalizados que estén vacíos pueden moverse entre columnas usando los botones <span className="font-semibold">◀</span> y <span className="font-semibold">▶</span> en su encabezado.</li>
