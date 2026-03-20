@@ -73,9 +73,17 @@ export default function CourseMapToolbar({
         <button
           onClick={onToggleExtraCreditApproval}
           className={`flex max-w-full items-center gap-1 rounded-md border px-2 py-1 text-xs font-semibold shadow transition sm:max-w-none ${
-            extraCreditApproved
-              ? 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100'
-              : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
+            theme === 'dark'
+              ? (
+                extraCreditApproved
+                  ? 'border-amber-700/70 bg-amber-950/40 text-amber-200 hover:bg-amber-900/45'
+                  : 'border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800'
+              )
+              : (
+                extraCreditApproved
+                  ? 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100'
+                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
+              )
           }`}
           title={extraCreditToggleTitle ?? 'Extracreditación manual (semestres 3+): este toggle no calcula promedio automáticamente'}
         >

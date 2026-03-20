@@ -957,17 +957,17 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
           extraCreditToggleTitle={
             curriculumConfig?.creditCapPolicy.kind === 'normative'
               ? 'Extracreditación manual (semestres 3+): este toggle no calcula promedio automáticamente'
-              : 'Extracréditado: habilitar manualmente condición para subir tope de 20 a 25 (promedio no se valida automáticamente)'
+              : 'Extracreditado: habilitar manualmente condición para subir tope de 20 a 25 (promedio no se valida automáticamente)'
           }
           extraCreditLabelOn={
             curriculumConfig?.creditCapPolicy.kind === 'normative'
-              ? 'Extracréditado: 21'
-              : 'Extracréditado: 25'
+              ? 'Extracreditado: 21'
+              : 'Extracreditado: 25'
           }
           extraCreditLabelOff={
             curriculumConfig?.creditCapPolicy.kind === 'normative'
-              ? 'No extracréditado: 18'
-              : 'No extracréditado: 20'
+              ? 'No extracreditado: 18'
+              : 'No extracreditado: 20'
           }
         />
 
