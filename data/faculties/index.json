@@ -12,19 +12,31 @@
               "id": "nuevo",
               "label": "Pensum DISC Nuevo (2025-2 en adelante)",
               "kind": "coursemap",
-              "file": "courses-isis-2025.json"
+              "file": "courses-isis-2025.json",
+              "ruleset": "isis-2025",
+              "counterpartViewId": "antiguo",
+              "homologationsViewId": "homologaciones",
+              "referenceCurriculumViewId": "nuevo",
+              "isReferenceCurriculum": true
             },
             {
               "id": "2026",
               "label": "Pensum 2026-2 en adelante",
               "kind": "coursemap",
-              "file": "courses-isis-2026.json"
+              "file": "courses-isis-2026.json",
+              "ruleset": "isis-2026-2",
+              "homologationsViewId": "homologaciones",
+              "referenceCurriculumViewId": "nuevo"
             },
             {
               "id": "antiguo",
               "label": "Pensum DISC Antiguo (antes de 2025-2)",
               "kind": "coursemap",
-              "file": "courses-isis-old.json"
+              "file": "courses-isis-old.json",
+              "ruleset": "isis-old",
+              "counterpartViewId": "nuevo",
+              "homologationsViewId": "homologaciones",
+              "referenceCurriculumViewId": "nuevo"
             },
             {
               "id": "homologaciones",

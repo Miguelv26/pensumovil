@@ -12,6 +12,7 @@ type HomologationsCoursesModalProps = {
   onClose: () => void
   storageKey: string
   curriculumConfig?: CurriculumConfig
+  isOldCurriculum?: boolean
   theme: 'light' | 'dark'
 }
 
@@ -24,11 +25,11 @@ export default function HomologationsCoursesModal({
   onCourseToggle,
   onHomologableToggle,
   onClose,
-  storageKey,
-  curriculumConfig
+  curriculumConfig,
+  isOldCurriculum: isOldCurriculumProp,
 }: Omit<HomologationsCoursesModalProps, 'theme'>) {
   const { theme } = useTheme();
-  const isOldCurriculum = curriculumConfig?.isOldCurriculum ?? storageKey.includes('antiguo')
+  const isOldCurriculum = isOldCurriculumProp ?? curriculumConfig?.isOldCurriculum ?? false
   // Handle ESC key to close modal
   useEffect(() => {
     const handleEscKey = (e: KeyboardEvent) => {

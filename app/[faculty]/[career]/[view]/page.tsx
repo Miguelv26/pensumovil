@@ -1,6 +1,6 @@
 import PensumShell from "@/components/PensumShell";
 import { getAllViewRoutes } from "@/lib/catalog";
-import { resolveView } from "@/lib/viewRegistry";
+import { resolveCoursemapRelations, resolveView } from "@/lib/viewRegistry";
 import { getCoursesDataset } from "@/lib/curriculum";
 import { getHomologationsDataset } from "@/lib/homologations";
 import { createCurriculumConfig } from "@/lib/curriculumConfig";
@@ -17,7 +17,6 @@ export default async function CareerViewPage({
   const { faculty, career, view } = await params;
   const backTo = `/${faculty}/${career}`;
   const storageKey = `${faculty}-${career}-${view}`;
-  const curriculumConfig = createCurriculumConfig({ viewId: view, storageKey });
 
   const def = resolveView(faculty, career, view);
 
@@ -29,6 +28,13 @@ export default async function CareerViewPage({
     );
   }
 
+  const curriculumConfig = createCurriculumConfig({
+    viewId: view,
+    storageKey,
+    ruleset: def.kind === 'coursemap' ? def.ruleset : undefined,
+    counterpartViewId: def.kind === 'coursemap' ? def.counterpartViewId : undefined,
+  });
+
   if (def.kind === "homologations") {
     const homologationsData = getHomologationsDataset(faculty, career, def.file);
     return <PensumShell mode="homologations" homologationsData={homologationsData} storageKey={storageKey} curriculumConfig={curriculumConfig} onBackHref={backTo} />;
@@ -37,22 +43,21 @@ export default async function CareerViewPage({
   // coursemap - también cargar homologations data para ReverseHomologationModal
   const dataset = getCoursesDataset(faculty, career, def.file);
   let referenceNewCurriculumCourses = undefined;
+  const relations = resolveCoursemapRelations(faculty, career, view)
   
-  // Buscar la vista de homologations para obtener el archivo correcto
-  const homologationsDef = resolveView(faculty, career, 'homologaciones');
+  // Resolver vistas relacionadas desde metadata declarativa del catálogo.
+  const homologationsDef = relations.homologationsView;
   let homologationsData = undefined;
-  if (homologationsDef && homologationsDef.kind === 'homologations') {
+  if (homologationsDef) {
     homologationsData = getHomologationsDataset(faculty, career, homologationsDef.file);
   }
 
-  // Buscar dataset del pensum nuevo para funcionalidades de homologación en vista antigua.
-  if (view === 'nuevo') {
-    referenceNewCurriculumCourses = dataset.courses;
-  } else {
-    const newViewDef = resolveView(faculty, career, 'nuevo');
-    if (newViewDef && newViewDef.kind === 'coursemap') {
-      referenceNewCurriculumCourses = getCoursesDataset(faculty, career, newViewDef.file).courses;
-    }
+  // Resolver dataset de referencia curricular sin hardcode de IDs de vista.
+  const referenceView = relations.referenceCurriculumView
+  if (referenceView) {
+    referenceNewCurriculumCourses = referenceView.id === view
+      ? dataset.courses
+      : getCoursesDataset(faculty, career, referenceView.file).courses
   }
   
   return (

@@ -12,6 +12,7 @@ type CreateCurriculumConfigParams = {
   viewId: string
   storageKey: string
   ruleset?: CurriculumRuleset
+  counterpartViewId?: string
 }
 
 const LEGACY_MAX_CREDITS_2025 = 21
@@ -141,7 +142,7 @@ export function countsTowardConfiguredLoadLimit({ course, curriculumConfig }: Re
 function resolveRuleset({ viewId, storageKey, ruleset }: CreateCurriculumConfigParams): CurriculumRuleset {
   if (ruleset) return ruleset
 
-  // Map viewIds to rulesets. Explicit and forward-compatible.
+  // LEGACY fallback for old callsites that still do not pass explicit ruleset metadata.
   if (viewId === '2026' || storageKey.includes('2026')) return 'isis-2026-2'
   if (viewId === 'nuevo' || storageKey.includes('nuevo')) return 'isis-2025'
   if (viewId === 'antiguo' || storageKey.includes('antiguo')) return 'isis-old'
@@ -192,7 +193,8 @@ function resolveCreditCapPolicy(ruleset: CurriculumRuleset): CreditCapPolicy {
   }
 }
 
-function resolveCounterpartViewId(viewId: string): string | undefined {
+function resolveCounterpartViewIdLegacy(viewId: string): string | undefined {
+  // LEGACY fallback when counterpart metadata is not provided by the catalog/view.
   // 2026-2 is not a homologation/comparison view, so no counterpart.
   if (viewId === 'nuevo') return 'antiguo'
   if (viewId === 'antiguo') return 'nuevo'
@@ -232,24 +234,14 @@ function resolveCBUValidationRule(ruleset: CurriculumRuleset): CBUValidationRule
  * Minimal explicit config that mirrors current behavior.
  * It keeps legacy string-based inference as fallback.
  */
-export function createCurriculumConfig({ viewId, storageKey, ruleset }: CreateCurriculumConfigParams): CurriculumConfig {
-  const resolvedRuleset = resolveRuleset({ viewId, storageKey, ruleset })
+export function createCurriculumConfig({ viewId, storageKey, ruleset, counterpartViewId }: CreateCurriculumConfigParams): CurriculumConfig {
+  const resolvedRuleset = resolveRuleset({ viewId, storageKey, ruleset, counterpartViewId })
   const reformStatus = resolveReformStatus(resolvedRuleset)
   const creditCapPolicy = resolveCreditCapPolicy(resolvedRuleset)
   const cbuValidationRule = resolveCBUValidationRule(resolvedRuleset)
-  // isis-2025 and isis-2026-2 are both "new" reformed curricula.
-  const isNewCurriculum =
-    resolvedRuleset === 'isis-2025' ||
-    resolvedRuleset === 'isis-2026-2' ||
-    viewId === 'nuevo' ||
-    viewId === '2026' ||
-    storageKey.includes('nuevo') ||
-    storageKey.includes('2026')
-  // Only isis-old is "old" curriculum.
-  const isOldCurriculum =
-    resolvedRuleset === 'isis-old' ||
-    viewId === 'antiguo' ||
-    storageKey.includes('antiguo')
+  // Explicitly derived from resolved ruleset; avoids fragile view/storage string inference.
+  const isNewCurriculum = resolvedRuleset !== 'isis-old'
+  const isOldCurriculum = resolvedRuleset === 'isis-old'
 
   return {
     viewId,
@@ -262,13 +254,9 @@ export function createCurriculumConfig({ viewId, storageKey, ruleset }: CreateCu
     isOldCurriculum,
     // Temporary compatibility value used by existing UI hooks.
     // Now resolved from explicit ruleset first (no fragile "includes('2025')" dependency).
-    maxCreditsPerSemester: resolveLegacyMaxCreditsPerSemester({
-      ruleset: resolvedRuleset,
-      viewId,
-      storageKey,
-    }),
+    maxCreditsPerSemester: resolveLegacyMaxCreditsPerSemester({ ruleset: resolvedRuleset }),
     helpPanel: resolveHelpPanel(resolvedRuleset),
-    counterpartViewId: resolveCounterpartViewId(viewId),
+    counterpartViewId: counterpartViewId ?? resolveCounterpartViewIdLegacy(viewId),
   }
 }
 

@@ -84,6 +84,7 @@ export type CourseMapProps = {
   indexes: Indexes
   storageKey: string
   curriculumConfig?: CurriculumConfig
+  isOldCurriculum?: boolean
   courses: Course[]
   homologationsData?: Homologations
   referenceNewCurriculumCourses?: Course[]
@@ -243,7 +244,7 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
 
 import { useTheme } from "@/lib/themeContext";
 
-export default function CourseMap({ indexes, storageKey, curriculumConfig, courses, homologationsData: homologationsDataProp, referenceNewCurriculumCourses, onBack }: CourseMapProps) {
+export default function CourseMap({ indexes, storageKey, curriculumConfig, isOldCurriculum: isOldCurriculumProp, courses, homologationsData: homologationsDataProp, referenceNewCurriculumCourses, onBack }: CourseMapProps) {
   // Temporary compatibility fallback when parent still does not provide datasets.
   const homologationsData: Homologations = homologationsDataProp ?? { newToOld: {}, oldToNew: {} }
   const newCurriculumCourses = referenceNewCurriculumCourses ?? []
@@ -268,7 +269,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, cours
   const [extraCreditApproved, setExtraCreditApproved] = useState(false)
   const [nonReformedHighLoadApproved, setNonReformedHighLoadApproved] = useState(false)
 
-  const isOldCurriculum = curriculumConfig?.isOldCurriculum ?? storageKey.includes('antiguo')
+  const isOldCurriculum = isOldCurriculumProp ?? curriculumConfig?.isOldCurriculum ?? false
 
   const otherVersionKey = useMemo(
     () => getCounterpartStorageKey(storageKey, curriculumConfig),
@@ -1143,6 +1144,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, cours
           onClose={() => setShowHomologationsModal(false)}
           storageKey={storageKey}
           curriculumConfig={curriculumConfig}
+          isOldCurriculum={isOldCurriculum}
         />
       )}
     </div>

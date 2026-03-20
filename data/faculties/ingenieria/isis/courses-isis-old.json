@@ -635,6 +635,7 @@
       "code": "CBU1-XXXX",
       "name": "Electiva CBU",
       "credits": 2,
+      "cbuArea": "Define el Estudiante",
       "prereq": [],
       "coreq": [],
       "tags": [
@@ -646,6 +647,7 @@
       "code": "CBU2-XXXX",
       "name": "Electiva CBU",
       "credits": 2,
+      "cbuArea": "Define el Estudiante",
       "prereq": [],
       "coreq": [],
       "tags": [
@@ -657,6 +659,7 @@
       "code": "CBU3-XXXX",
       "name": "Electiva CBU",
       "credits": 2,
+      "cbuArea": "Define el Estudiante",
       "prereq": [],
       "coreq": [],
       "tags": [
