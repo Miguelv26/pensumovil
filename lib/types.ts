@@ -9,6 +9,7 @@ export type Course = {
   optionalGroup?: string // Group ID for mutually exclusive courses
   isOptional?: boolean // Whether this course is optional
   isHomologable?: boolean // Whether the course can be homologated (marked completed sin prerrequisitos)
+  countsTowardLoadLimit?: boolean // Explicit override for normative load cap counting
 }
 
 export type CoursesDataset = {
@@ -17,10 +18,56 @@ export type CoursesDataset = {
 
 export type CurriculumRuleset = 'isis-old' | 'isis-2025' | 'isis-2026-2'
 
+export type CurriculumReformStatus = 'reformed' | 'non-reformed'
+
+export type ExtracreditationEligibility = 'unknown' | 'eligible' | 'not-eligible'
+
+export type CreditCapExclusionRule = {
+  codePrefixes: string[]
+  nameIncludes: string[]
+  tagIncludes: string[]
+}
+
+export type NormativeCreditCapPolicy = {
+  kind: 'normative'
+  capsByEnrollmentSemester: {
+    first: number
+    second: number
+    thirdOrMore: number
+  }
+  extracreditation: {
+    enabledFromEnrollmentSemester: number
+    maxCredits: number
+    eligibility: ExtracreditationEligibility
+  }
+  exclusions: CreditCapExclusionRule
+}
+
+export type NoNormativeCreditCapPolicy = {
+  kind: 'none'
+  defaultMaxCreditsPerSemester: number
+  maxCreditsPerSemesterWithApproval: number
+}
+
+export type CreditCapPolicy = NormativeCreditCapPolicy | NoNormativeCreditCapPolicy
+
+export type CreditCapResolutionContext = {
+  semester: number
+  enrollmentSemester: number
+  isIntersemestral: boolean
+  totalCredits: number
+  hasExtraCreditApproval?: boolean
+  hasNonReformedHighLoadApproval?: boolean
+}
+
+export type ResolveCreditCapByContext = (context: CreditCapResolutionContext) => number | null
+
 export type CurriculumConfig = {
   viewId: string
   storageKey: string
   ruleset: CurriculumRuleset
+  reformStatus: CurriculumReformStatus
+  creditCapPolicy: CreditCapPolicy
   isNewCurriculum: boolean
   isOldCurriculum: boolean
   maxCreditsPerSemester: number

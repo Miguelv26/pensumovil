@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { arrayMove } from '@dnd-kit/sortable'
 import { Course } from './types'
+import type { ResolveCreditCapByContext } from './types'
 
 const LAYOUT_VERSION = 2
 const STORAGE_PREFIX = 'prereq-radar-layout-'
@@ -228,7 +229,15 @@ function clamp(value: number, min: number, max: number): number {
 
 const DEFAULT_MAX_CREDITS_PER_SEMESTER = 25
 
-export function useCourseLayout(courses: Course[], layoutKey: string, maxCreditsPerSemester?: number) {
+type CreditCapInput = number | ResolveCreditCapByContext
+type ShouldCountCourseTowardCap = (course: Course) => boolean
+
+export function useCourseLayout(
+  courses: Course[],
+  layoutKey: string,
+  creditCapInput?: CreditCapInput,
+  shouldCountCourseTowardCap?: ShouldCountCourseTowardCap
+) {
   const defaults = useMemo(() => buildDefaultIndex(courses), [courses])
   const allowedCodes = useMemo(() => new Set(defaults.semesterByCourse.keys()), [defaults])
 
@@ -336,25 +345,52 @@ export function useCourseLayout(courses: Course[], layoutKey: string, maxCredits
       const creditTotals = Array.from(enforcedResult.orders.entries()).map(([semester, codes]) => {
         const total = codes.reduce((sum, code) => {
           const c = courseByCode.get(code)
+          if (!c) return sum
+          if (shouldCountCourseTowardCap && !shouldCountCourseTowardCap(c)) return sum
           return c ? sum + (c.credits ?? 0) : sum
         }, 0)
         return { semester, total }
       })
 
-      const maxPerSemester = maxCreditsPerSemester ?? DEFAULT_MAX_CREDITS_PER_SEMESTER
-      const overLimit = creditTotals.filter(item => item.total > maxPerSemester)
+      const sortedSemesters = Array.from(enforcedResult.orders.keys()).sort((a, b) => a - b)
+      const nonIntersemestralOrder = sortedSemesters.filter(semester => !intersemestrals.includes(semester))
+
+      const resolveCap = (semester: number, totalCredits: number): number | null => {
+        if (typeof creditCapInput === 'function') {
+          const enrollmentIndex = nonIntersemestralOrder.indexOf(semester)
+          const enrollmentSemester = enrollmentIndex >= 0 ? enrollmentIndex + 1 : 1
+          return creditCapInput({
+            semester,
+            enrollmentSemester,
+            isIntersemestral: intersemestrals.includes(semester),
+            totalCredits,
+          })
+        }
+
+        return creditCapInput ?? DEFAULT_MAX_CREDITS_PER_SEMESTER
+      }
+
+      const overLimit = creditTotals
+        .map(item => ({
+          ...item,
+          max: resolveCap(item.semester, item.total),
+        }))
+        .filter(item => typeof item.max === 'number' && item.total > item.max)
+
       if (overLimit.length > 0 && typeof window !== 'undefined') {
         const msg = overLimit
-          .map(item => `Semestre ${item.semester}: ${item.total} créditos (máx ${maxPerSemester})`)
+          .map(item => `Semestre del plan ${item.semester}: ${item.total} créditos (máx ${item.max})`)
           .join('\n')
-        const curriculumLabel = maxPerSemester === 21 ? 'Pensum 2025: 21' : 'Pensum antiguo: 25'
-        alert(`No se puede aplicar el cambio porque se supera el límite de créditos (${curriculumLabel}):\n\n${msg}`)
+        const sourceLabel = typeof creditCapInput === 'function'
+          ? 'política de créditos configurada'
+          : 'tope de créditos legacy'
+        alert(`No se puede aplicar el cambio porque se supera el límite de créditos (${sourceLabel}):\n\n${msg}`)
         return
       }
 
       setLayout(rebuildLayout(enforcedResult.orders, defaults))
     },
-    [layout, allowedCodes, courses, defaults, maxCreditsPerSemester]
+    [layout, allowedCodes, courses, defaults, creditCapInput, intersemestrals, shouldCountCourseTowardCap]
   )
 
   const addCustomSemester = useCallback((semester: number) => {

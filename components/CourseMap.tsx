@@ -30,6 +30,10 @@ import {
   addHomologation,
   removeHomologation,
   saveHomologations,
+  getExtraCreditApproval,
+  getNonReformedHighLoadApproval,
+  saveExtraCreditApproval,
+  saveNonReformedHighLoadApproval,
 } from '@/lib/storage'
 import CourseNode from './CourseNode'
 import OptionalCourseModal from './OptionalCourseModal'
@@ -40,7 +44,12 @@ import HomologationsCoursesModal from './HomologationsCoursesModal'
 import CourseMapToolbar from './CourseMapToolbar'
 import { useCourseLayout } from '@/lib/useCourseLayout'
 import type { Homologations } from '@/lib/homologations'
-import { getCounterpartStorageKey, resolveLegacyMaxCreditsPerSemester } from '@/lib/curriculumConfig'
+import {
+  countsTowardConfiguredLoadLimit,
+  getCounterpartStorageKey,
+  resolveConfiguredCreditCap,
+  resolveLegacyMaxCreditsPerSemester,
+} from '@/lib/curriculumConfig'
 import {
   mergeHomologationMappings,
   buildInverseHomologationMap,
@@ -256,6 +265,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, cours
   const [showElectivasInfo, setShowElectivasInfo] = useState(false)
   const [activeDragId, setActiveDragId] = useState<string | null>(null)
   const [overId, setOverId] = useState<string | null>(null)
+  const [extraCreditApproved, setExtraCreditApproved] = useState(false)
+  const [nonReformedHighLoadApproved, setNonReformedHighLoadApproved] = useState(false)
 
   const isOldCurriculum = curriculumConfig?.isOldCurriculum ?? storageKey.includes('antiguo')
 
@@ -284,6 +295,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, cours
     setCompletedCourses(mergedCompleted)
     setOptionalChoices(getOptionalChoices(storageKey))
     setHomologations(mergedHomologs)
+    setExtraCreditApproved(getExtraCreditApproval(storageKey))
+    setNonReformedHighLoadApproved(getNonReformedHighLoadApproval(storageKey))
   }, [storageKey, otherVersionKey])
 
   // Create inverse mapping for old curriculum: oldCourse -> newCourse
@@ -295,7 +308,55 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, cours
 
   const maxCreditsPerSemester = curriculumConfig?.maxCreditsPerSemester ?? resolveLegacyMaxCreditsPerSemester(storageKey)
 
-  const { laidOutCoursesBySemester, moveCourse, resetLayout, addNextCustomSemester, customSemesters, removeCustomSemester, intersemestrals, toggleIntersemestral, renameCustomSemester } = useCourseLayout(courses, storageKey, maxCreditsPerSemester)
+  const resolveCreditCapByContext = useCallback((context: {
+    semester: number
+    enrollmentSemester: number
+    isIntersemestral: boolean
+    totalCredits: number
+    hasExtraCreditApproval?: boolean
+    hasNonReformedHighLoadApproval?: boolean
+  }) => {
+    // Prefer explicit policy from curriculum config; keep numeric fallback for compatibility.
+    return resolveConfiguredCreditCap({
+      curriculumConfig,
+      storageKey,
+      context: {
+        ...context,
+        hasExtraCreditApproval: extraCreditApproved,
+        hasNonReformedHighLoadApproval: nonReformedHighLoadApproved,
+      },
+    })
+  }, [curriculumConfig, storageKey, extraCreditApproved, nonReformedHighLoadApproved])
+
+  const handleToggleExtraCreditApproval = useCallback(() => {
+    setExtraCreditApproved(prev => {
+      const next = !prev
+      saveExtraCreditApproval(next, storageKey)
+      return next
+    })
+  }, [storageKey])
+
+  const handleToggleNonReformedHighLoadApproval = useCallback(() => {
+    setNonReformedHighLoadApproved(prev => {
+      const next = !prev
+      saveNonReformedHighLoadApproval(next, storageKey)
+      return next
+    })
+  }, [storageKey])
+
+  const shouldCountCourseTowardCap = useCallback((course: Course) => {
+    return countsTowardConfiguredLoadLimit({
+      course,
+      curriculumConfig,
+    })
+  }, [curriculumConfig])
+
+  const { laidOutCoursesBySemester, moveCourse, resetLayout, addNextCustomSemester, customSemesters, removeCustomSemester, intersemestrals, toggleIntersemestral, renameCustomSemester } = useCourseLayout(
+    courses,
+    storageKey,
+    curriculumConfig ? resolveCreditCapByContext : maxCreditsPerSemester,
+    curriculumConfig ? shouldCountCourseTowardCap : undefined
+  )
 
   const baseSemesters = useMemo(() => {
     const semesters = new Set<number>()
@@ -815,6 +876,35 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, cours
           onAddSemester={handleAddSemester}
           onResetLayout={resetLayout}
           onClearAll={handleClearAll}
+          showExtraCreditToggle={
+            curriculumConfig?.creditCapPolicy.kind === 'normative' ||
+            curriculumConfig?.creditCapPolicy.kind === 'none'
+          }
+          extraCreditApproved={
+            curriculumConfig?.creditCapPolicy.kind === 'normative'
+              ? extraCreditApproved
+              : nonReformedHighLoadApproved
+          }
+          onToggleExtraCreditApproval={
+            curriculumConfig?.creditCapPolicy.kind === 'normative'
+              ? handleToggleExtraCreditApproval
+              : handleToggleNonReformedHighLoadApproval
+          }
+          extraCreditToggleTitle={
+            curriculumConfig?.creditCapPolicy.kind === 'normative'
+              ? 'Extracreditación manual (semestres 3+): este toggle no calcula promedio automáticamente'
+              : 'No reformado: habilitar manualmente condición para subir tope de 20 a 25 (promedio no se valida automáticamente)'
+          }
+          extraCreditLabelOn={
+            curriculumConfig?.creditCapPolicy.kind === 'normative'
+              ? 'Extracréditos: 21 (manual)'
+              : 'No reformado: 25 habilitado (manual)'
+          }
+          extraCreditLabelOff={
+            curriculumConfig?.creditCapPolicy.kind === 'normative'
+              ? 'Extracréditos: base 18'
+              : 'No reformado: base 20'
+          }
         />
 
 

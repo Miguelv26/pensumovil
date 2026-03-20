@@ -8,6 +8,12 @@ type CourseMapToolbarProps = {
   onAddSemester: () => void
   onResetLayout: () => void
   onClearAll: () => void
+  showExtraCreditToggle?: boolean
+  extraCreditApproved?: boolean
+  onToggleExtraCreditApproval?: () => void
+  extraCreditToggleTitle?: string
+  extraCreditLabelOn?: string
+  extraCreditLabelOff?: string
 }
 
 export default function CourseMapToolbar({
@@ -18,6 +24,12 @@ export default function CourseMapToolbar({
   onAddSemester,
   onResetLayout,
   onClearAll,
+  showExtraCreditToggle,
+  extraCreditApproved,
+  onToggleExtraCreditApproval,
+  extraCreditToggleTitle,
+  extraCreditLabelOn,
+  extraCreditLabelOff,
 }: CourseMapToolbarProps) {
   return (
     <div className="top-bar flex items-center justify-between gap-1">
@@ -54,6 +66,19 @@ export default function CourseMapToolbar({
         </svg>
         <span>Formatear</span>
       </button>
+      {showExtraCreditToggle && onToggleExtraCreditApproval && (
+        <button
+          onClick={onToggleExtraCreditApproval}
+          className={`flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-semibold shadow transition ${
+            extraCreditApproved
+              ? 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100'
+              : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
+          }`}
+          title={extraCreditToggleTitle ?? 'Extracreditación manual (semestres 3+): este toggle no calcula promedio automáticamente'}
+        >
+          <span>{extraCreditApproved ? (extraCreditLabelOn ?? 'Extracréditos: 21 (manual)') : (extraCreditLabelOff ?? 'Extracréditos: base 18')}</span>
+        </button>
+      )}
       <div className="flex gap-1 ml-auto">
         <button
           onClick={onAddSemester}

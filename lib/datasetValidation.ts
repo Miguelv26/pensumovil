@@ -90,6 +90,10 @@ export function validateCoursesDataset(dataset: CoursesDataset, datasetKey: stri
     if (course.isHomologable !== undefined && typeof course.isHomologable !== "boolean") {
       warn("courses", datasetKey, `${course.code}: isHomologable debería ser boolean.`);
     }
+
+    if (course.countsTowardLoadLimit !== undefined && typeof course.countsTowardLoadLimit !== "boolean") {
+      warn("courses", datasetKey, `${course.code}: countsTowardLoadLimit debería ser boolean.`);
+    }
   });
 
   dataset.courses.forEach((course) => {

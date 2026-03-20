@@ -1,4 +1,11 @@
-import type { CurriculumConfig, CurriculumRuleset } from '@/lib/types'
+import type {
+  CreditCapResolutionContext,
+  CreditCapPolicy,
+  Course,
+  CurriculumConfig,
+  CurriculumReformStatus,
+  CurriculumRuleset,
+} from '@/lib/types'
 
 type CreateCurriculumConfigParams = {
   viewId: string
@@ -7,10 +14,126 @@ type CreateCurriculumConfigParams = {
 }
 
 const LEGACY_MAX_CREDITS_2025 = 21
-const LEGACY_MAX_CREDITS_OLD = 25
+const LEGACY_MAX_CREDITS_OLD = 20
+const LEGACY_MAX_CREDITS_OLD_WITH_APPROVAL = 25
 
-export function resolveLegacyMaxCreditsPerSemester(storageKey: string): number {
-  return storageKey.includes('2025') ? LEGACY_MAX_CREDITS_2025 : LEGACY_MAX_CREDITS_OLD
+type ResolveLegacyMaxCreditsParams = {
+  ruleset?: CurriculumRuleset
+  viewId?: string
+  storageKey?: string
+}
+
+export function resolveLegacyMaxCreditsPerSemester(input: string | ResolveLegacyMaxCreditsParams): number {
+  if (typeof input === 'string') {
+    // Temporary compatibility fallback for old callsites that only pass storageKey.
+    // We intentionally avoid relying only on "2025" because canonical keys are like "...-nuevo".
+    const legacyStorageKey = input
+    if (legacyStorageKey.includes('nuevo')) return LEGACY_MAX_CREDITS_2025
+    if (legacyStorageKey.includes('antiguo')) return LEGACY_MAX_CREDITS_OLD
+    return legacyStorageKey.includes('2025') ? LEGACY_MAX_CREDITS_2025 : LEGACY_MAX_CREDITS_OLD
+  }
+
+  if (input.ruleset) {
+    return input.ruleset === 'isis-old' ? LEGACY_MAX_CREDITS_OLD : LEGACY_MAX_CREDITS_2025
+  }
+
+  // Compatibility fallback when ruleset is not available yet.
+  if (input.viewId === 'nuevo') return LEGACY_MAX_CREDITS_2025
+  if (input.viewId === 'antiguo') return LEGACY_MAX_CREDITS_OLD
+  if (input.storageKey?.includes('nuevo')) return LEGACY_MAX_CREDITS_2025
+  if (input.storageKey?.includes('antiguo')) return LEGACY_MAX_CREDITS_OLD
+  return input.storageKey?.includes('2025') ? LEGACY_MAX_CREDITS_2025 : LEGACY_MAX_CREDITS_OLD
+}
+
+type ResolveConfiguredCreditCapParams = {
+  curriculumConfig?: CurriculumConfig
+  storageKey: string
+  context: CreditCapResolutionContext
+}
+
+export function resolveConfiguredCreditCap({ curriculumConfig, storageKey, context }: ResolveConfiguredCreditCapParams): number | null {
+  const policy = curriculumConfig?.creditCapPolicy
+
+  if (!policy) {
+    // Temporary compatibility fallback for callers not migrated to explicit policy yet.
+    return resolveLegacyMaxCreditsPerSemester(storageKey)
+  }
+
+  if (policy.kind === 'none') {
+    // Explicit non-reformed behavior: 20 default, 25 only with approval condition.
+    return context.hasNonReformedHighLoadApproval
+      ? policy.maxCreditsPerSemesterWithApproval
+      : policy.defaultMaxCreditsPerSemester
+  }
+
+  const isFirst = context.enrollmentSemester <= 1
+  const isSecond = context.enrollmentSemester === 2
+
+  if (isFirst) return policy.capsByEnrollmentSemester.first
+  if (isSecond) return policy.capsByEnrollmentSemester.second
+
+  const base = policy.capsByEnrollmentSemester.thirdOrMore
+  const canApplyExtracreditationBySemester = context.enrollmentSemester >= policy.extracreditation.enabledFromEnrollmentSemester
+
+  if (!canApplyExtracreditationBySemester) {
+    return base
+  }
+
+  if (policy.extracreditation.eligibility === 'not-eligible') {
+    return base
+  }
+
+  if (policy.extracreditation.eligibility === 'eligible') {
+    return policy.extracreditation.maxCredits
+  }
+
+  // Eligibility is unknown: only lift to 21 when user explicitly enables manual approval.
+  if (!context.hasExtraCreditApproval) {
+    return base
+  }
+
+  return policy.extracreditation.maxCredits
+}
+
+function normalize(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+}
+
+type ResolveCourseLoadCountingParams = {
+  course: Course
+  curriculumConfig?: CurriculumConfig
+}
+
+export function countsTowardConfiguredLoadLimit({ course, curriculumConfig }: ResolveCourseLoadCountingParams): boolean {
+  if (typeof course.countsTowardLoadLimit === 'boolean') {
+    return course.countsTowardLoadLimit
+  }
+
+  const policy = curriculumConfig?.creditCapPolicy
+  if (!policy || policy.kind !== 'normative') {
+    return true
+  }
+
+  const code = course.code ?? ''
+  if (policy.exclusions.codePrefixes.some(prefix => code.startsWith(prefix))) {
+    return false
+  }
+
+  const normalizedName = normalize(course.name ?? '')
+  if (policy.exclusions.nameIncludes.some(token => normalizedName.includes(normalize(token)))) {
+    return false
+  }
+
+  const tags = Array.isArray(course.tags) ? course.tags : []
+  const normalizedTags = tags.map(tag => normalize(tag))
+  if (policy.exclusions.tagIncludes.some(token => normalizedTags.some(tag => tag.includes(normalize(token))))) {
+    return false
+  }
+
+  return true
 }
 
 function resolveRuleset({ viewId, storageKey, ruleset }: CreateCurriculumConfigParams): CurriculumRuleset {
@@ -29,6 +152,41 @@ function resolveHelpPanel(ruleset: CurriculumRuleset): CurriculumConfig['helpPan
   return 'isis-old'
 }
 
+function resolveReformStatus(ruleset: CurriculumRuleset): CurriculumReformStatus {
+  if (ruleset === 'isis-old') return 'non-reformed'
+  return 'reformed'
+}
+
+function resolveCreditCapPolicy(ruleset: CurriculumRuleset): CreditCapPolicy {
+  if (ruleset === 'isis-old') {
+    return {
+      kind: 'none',
+      defaultMaxCreditsPerSemester: LEGACY_MAX_CREDITS_OLD,
+      maxCreditsPerSemesterWithApproval: LEGACY_MAX_CREDITS_OLD_WITH_APPROVAL,
+    }
+  }
+
+  return {
+    kind: 'normative',
+    capsByEnrollmentSemester: {
+      first: 16,
+      second: 18,
+      thirdOrMore: 18,
+    },
+    extracreditation: {
+      enabledFromEnrollmentSemester: 3,
+      maxCredits: 21,
+      // Temporary explicit default until academic average/approval is modeled in UI/state.
+      eligibility: 'unknown',
+    },
+    exclusions: {
+      codePrefixes: ['LENG-', 'RLEC'],
+      nameIncludes: ['ingles', 'inglés', 'herramientas para la vida universitaria', 'deporte'],
+      tagIncludes: ['Idiomas', 'idiomas', 'Deporte', 'deporte', 'Vida universitaria', 'vida universitaria'],
+    },
+  }
+}
+
 function resolveCounterpartViewId(viewId: string): string | undefined {
   if (viewId === 'nuevo') return 'antiguo'
   if (viewId === 'antiguo') return 'nuevo'
@@ -40,18 +198,33 @@ function resolveCounterpartViewId(viewId: string): string | undefined {
  * It keeps legacy string-based inference as fallback.
  */
 export function createCurriculumConfig({ viewId, storageKey, ruleset }: CreateCurriculumConfigParams): CurriculumConfig {
-  const isNewCurriculum = viewId === 'nuevo' || storageKey.includes('nuevo')
-  const isOldCurriculum = viewId === 'antiguo' || storageKey.includes('antiguo')
   const resolvedRuleset = resolveRuleset({ viewId, storageKey, ruleset })
+  const reformStatus = resolveReformStatus(resolvedRuleset)
+  const creditCapPolicy = resolveCreditCapPolicy(resolvedRuleset)
+  const isNewCurriculum =
+    resolvedRuleset !== 'isis-old' ||
+    viewId === 'nuevo' ||
+    storageKey.includes('nuevo')
+  const isOldCurriculum =
+    resolvedRuleset === 'isis-old' ||
+    viewId === 'antiguo' ||
+    storageKey.includes('antiguo')
 
   return {
     viewId,
     storageKey,
     ruleset: resolvedRuleset,
+    reformStatus,
+    creditCapPolicy,
     isNewCurriculum,
     isOldCurriculum,
-    // Preserves current behavior exactly: only 21 when key includes "2025", otherwise 25.
-    maxCreditsPerSemester: resolveLegacyMaxCreditsPerSemester(storageKey),
+    // Temporary compatibility value used by existing UI hooks.
+    // Now resolved from explicit ruleset first (no fragile "includes('2025')" dependency).
+    maxCreditsPerSemester: resolveLegacyMaxCreditsPerSemester({
+      ruleset: resolvedRuleset,
+      viewId,
+      storageKey,
+    }),
     helpPanel: resolveHelpPanel(resolvedRuleset),
     counterpartViewId: resolveCounterpartViewId(viewId),
   }

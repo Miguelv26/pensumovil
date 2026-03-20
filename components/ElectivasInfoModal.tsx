@@ -165,17 +165,19 @@ export default function ElectivasInfoModal({ onClose }: Omit<ElectivasInfoModalP
             <div className="space-y-2 text-sm" style={{ color: theme === 'dark' ? '#d1f4ff' : '#0c4a6e' }}>
               <p className="font-semibold">¿Por qué cambia el límite de créditos entre pensum?</p>
               <p>
-                <span className="font-semibold">Programas reformados (Pensum 2025-2)</span>: Según <span className="font-semibold">RGEP Art. 98</span>,
-                a partir del tercer semestre y con <span className="font-semibold">promedio acumulado ≥ 4.0</span>,
-                el estudiante podrá tomar <span className="font-semibold">hasta 21 créditos</span>.
+                <span className="font-semibold">Programas reformados (Pensum 2025-2)</span>: El tope depende del semestre matriculado.
+                Referencia usada por el planificador: <span className="font-semibold">16 (1°), 18 (2°), 18 (3°+)</span> y
+                <span className="font-semibold"> hasta 21</span> solo con aprobación de extracreditación.
               </p>
               <p>
-                <span className="font-semibold">Programas no reformados (antes de 2025-2)</span>: Los estudiantes con
-                <span className="font-semibold"> promedio acumulado ≥ 4.0</span> podrán tomar <span className="font-semibold">hasta 25 créditos</span>.
+                <span className="font-semibold">Programas no reformados (antes de 2025-2)</span>: Estos topes normativos
+                de 16/18/21 <span className="font-semibold">no aplican</span>; para Ingeniería de Sistemas antiguo se usa
+                un tope de <span className="font-semibold">20 créditos</span> por defecto, y
+                <span className="font-semibold"> hasta 25</span> solo con condición de promedio habilitada.
               </p>
               <p className="text-xs opacity-80">
-                Nota: Este planificador refleja estos topes por pensum para ayudarte a organizar tu horario, pero no
-                gestiona ni valida promedios o condiciones de extracreditación.
+                Nota: Este planificador no calcula promedio real ni validaciones académicas oficiales. Cuando el promedio
+                no está disponible, la opción de 21 se maneja como aprobación manual explícita.
               </p>
             </div>
           </div>

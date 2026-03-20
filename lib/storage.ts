@@ -26,6 +26,8 @@ type PersistedStateV1 = {
   completedCourses: string[]
   optionalChoices: OptionalCourseChoice[]
   homologations: HomologationMapping[]
+  extraCreditApproval?: boolean
+  nonReformedHighLoadApproval?: boolean
 }
 
 const PERSISTED_STATE_VERSION = 1 as const
@@ -91,6 +93,8 @@ function parseVersionedState(raw: string | null): PersistedStateV1 | null {
       completedCourses: sanitizeStringArray(parsed.completedCourses),
       optionalChoices: sanitizeOptionalChoicesArray(parsed.optionalChoices),
       homologations: sanitizeHomologationsArray(parsed.homologations),
+      extraCreditApproval: typeof parsed.extraCreditApproval === 'boolean' ? parsed.extraCreditApproval : undefined,
+      nonReformedHighLoadApproval: typeof parsed.nonReformedHighLoadApproval === 'boolean' ? parsed.nonReformedHighLoadApproval : undefined,
     }
   } catch {
     return null
@@ -134,6 +138,8 @@ function buildStateFromLegacy(storageKey: string): PersistedStateV1 {
     completedCourses,
     optionalChoices,
     homologations,
+    extraCreditApproval: undefined,
+    nonReformedHighLoadApproval: undefined,
   }
 }
 
@@ -273,5 +279,57 @@ export function removeHomologation(newCourseCode: string, storageKey: string): v
   const homologations = getHomologations(storageKey)
   homologations.delete(newCourseCode)
   saveHomologations(homologations, storageKey)
+}
+
+export function getExtraCreditApproval(storageKey: string): boolean {
+  if (typeof window === 'undefined') return false
+
+  try {
+    const state = readState(storageKey)
+    return state.extraCreditApproval === true
+  } catch {
+    return false
+  }
+}
+
+export function saveExtraCreditApproval(approved: boolean, storageKey: string): void {
+  if (typeof window === 'undefined') return
+
+  try {
+    const current = readState(storageKey)
+    const nextState: PersistedStateV1 = {
+      ...current,
+      extraCreditApproval: approved,
+    }
+    saveState(storageKey, nextState)
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function getNonReformedHighLoadApproval(storageKey: string): boolean {
+  if (typeof window === 'undefined') return false
+
+  try {
+    const state = readState(storageKey)
+    return state.nonReformedHighLoadApproval === true
+  } catch {
+    return false
+  }
+}
+
+export function saveNonReformedHighLoadApproval(approved: boolean, storageKey: string): void {
+  if (typeof window === 'undefined') return
+
+  try {
+    const current = readState(storageKey)
+    const nextState: PersistedStateV1 = {
+      ...current,
+      nonReformedHighLoadApproval: approved,
+    }
+    saveState(storageKey, nextState)
+  } catch {
+    // Ignore storage errors
+  }
 }
 
