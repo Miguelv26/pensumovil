@@ -1,16 +1,20 @@
 'use client'
 
 import { useEffect } from 'react'
+import type { CurriculumConfig } from '@/lib/types'
 
 type ElectivasInfoModalProps = {
   onClose: () => void
+  curriculumConfig?: CurriculumConfig
   theme: 'light' | 'dark'
 }
 
 import { useTheme } from "@/lib/themeContext";
 
-export default function ElectivasInfoModal({ onClose }: Omit<ElectivasInfoModalProps, 'theme'>) {
+export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<ElectivasInfoModalProps, 'theme'>) {
   const { theme } = useTheme();
+  const is2026Ruleset = curriculumConfig?.ruleset === 'isis-2026-2'
+  const is2025Ruleset = curriculumConfig?.ruleset === 'isis-2025'
   // Handle ESC key to close modal
   useEffect(() => {
     const handleEscKey = (e: KeyboardEvent) => {
@@ -152,6 +156,50 @@ export default function ElectivasInfoModal({ onClose }: Omit<ElectivasInfoModalP
             </div>
           </div>
 
+          {/* CBU y comunicación (reglas por pensum reformado) */}
+          {(is2025Ruleset || is2026Ruleset) && (
+            <div style={{
+              backgroundColor: theme === 'dark' ? 'rgba(59, 130, 246, 0.12)' : '#eff6ff',
+              borderColor: theme === 'dark' ? '#2563eb' : '#bfdbfe',
+            }} className="p-4 rounded-lg border-2">
+              <h3 style={{
+                color: theme === 'dark' ? '#93c5fd' : '#1d4ed8',
+              }} className="text-lg font-bold mb-2 flex items-center gap-2">
+                <span>CBU y requisito de comunicación</span>
+              </h3>
+              <div style={{
+                color: theme === 'dark' ? '#bfdbfe' : '#1e3a8a',
+              }} className="text-sm space-y-2">
+                {is2026Ruleset ? (
+                  <>
+                    <p>
+                      <span className="font-semibold">Regla 2026-2 (CBU):</span> mínimo <span className="font-semibold">5 cursos</span>,
+                      <span className="font-semibold"> 12 créditos</span> y <span className="font-semibold">2 áreas</span>.
+                    </p>
+                    <p>
+                      Para este plan, <span className="font-semibold">Pensamiento Científico</span> y
+                      <span className="font-semibold"> Ciencia, Tecnología y Sociedad</span> se consideran áreas equivalentes para el conteo por áreas.
+                    </p>
+                    <p>
+                      <span className="font-semibold">Comunicación en 2026-2:</span> se modela con el curso
+                      <span className="font-semibold"> PCC-XXXX (Pensar, Comunicar y Colaborar)</span> en prerrequisitos/correquisitos del mapa.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      <span className="font-semibold">Comunicación en 2025-2:</span> se refleja en la ruta de
+                      <span className="font-semibold"> Escritura Universitaria I y II (ESCR-1101/ESCR-1102)</span> dentro del mapa.
+                    </p>
+                  </>
+                )}
+                <p className="text-xs opacity-80">
+                  Nota de transparencia: este modal explica reglas del pensum activo; las validaciones oficiales siempre dependen de la normativa y revisión académica institucional.
+                </p>
+              </div>
+            </div>
+          )}
+
           {/* Extracreditación */}
           <div style={{
             backgroundColor: theme === 'dark' ? 'rgba(2, 132, 199, 0.12)' : '#e0f2fe',
@@ -165,7 +213,7 @@ export default function ElectivasInfoModal({ onClose }: Omit<ElectivasInfoModalP
             <div className="space-y-2 text-sm" style={{ color: theme === 'dark' ? '#d1f4ff' : '#0c4a6e' }}>
               <p className="font-semibold">¿Por qué cambia el límite de créditos entre pensum?</p>
               <p>
-                <span className="font-semibold">Programas reformados (Pensum 2025-2)</span>: El tope depende del semestre matriculado.
+                <span className="font-semibold">Programas reformados (Pensum 2025-2 y 2026-2)</span>: El tope depende del semestre matriculado.
                 Referencia usada por el planificador: <span className="font-semibold">16 (1°), 18 (2°), 18 (3°+)</span> y
                 <span className="font-semibold"> hasta 21</span> solo con aprobación de extracreditación.
               </p>
@@ -245,6 +293,9 @@ export default function ElectivasInfoModal({ onClose }: Omit<ElectivasInfoModalP
                 }}>
                   Obligatorio: Mínimo 2 créditos en curso(s) tipo Épsilon
                 </div>
+                <p className="text-xs opacity-80">
+                  Referencia informativa: este módulo no calcula automáticamente el cumplimiento de Tipo E/Épsilon.
+                </p>
               </div>
               
               <div className="border-t pt-3" style={{

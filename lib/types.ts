@@ -10,10 +10,31 @@ export type Course = {
   isOptional?: boolean // Whether this course is optional
   isHomologable?: boolean // Whether the course can be homologated (marked completed sin prerrequisitos)
   countsTowardLoadLimit?: boolean // Explicit override for normative load cap counting
+  cbuArea?: string // Area CBU classification (e.g., "Pensamiento Científico")
 }
 
 export type CoursesDataset = {
   courses: Course[]
+}
+
+export type CBUValidationRule = {
+  minCourses: number
+  minCredits: number
+  minAreas: number
+  equivalentAreas?: string[][] // Area groups that count as a single area
+}
+
+export type CBUValidationResult = {
+  isValid: boolean
+  coursesCount: number
+  creditsCount: number
+  areasCount: number
+  coursesByArea: Record<string, string[]>
+  violations: {
+    courses?: string
+    credits?: string
+    areas?: string
+  }
 }
 
 export type CurriculumRuleset = 'isis-old' | 'isis-2025' | 'isis-2026-2'
@@ -68,10 +89,11 @@ export type CurriculumConfig = {
   ruleset: CurriculumRuleset
   reformStatus: CurriculumReformStatus
   creditCapPolicy: CreditCapPolicy
+  cbuValidationRule?: CBUValidationRule
   isNewCurriculum: boolean
   isOldCurriculum: boolean
   maxCreditsPerSemester: number
-  helpPanel: 'isis-2025' | 'isis-old'
+  helpPanel: 'isis-2025' | 'isis-2026-2' | 'isis-old'
   counterpartViewId?: string
 }
 

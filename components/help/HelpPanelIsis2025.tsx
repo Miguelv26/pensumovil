@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import { useTheme } from '../../lib/themeContext';
 
+type HelpPanelIsis2025Props = {
+	ruleset?: 'isis-2025' | 'isis-2026-2'
+}
 
-export default function HelpPanelIsis2025() {
+export default function HelpPanelIsis2025({ ruleset = 'isis-2025' }: HelpPanelIsis2025Props) {
 	const [isOpen, setIsOpen] = useState(true);
 	const { theme } = useTheme();
+	const planLabel = ruleset === 'isis-2026-2' ? '2026-2' : '2025-2';
 
 		return (
 			<>
@@ -38,7 +42,7 @@ export default function HelpPanelIsis2025() {
 							onClick={e => e.stopPropagation()}
 						>
 							<div className="flex justify-between items-center mb-4">
-								<h3 className={`text-lg font-bold ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>¿Cómo usar PensuMovil ISIS 2025-2?</h3>
+								<h3 className={`text-lg font-bold ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>¿Cómo usar PensuMovil ISIS {planLabel}?</h3>
 								<button
 									onClick={() => setIsOpen(false)}
 									className={`font-bold text-2xl px-2 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 transition ${theme === 'dark' ? 'text-gray-400 hover:text-gray-300' : 'text-gray-500 hover:text-gray-700'}`}
@@ -51,7 +55,7 @@ export default function HelpPanelIsis2025() {
 								{/* Step 1 */}
 								<div>
 									<h4 className={`font-semibold mb-1 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>1️⃣ Selecciona tu pensum</h4>
-									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>Elige entre "Pensum Antiguo" o "Pensum 2025-2". Se mostrarán todos los cursos ordenados por semestres.</p>
+									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>Elige entre "Pensum Antiguo", "Pensum 2025-2" o "Pensum 2026-2". Se mostrarán todos los cursos ordenados por semestres.</p>
 								</div>
 								{/* Step 2 */}
 								<div>
@@ -96,7 +100,7 @@ export default function HelpPanelIsis2025() {
 										<li>Botón <span className="font-semibold">+</span> para agregar semestres manualmente en caso de ser necesario.</li>
 										<li>Elimina semestres personalizados cuando estén vacíos.</li>
 										<li><span className="font-semibold">Intersemestrales:</span> Haz clic en el título del semestre para marcarlo como "Intersemestral". Cambiará a color <span className={`font-semibold ${theme === 'dark' ? 'text-emerald-400' : 'text-emerald-600'}`}>esmeralda</span> y la numeración se ajustará automáticamente (saltando el intersemestral). No afecta la lógica académica.</li>
-										<li>El límite depende del pensum: <span className="font-semibold">21 créditos</span> para el Pensum de 2025-2 y <span className="font-semibold">25 créditos</span> para el Pensum Antiguo (Teniendo en cuenta que ese límite tiene sus reglas que están específicadas en la sección de dudas). Si te pasas, se bloquea y te indica el semestre.</li>
+										<li>El límite depende del pensum: <span className="font-semibold">21 créditos</span> para pensums reformados (2025-2 y 2026-2) y <span className="font-semibold">25 créditos</span> para el Pensum Antiguo (Teniendo en cuenta que ese límite tiene sus reglas que están específicadas en la sección de dudas). Si te pasas, se bloquea y te indica el semestre.</li>
 										<li>Ten cuidado al mover cursos ya que pueden moverse otros cursos automáticamente para mantener el orden de prerrequisitos.</li>
 										<li>Usa <span className="font-semibold">∅</span> para desmarcar cursos completados y <span className="font-semibold">↻</span> para volver al layout original.</li>
 										<li>Semestres personalizados que estén vacíos pueden moverse entre columnas usando los botones <span className="font-semibold">◀</span> y <span className="font-semibold">▶</span> en su encabezado.</li>

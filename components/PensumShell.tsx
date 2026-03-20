@@ -38,7 +38,9 @@ export default function PensumShell({ mode, dataset, homologationsData, referenc
   }
 
   // Explicit config-driven help panel selection (no storageKey string inference).
-  const isNewCurriculum = curriculumConfig.helpPanel === 'isis-2025'
+  const reformedHelpPanel =
+    curriculumConfig.helpPanel === 'isis-2025' ||
+    curriculumConfig.helpPanel === 'isis-2026-2'
   
   return (
     <>
@@ -50,7 +52,7 @@ export default function PensumShell({ mode, dataset, homologationsData, referenc
         curriculumConfig={curriculumConfig}
         onBackHref={onBackHref}
       />
-      {isNewCurriculum ? <HelpPanelIsis2025 /> : <HelpPanelIsisOld />}
+      {reformedHelpPanel ? <HelpPanelIsis2025 ruleset={curriculumConfig.ruleset === 'isis-2026-2' ? 'isis-2026-2' : 'isis-2025'} /> : <HelpPanelIsisOld />}
     </>
   )
 }

@@ -5,6 +5,7 @@ import type {
   CurriculumConfig,
   CurriculumReformStatus,
   CurriculumRuleset,
+  CBUValidationRule,
 } from '@/lib/types'
 
 type CreateCurriculumConfigParams = {
@@ -30,6 +31,7 @@ export function resolveLegacyMaxCreditsPerSemester(input: string | ResolveLegacy
     const legacyStorageKey = input
     if (legacyStorageKey.includes('nuevo')) return LEGACY_MAX_CREDITS_2025
     if (legacyStorageKey.includes('antiguo')) return LEGACY_MAX_CREDITS_OLD
+    if (legacyStorageKey.includes('2026')) return LEGACY_MAX_CREDITS_2025
     return legacyStorageKey.includes('2025') ? LEGACY_MAX_CREDITS_2025 : LEGACY_MAX_CREDITS_OLD
   }
 
@@ -139,7 +141,8 @@ export function countsTowardConfiguredLoadLimit({ course, curriculumConfig }: Re
 function resolveRuleset({ viewId, storageKey, ruleset }: CreateCurriculumConfigParams): CurriculumRuleset {
   if (ruleset) return ruleset
 
-  // Explicit extension point: when we add 2026-2, callers can pass ruleset: 'isis-2026-2'.
+  // Map viewIds to rulesets. Explicit and forward-compatible.
+  if (viewId === '2026' || storageKey.includes('2026')) return 'isis-2026-2'
   if (viewId === 'nuevo' || storageKey.includes('nuevo')) return 'isis-2025'
   if (viewId === 'antiguo' || storageKey.includes('antiguo')) return 'isis-old'
   return 'isis-old'
@@ -147,12 +150,13 @@ function resolveRuleset({ viewId, storageKey, ruleset }: CreateCurriculumConfigP
 
 function resolveHelpPanel(ruleset: CurriculumRuleset): CurriculumConfig['helpPanel'] {
   if (ruleset === 'isis-2025') return 'isis-2025'
+  if (ruleset === 'isis-2026-2') return 'isis-2026-2'
 
-  // Placeholder compatibility for future rulesets until dedicated help panel is implemented.
   return 'isis-old'
 }
 
 function resolveReformStatus(ruleset: CurriculumRuleset): CurriculumReformStatus {
+  // Both isis-2025 and isis-2026-2 are reformed.
   if (ruleset === 'isis-old') return 'non-reformed'
   return 'reformed'
 }
@@ -166,6 +170,7 @@ function resolveCreditCapPolicy(ruleset: CurriculumRuleset): CreditCapPolicy {
     }
   }
 
+  // isis-2025 and isis-2026-2 share the same credit cap policy (both reformed).
   return {
     kind: 'normative',
     capsByEnrollmentSemester: {
@@ -188,8 +193,38 @@ function resolveCreditCapPolicy(ruleset: CurriculumRuleset): CreditCapPolicy {
 }
 
 function resolveCounterpartViewId(viewId: string): string | undefined {
+  // 2026-2 is not a homologation/comparison view, so no counterpart.
   if (viewId === 'nuevo') return 'antiguo'
   if (viewId === 'antiguo') return 'nuevo'
+  return undefined
+}
+
+function resolveCBUValidationRule(ruleset: CurriculumRuleset): CBUValidationRule | undefined {
+  if (ruleset === 'isis-old') {
+    // No CBU validation for old curriculum
+    return undefined
+  }
+
+  if (ruleset === 'isis-2025') {
+    return {
+      minCourses: 5,
+      minCredits: 12,
+      minAreas: 2,
+    }
+  }
+
+  if (ruleset === 'isis-2026-2') {
+    return {
+      minCourses: 5,
+      minCredits: 12,
+      minAreas: 2,
+      // Pensamiento Científico and CTS count as a single area
+      equivalentAreas: [
+        ['Pensamiento Científico', 'Ciencia, Tecnología y Sociedad'],
+      ],
+    }
+  }
+
   return undefined
 }
 
@@ -201,10 +236,16 @@ export function createCurriculumConfig({ viewId, storageKey, ruleset }: CreateCu
   const resolvedRuleset = resolveRuleset({ viewId, storageKey, ruleset })
   const reformStatus = resolveReformStatus(resolvedRuleset)
   const creditCapPolicy = resolveCreditCapPolicy(resolvedRuleset)
+  const cbuValidationRule = resolveCBUValidationRule(resolvedRuleset)
+  // isis-2025 and isis-2026-2 are both "new" reformed curricula.
   const isNewCurriculum =
-    resolvedRuleset !== 'isis-old' ||
+    resolvedRuleset === 'isis-2025' ||
+    resolvedRuleset === 'isis-2026-2' ||
     viewId === 'nuevo' ||
-    storageKey.includes('nuevo')
+    viewId === '2026' ||
+    storageKey.includes('nuevo') ||
+    storageKey.includes('2026')
+  // Only isis-old is "old" curriculum.
   const isOldCurriculum =
     resolvedRuleset === 'isis-old' ||
     viewId === 'antiguo' ||
@@ -216,6 +257,7 @@ export function createCurriculumConfig({ viewId, storageKey, ruleset }: CreateCu
     ruleset: resolvedRuleset,
     reformStatus,
     creditCapPolicy,
+    cbuValidationRule,
     isNewCurriculum,
     isOldCurriculum,
     // Temporary compatibility value used by existing UI hooks.

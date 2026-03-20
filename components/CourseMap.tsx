@@ -1128,6 +1128,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, cours
 
       {showElectivasInfo && (
         <ElectivasInfoModal
+          curriculumConfig={curriculumConfig}
           onClose={() => setShowElectivasInfo(false)}
         />
       )}

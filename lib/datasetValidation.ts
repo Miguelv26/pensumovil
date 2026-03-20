@@ -52,6 +52,56 @@ function validateCourseStrict(course: unknown, datasetKey: string, index: number
   }
 }
 
+function validateCBUConsistency(dataset: CoursesDataset, datasetKey: string): void {
+  const cbuCourses = dataset.courses.filter(
+    c => c.code.startsWith('CBU') || c.cbuArea !== undefined
+  );
+
+  if (cbuCourses.length === 0) {
+    // No CBU courses, nothing to validate
+    return;
+  }
+
+  // Categorize courses
+  const cbuWithArea = cbuCourses.filter(c => c.cbuArea !== undefined);
+  const cbuWithoutArea = cbuCourses.filter(c => !c.cbuArea);
+
+  // Count unique areas
+  const uniqueAreas = new Set(cbuWithArea.map(c => c.cbuArea));
+
+  // Warnings about coverage
+  if (cbuWithoutArea.length > 0 && cbuWithArea.length > 0) {
+    warn(
+      "courses",
+      datasetKey,
+      `${cbuWithoutArea.length} de ${cbuCourses.length} cursos CBU carecen de cbuArea metadata.`
+    );
+  }
+
+  // Warning about area coverage for datasets with many CBU courses
+  if (cbuCourses.length >= 5 && uniqueAreas.size < 2) {
+    warn(
+      "courses",
+      datasetKey,
+      `Hay ${cbuCourses.length} cursos CBU pero solo ${uniqueAreas.size} área(s) diferente(s): ${Array.from(
+        uniqueAreas
+      ).join(", ")}.`
+    );
+  }
+
+  // Warning about credit sum for datasets with many CBU courses
+  if (cbuCourses.length >= 5) {
+    const totalCredits = cbuCourses.reduce((sum, c) => sum + (c.credits || 0), 0);
+    if (totalCredits < 12) {
+      warn(
+        "courses",
+        datasetKey,
+        `Hay ${cbuCourses.length} cursos CBU pero solo ${totalCredits} créditos (esperado ≥12).`
+      );
+    }
+  }
+}
+
 export function validateCoursesDataset(dataset: CoursesDataset, datasetKey: string): void {
   if (validatedCoursesKeys.has(datasetKey)) return;
 
@@ -94,7 +144,21 @@ export function validateCoursesDataset(dataset: CoursesDataset, datasetKey: stri
     if (course.countsTowardLoadLimit !== undefined && typeof course.countsTowardLoadLimit !== "boolean") {
       warn("courses", datasetKey, `${course.code}: countsTowardLoadLimit debería ser boolean.`);
     }
+
+    // Validate CBU metadata if present
+    if (course.cbuArea !== undefined && typeof course.cbuArea !== "string") {
+      warn("courses", datasetKey, `${course.code}: cbuArea debería ser string.`);
+    }
+
+    // Detect courses with CBU code but missing cbuArea
+    const isCBUCode = course.code.startsWith('CBU');
+    if (isCBUCode && !course.cbuArea) {
+      warn("courses", datasetKey, `${course.code}: tiene prefijo CBU pero falta cbuArea metadata.`);
+    }
   });
+
+  // Validate CBU consistency if the dataset has CBU courses
+  validateCBUConsistency(dataset, datasetKey);
 
   dataset.courses.forEach((course) => {
     for (const prereqCode of course.prereq) {
