@@ -11,6 +11,8 @@ export type Course = {
   isHomologable?: boolean // Whether the course can be homologated (marked completed sin prerrequisitos)
   countsTowardLoadLimit?: boolean // Explicit override for normative load cap counting
   cbuArea?: string // Area CBU classification (e.g., "Pensamiento Científico")
+  optionalType?: string // Explicit optional classification (e.g., "cle", "electiva-prof", "electiva-cien")
+  category?: string // Generic metadata category for configurable classification
 }
 
 export type CoursesDataset = {
@@ -22,6 +24,11 @@ export type CBUValidationRule = {
   minCredits: number
   minAreas: number
   equivalentAreas?: string[][] // Area groups that count as a single area
+}
+
+export type CBUIdentificationConfig = {
+  codePrefixes?: string[]
+  allowLegacyCBUPrefixFallback?: boolean
 }
 
 export type CBUValidationResult = {
@@ -37,7 +44,11 @@ export type CBUValidationResult = {
   }
 }
 
-export type CurriculumRuleset = 'isis-old' | 'isis-2025' | 'isis-2026-2'
+export type BuiltInCurriculumRuleset = 'isis-old' | 'isis-2025' | 'isis-2026-2'
+
+// Keep built-in IntelliSense while allowing new catalog-defined rulesets
+// without editing core types.
+export type CurriculumRuleset = BuiltInCurriculumRuleset | (string & {})
 
 export type CurriculumReformStatus = 'reformed' | 'non-reformed'
 
@@ -83,6 +94,34 @@ export type CreditCapResolutionContext = {
 
 export type ResolveCreditCapByContext = (context: CreditCapResolutionContext) => number | null
 
+export type AcademicBehaviorConfig = {
+  totalCredits: number
+  freeMoveCodePrefixes: string[]
+  freeMoveCodeIncludes: string[]
+  semesterCompletionIncludeCodePrefixes: string[]
+}
+
+export type OptionalCoursesIdentificationConfig = {
+  cleCodePrefixes: string[]
+  professionalElectiveCodePrefixes: string[]
+  scientificElectiveCodePrefixes: string[]
+}
+
+export type ReverseHomologationOption = {
+  code: string
+  name: string
+  credits: number
+}
+
+export type ReverseHomologationWildcardRule = {
+  promptLabel: string
+  options: ReverseHomologationOption[]
+}
+
+export type ReverseHomologationBehaviorConfig = {
+  wildcardRules: Record<string, ReverseHomologationWildcardRule>
+}
+
 export type CurriculumConfig = {
   viewId: string
   storageKey: string
@@ -93,6 +132,9 @@ export type CurriculumConfig = {
   isNewCurriculum: boolean
   isOldCurriculum: boolean
   maxCreditsPerSemester: number
+  academicBehavior: AcademicBehaviorConfig
+  optionalCoursesIdentification: OptionalCoursesIdentificationConfig
+  reverseHomologationBehavior: ReverseHomologationBehaviorConfig
   helpPanel: string | null
   counterpartViewId?: string
 }

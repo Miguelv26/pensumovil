@@ -16,13 +16,17 @@ import HelpPanelIsis2025 from '@/components/help/HelpPanelIsis2025'
 import HelpPanelIsisOld from '@/components/help/HelpPanelIsisOld'
 import type { ReactNode } from 'react'
 
-export type HelpPanelId = 'isis-2025-reformed' | 'isis-old'
+export type HelpPanelId = string
 
 export type HelpPanelComponent = (props?: any) => ReactNode
 
-export const helpPanelRegistry: Record<HelpPanelId, HelpPanelComponent> = {
+export const helpPanelRegistry: Record<string, HelpPanelComponent> = {
   'isis-2025-reformed': HelpPanelIsis2025,
   'isis-old': HelpPanelIsisOld,
+}
+
+export function registerHelpPanel(helpPanelId: string, component: HelpPanelComponent): void {
+  helpPanelRegistry[helpPanelId] = component
 }
 
 /**
@@ -32,9 +36,8 @@ export const helpPanelRegistry: Record<HelpPanelId, HelpPanelComponent> = {
  */
 export function getHelpPanelComponent(helpPanelId: HelpPanelId | string | null | undefined): HelpPanelComponent | null {
   if (!helpPanelId) return null
-  
-  const normalized = helpPanelId as HelpPanelId
-  const component = helpPanelRegistry[normalized]
+
+  const component = helpPanelRegistry[helpPanelId]
   
   // If not found, no help panel (graceful degradation)
   return component ?? null

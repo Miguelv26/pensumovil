@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react'
 import { getOldEquivalents, type Homologations } from '@/lib/homologations'
+import type { ReverseHomologationBehaviorConfig } from '@/lib/types'
 
 type ReverseHomologationModalProps = {
   newCourseCode: string
@@ -11,6 +12,7 @@ type ReverseHomologationModalProps = {
   completedCourses: Set<string>
   alreadyHomologated: Set<string> // Set of old courses already used for homologation
   homologationsData: Homologations
+  reverseHomologationBehavior?: ReverseHomologationBehaviorConfig
   theme: 'light' | 'dark'
 }
 
@@ -23,20 +25,19 @@ export default function ReverseHomologationModal({
   onClose,
   completedCourses,
   alreadyHomologated,
-  homologationsData
+  homologationsData,
+  reverseHomologationBehavior,
 }: Omit<ReverseHomologationModalProps, 'theme'>) {
   const { theme } = useTheme();
   const [selectedOldCode, setSelectedOldCode] = useState<string>('')
-  const [selectedEP, setSelectedEP] = useState<string>('') // For ISIS-3XXX selection
+  const [selectedWildcardOption, setSelectedWildcardOption] = useState<string>('')
   const oldEquivalents = getOldEquivalents(homologationsData, newCourseCode)
 
-  const availableEPs = [
-    { code: 'EP-1', name: 'Electiva Profesional 1', credits: 3 },
-    { code: 'EP-2', name: 'Electiva Profesional 2', credits: 3 },
-    { code: 'EP-3', name: 'Electiva Profesional 3', credits: 3 },
-  ]
+  const selectedWildcardRule = selectedOldCode
+    ? reverseHomologationBehavior?.wildcardRules?.[selectedOldCode]
+    : undefined
 
-  const isEPCompleted = (epCode: string) => completedCourses.has(epCode)
+  const isOptionCompleted = (optionCode: string) => completedCourses.has(optionCode)
   
   // Handle ESC key to close modal
   useEffect(() => {
@@ -64,12 +65,11 @@ export default function ReverseHomologationModal({
   }
 
   const handleConfirm = () => {
-    if (selectedOldCode === 'ISIS-3XXX' && !selectedEP) {
-      // Must select an EP if choosing ISIS-3XXX
+    if (selectedWildcardRule && !selectedWildcardOption) {
       return
     }
-    
-    const finalCode = selectedOldCode === 'ISIS-3XXX' ? selectedEP : selectedOldCode
+
+    const finalCode = selectedWildcardRule ? selectedWildcardOption : selectedOldCode
     if (finalCode) {
       onConfirm(finalCode)
     }
@@ -102,27 +102,28 @@ export default function ReverseHomologationModal({
             }} className="text-sm">{newCourseName}</div>
           </div>
 
-          <p className="mb-3 font-semibold">Selecciona con qué materia del pensum viejo:</p>
+          <p className="mb-3 font-semibold">Selecciona con qué curso equivalente:</p>
           
           {oldEquivalents.length > 0 ? (
             <div className="space-y-2 mb-6">
               {oldEquivalents.map((oldCode) => {
                 const unavailable = isUnavailable(oldCode)
                 const reason = getUnavailableReason(oldCode)
-                const isISIS3XXX = oldCode === 'ISIS-3XXX'
+                const wildcardRule = reverseHomologationBehavior?.wildcardRules?.[oldCode]
+                const isWildcard = Boolean(wildcardRule)
                 return (
                 <div key={oldCode}>
                   <label
-                    className={`flex items-start p-4 border-2 rounded-lg transition-all ${unavailable && !isISIS3XXX ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}
+                    className={`flex items-start p-4 border-2 rounded-lg transition-all ${unavailable && !isWildcard ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}
                     style={{
                       borderColor: selectedOldCode === oldCode 
                         ? (theme === 'dark' ? '#60a5fa' : '#3b82f6')
-                        : unavailable && !isISIS3XXX
+                        : unavailable && !isWildcard
                           ? (theme === 'dark' ? '#4b5563' : '#d1d5db')
                           : (theme === 'dark' ? '#475569' : '#bfdbfe'),
                       backgroundColor: selectedOldCode === oldCode 
                         ? (theme === 'dark' ? 'rgba(30, 58, 138, 0.3)' : '#dbeafe')
-                        : unavailable && !isISIS3XXX
+                        : unavailable && !isWildcard
                           ? (theme === 'dark' ? 'rgba(107, 114, 128, 0.2)' : '#f3f4f6')
                           : (theme === 'dark' ? 'rgba(30, 144, 255, 0.05)' : '#f0f9ff'),
                     }}
@@ -132,22 +133,25 @@ export default function ReverseHomologationModal({
                       name="oldCourse"
                       value={oldCode}
                       checked={selectedOldCode === oldCode}
-                      onChange={(e) => setSelectedOldCode(e.target.value)}
-                      disabled={unavailable && !isISIS3XXX}
-                      className={`mt-1 w-4 h-4 ${unavailable && !isISIS3XXX ? 'cursor-not-allowed' : 'cursor-pointer'}`}
+                      onChange={(e) => {
+                        setSelectedOldCode(e.target.value)
+                        setSelectedWildcardOption('')
+                      }}
+                      disabled={unavailable && !isWildcard}
+                      className={`mt-1 w-4 h-4 ${unavailable && !isWildcard ? 'cursor-not-allowed' : 'cursor-pointer'}`}
                     />
                     <div className="ml-3 flex-1">
                       <div style={{
-                        color: unavailable && !isISIS3XXX
+                        color: unavailable && !isWildcard
                           ? (theme === 'dark' ? '#a1a5b0' : '#4b5563')
                           : (theme === 'dark' ? '#93c5fd' : '#1e3a8a'),
                       }} className="font-bold">{oldCode}</div>
                       <div style={{
-                        color: unavailable && !isISIS3XXX
+                        color: unavailable && !isWildcard
                           ? (theme === 'dark' ? '#9ca3b8' : '#6b7280')
                           : (theme === 'dark' ? '#bfdbfe' : '#1e40af'),
                       }} className="text-sm mt-1">{getOldCourseName(oldCode)}</div>
-                      {unavailable && !isISIS3XXX && (
+                      {unavailable && !isWildcard && (
                         <div style={{
                           color: theme === 'dark' ? '#fcd34d' : '#92400e',
                         }} className="text-xs mt-2">⚠️ {reason}</div>
@@ -155,8 +159,7 @@ export default function ReverseHomologationModal({
                     </div>
                   </label>
                   
-                  {/* EP Selection section for ISIS-3XXX */}
-                  {selectedOldCode === 'ISIS-3XXX' && isISIS3XXX && (
+                  {selectedOldCode === oldCode && wildcardRule && (
                     <div style={{
                       backgroundColor: theme === 'dark' ? 'rgba(124, 58, 237, 0.1)' : '#f3e8ff',
                       borderColor: theme === 'dark' ? '#a78bfa' : '#d8b4fe',
@@ -164,30 +167,30 @@ export default function ReverseHomologationModal({
                       <label style={{
                         color: theme === 'dark' ? '#f1f5f9' : '#374151',
                       }} className="block text-sm font-semibold mb-3">
-                        ¿Cuál Electiva Profesional deseas usar?
+                        {wildcardRule.promptLabel}
                       </label>
                       <div className="space-y-2">
-                        {availableEPs.map((ep) => {
-                          const isCompleted = isEPCompleted(ep.code)
+                        {wildcardRule.options.map((option) => {
+                          const isCompleted = isOptionCompleted(option.code)
                           return (
                             <label
-                              key={ep.code}
+                              key={option.code}
                               className={`flex items-center p-3 border rounded transition-all ${isCompleted ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}
                               style={{
-                                borderColor: selectedEP === ep.code
+                                borderColor: selectedWildcardOption === option.code
                                   ? (theme === 'dark' ? '#a78bfa' : '#c084fc')
                                   : (theme === 'dark' ? '#6b7280' : '#e5e7eb'),
-                                backgroundColor: selectedEP === ep.code
+                                backgroundColor: selectedWildcardOption === option.code
                                   ? (theme === 'dark' ? 'rgba(124, 58, 237, 0.2)' : '#ede9fe')
                                   : (theme === 'dark' ? 'rgba(124, 58, 237, 0.05)' : '#faf5ff'),
                               }}
                             >
                               <input
                                 type="radio"
-                                name="electivaProf"
-                                value={ep.code}
-                                checked={selectedEP === ep.code}
-                                onChange={(e) => setSelectedEP(e.target.value)}
+                                name="wildcardOption"
+                                value={option.code}
+                                checked={selectedWildcardOption === option.code}
+                                onChange={(e) => setSelectedWildcardOption(e.target.value)}
                                 disabled={isCompleted}
                                 className={`w-4 h-4 ${isCompleted ? 'cursor-not-allowed' : 'cursor-pointer'}`}
                               />
@@ -197,7 +200,7 @@ export default function ReverseHomologationModal({
                                     ? (theme === 'dark' ? '#9ca3b8' : '#6b7280')
                                     : (theme === 'dark' ? '#d8b4fe' : '#7e22ce'),
                                 }} className="font-semibold">
-                                  {ep.name} ({ep.code})
+                                  {option.name} ({option.code})
                                 </div>
                                 {isCompleted && (
                                   <div style={{
@@ -236,12 +239,12 @@ export default function ReverseHomologationModal({
           </button>
           <button
             onClick={handleConfirm}
-            disabled={!selectedOldCode || (selectedOldCode === 'ISIS-3XXX' && !selectedEP)}
+            disabled={!selectedOldCode || (!!selectedWildcardRule && !selectedWildcardOption)}
             style={{
-              backgroundColor: (selectedOldCode && (selectedOldCode !== 'ISIS-3XXX' || selectedEP))
+              backgroundColor: (selectedOldCode && (!selectedWildcardRule || selectedWildcardOption))
                 ? (theme === 'dark' ? '#2563eb' : '#2563eb')
                 : (theme === 'dark' ? '#475569' : '#d1d5db'),
-              color: (selectedOldCode && (selectedOldCode !== 'ISIS-3XXX' || selectedEP))
+              color: (selectedOldCode && (!selectedWildcardRule || selectedWildcardOption))
                 ? '#ffffff'
                 : (theme === 'dark' ? '#9ca3af' : '#6b7280'),
             }}

@@ -1,0 +1,187 @@
+import type { CurriculumRuleset } from '@/lib/types'
+
+type LinkContent = {
+  label: string
+  url: string
+}
+
+type SimpleSection = {
+  title: string
+  description: string
+  link: LinkContent
+}
+
+type CleSection = {
+  title: string
+  intro: string
+  bullets: string[]
+  link: LinkContent
+}
+
+type CbuCommunicationSection = {
+  title: string
+  paragraphs: string[]
+  note: string
+}
+
+type ExtracreditationSection = {
+  title: string
+  intro: string
+  reformedRule: string
+  oldRule: string
+  note: string
+}
+
+type IntersemestralSection = {
+  title: string
+  description: string
+  plannerNote: string
+  link: LinkContent
+}
+
+type TipoEpsilonSection = {
+  title: string
+  requirements: string[]
+  requirementNote: string
+  importantNote?: string
+  tipoEDescription: string
+  tipoEExample: string
+  tipoEpsilonDescription: string
+  tipoEpsilonExample: string
+  link: LinkContent
+}
+
+export type ElectivesInfoContent = {
+  modalTitle: string
+  professionalElectives: SimpleSection
+  scientificElectives: SimpleSection
+  cle: CleSection
+  cbuCommunication?: CbuCommunicationSection
+  extracreditation: ExtracreditationSection
+  intersemestral: IntersemestralSection
+  tipoEpsilon?: TipoEpsilonSection
+}
+
+const baseContent = {
+  modalTitle: 'Información sobre el pensum y electivas',
+  professionalElectives: {
+    title: 'Electivas Profesionales',
+    description:
+      'Cursos de maestría que profundizan en áreas específicas de Ingeniería de Sistemas y Computación.',
+    link: {
+      label: 'Ver electivas profesionales',
+      url: 'https://sistemas.uniandes.edu.co/es/isis-activos/electivas/profesionales',
+    },
+  },
+  scientificElectives: {
+    title: 'Electivas Científicas e Ingeniería',
+    description:
+      'Cursos de ciencias básicas e ingeniería que complementan tu formación técnica.',
+    link: {
+      label: 'Ver electivas científicas',
+      url: 'https://sistemas.uniandes.edu.co/es/isis-activos/electivas/reguladas',
+    },
+  },
+  cle: {
+    title: 'CLE - Créditos de Libre Elección',
+    intro:
+      'Mínimo 6 créditos libres que puedes escoger de cualquier unidad académica según tus intereses.',
+    bullets: [
+      'Cualquier curso de la Universidad (si cumples prerrequisitos)',
+      'Cursos de inglés cuentan como CLE',
+      '3 deportes = 1 CLE',
+      'Pueden usarse para opciones, dobles programas o áreas extracurriculares',
+    ],
+    link: {
+      label: 'Más información sobre CLE',
+      url: 'https://uniandes.smartcatalogiq.com/es-es/2025/catalogo/educacion-general/creditos-de-libre-eleccion/',
+    },
+  },
+  extracreditation: {
+    title: 'Extracreditación',
+    intro: '¿Por qué cambia el límite de créditos entre pensum?',
+    reformedRule:
+      'Programas reformados (De 2025-2 en adelante): El tope depende del semestre matriculado. Referencia usada por el planificador: 16 (1°), 18 (2°), 18 (3°+) y hasta 21 solo con aprobación de extracreditación.',
+    oldRule:
+      'Programas no reformados (antes de 2025-2): Estos topes normativos de 16/18/21 no aplican; para Ingeniería de Sistemas antiguo se usa un tope de 20 créditos por defecto, y hasta 25 solo con condición de promedio habilitada.',
+    note:
+      'Nota: Este planificador no calcula promedio real ni validaciones académicas oficiales. Cuando el promedio no está disponible, la opción de 21 se maneja como aprobación manual explícita.',
+  },
+  intersemestral: {
+    title: 'Intersemestrales',
+    description:
+      'Los cursos intersemestrales son espacios académicos ofrecidos durante los periodos intermedios entre semestres regulares. Están diseñados para estudiantes que deseen adelantar o nivelar materias, optimizando el tiempo disponible y facilitando la continuidad de su proceso formativo.',
+    plannerNote:
+      'En el planificador: Puedes marcar cualquier semestre como Intersemestral haciendo clic en su título. Esto cambiará su color a esmeralda y ajustará la numeración automáticamente.',
+    link: {
+      label: 'Más información sobre intersemestrales',
+      url: 'https://sistemas.uniandes.edu.co/es/isis-activos/oferta-cursos',
+    },
+  },
+}
+
+const tipoEpsilonWithoutImportant: TipoEpsilonSection = {
+  title: 'Cursos Tipo E y Cursos Tipo Épsilon',
+  requirements: [
+    'Obligatorio: Mínimo 2 cursos tipo E',
+    'Obligatorio: Mínimo 2 créditos en curso(s) tipo Épsilon',
+  ],
+  requirementNote:
+    'Referencia informativa: este módulo no calcula automáticamente el cumplimiento de Tipo E/Épsilon.',
+  tipoEDescription:
+    'Cursos que incorporan la producción de textos en los objetivos pedagógicos. Los textos forman parte explícita de la metodología y son el centro del proceso de evaluación. Su objetivo es que mejores tus competencias analítica, reflexiva, argumentativa y de pensamiento crítico.',
+  tipoEExample:
+    'Ejemplo: TI en las Organizaciones cuenta como Tipo E para estudiantes del pensum antiguo que lograron verla.',
+  tipoEpsilonDescription:
+    'Cursos de cualquier disciplina que incluyen al menos un objetivo de formación ética de manera explícita en el programa. Estos cursos presentan actividades de enseñanza y aprendizaje orientadas al desarrollo del objetivo de formación ética, que será evaluada en el logro de dicho objetivo.',
+  tipoEpsilonExample:
+    'Ejemplo: Introducción a la Programación cuenta como Tipo Épsilon para ambos pensum.',
+  link: {
+    label: 'Revisa la oferta de cursos',
+    url: 'https://ofertadecursos.uniandes.edu.co',
+  },
+}
+
+const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
+  'isis-2025': {
+    ...baseContent,
+    cbuCommunication: {
+      title: 'CBU y requisito de comunicación',
+      paragraphs: [
+        'Comunicación en 2025-2: se refleja en la ruta de Escritura Universitaria I y II (ESCR-1101/ESCR-1102) dentro del mapa.',
+      ],
+      note:
+        'Nota de transparencia: este modal explica reglas del pensum activo; las validaciones oficiales siempre dependen de la normativa y revisión académica institucional.',
+    },
+  },
+  'isis-2026-2': {
+    ...baseContent,
+    cbuCommunication: {
+      title: 'CBU y requisito de comunicación',
+      paragraphs: [
+        'Regla 2026-2 (CBU): mínimo 5 cursos, 12 créditos y 2 áreas.',
+        'Para este plan, Pensamiento Científico y Ciencia, Tecnología y Sociedad se consideran áreas equivalentes para el conteo por áreas.',
+        'Comunicación en 2026-2: se modela con el curso PCC-XXXX (Pensar, Comunicar y Colaborar) en prerrequisitos/correquisitos del mapa.',
+      ],
+      note:
+        'Nota de transparencia: este modal explica reglas del pensum activo; las validaciones oficiales siempre dependen de la normativa y revisión académica institucional.',
+    },
+  },
+  'isis-old': {
+    ...baseContent,
+    tipoEpsilon: {
+      ...tipoEpsilonWithoutImportant,
+      importantNote:
+        'Si tienes al menos 100 créditos aprobados al momento de iniciar el semestre 2026-2, debes cumplir esta regla. Si no alcanzas 100 créditos aprobados, no te aplica.',
+    },
+  },
+  'legacy-default': {
+    ...baseContent,
+    tipoEpsilon: tipoEpsilonWithoutImportant,
+  },
+}
+
+export function getElectivesInfoContent(ruleset: CurriculumRuleset | undefined): ElectivesInfoContent {
+  if (!ruleset) return electivesInfoRegistry['legacy-default']
+  return electivesInfoRegistry[ruleset] ?? electivesInfoRegistry['legacy-default']
+}

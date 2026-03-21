@@ -111,6 +111,7 @@
       "prereq": [],
       "coreq": [],
       "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
+      "cbuArea": "Pensamiento Científico",
       "semester": 2
     },
     {
@@ -120,6 +121,7 @@
       "prereq": [],
       "coreq": [],
       "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
+      "cbuArea": "Pensamiento Científico",
       "semester": 2
     },
 
@@ -339,6 +341,7 @@
       "prereq": [],
       "coreq": [],
       "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
+      "cbuArea": "Pensamiento Científico",
       "semester": 6
     },
     {
@@ -393,6 +396,7 @@
       "prereq": [],
       "coreq": [],
       "tags": ["Fundamentos de Ingeniería y Ciencias - Educación General"],
+      "cbuArea": "Pensamiento Científico",
       "semester": 7
     },
     {

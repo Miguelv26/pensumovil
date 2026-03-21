@@ -140,7 +140,7 @@ export default function HomologationsCoursesModal({
                 }} className="text-sm font-bold">Materias homologables</h3>
                 <span style={{
                   color: theme === 'dark' ? '#60a5fa' : '#1d4ed8',
-                }} className="text-xs">Materias del pensum nuevo</span>
+                }} className="text-xs">Materias de referencia para homologación</span>
               </div>
               <div className="space-y-2">
                 {homologableCourses.map(course => {

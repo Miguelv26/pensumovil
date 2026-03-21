@@ -1,5 +1,77 @@
-import type { Course } from '@/lib/types'
+import type { Course, CurriculumConfig, OptionalCoursesIdentificationConfig } from '@/lib/types'
 import type { OptionalCourseChoice } from '@/lib/storage'
+import { resolveOptionalCoursesIdentificationConfig } from '@/lib/curriculumConfig'
+
+function resolveIdentificationConfig(curriculumConfig?: CurriculumConfig): OptionalCoursesIdentificationConfig {
+  return resolveOptionalCoursesIdentificationConfig(curriculumConfig)
+}
+
+function hasAnyPrefix(code: string, prefixes: string[]): boolean {
+  return prefixes.some(prefix => code.startsWith(prefix))
+}
+
+type OptionalCourseBucket = 'cle' | 'electiva-prof' | 'electiva-cien'
+
+const OPTIONAL_BUCKET_ALIASES: Record<OptionalCourseBucket, string[]> = {
+  'cle': ['cle', 'libre-eleccion', 'free-elective'],
+  'electiva-prof': ['electiva-prof', 'electiva-profesional', 'professional-elective'],
+  'electiva-cien': ['electiva-cien', 'electiva-cientifica', 'scientific-elective'],
+}
+
+function normalizeOptionalTag(value: string | undefined): string {
+  return (value ?? '').trim().toLowerCase()
+}
+
+function resolveOptionalBucketByMetadata(course: Course): OptionalCourseBucket | null {
+  const optionalType = normalizeOptionalTag(course.optionalType)
+  const category = normalizeOptionalTag(course.category)
+  const values = [optionalType, category].filter(Boolean)
+
+  if (values.length === 0) return null
+
+  const bucket = (Object.entries(OPTIONAL_BUCKET_ALIASES) as Array<[OptionalCourseBucket, string[]]>).find(
+    ([, aliases]) => values.some(value => aliases.includes(value))
+  )
+
+  return bucket?.[0] ?? null
+}
+
+function matchesOptionalBucketByConfig(
+  course: Course,
+  bucket: OptionalCourseBucket,
+  identification: OptionalCoursesIdentificationConfig
+): boolean {
+  if (bucket === 'cle') {
+    return hasAnyPrefix(course.code, identification.cleCodePrefixes)
+  }
+
+  if (bucket === 'electiva-prof') {
+    return hasAnyPrefix(course.code, identification.professionalElectiveCodePrefixes)
+  }
+
+  return hasAnyPrefix(course.code, identification.scientificElectiveCodePrefixes)
+}
+
+function matchesOptionalBucket(
+  course: Course,
+  bucket: OptionalCourseBucket,
+  identification: OptionalCoursesIdentificationConfig
+): boolean {
+  const metadataBucket = resolveOptionalBucketByMetadata(course)
+  if (metadataBucket) {
+    return metadataBucket === bucket
+  }
+
+  return matchesOptionalBucketByConfig(course, bucket, identification)
+}
+
+export function isElectiveLikeCourse(course: Course, curriculumConfig?: CurriculumConfig): boolean {
+  const identification = resolveIdentificationConfig(curriculumConfig)
+  return (
+    matchesOptionalBucket(course, 'electiva-prof', identification) ||
+    matchesOptionalBucket(course, 'electiva-cien', identification)
+  )
+}
 
 export function buildReplacedByMap(optionalChoices: Map<string, OptionalCourseChoice>): Map<string, string> {
   const map = new Map<string, string>()
@@ -11,16 +83,19 @@ export function buildReplacedByMap(optionalChoices: Map<string, OptionalCourseCh
   return map
 }
 
-export function filterAvailableCLEs(courses: Course[]): Course[] {
-  return courses.filter(c => c.code.startsWith('CLE-'))
+export function filterAvailableCLEs(courses: Course[], curriculumConfig?: CurriculumConfig): Course[] {
+  const identification = resolveIdentificationConfig(curriculumConfig)
+  return courses.filter(c => matchesOptionalBucket(c, 'cle', identification))
 }
 
-export function filterAvailableElectivas(courses: Course[]): Course[] {
-  return courses.filter(c => c.code.startsWith('ELEC-PROF-') || c.code.startsWith('EP-'))
+export function filterAvailableElectivas(courses: Course[], curriculumConfig?: CurriculumConfig): Course[] {
+  const identification = resolveIdentificationConfig(curriculumConfig)
+  return courses.filter(c => matchesOptionalBucket(c, 'electiva-prof', identification))
 }
 
-export function filterAvailableCientificas(courses: Course[]): Course[] {
-  return courses.filter(c => c.code.startsWith('ELEC-CIEN-'))
+export function filterAvailableCientificas(courses: Course[], curriculumConfig?: CurriculumConfig): Course[] {
+  const identification = resolveIdentificationConfig(curriculumConfig)
+  return courses.filter(c => matchesOptionalBucket(c, 'electiva-cien', identification))
 }
 
 export function filterAdditionalCourses(courses: Course[]): Course[] {

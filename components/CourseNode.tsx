@@ -3,7 +3,8 @@
 import { memo, useMemo, type CSSProperties } from 'react'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { Course, CourseStatus } from '@/lib/types'
+import { Course, CourseStatus, CurriculumConfig } from '@/lib/types'
+import { isElectiveLikeCourse } from '@/lib/services/optionalCoursesService'
 
 const STATUS_COLORS: Record<CourseStatus, { bg: string; border: string; text: string }> = {
   completed: {
@@ -34,11 +35,12 @@ type CourseNodeProps = {
   specialCount?: 'electiva-prof' | 'cle' | null
   replacedBy?: string
   homologatedBy?: string
+  curriculumConfig?: CurriculumConfig
   draggable: boolean
   onClick: () => void
 }
 
-function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, draggable, onClick }: CourseNodeProps) {
+function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, curriculumConfig, draggable, onClick }: CourseNodeProps) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging, isOver } = useSortable({
     id: course.code,
     disabled: !draggable,
@@ -72,7 +74,7 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, d
       onClick={handleClick}
       data-dnd-draggable={draggable ? 'true' : 'false'}
     >
-      {course.isOptional && !course.code.startsWith('ELEC') && (
+      {course.isOptional && !isElectiveLikeCourse(course, curriculumConfig) && (
         <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-500 text-[10px] font-bold text-white shadow-sm" title="Materia opcional">
           ?
         </span>

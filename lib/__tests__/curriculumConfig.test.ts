@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   countsTowardConfiguredLoadLimit,
   createCurriculumConfig,
+  getCounterpartStorageKey,
   resolveConfiguredCreditCap,
 } from '@/lib/curriculumConfig'
 import type { Course } from '@/lib/types'
@@ -185,5 +186,46 @@ describe('credit policy configuration', () => {
     expect(countsTowardConfiguredLoadLimit({ course: sportsCourse, curriculumConfig: config })).toBe(false)
     expect(countsTowardConfiguredLoadLimit({ course: regularCourse, curriculumConfig: config })).toBe(true)
     expect(countsTowardConfiguredLoadLimit({ course: explicitOverrideCourse, curriculumConfig: config })).toBe(false)
+  })
+
+  it('resolves counterpart storage key for ISIS without behavior changes', () => {
+    const newConfig = createCurriculumConfig({
+      viewId: 'nuevo',
+      storageKey: 'ingenieria-isis-nuevo',
+      counterpartViewId: 'antiguo',
+    })
+
+    const oldConfig = createCurriculumConfig({
+      viewId: 'antiguo',
+      storageKey: 'ingenieria-isis-antiguo',
+      counterpartViewId: 'nuevo',
+    })
+
+    expect(getCounterpartStorageKey('ingenieria-isis-nuevo', newConfig)).toBe('ingenieria-isis-antiguo')
+    expect(getCounterpartStorageKey('ingenieria-isis-antiguo', oldConfig)).toBe('ingenieria-isis-nuevo')
+  })
+
+  it('resolves counterpart storage key for non-ISIS view ids without hardcoded names', () => {
+    const config = createCurriculumConfig({
+      viewId: '2024',
+      storageKey: 'ingenieria-test-carrera-2024',
+      ruleset: 'test-2024',
+      counterpartViewId: '2026',
+    })
+
+    expect(getCounterpartStorageKey('ingenieria-test-carrera-2024', config)).toBe('ingenieria-test-carrera-2026')
+  })
+
+  it('does not inherit ruleset help panel when catalog explicitly sets helpPanelId to null', () => {
+    const config = createCurriculumConfig({
+      viewId: 'nuevo',
+      storageKey: 'ingenieria-isis-nuevo',
+      ruleset: 'isis-2025',
+      helpPanelId: null,
+      faculty: 'ingenieria',
+      career: 'isis',
+    })
+
+    expect(config.helpPanel).toBeNull()
   })
 })

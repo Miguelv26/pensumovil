@@ -11,13 +11,29 @@ type Props = {
   mode: 'coursemap' | 'homologations'
   dataset?: CoursesDataset
   homologationsData?: Homologations
+  homologationsSourceViewLabel?: string
+  homologationsTargetViewLabel?: string
+  homologationsTitle?: string
+  homologationsDescription?: string
   referenceNewCurriculumCourses?: CoursesDataset['courses']
   storageKey?: string
   curriculumConfig: CurriculumConfig
   onBackHref?: string
 }
 
-export default function PensumShell({ mode, dataset, homologationsData, referenceNewCurriculumCourses, storageKey, curriculumConfig, onBackHref }: Props) {
+export default function PensumShell({
+  mode,
+  dataset,
+  homologationsData,
+  homologationsSourceViewLabel,
+  homologationsTargetViewLabel,
+  homologationsTitle,
+  homologationsDescription,
+  referenceNewCurriculumCourses,
+  storageKey,
+  curriculumConfig,
+  onBackHref,
+}: Props) {
   if (mode === 'homologations') {
     return (
       <div className="min-h-screen bg-gray-100 p-2 sm:p-4 overflow-x-auto">
@@ -31,7 +47,14 @@ export default function PensumShell({ mode, dataset, homologationsData, referenc
             <span className="hidden sm:inline">Volver</span>
           </Link>
         )}
-        <HomologationsViewer data={homologationsData} storageKey={storageKey} />
+        <HomologationsViewer
+          data={homologationsData}
+          storageKey={storageKey}
+          sourceViewLabel={homologationsSourceViewLabel}
+          targetViewLabel={homologationsTargetViewLabel}
+          title={homologationsTitle}
+          description={homologationsDescription}
+        />
       </div>
     )
   }

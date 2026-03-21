@@ -1,4 +1,5 @@
 import type { Course, CoursesDataset } from "@/lib/types";
+import { isCBUCourse } from '@/lib/services/cbuValidationService'
 
 type HomologationsDataset = {
   newToOld: Record<string, string[]>;
@@ -16,6 +17,10 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
 
 function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === "string");
+}
+
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
 }
 
 function warn(datasetKind: "courses" | "homologations", datasetKey: string, message: string) {
@@ -52,9 +57,13 @@ function validateCourseStrict(course: unknown, datasetKey: string, index: number
   }
 }
 
-function validateCBUConsistency(dataset: CoursesDataset, datasetKey: string): void {
+type CBUValidationContext = {
+  ruleset?: string
+}
+
+function validateCBUConsistency(dataset: CoursesDataset, datasetKey: string, context?: CBUValidationContext): void {
   const cbuCourses = dataset.courses.filter(
-    c => c.code.startsWith('CBU') || c.cbuArea !== undefined
+    c => isCBUCourse(c, { ruleset: context?.ruleset })
   );
 
   if (cbuCourses.length === 0) {
@@ -102,7 +111,7 @@ function validateCBUConsistency(dataset: CoursesDataset, datasetKey: string): vo
   }
 }
 
-export function validateCoursesDataset(dataset: CoursesDataset, datasetKey: string): void {
+export function validateCoursesDataset(dataset: CoursesDataset, datasetKey: string, context?: CBUValidationContext): void {
   if (validatedCoursesKeys.has(datasetKey)) return;
 
   if (!isPlainObject(dataset)) {
@@ -150,15 +159,23 @@ export function validateCoursesDataset(dataset: CoursesDataset, datasetKey: stri
       warn("courses", datasetKey, `${course.code}: cbuArea debería ser string.`);
     }
 
-    // Detect courses with CBU code but missing cbuArea
-    const isCBUCode = course.code.startsWith('CBU');
-    if (isCBUCode && !course.cbuArea) {
-      warn("courses", datasetKey, `${course.code}: tiene prefijo CBU pero falta cbuArea metadata.`);
+    if (course.optionalType !== undefined && typeof course.optionalType !== "string") {
+      warn("courses", datasetKey, `${course.code}: optionalType debería ser string.`);
+    }
+
+    if (course.category !== undefined && typeof course.category !== "string") {
+      warn("courses", datasetKey, `${course.code}: category debería ser string.`);
+    }
+
+    // Detect CBU-identifiable courses without explicit area metadata.
+    const isCBUDetected = isCBUCourse(course, { ruleset: context?.ruleset });
+    if (isCBUDetected && !course.cbuArea) {
+      warn("courses", datasetKey, `${course.code}: identificado como CBU pero falta cbuArea metadata explícita.`);
     }
   });
 
   // Validate CBU consistency if the dataset has CBU courses
-  validateCBUConsistency(dataset, datasetKey);
+  validateCBUConsistency(dataset, datasetKey, context);
 
   dataset.courses.forEach((course) => {
     for (const prereqCode of course.prereq) {
@@ -262,4 +279,257 @@ export function validateHomologationsDataset(dataset: HomologationsDataset, data
   }
 
   validatedHomologationsKeys.add(datasetKey);
+}
+
+type CatalogValidationContext = {
+  source: string
+}
+
+function failCatalog(context: CatalogValidationContext, message: string): never {
+  throw new Error(`[catalog-validation] ${context.source}: ${message}`)
+}
+
+type CatalogViewShape = {
+  id: string
+  kind: 'coursemap' | 'homologations'
+  file: string
+  ruleset?: string
+  counterpartViewId?: string
+  homologationsViewId?: string
+  referenceCurriculumViewId?: string
+  isReferenceCurriculum?: boolean
+  helpPanelId?: string | null
+}
+
+function getObjectField(obj: Record<string, unknown>, key: string): unknown {
+  return Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : undefined
+}
+
+function validateCareerViewsStrict(
+  context: CatalogValidationContext,
+  facultyId: string,
+  careerId: string,
+  rawViews: unknown
+): void {
+  const careerPath = `faculties/${facultyId}/careers/${careerId}`
+
+  if (!Array.isArray(rawViews) || rawViews.length === 0) {
+    failCatalog(context, `${careerPath}: "views" debe ser un arreglo no vacío.`)
+  }
+
+  const views = rawViews.map((rawView, index): CatalogViewShape => {
+    const viewPath = `${careerPath}/views[${index}]`
+    if (!isPlainObject(rawView)) {
+      failCatalog(context, `${viewPath} debe ser un objeto.`)
+    }
+
+    const id = getObjectField(rawView, 'id')
+    const kind = getObjectField(rawView, 'kind')
+    const file = getObjectField(rawView, 'file')
+
+    if (!isNonEmptyString(id)) {
+      failCatalog(context, `${viewPath}.id debe ser string no vacío.`)
+    }
+
+    if (kind !== 'coursemap' && kind !== 'homologations') {
+      failCatalog(context, `${viewPath} (${id}): kind inválido "${String(kind)}". Usa "coursemap" o "homologations".`)
+    }
+
+    if (!isNonEmptyString(file)) {
+      failCatalog(context, `${viewPath} (${id}): file es obligatorio y debe ser string no vacío.`)
+    }
+
+    const ruleset = getObjectField(rawView, 'ruleset')
+    if (ruleset !== undefined && !isNonEmptyString(ruleset)) {
+      failCatalog(context, `${viewPath} (${id}): ruleset, si existe, debe ser string no vacío.`)
+    }
+
+    const counterpartViewId = getObjectField(rawView, 'counterpartViewId')
+    if (counterpartViewId !== undefined && !isNonEmptyString(counterpartViewId)) {
+      failCatalog(context, `${viewPath} (${id}): counterpartViewId, si existe, debe ser string no vacío.`)
+    }
+
+    const homologationsViewId = getObjectField(rawView, 'homologationsViewId')
+    if (homologationsViewId !== undefined && !isNonEmptyString(homologationsViewId)) {
+      failCatalog(context, `${viewPath} (${id}): homologationsViewId, si existe, debe ser string no vacío.`)
+    }
+
+    const referenceCurriculumViewId = getObjectField(rawView, 'referenceCurriculumViewId')
+    if (referenceCurriculumViewId !== undefined && !isNonEmptyString(referenceCurriculumViewId)) {
+      failCatalog(context, `${viewPath} (${id}): referenceCurriculumViewId, si existe, debe ser string no vacío.`)
+    }
+
+    const isReferenceCurriculum = getObjectField(rawView, 'isReferenceCurriculum')
+    if (isReferenceCurriculum !== undefined && typeof isReferenceCurriculum !== 'boolean') {
+      failCatalog(context, `${viewPath} (${id}): isReferenceCurriculum, si existe, debe ser boolean.`)
+    }
+
+    const helpPanelId = getObjectField(rawView, 'helpPanelId')
+    if (helpPanelId !== undefined && helpPanelId !== null && !isNonEmptyString(helpPanelId)) {
+      failCatalog(context, `${viewPath} (${id}): helpPanelId, si existe, debe ser string no vacío o null.`)
+    }
+
+    return {
+      id,
+      kind,
+      file,
+      ruleset: ruleset as string | undefined,
+      counterpartViewId: counterpartViewId as string | undefined,
+      homologationsViewId: homologationsViewId as string | undefined,
+      referenceCurriculumViewId: referenceCurriculumViewId as string | undefined,
+      isReferenceCurriculum: isReferenceCurriculum as boolean | undefined,
+      helpPanelId: helpPanelId as string | null | undefined,
+    }
+  })
+
+  const ids = new Set<string>()
+  const files = new Set<string>()
+  for (const view of views) {
+    if (ids.has(view.id)) {
+      failCatalog(context, `${careerPath}: id de vista duplicado "${view.id}".`)
+    }
+    ids.add(view.id)
+
+    if (files.has(view.file)) {
+      failCatalog(context, `${careerPath}: file de vista duplicado "${view.file}".`)
+    }
+    files.add(view.file)
+  }
+
+  const byId = new Map(views.map(v => [v.id, v]))
+  const coursemaps = views.filter(v => v.kind === 'coursemap')
+
+  for (const view of views) {
+    const viewPath = `${careerPath}/views/${view.id}`
+
+    if (view.kind === 'coursemap' && !isNonEmptyString(view.ruleset)) {
+      failCatalog(context, `${viewPath}: toda vista coursemap debe declarar ruleset.`)
+    }
+
+    if (view.kind === 'coursemap' && view.helpPanelId === undefined) {
+      failCatalog(context, `${viewPath}: helpPanelId es obligatorio (puede ser null explícito).`)
+    }
+
+    if (view.kind === 'homologations') {
+      const hasDirectRuleset = isNonEmptyString(view.ruleset)
+      const explicitReference = view.referenceCurriculumViewId
+        ? byId.get(view.referenceCurriculumViewId)
+        : undefined
+
+      if (view.referenceCurriculumViewId && !explicitReference) {
+        failCatalog(context, `${viewPath}: referenceCurriculumViewId="${view.referenceCurriculumViewId}" no existe.`)
+      }
+
+      if (explicitReference && explicitReference.kind !== 'coursemap') {
+        failCatalog(context, `${viewPath}: referenceCurriculumViewId debe apuntar a una vista coursemap.`)
+      }
+
+      const linkedReferenceCoursemaps = coursemaps.filter(
+        c => c.homologationsViewId === view.id && c.isReferenceCurriculum === true
+      )
+
+      const canResolveRulesetFromMetadata = hasDirectRuleset || Boolean(explicitReference) || linkedReferenceCoursemaps.length === 1
+      if (!canResolveRulesetFromMetadata) {
+        failCatalog(
+          context,
+          `${viewPath}: homologations debe declarar ruleset, o referenceCurriculumViewId válido, ` +
+            `o tener exactamente un coursemap referenciado con isReferenceCurriculum=true.`
+        )
+      }
+
+      if (linkedReferenceCoursemaps.length > 1 && !explicitReference && !hasDirectRuleset) {
+        failCatalog(
+          context,
+          `${viewPath}: hay múltiples coursemaps de referencia para homologations sin referenceCurriculumViewId explícito.`
+        )
+      }
+    }
+
+    if (view.counterpartViewId) {
+      const counterpart = byId.get(view.counterpartViewId)
+      if (!counterpart) {
+        failCatalog(context, `${viewPath}: counterpartViewId="${view.counterpartViewId}" no existe.`)
+      }
+      if (counterpart && counterpart.kind !== 'coursemap') {
+        failCatalog(context, `${viewPath}: counterpartViewId debe apuntar a una vista coursemap.`)
+      }
+    }
+
+    if (view.homologationsViewId) {
+      const homologations = byId.get(view.homologationsViewId)
+      if (!homologations) {
+        failCatalog(context, `${viewPath}: homologationsViewId="${view.homologationsViewId}" no existe.`)
+      }
+      if (homologations && homologations.kind !== 'homologations') {
+        failCatalog(context, `${viewPath}: homologationsViewId debe apuntar a una vista homologations.`)
+      }
+    }
+
+    if (view.referenceCurriculumViewId) {
+      const reference = byId.get(view.referenceCurriculumViewId)
+      if (!reference) {
+        failCatalog(context, `${viewPath}: referenceCurriculumViewId="${view.referenceCurriculumViewId}" no existe.`)
+      }
+      if (reference && reference.kind !== 'coursemap') {
+        failCatalog(context, `${viewPath}: referenceCurriculumViewId debe apuntar a una vista coursemap.`)
+      }
+      if (reference && !isNonEmptyString(reference.ruleset)) {
+        failCatalog(context, `${viewPath}: la vista referenciada en referenceCurriculumViewId debe tener ruleset.`)
+      }
+    }
+
+    if (view.isReferenceCurriculum && view.kind !== 'coursemap') {
+      failCatalog(context, `${viewPath}: isReferenceCurriculum solo aplica a vistas coursemap.`)
+    }
+  }
+}
+
+export function validateCatalogDataStrict(catalog: unknown, source = 'data/faculties/index.json'): void {
+  const context: CatalogValidationContext = { source }
+
+  if (!isPlainObject(catalog)) {
+    failCatalog(context, 'el catálogo debe ser un objeto.')
+  }
+
+  if (!Array.isArray(catalog.faculties) || catalog.faculties.length === 0) {
+    failCatalog(context, 'faculties debe ser un arreglo no vacío.')
+  }
+
+  const facultyIds = new Set<string>()
+  for (const [facultyIndex, faculty] of catalog.faculties.entries()) {
+    const facultyPath = `faculties[${facultyIndex}]`
+    if (!isPlainObject(faculty)) {
+      failCatalog(context, `${facultyPath} debe ser un objeto.`)
+    }
+
+    if (!isNonEmptyString(faculty.id)) {
+      failCatalog(context, `${facultyPath}.id debe ser string no vacío.`)
+    }
+    if (facultyIds.has(faculty.id)) {
+      failCatalog(context, `id de facultad duplicado "${faculty.id}".`)
+    }
+    facultyIds.add(faculty.id)
+
+    if (!Array.isArray(faculty.careers) || faculty.careers.length === 0) {
+      failCatalog(context, `${facultyPath} (${faculty.id}): careers debe ser un arreglo no vacío.`)
+    }
+
+    const careerIds = new Set<string>()
+    for (const [careerIndex, career] of faculty.careers.entries()) {
+      const careerPath = `${facultyPath}/careers[${careerIndex}]`
+      if (!isPlainObject(career)) {
+        failCatalog(context, `${careerPath} debe ser un objeto.`)
+      }
+
+      if (!isNonEmptyString(career.id)) {
+        failCatalog(context, `${careerPath}.id debe ser string no vacío.`)
+      }
+      if (careerIds.has(career.id)) {
+        failCatalog(context, `${facultyPath} (${faculty.id}): id de carrera duplicado "${career.id}".`)
+      }
+      careerIds.add(career.id)
+
+      validateCareerViewsStrict(context, faculty.id, career.id, career.views)
+    }
+  }
 }

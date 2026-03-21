@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import type { CurriculumConfig } from '@/lib/types'
+import { getElectivesInfoContent } from '@/lib/electivesInfoRegistry'
 
 type ElectivasInfoModalProps = {
   onClose: () => void
@@ -13,9 +14,7 @@ import { useTheme } from "@/lib/themeContext";
 
 export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<ElectivasInfoModalProps, 'theme'>) {
   const { theme } = useTheme();
-  const is2026Ruleset = curriculumConfig?.ruleset === 'isis-2026-2'
-  const is2025Ruleset = curriculumConfig?.ruleset === 'isis-2025'
-  const isOldRuleset = curriculumConfig?.ruleset === 'isis-old'
+  const content = getElectivesInfoContent(curriculumConfig?.ruleset)
   // Handle ESC key to close modal
   useEffect(() => {
     const handleEscKey = (e: KeyboardEvent) => {
@@ -37,7 +36,7 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
           <h2 style={{
             color: theme === 'dark' ? '#f1f5f9' : '#1f2937',
           }} className="text-lg font-bold sm:text-2xl">
-            Información sobre el pensum y electivas
+            {content.modalTitle}
           </h2>
           <button
             onClick={onClose}
@@ -64,15 +63,15 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
             <h3 style={{
               color: theme === 'dark' ? '#a5b4fc' : '#312e81',
             }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
-              <span>Electivas Profesionales</span>
+              <span>{content.professionalElectives.title}</span>
             </h3>
             <p style={{
               color: theme === 'dark' ? '#c7d2fe' : '#3730a3',
             }} className="text-sm mb-3">
-              Cursos de maestría que profundizan en áreas específicas de Ingeniería de Sistemas y Computación.
+              {content.professionalElectives.description}
             </p>
             <a
-              href="https://sistemas.uniandes.edu.co/es/isis-activos/electivas/profesionales"
+              href={content.professionalElectives.link.url}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -80,7 +79,7 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
               }}
               className="inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
             >
-              Ver electivas profesionales
+              {content.professionalElectives.link.label}
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
@@ -95,15 +94,15 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
             <h3 style={{
               color: theme === 'dark' ? '#c4b5fd' : '#581c87',
             }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
-              <span>Electivas Científicas e Ingeniería</span>
+              <span>{content.scientificElectives.title}</span>
             </h3>
             <p style={{
               color: theme === 'dark' ? '#ddd6fe' : '#7e22ce',
             }} className="text-sm mb-3">
-              Cursos de ciencias básicas e ingeniería que complementan tu formación técnica.
+              {content.scientificElectives.description}
             </p>
             <a
-              href="https://sistemas.uniandes.edu.co/es/isis-activos/electivas/reguladas"
+              href={content.scientificElectives.link.url}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -111,7 +110,7 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
               }}
               className="inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
             >
-              Ver electivas científicas
+              {content.scientificElectives.link.label}
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
@@ -126,22 +125,21 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
             <h3 style={{
               color: theme === 'dark' ? '#86efac' : '#15803d',
             }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
-              <span>CLE - Créditos de Libre Elección</span>
+              <span>{content.cle.title}</span>
             </h3>
             <div style={{
               color: theme === 'dark' ? '#bbf7d0' : '#166534',
             }} className="text-sm space-y-3">
               <p className="font-semibold">
-                Mínimo 6 créditos libres que puedes escoger de cualquier unidad académica según tus intereses.
+                {content.cle.intro}
               </p>
               <ul className="space-y-2 list-disc list-inside pl-2">
-                <li>Cualquier curso de la Universidad (si cumples prerrequisitos)</li>
-                <li>Cursos de inglés cuentan como CLE</li>
-                <li>3 deportes = 1 CLE</li>
-                <li>Pueden usarse para opciones, dobles programas o áreas extracurriculares</li>
+                {content.cle.bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
               </ul>
               <a
-                href="https://uniandes.smartcatalogiq.com/es-es/2025/catalogo/educacion-general/creditos-de-libre-eleccion/"
+                href={content.cle.link.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -149,7 +147,7 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
                 }}
                 className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
               >
-                Más información sobre CLE
+                {content.cle.link.label}
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
@@ -157,8 +155,7 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
             </div>
           </div>
 
-          {/* CBU y comunicación (reglas por pensum reformado) */}
-          {(is2025Ruleset || is2026Ruleset) && (
+          {content.cbuCommunication && (
             <div style={{
               backgroundColor: theme === 'dark' ? 'rgba(59, 130, 246, 0.12)' : '#eff6ff',
               borderColor: theme === 'dark' ? '#2563eb' : '#bfdbfe',
@@ -166,36 +163,16 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
               <h3 style={{
                 color: theme === 'dark' ? '#93c5fd' : '#1d4ed8',
               }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
-                <span>CBU y requisito de comunicación</span>
+                <span>{content.cbuCommunication.title}</span>
               </h3>
               <div style={{
                 color: theme === 'dark' ? '#bfdbfe' : '#1e3a8a',
               }} className="text-sm space-y-2">
-                {is2026Ruleset ? (
-                  <>
-                    <p>
-                      <span className="font-semibold">Regla 2026-2 (CBU):</span> mínimo <span className="font-semibold">5 cursos</span>,
-                      <span className="font-semibold"> 12 créditos</span> y <span className="font-semibold">2 áreas</span>.
-                    </p>
-                    <p>
-                      Para este plan, <span className="font-semibold">Pensamiento Científico</span> y
-                      <span className="font-semibold"> Ciencia, Tecnología y Sociedad</span> se consideran áreas equivalentes para el conteo por áreas.
-                    </p>
-                    <p>
-                      <span className="font-semibold">Comunicación en 2026-2:</span> se modela con el curso
-                      <span className="font-semibold"> PCC-XXXX (Pensar, Comunicar y Colaborar)</span> en prerrequisitos/correquisitos del mapa.
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <p>
-                      <span className="font-semibold">Comunicación en 2025-2:</span> se refleja en la ruta de
-                      <span className="font-semibold"> Escritura Universitaria I y II (ESCR-1101/ESCR-1102)</span> dentro del mapa.
-                    </p>
-                  </>
-                )}
+                {content.cbuCommunication.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
                 <p className="text-xs opacity-80">
-                  Nota de transparencia: este modal explica reglas del pensum activo; las validaciones oficiales siempre dependen de la normativa y revisión académica institucional.
+                  {content.cbuCommunication.note}
                 </p>
               </div>
             </div>
@@ -209,24 +186,18 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
             <h3 style={{
               color: theme === 'dark' ? '#7dd3fc' : '#075985',
             }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
-              <span>Extracreditación</span>
+              <span>{content.extracreditation.title}</span>
             </h3>
             <div className="space-y-2 text-sm" style={{ color: theme === 'dark' ? '#d1f4ff' : '#0c4a6e' }}>
-              <p className="font-semibold">¿Por qué cambia el límite de créditos entre pensum?</p>
+              <p className="font-semibold">{content.extracreditation.intro}</p>
               <p>
-                <span className="font-semibold">Programas reformados (De 2025-2 en adelante)</span>: El tope depende del semestre matriculado.
-                Referencia usada por el planificador: <span className="font-semibold">16 (1°), 18 (2°), 18 (3°+)</span> y
-                <span className="font-semibold"> hasta 21</span> solo con aprobación de extracreditación.
+                {content.extracreditation.reformedRule}
               </p>
               <p>
-                <span className="font-semibold">Programas no reformados (antes de 2025-2)</span>: Estos topes normativos
-                de 16/18/21 <span className="font-semibold">no aplican</span>; para Ingeniería de Sistemas antiguo se usa
-                un tope de <span className="font-semibold">20 créditos</span> por defecto, y
-                <span className="font-semibold"> hasta 25</span> solo con condición de promedio habilitada.
+                {content.extracreditation.oldRule}
               </p>
               <p className="text-xs opacity-80">
-                Nota: Este planificador no calcula promedio real ni validaciones académicas oficiales. Cuando el promedio
-                no está disponible, la opción de 21 se maneja como aprobación manual explícita.
+                {content.extracreditation.note}
               </p>
             </div>
           </div>
@@ -239,22 +210,20 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
             <h3 style={{
               color: theme === 'dark' ? '#67e8f9' : '#155e75',
             }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
-              <span>Intersemestrales</span>
+              <span>{content.intersemestral.title}</span>
             </h3>
             <div className="space-y-2 text-sm" style={{ color: theme === 'dark' ? '#a5f3fc' : '#0e7490' }}>
               <p>
-                Los cursos intersemestrales son espacios académicos ofrecidos durante los periodos intermedios entre semestres regulares.
-                Están diseñados para estudiantes que deseen <span className="font-semibold">adelantar o nivelar materias</span>,
-                optimizando el tiempo disponible y facilitando la continuidad de su proceso formativo.
+                {content.intersemestral.description}
               </p>
               <p className="text-xs opacity-80">
-                <span className="font-semibold">En el planificador:</span> Puedes marcar cualquier semestre como "Intersemestral"
-                haciendo clic en su título. Esto cambiará su color a <span className="font-semibold" style={{
+                <span className="font-semibold">En el planificador:</span> {content.intersemestral.plannerNote.replace('En el planificador: ', '')}
+                <span className="font-semibold" style={{
                   color: theme === 'dark' ? '#10b981' : '#059669'
-                }}>esmeralda</span> y ajustará la numeración automáticamente.
+                }}> esmeralda</span>
               </p>
               <a
-                href="https://sistemas.uniandes.edu.co/es/isis-activos/oferta-cursos"
+                href={content.intersemestral.link.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -262,7 +231,7 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
                 }}
                 className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
               >
-                Más información sobre intersemestrales
+                {content.intersemestral.link.label}
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
@@ -270,9 +239,7 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
             </div>
           </div>
 
-          {!(is2025Ruleset || is2026Ruleset) && (
-            <>
-              {/* CURSOS TIPO E Y EPSILON */}
+          {content.tipoEpsilon && (
               <div style={{
                 backgroundColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.1)' : '#fef3c7',
                 borderColor: theme === 'dark' ? '#d97706' : '#fcd34d',
@@ -280,26 +247,25 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
                 <h3 style={{
                   color: theme === 'dark' ? '#fcd34d' : '#92400e',
                 }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
-                  <span>Cursos Tipo E y Cursos Tipo Épsilon</span>
+                  <span>{content.tipoEpsilon.title}</span>
                 </h3>
                 <div style={{
                   color: theme === 'dark' ? '#fed7aa' : '#78350f',
                 }} className="text-sm space-y-4">
                   <div className="space-y-1">
-                    <div className="font-semibold text-base" style={{
-                      color: theme === 'dark' ? '#fbbf24' : '#b45309',
-                    }}>
-                      Obligatorio: Mínimo 2 cursos tipo E
-                    </div>
-                    <div className="font-semibold text-base" style={{
-                      color: theme === 'dark' ? '#fbbf24' : '#b45309',
-                    }}>
-                      Obligatorio: Mínimo 2 créditos en curso(s) tipo Épsilon
-                    </div>
+                    {content.tipoEpsilon.requirements.map((requirement) => (
+                      <div
+                        key={requirement}
+                        className="font-semibold text-base"
+                        style={{ color: theme === 'dark' ? '#fbbf24' : '#b45309' }}
+                      >
+                        {requirement}
+                      </div>
+                    ))}
                     <p className="text-xs opacity-80">
-                      Referencia informativa: este módulo no calcula automáticamente el cumplimiento de Tipo E/Épsilon.
+                      {content.tipoEpsilon.requirementNote}
                     </p>
-                    {isOldRuleset && (
+                    {content.tipoEpsilon.importantNote && (
                       <div
                         style={{
                           backgroundColor: theme === 'dark' ? 'rgba(245, 158, 11, 0.16)' : '#ffedd5',
@@ -310,8 +276,7 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
                       >
                         <p className="text-xs font-bold uppercase tracking-wide">Importante</p>
                         <p className="mt-1 text-sm font-medium">
-                          Si tienes al menos 100 créditos aprobados al momento de iniciar el semestre 2026-2, debes cumplir esta regla.
-                          Si no alcanzas 100 créditos aprobados, no te aplica.
+                          {content.tipoEpsilon.importantNote}
                         </p>
                       </div>
                     )}
@@ -322,29 +287,29 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
                   }}>
                     <h4 className="font-semibold mb-1">¿Qué son los cursos tipo E?</h4>
                     <p className="mb-2">
-                      Cursos que incorporan la producción de textos en los objetivos pedagógicos. Los textos forman parte explícita de la metodología y son el centro del proceso de evaluación. Su objetivo es que mejores tus competencias analítica, reflexiva, argumentativa y de pensamiento crítico.
+                      {content.tipoEpsilon.tipoEDescription}
                     </p>
                     <p className="text-xs bg-opacity-50 p-2 rounded italic" style={{
                       backgroundColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.2)' : 'rgba(217, 119, 6, 0.2)',
                     }}>
-                      <strong>Ejemplo:</strong> "TI en las Organizaciones" cuenta como Tipo E para estudiantes del pensum antiguo que lograron verla.
+                      <strong>Ejemplo:</strong> {content.tipoEpsilon.tipoEExample}
                     </p>
                   </div>
 
                   <div>
                     <h4 className="font-semibold mb-1">¿Qué son los cursos tipo Épsilon?</h4>
                     <p className="mb-2">
-                      Cursos de cualquier disciplina que incluyen al menos un objetivo de formación ética de manera explícita en el programa. Estos cursos presentan actividades de enseñanza y aprendizaje orientadas al desarrollo del objetivo de formación ética, que será evaluada en el logro de dicho objetivo.
+                      {content.tipoEpsilon.tipoEpsilonDescription}
                     </p>
                     <p className="text-xs bg-opacity-50 p-2 rounded italic" style={{
                       backgroundColor: theme === 'dark' ? 'rgba(217, 119, 6, 0.2)' : 'rgba(217, 119, 6, 0.2)',
                     }}>
-                      <strong>Ejemplo:</strong> "Introducción a la Programación" cuenta como Tipo Épsilon para ambos pensum.
+                      <strong>Ejemplo:</strong> {content.tipoEpsilon.tipoEpsilonExample}
                     </p>
                   </div>
 
                   <a
-                    href="https://ofertadecursos.uniandes.edu.co"
+                    href={content.tipoEpsilon.link.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -352,14 +317,13 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
                     }}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
                   >
-                    Revisa la oferta de cursos
+                    {content.tipoEpsilon.link.label}
                     <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                     </svg>
                   </a>
                 </div>
               </div>
-            </>
           )}
 
         </div>

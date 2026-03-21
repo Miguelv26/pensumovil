@@ -1,4 +1,4 @@
-import { loadHomologationsDatasetDynamic, resolveCatalogView, getThreeHundredSeriesPattern, resolveHomologationRules } from "@/lib/careerCatalogResolver";
+import { loadHomologationsDatasetDynamic, resolveCatalogViewByFile, getThreeHundredSeriesPattern, resolveHomologationRules } from "@/lib/careerCatalogResolver";
 import { homologationsFiles } from "@/lib/dataRegistry";
 import { validateHomologationsDataset } from "@/lib/datasetValidation";
 
@@ -13,7 +13,7 @@ export function getHomologationsDataset(faculty: string, career: string, file: s
   const key = `${faculty}/${career}/${file}`;
   
   // PASO 5A: Try dynamic load from catalog metadata FIRST
-  const view = resolveCatalogView(faculty, career, file.replace('.json', ''));
+  const view = resolveCatalogViewByFile(faculty, career, file);
   if (view) {
     const dynamicData = loadHomologationsDatasetDynamic(faculty, career, file);
     if (dynamicData) {

@@ -17,12 +17,23 @@
  * Usage: In curriculumConfig.ts, lookup policies from this registry instead of hardcoding.
  */
 
-import type { CBUValidationRule, CreditCapPolicy } from '@/lib/types'
+import type {
+  AcademicBehaviorConfig,
+  CBUIdentificationConfig,
+  CBUValidationRule,
+  CreditCapPolicy,
+  OptionalCoursesIdentificationConfig,
+  ReverseHomologationBehaviorConfig,
+} from '@/lib/types'
 
 export type CareerRulesetConfig = {
   creditCapPolicy: CreditCapPolicy
   cbuValidationRule?: CBUValidationRule
+  cbuIdentification?: CBUIdentificationConfig
   helpPanelId: string | null
+  academicBehavior?: AcademicBehaviorConfig
+  optionalCoursesIdentification?: OptionalCoursesIdentificationConfig
+  reverseHomologationBehavior?: ReverseHomologationBehaviorConfig
 }
 
 /**
@@ -38,7 +49,33 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
       maxCreditsPerSemesterWithApproval: 25,
     },
     cbuValidationRule: undefined,
+    cbuIdentification: {
+      allowLegacyCBUPrefixFallback: true,
+    },
     helpPanelId: 'isis-old',
+    academicBehavior: {
+      totalCredits: 134,
+      freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
+      freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
+      semesterCompletionIncludeCodePrefixes: ['ELEC'],
+    },
+    optionalCoursesIdentification: {
+      cleCodePrefixes: ['CLE-'],
+      professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
+      scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
+    },
+    reverseHomologationBehavior: {
+      wildcardRules: {
+        'ISIS-3XXX': {
+          promptLabel: '¿Cuál Electiva Profesional deseas usar?',
+          options: [
+            { code: 'EP-1', name: 'Electiva Profesional 1', credits: 3 },
+            { code: 'EP-2', name: 'Electiva Profesional 2', credits: 3 },
+            { code: 'EP-3', name: 'Electiva Profesional 3', credits: 3 },
+          ],
+        },
+      },
+    },
   },
 
   // ISIS 2025-2 curriculum (reformed)
@@ -66,7 +103,34 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
       minCredits: 12,
       minAreas: 2,
     },
+    cbuIdentification: {
+      codePrefixes: ['CBU', 'CBCC', 'CBCO', 'CBCA', 'CBPC'],
+      allowLegacyCBUPrefixFallback: false,
+    },
     helpPanelId: 'isis-2025-reformed',
+    academicBehavior: {
+      totalCredits: 134,
+      freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
+      freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
+      semesterCompletionIncludeCodePrefixes: ['ELEC'],
+    },
+    optionalCoursesIdentification: {
+      cleCodePrefixes: ['CLE-'],
+      professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
+      scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
+    },
+    reverseHomologationBehavior: {
+      wildcardRules: {
+        'ISIS-3XXX': {
+          promptLabel: '¿Cuál Electiva Profesional deseas usar?',
+          options: [
+            { code: 'EP-1', name: 'Electiva Profesional 1', credits: 3 },
+            { code: 'EP-2', name: 'Electiva Profesional 2', credits: 3 },
+            { code: 'EP-3', name: 'Electiva Profesional 3', credits: 3 },
+          ],
+        },
+      },
+    },
   },
 
   // ISIS 2026-2 curriculum (reformed, with area equivalencies)
@@ -96,7 +160,62 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
       // Pensamiento Científico and CTS count as a single area
       equivalentAreas: [['Pensamiento Científico', 'Ciencia, Tecnología y Sociedad']],
     },
+    cbuIdentification: {
+      codePrefixes: ['CBU', 'CBCC', 'CBCO', 'CBCA', 'CBPC'],
+      allowLegacyCBUPrefixFallback: false,
+    },
     helpPanelId: 'isis-2025-reformed',
+    academicBehavior: {
+      totalCredits: 134,
+      freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
+      freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
+      semesterCompletionIncludeCodePrefixes: ['ELEC'],
+    },
+    optionalCoursesIdentification: {
+      cleCodePrefixes: ['CLE-'],
+      professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
+      scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
+    },
+    reverseHomologationBehavior: {
+      wildcardRules: {
+        'ISIS-3XXX': {
+          promptLabel: '¿Cuál Electiva Profesional deseas usar?',
+          options: [
+            { code: 'EP-1', name: 'Electiva Profesional 1', credits: 3 },
+            { code: 'EP-2', name: 'Electiva Profesional 2', credits: 3 },
+            { code: 'EP-3', name: 'Electiva Profesional 3', credits: 3 },
+          ],
+        },
+      },
+    },
+  },
+
+  // Generic test curriculum (catalog-driven smoke path)
+  'test-2024': {
+    creditCapPolicy: {
+      kind: 'none',
+      defaultMaxCreditsPerSemester: 20,
+      maxCreditsPerSemesterWithApproval: 25,
+    },
+    cbuValidationRule: undefined,
+    cbuIdentification: {
+      allowLegacyCBUPrefixFallback: false,
+    },
+    helpPanelId: null,
+    academicBehavior: {
+      totalCredits: 134,
+      freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
+      freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
+      semesterCompletionIncludeCodePrefixes: ['ELEC'],
+    },
+    optionalCoursesIdentification: {
+      cleCodePrefixes: ['CLE-'],
+      professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
+      scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
+    },
+    reverseHomologationBehavior: {
+      wildcardRules: {},
+    },
   },
 }
 

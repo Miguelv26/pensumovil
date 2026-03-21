@@ -1,22 +1,67 @@
 import type { Course, CBUValidationRule, CBUValidationResult } from '@/lib/types'
+import { tryGetCareerRulesetConfig } from '@/lib/careerRulesetConfigRegistry'
+
+type CBUDetectionContext = {
+  ruleset?: string
+  cbuCodePrefixes?: string[]
+  allowLegacyCBUPrefixFallback?: boolean
+}
+
+type ResolvedCBUDetectionConfig = {
+  codePrefixes: string[]
+  allowLegacyCBUPrefixFallback: boolean
+}
+
+const LEGACY_CBU_PREFIX = 'CBU'
+
+function resolveCBUDetectionConfig(context?: CBUDetectionContext): ResolvedCBUDetectionConfig {
+  const rulesetConfig = tryGetCareerRulesetConfig(context?.ruleset)
+  const configuredPrefixes = context?.cbuCodePrefixes ?? rulesetConfig?.cbuIdentification?.codePrefixes ?? []
+
+  const allowLegacyFallbackFromConfig = rulesetConfig?.cbuIdentification?.allowLegacyCBUPrefixFallback
+  const allowLegacyCBUPrefixFallback =
+    context?.allowLegacyCBUPrefixFallback ??
+    allowLegacyFallbackFromConfig ??
+    (context?.ruleset === 'isis-old' || context?.ruleset === undefined)
+
+  return {
+    codePrefixes: configuredPrefixes,
+    allowLegacyCBUPrefixFallback,
+  }
+}
+
+function hasCBUMetadata(course: Course): boolean {
+  return typeof course.cbuArea === 'string' && course.cbuArea.trim().length > 0
+}
 
 /**
  * Checks if a course is a CBU course.
- * Uses both code prefix detection and explicit cbuArea metadata.
+ * Resolution hierarchy:
+ * 1) explicit metadata (cbuArea)
+ * 2) ruleset/config-defined CBU prefixes
+ * 3) legacy CBU prefix fallback (only when enabled)
  */
-export function isCBUCourse(course: Course): boolean {
-  // Check explicit metadata first
-  if (course.cbuArea) return true
-  // Fallback: check code prefix
-  if (course.code.startsWith('CBU')) return true
+export function isCBUCourse(course: Course, context?: CBUDetectionContext): boolean {
+  if (hasCBUMetadata(course)) return true
+
+  const detection = resolveCBUDetectionConfig(context)
+
+  if (detection.codePrefixes.some(prefix => course.code.startsWith(prefix))) {
+    return true
+  }
+
+  if (detection.allowLegacyCBUPrefixFallback && course.code.startsWith(LEGACY_CBU_PREFIX)) {
+    return true
+  }
+
   return false
 }
 
 /**
  * Filters only CBU courses from a list.
  */
-export function filterCBUCourses(courses: Course[]): Course[] {
-  return courses.filter(isCBUCourse)
+export function filterCBUCourses(courses: Course[], context?: CBUDetectionContext): Course[] {
+  return courses.filter(course => isCBUCourse(course, context))
 }
 
 /**
@@ -74,11 +119,12 @@ export function groupCBUByArea(
 export function validateCBU(
   completedCourses: Set<string>,
   allCourses: Map<string, Course>,
-  rule: CBUValidationRule
+  rule: CBUValidationRule,
+  context?: CBUDetectionContext
 ): CBUValidationResult {
   const completedCBUCourses = Array.from(completedCourses)
     .map(code => allCourses.get(code))
-    .filter((c): c is Course => c !== undefined && isCBUCourse(c))
+    .filter((c): c is Course => c !== undefined && isCBUCourse(c, context))
 
   const coursesCount = completedCBUCourses.length
   const creditsCount = completedCBUCourses.reduce((sum, c) => sum + (c.credits || 0), 0)

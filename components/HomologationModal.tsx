@@ -87,7 +87,7 @@ export default function HomologationModal({
             }} className="text-sm">{newCourseName}</div>
           </div>
 
-          <p className="mb-3 font-semibold">Selecciona con qué materia del pensum viejo:</p>
+          <p className="mb-3 font-semibold">Selecciona con qué curso equivalente:</p>
           
           {oldEquivalents.length > 0 ? (
             <div className="space-y-2 mb-6">

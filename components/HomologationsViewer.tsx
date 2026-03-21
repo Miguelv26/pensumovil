@@ -6,9 +6,19 @@ import { getOldEquivalents, type Homologations } from '@/lib/homologations'
 type Props = {
   data?: Homologations
   storageKey?: string
+  sourceViewLabel?: string
+  targetViewLabel?: string
+  title?: string
+  description?: string
 }
 
-export default function HomologationsViewer({ data }: Props) {
+export default function HomologationsViewer({
+  data,
+  sourceViewLabel = 'Vista de referencia',
+  targetViewLabel = 'Vista relacionada',
+  title,
+  description,
+}: Props) {
   const [selectedNew, setSelectedNew] = useState<string>('')
   const [isDark, setIsDark] = useState(false)
   const [mounted, setMounted] = useState(false)
@@ -58,6 +68,9 @@ export default function HomologationsViewer({ data }: Props) {
 
   const oldEquivalents = selectedNew && data ? getOldEquivalents(data, selectedNew) : []
 
+  const resolvedTitle = title ?? 'Homologaciones'
+  const resolvedDescription = description ?? `Consulta qué materias de ${targetViewLabel} puedes homologar con cada materia de ${sourceViewLabel}.`
+
   const getNewCourseName = (code: string) => data?.newCourseNames?.[code] || code
   const getOldCourseName = (code: string) => data?.oldCourseNames?.[code] || code
 
@@ -80,10 +93,10 @@ export default function HomologationsViewer({ data }: Props) {
         }}
       >
         <h1 className="text-2xl font-bold mb-4" style={{ color: palette.text }}>
-          Homologaciones
+          {resolvedTitle}
         </h1>
         <p className="text-base mb-6" style={{ color: palette.muted }}>
-          Consulta qué materias del pensum antiguo puedes homologar con cada materia del pensum nuevo (2025-2).
+          {resolvedDescription}
         </p>
 
         <div
@@ -94,11 +107,11 @@ export default function HomologationsViewer({ data }: Props) {
           }}
         >
           <h2 className="text-lg font-semibold mb-3" style={{ color: palette.text }}>
-            Pensum Nuevo → Pensum Viejo
+            {sourceViewLabel} → {targetViewLabel}
           </h2>
 
           <label className="block text-xs font-medium mb-2" style={{ color: palette.muted }}>
-            Selecciona un curso del pensum nuevo:
+            Selecciona un curso de {sourceViewLabel}:
           </label>
           <select
             value={selectedNew}
@@ -127,7 +140,7 @@ export default function HomologationsViewer({ data }: Props) {
               }}
             >
               <h3 className="text-base font-semibold mb-2" style={{ color: palette.text }}>
-                Equivalentes en pensum viejo:
+                Equivalentes en {targetViewLabel}:
               </h3>
               {oldEquivalents.length > 0 ? (
                 <ul className="space-y-2">

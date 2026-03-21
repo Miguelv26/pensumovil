@@ -12,6 +12,15 @@
  */
 
 import catalogData from '@/data/faculties/index.json'
+import { validateCatalogDataStrict } from '@/lib/datasetValidation'
+
+let isCatalogValidated = false
+
+function ensureCatalogValidated(): void {
+  if (isCatalogValidated) return
+  validateCatalogDataStrict(catalogData, 'data/faculties/index.json')
+  isCatalogValidated = true
+}
 
 export interface ViewDefinition {
   viewId: string
@@ -44,6 +53,8 @@ export function resolveCatalogView(
   career: string,
   viewId: string
 ): ViewDefinition | null {
+  ensureCatalogValidated()
+
   const catalogFaculty = catalogData.faculties.find(f => f.id === faculty)
   if (!catalogFaculty) return null
 
@@ -70,6 +81,41 @@ export function resolveCatalogView(
 }
 
 /**
+ * Resolve a single view from the catalog using its dataset filename.
+ * Useful when callers already have the file value and need catalog metadata.
+ */
+export function resolveCatalogViewByFile(
+  faculty: string,
+  career: string,
+  filename: string
+): ViewDefinition | null {
+  ensureCatalogValidated()
+
+  const catalogFaculty = catalogData.faculties.find(f => f.id === faculty)
+  if (!catalogFaculty) return null
+
+  const catalogCareer = catalogFaculty.careers.find(c => c.id === career)
+  if (!catalogCareer) return null
+
+  const view = catalogCareer.views.find(v => v.file === filename)
+  if (!view) return null
+
+  const kind = (view as any).kind as 'coursemap' | 'homologations'
+  return {
+    viewId: view.id,
+    label: view.label || view.id,
+    kind: kind || 'coursemap',
+    file: view.file || '',
+    ruleset: (view as any).ruleset || undefined,
+    helpPanelId: (view as any).helpPanelId || null,
+    counterpartViewId: (view as any).counterpartViewId || undefined,
+    homologationsViewId: (view as any).homologationsViewId || undefined,
+    isReferenceCurriculum: (view as any).isReferenceCurriculum || false,
+    referenceCurriculumViewId: (view as any).referenceCurriculumViewId || undefined,
+  }
+}
+
+/**
  * Resolve the entire career definition.
  * Useful for listing all available views for a career.
  */
@@ -77,6 +123,8 @@ export function resolveCareersCareer(
   faculty: string,
   career: string
 ): CareerDefinition | null {
+  ensureCatalogValidated()
+
   const catalogFaculty = catalogData.faculties.find(f => f.id === faculty)
   if (!catalogFaculty) return null
 
@@ -112,11 +160,73 @@ export function resolveCareersCareer(
  * - Instead of: if (viewId === 'nuevo') return 'isis-2025'
  * - We do: viewDef.ruleset from catalog
  * 
- * Fallback to 'isis-old' if ruleset not defined (safe default).
+ * Returns undefined when ruleset is missing.
+ * Callers that need strict behavior should validate explicitly.
  */
-export function deriveRulesetFromView(view: ViewDefinition | null): string {
-  if (!view || !view.ruleset) return 'isis-old'
+export function deriveRulesetFromView(view: ViewDefinition | null): string | undefined {
+  if (!view || !view.ruleset) return undefined
   return view.ruleset
+}
+
+/**
+ * Resolve ruleset for a catalog view with strict validation.
+ *
+ * - For coursemap views, ruleset must be present in that view.
+ * - For homologations views, ruleset is inferred from the reference/primary coursemap view.
+ *
+ * Throws when catalog metadata is incomplete, instead of silently defaulting.
+ */
+export function resolveCatalogRuleset(
+  faculty: string,
+  career: string,
+  viewId: string
+): string {
+  const view = resolveCatalogView(faculty, career, viewId)
+  if (!view) {
+    throw new Error(`Catalog view not found: ${faculty}/${career}/${viewId}`)
+  }
+
+  const directRuleset = deriveRulesetFromView(view)
+  if (directRuleset) return directRuleset
+
+  if (view.kind === 'homologations') {
+    const careerDef = resolveCareersCareer(faculty, career)
+    const coursemapViews = (careerDef?.views ?? []).filter(v => v.kind === 'coursemap')
+
+    const explicitReferenceViewId = view.referenceCurriculumViewId
+    const explicitReferenceView = explicitReferenceViewId
+      ? coursemapViews.find(v => v.viewId === explicitReferenceViewId)
+      : undefined
+    if (explicitReferenceViewId && !explicitReferenceView) {
+      throw new Error(
+        `Invalid referenceCurriculumViewId "${explicitReferenceViewId}" for homologations view ${faculty}/${career}/${viewId}.`
+      )
+    }
+
+    const linkedReferenceView = coursemapViews.find(
+      v => v.homologationsViewId === viewId && v.isReferenceCurriculum === true
+    )
+    const referenceView = explicitReferenceView ?? linkedReferenceView
+    if (!referenceView) {
+      throw new Error(
+        `Missing homologations reference metadata for ${faculty}/${career}/${viewId}. ` +
+          `Set "referenceCurriculumViewId" on the homologations view, ` +
+          `or mark one linked coursemap with "isReferenceCurriculum: true".`
+      )
+    }
+
+    const inferredRuleset = deriveRulesetFromView(referenceView)
+    if (inferredRuleset) return inferredRuleset
+
+    throw new Error(
+      `Missing ruleset in reference coursemap "${referenceView.viewId}" for homologations view ${faculty}/${career}/${viewId}.`
+    )
+  }
+
+  throw new Error(
+    `Missing required catalog ruleset metadata for ${faculty}/${career}/${viewId}. ` +
+      `Add "ruleset" to the view (or define a reference coursemap view with ruleset).`
+  )
 }
 
 /**
@@ -200,7 +310,7 @@ export function resolveDatasetPath(
   if (!view || !view.file) return null
   
   // Build path relative to data/ directory
-  return `@/data/${faculty}/${career}/${view.file}`
+  return `@/data/faculties/${faculty}/${career}/${view.file}`
 }
 
 /**
@@ -223,8 +333,8 @@ export function loadCoursesDatasetDynamic(
   filename: string
 ) {
   try {
-    // Construct path: data/faculty/career/filename.json
-    const modulePath = `../data/${faculty}/${career}/${filename}`
+    // Construct path: data/faculties/faculty/career/filename.json
+    const modulePath = `../data/faculties/${faculty}/${career}/${filename}`
     
     // Use require to load at build time
     // Next.js handles this correctly during build
@@ -252,7 +362,7 @@ export function loadHomologationsDatasetDynamic(
   filename: string
 ) {
   try {
-    const modulePath = `../data/${faculty}/${career}/${filename}`
+    const modulePath = `../data/faculties/${faculty}/${career}/${filename}`
     
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const dataset = require(modulePath)
@@ -282,6 +392,8 @@ export function loadHomologationsDatasetDynamic(
  * - Safe fallback if rules not defined
  */
 export function resolveHomologationRules(rulesetId: string | undefined) {
+  ensureCatalogValidated()
+
   if (!rulesetId) return null
   
   const rules = (catalogData as any).rulesets?.[rulesetId]

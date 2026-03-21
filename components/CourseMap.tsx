@@ -45,10 +45,13 @@ import CourseMapToolbar from './CourseMapToolbar'
 import { useCourseLayout } from '@/lib/useCourseLayout'
 import type { Homologations } from '@/lib/homologations'
 import {
+  canCourseMoveFreely,
   countsTowardConfiguredLoadLimit,
   getCounterpartStorageKey,
+  getCurriculumTotalCredits,
+  isFlexibleCourse,
   resolveConfiguredCreditCap,
-  resolveLegacyMaxCreditsPerSemester,
+  resolveCurriculumMaxCreditsPerSemester,
 } from '@/lib/curriculumConfig'
 import {
   mergeHomologationMappings,
@@ -369,7 +372,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
 
   const courseStatuses = useMemo(() => calculateCourseStatuses(completedCourses, indexes), [completedCourses, indexes])
 
-  const maxCreditsPerSemester = curriculumConfig?.maxCreditsPerSemester ?? resolveLegacyMaxCreditsPerSemester(storageKey)
+  const maxCreditsPerSemester = resolveCurriculumMaxCreditsPerSemester(storageKey, curriculumConfig)
 
   const resolveCreditCapByContext = useCallback((context: {
     semester: number
@@ -529,12 +532,9 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
   }
 
   const canMoveCourse = useCallback((course: Course, targetSemester: number): MoveValidationResult => {
-    // CBU, CLE, ELEC, Constitución, XXXX - pueden ir a cualquier lado
-    if (course.code.startsWith('CBU')) return { allowed: true, prereqBlockers: [], coreqBlockers: [] }
-    if (course.code.startsWith('CLE')) return { allowed: true, prereqBlockers: [], coreqBlockers: [] }
-    if (course.code.startsWith('ELEC')) return { allowed: true, prereqBlockers: [], coreqBlockers: [] }
-    if (course.code.includes('CONSTITUCIÓN')) return { allowed: true, prereqBlockers: [], coreqBlockers: [] }
-    if (course.code.includes('XXXX')) return { allowed: true, prereqBlockers: [], coreqBlockers: [] }
+    if (canCourseMoveFreely(course, curriculumConfig)) {
+      return { allowed: true, prereqBlockers: [], coreqBlockers: [] }
+    }
 
     const prereqData = course.prereq?.map(prereqCode => ({
       code: prereqCode,
@@ -557,7 +557,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
     const allowed = prereqBlockers.length === 0 && coreqBlockers.length === 0
 
     return { allowed, prereqBlockers, coreqBlockers }
-  }, [getSemester, indexes.courseMap])
+  }, [getSemester, curriculumConfig])
 
   const coursesFromIndex = useMemo(() => Array.from(indexes.courseMap.values()), [indexes])
 
@@ -578,16 +578,16 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
   }, [semesterOrder, laidOutCoursesBySemester, replacedByMap, optionalChoices, completedCourses, homologations, inverseHomologations])
 
   const availableCLEs = useMemo(() => {
-    return filterAvailableCLEs(coursesFromIndex)
-  }, [coursesFromIndex])
+    return filterAvailableCLEs(coursesFromIndex, curriculumConfig)
+  }, [coursesFromIndex, curriculumConfig])
 
   const availableElectivas = useMemo(() => {
-    return filterAvailableElectivas(coursesFromIndex)
-  }, [coursesFromIndex])
+    return filterAvailableElectivas(coursesFromIndex, curriculumConfig)
+  }, [coursesFromIndex, curriculumConfig])
 
   const availableCientificas = useMemo(() => {
-    return filterAvailableCientificas(coursesFromIndex)
-  }, [coursesFromIndex])
+    return filterAvailableCientificas(coursesFromIndex, curriculumConfig)
+  }, [coursesFromIndex, curriculumConfig])
 
   const additionalCourses = useMemo(() => {
     return filterAdditionalCourses(coursesFromIndex)
@@ -664,8 +664,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
     const isCurrentlyComplete = semesterCourses.every(course => completedCourses.has(course.code))
     
     semesterCourses.forEach(course => {
-      // Incluir todos los cursos excepto los que tienen optionalGroup (pero sí incluir ELEC)
-      if (!course.optionalGroup || course.code.startsWith('ELEC')) {
+      if (isFlexibleCourse(course, curriculumConfig)) {
         if (isCurrentlyComplete) {
           newCompleted.delete(course.code)
         } else {
@@ -676,7 +675,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
     
     saveCompletedCourses(newCompleted, storageKey)
     setCompletedCourses(newCompleted)
-  }, [laidOutCoursesBySemester, completedCourses, storageKey])
+  }, [laidOutCoursesBySemester, completedCourses, storageKey, curriculumConfig])
 
   const handleCourseCardClick = useCallback((course: Course) => {
     const status = courseStatuses.get(course.code) ?? 'locked'
@@ -907,7 +906,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
     })
   }, [completedCourses, indexes.courseMap, optionalChoices, replacedByMap, homologations, inverseHomologations])
 
-  const totalCredits = 134
+  const totalCredits = useMemo(() => getCurriculumTotalCredits(courses, curriculumConfig), [courses, curriculumConfig])
 
   if (!mounted) {
     return (
@@ -1035,6 +1034,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
                             specialCount={specialCount}
                             replacedBy={replacedBy}
                             homologatedBy={homologatedBy}
+                            curriculumConfig={curriculumConfig}
                             draggable={isDraggable(course)}
                             onClick={() => handleCourseCardClick(course)}
                           />
@@ -1068,6 +1068,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
                         specialCount={specialCount}
                         replacedBy={replacedBy}
                         homologatedBy={homologatedBy}
+                        curriculumConfig={curriculumConfig}
                         draggable={false}
                         onClick={() => {}}
                       />
@@ -1185,6 +1186,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
           completedCourses={completedCourses}
           alreadyHomologated={new Set(homologations.keys())}
           homologationsData={homologationsData as any}
+          reverseHomologationBehavior={curriculumConfig?.reverseHomologationBehavior}
         />
       )}
 

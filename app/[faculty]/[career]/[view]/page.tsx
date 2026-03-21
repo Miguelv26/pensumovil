@@ -1,6 +1,7 @@
 import PensumShell from "@/components/PensumShell";
 import { getAllViewRoutes } from "@/lib/catalog";
 import { resolveCoursemapRelations, resolveView } from "@/lib/viewRegistry";
+import { resolveCareersCareer } from "@/lib/careerCatalogResolver";
 import { getCoursesDataset } from "@/lib/curriculum";
 import { getHomologationsDataset } from "@/lib/homologations";
 import { createCurriculumConfig } from "@/lib/curriculumConfig";
@@ -31,7 +32,7 @@ export default async function CareerViewPage({
   const curriculumConfig = createCurriculumConfig({
     viewId: view,
     storageKey,
-    ruleset: def.kind === 'coursemap' ? def.ruleset : undefined,
+    ruleset: def.ruleset,
     helpPanelId: def.kind === 'coursemap' ? def.helpPanelId : undefined,
     counterpartViewId: def.kind === 'coursemap' ? def.counterpartViewId : undefined,
     // NEW: Pass catalog metadata for declarative ruleset/counterpart resolution
@@ -41,7 +42,34 @@ export default async function CareerViewPage({
 
   if (def.kind === "homologations") {
     const homologationsData = getHomologationsDataset(faculty, career, def.file);
-    return <PensumShell mode="homologations" homologationsData={homologationsData} storageKey={storageKey} curriculumConfig={curriculumConfig} onBackHref={backTo} />;
+    const careerDef = resolveCareersCareer(faculty, career)
+    const coursemapViews = (careerDef?.views ?? []).filter(v => v.kind === 'coursemap')
+    const sourceView = (def.referenceCurriculumViewId
+      ? coursemapViews.find(v => v.viewId === def.referenceCurriculumViewId)
+      : undefined) ?? coursemapViews.find(v => v.isReferenceCurriculum) ?? coursemapViews[0]
+    const targetView = (sourceView?.counterpartViewId
+      ? coursemapViews.find(v => v.viewId === sourceView.counterpartViewId)
+      : undefined) ?? coursemapViews.find(v => v.viewId !== sourceView?.viewId)
+    const homologationsView = (careerDef?.views ?? []).find(v => v.kind === 'homologations' && v.viewId === def.id)
+
+    const sourceLabel = sourceView?.label ?? 'Vista de referencia'
+    const targetLabel = targetView?.label ?? 'Vista relacionada'
+    const homologationsTitle = homologationsView?.label ?? 'Homologaciones'
+    const homologationsDescription = `Consulta equivalencias entre ${sourceLabel} y ${targetLabel}.`
+
+    return (
+      <PensumShell
+        mode="homologations"
+        homologationsData={homologationsData}
+        homologationsSourceViewLabel={sourceLabel}
+        homologationsTargetViewLabel={targetLabel}
+        homologationsTitle={homologationsTitle}
+        homologationsDescription={homologationsDescription}
+        storageKey={storageKey}
+        curriculumConfig={curriculumConfig}
+        onBackHref={backTo}
+      />
+    );
   }
 
   // coursemap - también cargar homologations data para ReverseHomologationModal
