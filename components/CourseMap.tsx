@@ -1039,7 +1039,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                               draggable={isDraggable(course)}
                               isSelected={selectedCourseCode === course.code}
                               detailVisible={!infoPanelCollapsed && selectedCourseCode === course.code}
-                              onClick={() => {
+                              onClick={() => handleCourseCardClick(course)}
+                              onDetailClick={() => {
                                 const isSameCourse = selectedCourseCode === course.code
                                 setSelectedCourseCode(course.code)
                                 setInfoPanelCollapsed(isSameCourse ? !infoPanelCollapsed : false)
@@ -1080,6 +1081,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                         draggable={false}
                         isOverlay
                         onClick={() => {}}
+                        onDetailClick={() => {}}
                       />
                     </div>
                   )

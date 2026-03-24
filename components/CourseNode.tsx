@@ -41,9 +41,10 @@ type CourseNodeProps = {
   isSelected?: boolean
   detailVisible?: boolean
   onClick: () => void
+  onDetailClick?: () => void
 }
 
-function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, onClick }: Readonly<CourseNodeProps>) {
+function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, onClick, onDetailClick }: Readonly<CourseNodeProps>) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging, isOver } = useSortable({
     id: course.code,
     disabled: !draggable,
@@ -63,6 +64,13 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, c
     // Solo abrir modal si no está dragging
     if (!isDragging) {
       onClick()
+    }
+  }
+
+  const handleDetailClick = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    if (!isDragging && onDetailClick) {
+      onDetailClick()
     }
   }
 
@@ -134,16 +142,19 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, c
           )}
         </div>
         <div className="flex justify-end">
-          <span
+          <button
+            type="button"
+            onClick={handleDetailClick}
             className="rounded-md border px-1.5 py-0.5 text-[8.5px] font-semibold leading-tight shadow-sm"
             style={{
               borderColor: detailVisible ? 'rgba(14, 165, 233, 0.95)' : 'rgba(148, 163, 184, 0.9)',
               background: detailVisible ? 'linear-gradient(180deg, rgba(14, 165, 233, 0.95) 0%, rgba(2, 132, 199, 0.95) 100%)' : 'rgba(226, 232, 240, 0.92)',
               color: detailVisible ? 'rgb(248, 250, 252)' : 'rgb(15, 23, 42)',
             }}
+            title={detailVisible ? 'Ocultar detalle de materia' : 'Ver detalle de materia'}
           >
             {detailVisible ? 'Ocultar' : 'Detalle'}
-          </span>
+          </button>
         </div>
       </div>
     </button>
