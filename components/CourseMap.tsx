@@ -53,8 +53,6 @@ import {
 import {
   mergeHomologationMappings,
   buildInverseHomologationMap,
-  collectHomologableCourses,
-  findCourseCodeLinkedByOldCode,
 } from '@/lib/services/homologationService'
 import {
   buildReplacedByMap,
@@ -108,7 +106,7 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
       className="semester-card flex min-w-[18rem] flex-col gap-1 rounded-lg border border-slate-300 shadow-sm sm:min-w-0"
       style={width ? { width: '100%', maxWidth: width, margin: '0 auto' } : undefined}
     >
-      <div className={`flex flex-wrap items-center justify-between gap-1 border-b border-slate-300 px-2 py-1.5 sm:flex-nowrap sm:gap-0 sm:px-3 rounded-t-lg ${
+      <div className={`flex flex-wrap items-center justify-between gap-1 border-b border-slate-300 px-2 py-1.5 sm:gap-1 sm:px-3 rounded-t-lg ${
         isIntersemestral ? 'bg-gradient-to-r from-emerald-600 to-teal-600' : 'bg-gradient-to-r from-indigo-600 to-blue-600'
       }`}>
         {onToggleIntersemestral ? (
@@ -126,15 +124,15 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
         ) : (
           <span className="text-xs font-bold text-white">{label ?? (isIntersemestral ? 'Intersemestral' : `Semestre ${semester}`)}</span>
         )}
-        <div className="ml-auto flex items-center gap-1.5 sm:ml-0">
+        <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-1">
           <span className={`text-xs font-bold px-1.5 py-0.5 rounded text-xs ${
             isIntersemestral ? 'text-emerald-100 bg-emerald-700/40' : 'text-indigo-100 bg-indigo-700/40'
-          }`}>{credits} Créditos</span>
-          {isCustom && !hasCourses && onMoveLeft && onMoveRight && (
+          } whitespace-nowrap`}>{credits} Créditos</span>
+          {isCustom && onMoveLeft && onMoveRight && (
             <div className="flex items-center gap-1">
               <button
                 onClick={() => onMoveLeft(semester)}
-                className={`flex items-center justify-center w-6 h-6 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 ${
+                className={`flex h-5 w-5 items-center justify-center rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 ${
                   theme === 'dark'
                     ? 'bg-slate-800 text-indigo-200 border border-indigo-600/60 hover:bg-slate-700 focus:ring-indigo-600/60'
                     : 'bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 focus:ring-indigo-300 focus:ring-offset-white'
@@ -147,7 +145,7 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
               </button>
               <button
                 onClick={() => onMoveRight(semester)}
-                className={`flex items-center justify-center w-6 h-6 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 ${
+                className={`flex h-5 w-5 items-center justify-center rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 ${
                   theme === 'dark'
                     ? 'bg-slate-800 text-indigo-200 border border-indigo-600/60 hover:bg-slate-700 focus:ring-indigo-600/60'
                     : 'bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 focus:ring-indigo-300 focus:ring-offset-white'
@@ -181,7 +179,7 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
             <button
               onClick={() => onRemoveSemester(semester)}
               aria-label="Eliminar semestre"
-              className={`flex items-center justify-center w-6 h-6 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 ${
+              className={`flex h-5 w-5 items-center justify-center rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 ${
                 theme === 'dark'
                   ? 'bg-red-900/30 text-red-200 border border-red-500/60 hover:bg-red-800/50 hover:text-red-100 focus:ring-red-500/60 focus:ring-offset-0'
                   : 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-300 focus:ring-offset-white'
@@ -525,15 +523,6 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     return filterAdditionalCourses(coursesFromIndex)
   }, [coursesFromIndex])
 
-  const homologableCourses = useMemo(() => {
-    return collectHomologableCourses({
-      isOldCurriculum,
-      homologationsData,
-      referenceNewCurriculumCourses: newCurriculumCourses,
-      completedCourses,
-    })
-  }, [isOldCurriculum, homologationsData, completedCourses, newCurriculumCourses])
-
   const handleCourseToggle = useCallback((courseCode: string) => {
     const course = indexes.courseMap.get(courseCode)
     if (!course) return
@@ -597,43 +586,6 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
       handleCourseToggle(course.code)
     }
   }, [courseStatuses, handleCourseToggle])
-
-  const handleHomologableToggle = useCallback((courseCode: string) => {
-    if (!isOldCurriculum) return
-
-    const newCompleted = new Set(completedCourses)
-
-    if (newCompleted.has(courseCode)) {
-      newCompleted.delete(courseCode)
-      
-      // Remover de AMBOS pensums
-      removeHomologation(courseCode, storageKey)
-      removeHomologation(courseCode, otherVersionKey)
-      
-      // Recargar con merge de ambos
-      const thisVersionHomologs = getHomologations(storageKey)
-      const otherVersionHomologs = getHomologations(otherVersionKey)
-      const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
-      setHomologations(mergedHomologs)
-
-      const oldCourseCode = findCourseCodeLinkedByOldCode(homologations, courseCode)
-      if (oldCourseCode) {
-        newCompleted.delete(oldCourseCode)
-      }
-    } else {
-      // Abrir el modal de ReverseHomologationModal para seleccionar la materia vieja
-      const newCourse = newCurriculumCourses.find(c => c.code === courseCode)
-      if (newCourse) {
-        setReverseHomologationCourse(newCourse)
-        setShowReverseHomologationModal(true)
-        setShowHomologationsModal(false)
-      }
-      return
-    }
-
-    saveCompletedCourses(newCompleted, storageKey)
-    setCompletedCourses(newCompleted)
-  }, [completedCourses, storageKey, homologations, isOldCurriculum, otherVersionKey, newCurriculumCourses, setReverseHomologationCourse, setShowReverseHomologationModal, setShowHomologationsModal])
 
   const handleOptionalChoice = useCallback((courseCode: string, countAs: 'regular' | 'electiva-prof' | 'cle', replacesCourse?: string) => {
     const newChoices = new Map(optionalChoices)
@@ -836,6 +788,61 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     ? (courseStatuses.get(selectedCourse.code) ?? 'locked')
     : 'locked'
 
+  const selectedCourseHomologationCandidates = useMemo(() => {
+    if (!isOldCurriculum || !selectedCourse) return [] as Array<{ code: string; name: string; credits: number }>
+
+    const mappedNewCodes = homologationsData?.oldToNew?.[selectedCourse.code] ?? []
+    return mappedNewCodes.map(newCourseCode => {
+      const fromReference = newCurriculumCourses.find(c => c.code === newCourseCode)
+      return {
+        code: newCourseCode,
+        name: fromReference?.name ?? homologationsData?.newCourseNames?.[newCourseCode] ?? newCourseCode,
+        credits: fromReference?.credits ?? 3,
+      }
+    })
+  }, [isOldCurriculum, selectedCourse, homologationsData, newCurriculumCourses])
+
+  const handleDetailHomologationToggle = useCallback((newCourseCode: string) => {
+    if (!isOldCurriculum || !selectedCourse) return
+
+    const currentlyMappedOld = homologations.get(newCourseCode)
+    const newCompleted = new Set(completedCourses)
+
+    if (currentlyMappedOld === selectedCourse.code) {
+      newCompleted.delete(newCourseCode)
+
+      removeHomologation(newCourseCode, storageKey)
+      removeHomologation(newCourseCode, otherVersionKey)
+
+      const thisVersionHomologs = getHomologations(storageKey)
+      const otherVersionHomologs = getHomologations(otherVersionKey)
+      const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
+      setHomologations(mergedHomologs)
+
+      const isOldStillLinked = Array.from(mergedHomologs.values()).includes(selectedCourse.code)
+      if (!isOldStillLinked) {
+        newCompleted.delete(selectedCourse.code)
+      }
+
+      saveCompletedCourses(newCompleted, storageKey)
+      setCompletedCourses(newCompleted)
+      return
+    }
+
+    newCompleted.add(newCourseCode)
+    newCompleted.add(selectedCourse.code)
+    saveCompletedCourses(newCompleted, storageKey)
+    setCompletedCourses(newCompleted)
+
+    addHomologation(newCourseCode, selectedCourse.code, storageKey)
+    addHomologation(newCourseCode, selectedCourse.code, otherVersionKey)
+
+    const thisVersionHomologs = getHomologations(storageKey)
+    const otherVersionHomologs = getHomologations(otherVersionKey)
+    const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
+    setHomologations(mergedHomologs)
+  }, [isOldCurriculum, selectedCourse, homologations, completedCourses, storageKey, otherVersionKey])
+
   const selectedPrereqSet = useMemo(
     () => (infoPanelCollapsed ? new Set<string>() : new Set(selectedCourse?.prereq ?? [])),
     [selectedCourse, infoPanelCollapsed]
@@ -855,11 +862,24 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     }
     const hue = (hash + 360) % 360
     return {
-      border: `hsl(${hue} 75% 48%)`,
-      bg: `hsl(${hue} 85% 90%)`,
-      text: `hsl(${hue} 70% 30%)`,
+      border: `hsl(${hue}, 75%, 48%)`,
+      bg: `hsl(${hue}, 85%, 90%)`,
+      text: `hsl(${hue}, 70%, 30%)`,
     }
   }, [])
+
+  const resolveCourseDisplayNameByCode = useCallback((code?: string) => {
+    if (!code) return undefined
+
+    const fromCurrent = indexes.courseMap.get(code)?.name
+    if (fromCurrent) return fromCurrent
+
+    const fromReference = newCurriculumCourses.find(course => course.code === code)?.name
+    if (fromReference) return fromReference
+
+    const fromHomologations = homologationsData?.newCourseNames?.[code] ?? homologationsData?.oldCourseNames?.[code]
+    return fromHomologations ?? code
+  }, [indexes.courseMap, newCurriculumCourses, homologationsData])
 
   if (!mounted) {
     return (
@@ -870,108 +890,12 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   }
 
   const dashboardColumnsClass = infoPanelCollapsed
-    ? 'lg:grid-cols-[240px_minmax(0,1fr)]'
-    : 'lg:grid-cols-[240px_minmax(0,1fr)_300px]'
+    ? 'lg:grid-cols-[minmax(0,1fr)]'
+    : 'lg:grid-cols-[minmax(0,1fr)_300px]'
 
   return (
     <div className={`h-[100svh] p-2 sm:p-3 overflow-hidden ${theme === 'dark' ? 'bg-slate-950' : 'bg-slate-100'}`}>
       <div className={`grid h-full grid-cols-1 gap-3 ${dashboardColumnsClass}`}>
-        <aside className={`rounded-2xl border p-4 flex flex-col gap-4 ${theme === 'dark' ? 'border-slate-800 bg-slate-900/90 text-slate-100' : 'border-slate-200 bg-white text-slate-900'}`}>
-          <div className="space-y-2">
-            <p className={`text-xs uppercase tracking-wider ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Planificador de pensum</p>
-            <h2 className="text-lg font-bold">Gestión Académica</h2>
-            <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Vista {curriculumConfig?.viewId ?? 'principal'}</p>
-          </div>
-
-          <div className="space-y-3">
-            <button
-              onClick={handleAddSemester}
-              className={`w-full rounded-xl border px-3 py-2 text-left text-sm font-semibold ${theme === 'dark' ? 'border-emerald-700 bg-emerald-950/30 text-emerald-200 hover:bg-emerald-900/30' : 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'}`}
-            >
-              + Anadir semestre
-            </button>
-
-            <div className="space-y-2">
-              <p className={`px-1 text-[11px] uppercase tracking-wide ${theme === 'dark' ? 'text-slate-500' : 'text-slate-500'}`}>Gestion</p>
-              <button
-                onClick={handleFormat}
-                className={`w-full rounded-lg px-3 py-2 text-left text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
-              >
-                Formatear
-              </button>
-              <button
-                onClick={resetLayout}
-                className={`w-full rounded-lg px-3 py-2 text-left text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
-              >
-                ↻ Restablecer orden
-              </button>
-              {(
-                curriculumConfig?.creditCapPolicy.kind === 'normative' ||
-                curriculumConfig?.creditCapPolicy.kind === 'none'
-              ) && (
-                <button
-                  onClick={
-                    curriculumConfig?.creditCapPolicy.kind === 'normative'
-                      ? handleToggleExtraCreditApproval
-                      : handleToggleNonReformedHighLoadApproval
-                  }
-                  className={`w-full rounded-lg border px-3 py-2 text-left text-sm font-semibold transition ${theme === 'dark'
-                    ? (
-                      (curriculumConfig?.creditCapPolicy.kind === 'normative' ? extraCreditApproved : nonReformedHighLoadApproved)
-                        ? 'border-amber-700/70 bg-amber-950/40 text-amber-200 hover:bg-amber-900/45'
-                        : 'border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800'
-                    )
-                    : (
-                      (curriculumConfig?.creditCapPolicy.kind === 'normative' ? extraCreditApproved : nonReformedHighLoadApproved)
-                        ? 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100'
-                        : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
-                    )}`}
-                  title={
-                    curriculumConfig?.creditCapPolicy.kind === 'normative'
-                      ? 'Extracreditación manual (semestres 3+): este toggle no calcula promedio automáticamente'
-                      : 'Extracreditado: habilitar manualmente condición para subir tope de 20 a 25 (promedio no se valida automáticamente)'
-                  }
-                >
-                  {curriculumConfig?.creditCapPolicy.kind === 'normative'
-                    ? (extraCreditApproved ? 'Extracreditado: 21' : 'No extracreditado: 18')
-                    : (nonReformedHighLoadApproved ? 'Extracreditado: 25' : 'No extracreditado: 20')}
-                </button>
-              )}
-            </div>
-
-            <div className="space-y-2">
-              <p className={`px-1 text-[11px] uppercase tracking-wide ${theme === 'dark' ? 'text-slate-500' : 'text-slate-500'}`}>Consulta</p>
-              {HelpPanelComponent && (
-                <button
-                  onClick={() => setShowHelpPanel(true)}
-                  className={`w-full rounded-lg px-3 py-2 text-left text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
-                >
-                  Ayuda
-                </button>
-              )}
-              <button
-                onClick={() => setShowHomologationsModal(true)}
-                className={`w-full rounded-lg px-3 py-2 text-left text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
-              >
-                Homologaciones
-              </button>
-              <button
-                onClick={() => setShowElectivasInfo(true)}
-                className={`w-full rounded-lg px-3 py-2 text-left text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
-              >
-                Dudas
-              </button>
-            </div>
-
-            <button
-              onClick={handleClearAll}
-              className="w-full danger-soft rounded-lg px-3 py-2 text-left text-sm font-semibold transition"
-            >
-              ∅ Limpiar todos
-            </button>
-          </div>
-        </aside>
-
         <section className={`rounded-2xl border p-3 sm:p-4 min-h-0 flex flex-col ${theme === 'dark' ? 'border-slate-800 bg-slate-900/70' : 'border-slate-200 bg-white/95'}`}>
           <div className="mb-3 flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -989,13 +913,97 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               </span>
             </div>
 
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <h1 className={`text-2xl sm:text-3xl font-bold ${theme === 'dark' ? 'text-slate-100' : 'text-slate-900'}`}>Curriculum Dashboard</h1>
-                <p className={`text-sm ${theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}`}>Marca, organiza y consulta avance sin perder las reglas del pensum.</p>
+            <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+              <div className={`rounded-xl border p-3 ${theme === 'dark' ? 'border-slate-800 bg-slate-950/55' : 'border-slate-200 bg-slate-50/90'}`}>
+                <div className="mb-2 flex items-end justify-between gap-3">
+                  <div>
+                    <p className={`text-[11px] uppercase tracking-wider ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Planificador de pensum</p>
+                    <h2 className="text-base font-bold">Gestión Académica</h2>
+                    <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Vista {curriculumConfig?.viewId ?? 'principal'}</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    onClick={handleAddSemester}
+                    className={`rounded-lg border px-3 py-1.5 text-sm font-semibold ${theme === 'dark' ? 'border-emerald-700 bg-emerald-950/30 text-emerald-200 hover:bg-emerald-900/30' : 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'}`}
+                  >
+                    + Añadir semestre
+                  </button>
+                  <button
+                    onClick={handleFormat}
+                    className={`rounded-lg px-3 py-1.5 text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+                  >
+                    Formatear
+                  </button>
+                  <button
+                    onClick={resetLayout}
+                    className={`rounded-lg px-3 py-1.5 text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+                  >
+                    ↻ Restablecer orden
+                  </button>
+                  {(
+                    curriculumConfig?.creditCapPolicy.kind === 'normative' ||
+                    curriculumConfig?.creditCapPolicy.kind === 'none'
+                  ) && (
+                    <button
+                      onClick={
+                        curriculumConfig?.creditCapPolicy.kind === 'normative'
+                          ? handleToggleExtraCreditApproval
+                          : handleToggleNonReformedHighLoadApproval
+                      }
+                      className={`rounded-lg border px-3 py-1.5 text-sm font-semibold transition ${theme === 'dark'
+                        ? (
+                          (curriculumConfig?.creditCapPolicy.kind === 'normative' ? extraCreditApproved : nonReformedHighLoadApproved)
+                            ? 'border-amber-700/70 bg-amber-950/40 text-amber-200 hover:bg-amber-900/45'
+                            : 'border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800'
+                        )
+                        : (
+                          (curriculumConfig?.creditCapPolicy.kind === 'normative' ? extraCreditApproved : nonReformedHighLoadApproved)
+                            ? 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100'
+                            : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
+                        )}`}
+                      title={
+                        curriculumConfig?.creditCapPolicy.kind === 'normative'
+                          ? 'Extracreditación manual (semestres 3+): este toggle no calcula promedio automáticamente'
+                          : 'Extracreditado: habilitar manualmente condición para subir tope de 20 a 25 (promedio no se valida automáticamente)'
+                      }
+                    >
+                      {curriculumConfig?.creditCapPolicy.kind === 'normative'
+                        ? (extraCreditApproved ? 'Extracreditado: 21' : 'No extracreditado: 18')
+                        : (nonReformedHighLoadApproved ? 'Extracreditado: 25' : 'No extracreditado: 20')}
+                    </button>
+                  )}
+                  {HelpPanelComponent && (
+                    <button
+                      onClick={() => setShowHelpPanel(true)}
+                      className={`rounded-lg px-3 py-1.5 text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+                    >
+                      Ayuda
+                    </button>
+                  )}
+                  <button
+                    onClick={() => setShowHomologationsModal(true)}
+                    className={`rounded-lg px-3 py-1.5 text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+                  >
+                    Homologaciones
+                  </button>
+                  <button
+                    onClick={() => setShowElectivasInfo(true)}
+                    className={`rounded-lg px-3 py-1.5 text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+                  >
+                    Dudas
+                  </button>
+                  <button
+                    onClick={handleClearAll}
+                    className="danger-soft rounded-lg px-3 py-1.5 text-sm font-semibold transition"
+                  >
+                    ∅ Limpiar todos
+                  </button>
+                </div>
               </div>
 
-              <div className={`w-full max-w-xs rounded-xl border px-3 py-2.5 ${theme === 'dark' ? 'border-slate-800 bg-slate-950/60' : 'border-slate-200 bg-slate-50'} lg:w-[320px] lg:max-w-none`}>
+              <div className={`w-full rounded-xl border px-3 py-2.5 ${theme === 'dark' ? 'border-slate-800 bg-slate-950/60' : 'border-slate-200 bg-slate-50'}`}>
                 <div className="mb-2 flex items-end justify-between">
                   <p className="text-2xl font-extrabold leading-none text-amber-500">{progressPercent}%</p>
                   <p className={`text-xs font-semibold ${theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}`}>{completedCredits} de {totalCredits} créditos</p>
@@ -1023,7 +1031,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                   const isInter = Array.isArray(intersemestrals) && intersemestrals.includes(semester)
 
                   return (
-                    <div key={semester} className="w-[200px] flex-shrink-0">
+                    <div key={semester} className={`${isCustom ? 'w-[280px]' : 'w-[200px]'} flex-shrink-0`}>
                       <SemesterColumn
                         semester={semester}
                         credits={semesterCredits.get(semester) ?? 0}
@@ -1036,14 +1044,15 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                         label={displayLabelBySemester.get(semester)}
                         onMarkSemesterComplete={handleMarkSemesterComplete}
                         isComplete={isComplete}
-                        onMoveLeft={isCustom && semesterCourses.length === 0 ? moveEmptySemesterLeft : undefined}
-                        onMoveRight={isCustom && semesterCourses.length === 0 ? moveEmptySemesterRight : undefined}
+                        onMoveLeft={isCustom ? moveEmptySemesterLeft : undefined}
+                        onMoveRight={isCustom ? moveEmptySemesterRight : undefined}
                       >
                         {semesterCourses.map(course => {
                           const status = courseStatuses.get(course.code) ?? 'locked'
                           const choice = optionalChoices.get(course.code)
                           const specialCount = choice && choice.countAs !== 'regular' ? choice.countAs : null
-                          const replacedBy = replacedByMap.get(course.code)
+                          const replacedByCode = replacedByMap.get(course.code)
+                          const replacedBy = resolveCourseDisplayNameByCode(replacedByCode)
                           const dependencyKind = selectedPrereqSet.has(course.code)
                             ? 'prereq'
                             : (selectedCoreqSet.has(course.code) ? 'coreq' : null)
@@ -1052,7 +1061,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
 
                           if (isOldCurriculum && completedCourses.has(course.code)) {
                             const newCourseCode = inverseHomologations.get(course.code)
-                            if (newCourseCode) homologatedBy = newCourseCode
+                            if (newCourseCode) homologatedBy = resolveCourseDisplayNameByCode(newCourseCode)
                           }
 
                           return (
@@ -1069,6 +1078,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                               detailVisible={!infoPanelCollapsed && selectedCourseCode === course.code}
                               dependencyKind={dependencyKind}
                               dependencyAccent={dependencyAccent}
+                              theme={theme}
                               onClick={() => handleCourseCardClick(course)}
                               onDetailClick={() => {
                                 const isSameCourse = selectedCourseCode === course.code
@@ -1091,12 +1101,13 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                   const status = courseStatuses.get(activeDragId) ?? 'locked'
                   const choice = optionalChoices.get(activeDragId)
                   const specialCount = choice && choice.countAs !== 'regular' ? choice.countAs : null
-                  const replacedBy = replacedByMap.get(activeDragId)
+                  const replacedByCode = replacedByMap.get(activeDragId)
+                  const replacedBy = resolveCourseDisplayNameByCode(replacedByCode)
                   let homologatedBy: string | undefined
 
                   if (isOldCurriculum && completedCourses.has(activeDragId)) {
                     const newCourseCode = inverseHomologations.get(activeDragId)
-                    if (newCourseCode) homologatedBy = newCourseCode
+                    if (newCourseCode) homologatedBy = resolveCourseDisplayNameByCode(newCourseCode)
                   }
 
                   return (
@@ -1110,6 +1121,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                         curriculumConfig={curriculumConfig}
                         draggable={false}
                         isOverlay
+                        theme={theme}
                         onClick={() => {}}
                         onDetailClick={() => {}}
                       />
@@ -1122,7 +1134,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
         </section>
 
         {!infoPanelCollapsed && (
-          <aside className={`hidden rounded-2xl border p-4 lg:flex lg:flex-col ${theme === 'dark' ? 'border-slate-800 bg-slate-900/85 text-slate-100' : 'border-slate-200 bg-white text-slate-900'}`}>
+          <aside className={`hidden rounded-2xl border p-4 lg:flex lg:flex-col ${theme === 'dark' ? 'border-slate-800 bg-slate-900/85 text-slate-100' : 'border-slate-300 bg-white text-slate-900'}`}>
             <div className="space-y-2 border-b pb-3">
               <div className="flex items-start justify-between gap-2">
                 <p className={`text-[11px] uppercase tracking-wider ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Detalle de materia</p>
@@ -1137,7 +1149,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               <h3 className="text-2xl font-bold leading-tight">{selectedCourse?.name ?? 'Sin materia seleccionada'}</h3>
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 {selectedCourse && <span className={`rounded px-2 py-1 ${theme === 'dark' ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-700'}`}>{selectedCourse.code}</span>}
-                <span className={`rounded px-2 py-1 font-semibold ${selectedCourseStatus === 'completed' ? 'bg-emerald-100 text-emerald-700' : selectedCourseStatus === 'unlocked' ? 'bg-sky-100 text-sky-700' : 'bg-slate-200 text-slate-600'}`}>
+                <span className={`rounded px-2 py-1 font-semibold ${selectedCourseStatus === 'completed' ? (theme === 'dark' ? 'bg-emerald-900/40 text-emerald-200' : 'bg-emerald-100 text-emerald-700') : selectedCourseStatus === 'unlocked' ? (theme === 'dark' ? 'bg-sky-900/40 text-sky-200' : 'bg-sky-100 text-sky-700') : (theme === 'dark' ? 'bg-slate-700 text-slate-200' : 'bg-slate-200 text-slate-600')}`}>
                   {selectedCourseStatus === 'completed' ? 'Completada' : selectedCourseStatus === 'unlocked' ? 'Disponible' : 'Bloqueada'}
                 </span>
               </div>
@@ -1151,13 +1163,13 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                     {selectedCourse.prereq.map(code => (
                       <li
                         key={code}
-                        className={`rounded border-l-4 px-2 py-1.5 ${theme === 'dark' ? 'bg-slate-800/90 text-slate-100' : 'bg-slate-100 text-slate-800'}`}
+                        className={`rounded border border-l-4 px-2 py-1.5 ${theme === 'dark' ? 'border-slate-700 bg-slate-800/90 text-slate-100' : 'border-slate-300 bg-slate-100 text-slate-800'}`}
                         style={{ borderLeftColor: getCourseAccent(code).border }}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <span className="text-[12px] leading-tight">{indexes.courseMap.get(code)?.name ?? code}</span>
                           <span
-                            className="rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase"
+                            className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase ${theme === 'dark' ? 'border-slate-700' : 'border-slate-300'}`}
                             style={{
                               backgroundColor: getCourseAccent(code).bg,
                               color: getCourseAccent(code).text,
@@ -1181,13 +1193,13 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                     {selectedCourse.coreq.map(code => (
                       <li
                         key={code}
-                        className={`rounded border-l-4 px-2 py-1.5 ${theme === 'dark' ? 'bg-slate-800/90 text-slate-100' : 'bg-slate-100 text-slate-800'}`}
+                        className={`rounded border border-l-4 px-2 py-1.5 ${theme === 'dark' ? 'border-slate-700 bg-slate-800/90 text-slate-100' : 'border-slate-300 bg-slate-100 text-slate-800'}`}
                         style={{ borderLeftColor: getCourseAccent(code).border }}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <span className="text-[12px] leading-tight">{indexes.courseMap.get(code)?.name ?? code}</span>
                           <span
-                            className="rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase"
+                            className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase ${theme === 'dark' ? 'border-slate-700' : 'border-slate-300'}`}
                             style={{
                               backgroundColor: getCourseAccent(code).bg,
                               color: getCourseAccent(code).text,
@@ -1205,11 +1217,11 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               </div>
 
               <div className="grid grid-cols-2 gap-2">
-                <div className={`rounded-lg border p-2 ${theme === 'dark' ? 'border-slate-700 bg-slate-800' : 'border-slate-200 bg-slate-50'}`}>
+                <div className={`rounded-lg border p-2 ${theme === 'dark' ? 'border-slate-700 bg-slate-800' : 'border-slate-300 bg-slate-50'}`}>
                   <p className={`text-[11px] ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Créditos</p>
                   <p className="text-lg font-bold">{selectedCourse?.credits ?? 0}</p>
                 </div>
-                <div className={`rounded-lg border p-2 ${theme === 'dark' ? 'border-slate-700 bg-slate-800' : 'border-slate-200 bg-slate-50'}`}>
+                <div className={`rounded-lg border p-2 ${theme === 'dark' ? 'border-slate-700 bg-slate-800' : 'border-slate-300 bg-slate-50'}`}>
                   <p className={`text-[11px] ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Estado</p>
                   <p className="text-lg font-bold">{selectedCourseStatus === 'locked' ? 'Bloq.' : 'Activa'}</p>
                 </div>
@@ -1223,6 +1235,45 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                     : 'No hay descripción adicional disponible para esta materia.'}
                 </p>
               </div>
+
+              {isOldCurriculum && selectedCourse && selectedCourseHomologationCandidates.length > 0 && (
+                <div>
+                  <p className={`mb-2 text-xs uppercase tracking-wide ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
+                    Homologación desde plan nuevo
+                  </p>
+                  <div className="space-y-2">
+                    {selectedCourseHomologationCandidates.map(candidate => {
+                      const mappedTo = homologations.get(candidate.code)
+                      const isMappedToSelected = mappedTo === selectedCourse.code
+                      return (
+                        <div
+                          key={candidate.code}
+                          className={`rounded-lg border p-2 ${theme === 'dark' ? 'border-slate-700 bg-slate-800' : 'border-slate-300 bg-slate-50'}`}
+                        >
+                          <div className="mb-1 flex items-center justify-between gap-2">
+                            <p className="text-xs font-semibold leading-tight">{candidate.name}</p>
+                            <span className={`rounded px-1.5 py-0.5 text-[10px] ${theme === 'dark' ? 'bg-slate-700 text-slate-200' : 'bg-slate-200 text-slate-700'}`}>
+                              {candidate.code}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className={`text-[11px] ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>{candidate.credits} créditos</span>
+                            <button
+                              type="button"
+                              onClick={() => handleDetailHomologationToggle(candidate.code)}
+                              className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${isMappedToSelected
+                                ? (theme === 'dark' ? 'bg-indigo-900/40 text-indigo-200 hover:bg-indigo-900/60' : 'bg-indigo-100 text-indigo-700 hover:bg-indigo-200')
+                                : (theme === 'dark' ? 'bg-blue-700 text-white hover:bg-blue-600' : 'bg-blue-600 text-white hover:bg-blue-700')}`}
+                            >
+                              {isMappedToSelected ? 'Quitar homologación' : 'Homologar con esta'}
+                            </button>
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
 
             <button
@@ -1287,14 +1338,11 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
       {showHomologationsModal && (
         <HomologationsCoursesModal
           additionalCourses={additionalCourses}
-          homologableCourses={homologableCourses}
           completedCourses={completedCourses}
           onCourseToggle={handleCourseToggle}
-          onHomologableToggle={handleHomologableToggle}
           onClose={() => setShowHomologationsModal(false)}
           storageKey={storageKey}
           curriculumConfig={curriculumConfig}
-          isOldCurriculum={isOldCurriculum}
         />
       )}
 

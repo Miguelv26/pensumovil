@@ -42,11 +42,12 @@ type CourseNodeProps = {
   detailVisible?: boolean
   dependencyKind?: 'prereq' | 'coreq' | null
   dependencyAccent?: string
+  theme?: 'light' | 'dark'
   onClick: () => void
   onDetailClick?: () => void
 }
 
-function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, dependencyKind = null, dependencyAccent, onClick, onDetailClick }: Readonly<CourseNodeProps>) {
+function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, dependencyKind = null, dependencyAccent, theme = 'light', onClick, onDetailClick }: Readonly<CourseNodeProps>) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging, isOver } = useSortable({
     id: course.code,
     disabled: !draggable,
@@ -54,19 +55,19 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, c
 
   const colors = STATUS_COLORS[status]
   const dragHandleProps = useMemo(() => (draggable ? { ...listeners, ...attributes } : {}), [draggable, listeners, attributes])
+  const showSelectionAura = isSelected && detailVisible
   
   const style: CSSProperties = {
     transform: CSS.Transform.toString(transform),
     transition,
     background: colors.bg,
     border: `2px solid ${colors.border}`,
-    ...(dependencyAccent
-      ? {
-          borderLeftColor: dependencyAccent,
-          borderLeftWidth: '4px',
-        }
-      : {}),
+    boxShadow: showSelectionAura
+      ? '0 0 0 2px rgba(14, 165, 233, 0.98), 0 0 0 5px rgba(14, 165, 233, 0.25), 0 0 14px rgba(14, 165, 233, 0.28)'
+      : '0 2px 5px rgba(15, 23, 42, 0.16)',
   }
+
+  const selectedRingClass = showSelectionAura ? 'ring-0' : ''
 
   const handleClick = (e: React.MouseEvent) => {
     // Solo abrir modal si no está dragging
@@ -87,23 +88,13 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, c
       type="button"
       ref={setNodeRef}
       style={style}
-      className={`course-node relative flex h-[88px] ${isOverlay ? 'w-[138px] sm:w-[156px]' : 'w-full'} flex-shrink-0 flex-col gap-1 overflow-hidden rounded-md border border-slate-300 p-1.5 shadow-sm transition-all sm:h-[94px] sm:p-1.5 ${
-        isDragging ? 'z-10 border-dashed opacity-50 shadow-md scale-95' : 'hover:shadow-md'
-      } ${status === 'locked' ? 'opacity-45' : ''} ${isOver ? 'ring-1 ring-indigo-400' : ''} ${isSelected ? 'ring-2 ring-sky-400 ring-offset-1 ring-offset-transparent' : ''} cursor-pointer`}
+      className={`course-node relative flex h-[92px] ${isOverlay ? 'w-[138px] sm:w-[156px]' : 'w-full'} flex-shrink-0 flex-col gap-1 overflow-hidden rounded-md p-1.5 transition-all sm:h-[98px] sm:p-1.5 ${
+        isDragging ? 'z-10 border-dashed opacity-50 scale-95' : ''
+      } ${status === 'locked' && !showSelectionAura && !dependencyKind ? 'opacity-45' : ''} ${isOver ? 'ring-1 ring-indigo-400' : ''} ${selectedRingClass} cursor-pointer`}
       onClick={handleClick}
       data-dnd-draggable={draggable ? 'true' : 'false'}
       title={detailVisible ? 'Ocultar detalle de materia' : 'Ver detalle de materia'}
     >
-      {dependencyKind && dependencyAccent && (
-        <span
-          className="absolute bottom-1 left-1 rounded px-1 py-0.5 text-[8px] font-bold uppercase tracking-wide text-white"
-          style={{ backgroundColor: dependencyAccent }}
-          title={dependencyKind === 'prereq' ? 'Es prerrequisito de la materia seleccionada' : 'Es corequisito de la materia seleccionada'}
-        >
-          {dependencyKind === 'prereq' ? 'Pre' : 'Co'}
-        </span>
-      )}
-
       {course.isOptional && !isElectiveLikeCourse(course, curriculumConfig) && (
         <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-500 text-[10px] font-bold text-white shadow-sm" title="Materia opcional">
           ?
@@ -121,15 +112,34 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, c
         </span>
       )}
 
-      {homologatedBy && (
-        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded px-1 py-0.5 text-xs font-bold text-white shadow-sm bg-blue-600 z-30 min-w-[90px]" title={`Homologado con ${homologatedBy}`}>
-          → {homologatedBy} (3/{`${course.credits}`} créditos)
+      {dependencyKind && dependencyAccent && (
+        <span
+          className="absolute left-0 top-0 z-20 h-full w-1 rounded-l-md"
+          style={{ backgroundColor: dependencyAccent }}
+          aria-hidden="true"
+        />
+      )}
+
+      {dependencyKind && dependencyAccent && (
+        <span
+          className="absolute bottom-1 left-2 z-40 flex h-5 w-5 items-center justify-center rounded text-[7px] font-bold uppercase text-white shadow-md"
+          style={{ backgroundColor: dependencyAccent }}
+          title={dependencyKind === 'prereq' ? 'Es prerrequisito de la materia seleccionada' : 'Es corequisito de la materia seleccionada'}
+        >
+          {dependencyKind === 'prereq' ? 'Pre' : 'Co'}
         </span>
       )}
 
-      {replacedBy && (
-        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded px-1 py-0.5 text-xs font-bold text-white shadow-sm bg-orange-600 z-30 min-w-[90px]" title={`Reemplazado por ${replacedBy}`}>
-          → {replacedBy}    (3/{`${course.credits}`} créditos)
+      {(homologatedBy || replacedBy) && (
+        <span
+          className={`absolute bottom-1 left-10 z-40 inline-flex min-h-[22px] w-[80px] max-w-[80px] items-center justify-center rounded-sm px-1 py-0.5 text-center text-[9px] font-bold leading-[1] text-white shadow-sm whitespace-normal break-words ${homologatedBy ? 'bg-blue-600' : 'bg-orange-600'}`}
+          title={homologatedBy ? `Homologado con ${homologatedBy}` : `Reemplazado por ${replacedBy}`}
+        >
+          <span>
+            {homologatedBy ?? replacedBy}
+            <br />
+            (3/{`${course.credits}`} cr)
+          </span>
         </span>
       )}
 
@@ -146,24 +156,25 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, c
         </svg>
       </div>
 
-      <div className="flex h-full flex-col gap-0.5 text-[10px] leading-[1.1] sm:text-[10.5px]" style={{ color: colors.text }}>
+      <div className="grid h-full grid-rows-[auto_minmax(0,1fr)_auto_auto] gap-0.5 text-[10px] leading-[1.1] sm:text-[10.5px]" style={{ color: colors.text }}>
         <p className="text-[10px] font-bold leading-tight sm:text-[10.5px] truncate" style={{ color: colors.text }}>
           {course.code}
         </p>
-        <p className="line-clamp-2 text-[10px] font-medium leading-tight sm:text-[10.5px]" style={{ color: colors.text }}>
+        <p className="line-clamp-2 overflow-hidden text-[10px] font-medium leading-tight sm:text-[10.5px]" style={{ color: colors.text }}>
           {course.name}
         </p>
-        <div className="mt-auto flex items-center justify-between text-[10px] font-semibold sm:text-[10.5px]" style={{ color: colors.text }}>
+        <div className="flex items-center justify-between text-[10px] font-semibold sm:text-[10.5px]" style={{ color: colors.text }}>
           <span>{specialCount === 'electiva-prof' ? '3' : `${course.credits}`}</span>
           {status === 'completed' && (
             <span className="text-sm font-bold" style={{ color: colors.text }}>✓</span>
           )}
         </div>
-        <div className="flex justify-end">
+
+        <div className="mt-0.5 flex items-end gap-1">
           <button
             type="button"
             onClick={handleDetailClick}
-            className="rounded-md border px-1.5 py-0.5 text-[8.5px] font-semibold leading-tight shadow-sm"
+            className="ml-auto rounded-md border px-1.5 py-0.5 text-[8.5px] font-semibold leading-tight shadow-sm"
             style={{
               borderColor: detailVisible ? 'rgba(14, 165, 233, 0.95)' : 'rgba(148, 163, 184, 0.9)',
               background: detailVisible ? 'linear-gradient(180deg, rgba(14, 165, 233, 0.95) 0%, rgba(2, 132, 199, 0.95) 100%)' : 'rgba(226, 232, 240, 0.92)',

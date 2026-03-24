@@ -14,16 +14,16 @@
   color-scheme: light;
 
   --status-completed-bg: #d1fae5;
-  --status-completed-border: #10b981;
-  --status-completed-text: #065f46;
+  --status-completed-border: #059669;
+  --status-completed-text: #064e3b;
 
   --status-unlocked-bg: #dbeafe;
-  --status-unlocked-border: #3b82f6;
-  --status-unlocked-text: #1e40af;
+  --status-unlocked-border: #2563eb;
+  --status-unlocked-text: #1e3a8a;
 
   --status-locked-bg: #f3f4f6;
-  --status-locked-border: #9ca3af;
-  --status-locked-text: #6b7280;
+  --status-locked-border: #64748b;
+  --status-locked-text: #475569;
 
   --status-electiva-bg: #fef3c7;
   --status-electiva-border: #f59e0b;
