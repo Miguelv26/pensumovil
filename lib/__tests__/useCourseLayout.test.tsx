@@ -38,6 +38,36 @@ const COURSES_WITH_THIRD: Course[] = [
   },
 ]
 
+const CHAINED_PREREQ_COURSES: Course[] = [
+  {
+    code: 'A',
+    name: 'Base A',
+    credits: 3,
+    prereq: [],
+    coreq: [],
+    tags: ['Test'],
+    semester: 1,
+  },
+  {
+    code: 'B',
+    name: 'Depende de A',
+    credits: 3,
+    prereq: ['A'],
+    coreq: [],
+    tags: ['Test'],
+    semester: 2,
+  },
+  {
+    code: 'C',
+    name: 'Depende de B',
+    credits: 3,
+    prereq: ['B'],
+    coreq: [],
+    tags: ['Test'],
+    semester: 3,
+  },
+]
+
 describe('useCourseLayout credit-cap compatibility', () => {
   beforeEach(() => {
     localStorage.clear()
@@ -117,5 +147,21 @@ describe('useCourseLayout credit-cap compatibility', () => {
       const semester1Codes = (result.current.laidOutCoursesBySemester[1] ?? []).map(c => c.code)
       expect(semester1Codes).toContain('B')
     })
+  })
+
+  it('moves dependent chain and creates new semester when a prerequisite is moved forward', () => {
+    const { result } = renderHook(() => useCourseLayout(CHAINED_PREREQ_COURSES, 'layout-prereq-chain', 25))
+
+    act(() => {
+      result.current.moveCourse('A', 2, 0)
+    })
+
+    const semester2Codes = (result.current.laidOutCoursesBySemester[2] ?? []).map(c => c.code)
+    const semester3Codes = (result.current.laidOutCoursesBySemester[3] ?? []).map(c => c.code)
+    const semester4Codes = (result.current.laidOutCoursesBySemester[4] ?? []).map(c => c.code)
+
+    expect(semester2Codes).toContain('A')
+    expect(semester3Codes).toContain('B')
+    expect(semester4Codes).toContain('C')
   })
 })

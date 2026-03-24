@@ -324,23 +324,8 @@ export function useCourseLayout(
 
       const enforcedResult = enforcePrereqOrdering(orders, courseByCode)
 
-        if (enforcedResult.moves.length > 0 && typeof window !== 'undefined') {
-        const summary = enforcedResult.moves
-          .map(move => {
-            const c = courseByCode.get(move.code)
-            const label = c ? `${c.code} - ${c.name}` : move.code
-            return `${label}: Sem ${move.from} → Sem ${move.to}`
-          })
-          .join('\n')
-
-        const proceed = window.confirm(
-          `Para mantener el orden de prerrequisitos se moverán automáticamente estas materias:\n\n${summary}\n\n¿Quieres continuar?`
-        )
-
-        if (!proceed) {
-          return
-        }
-      }
+      // Apply dependent moves automatically to preserve prerequisite ordering.
+      // Avoid modal confirmations here because they can interrupt drag flows on some environments.
 
       const creditTotals = Array.from(enforcedResult.orders.entries()).map(([semester, codes]) => {
         const total = codes.reduce((sum, code) => {

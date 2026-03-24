@@ -40,11 +40,13 @@ type CourseNodeProps = {
   isOverlay?: boolean
   isSelected?: boolean
   detailVisible?: boolean
+  dependencyKind?: 'prereq' | 'coreq' | null
+  dependencyAccent?: string
   onClick: () => void
   onDetailClick?: () => void
 }
 
-function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, onClick, onDetailClick }: Readonly<CourseNodeProps>) {
+function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, dependencyKind = null, dependencyAccent, onClick, onDetailClick }: Readonly<CourseNodeProps>) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging, isOver } = useSortable({
     id: course.code,
     disabled: !draggable,
@@ -58,6 +60,12 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, c
     transition,
     background: colors.bg,
     border: `2px solid ${colors.border}`,
+    ...(dependencyAccent
+      ? {
+          borderLeftColor: dependencyAccent,
+          borderLeftWidth: '4px',
+        }
+      : {}),
   }
 
   const handleClick = (e: React.MouseEvent) => {
@@ -86,6 +94,16 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, c
       data-dnd-draggable={draggable ? 'true' : 'false'}
       title={detailVisible ? 'Ocultar detalle de materia' : 'Ver detalle de materia'}
     >
+      {dependencyKind && dependencyAccent && (
+        <span
+          className="absolute bottom-1 left-1 rounded px-1 py-0.5 text-[8px] font-bold uppercase tracking-wide text-white"
+          style={{ backgroundColor: dependencyAccent }}
+          title={dependencyKind === 'prereq' ? 'Es prerrequisito de la materia seleccionada' : 'Es corequisito de la materia seleccionada'}
+        >
+          {dependencyKind === 'prereq' ? 'Pre' : 'Co'}
+        </span>
+      )}
+
       {course.isOptional && !isElectiveLikeCourse(course, curriculumConfig) && (
         <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-500 text-[10px] font-bold text-white shadow-sm" title="Materia opcional">
           ?

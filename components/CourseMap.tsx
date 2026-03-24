@@ -836,7 +836,30 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     ? (courseStatuses.get(selectedCourse.code) ?? 'locked')
     : 'locked'
 
+  const selectedPrereqSet = useMemo(
+    () => (infoPanelCollapsed ? new Set<string>() : new Set(selectedCourse?.prereq ?? [])),
+    [selectedCourse, infoPanelCollapsed]
+  )
+  const selectedCoreqSet = useMemo(
+    () => (infoPanelCollapsed ? new Set<string>() : new Set(selectedCourse?.coreq ?? [])),
+    [selectedCourse, infoPanelCollapsed]
+  )
+
   const selectedCanToggle = Boolean(selectedCourse && (selectedCourseStatus !== 'locked' || selectedCourse.isHomologable))
+
+  const getCourseAccent = useCallback((code: string) => {
+    // Deterministic hue per course code so the same course keeps the same color.
+    let hash = 0
+    for (let i = 0; i < code.length; i += 1) {
+      hash = (hash * 31 + code.charCodeAt(i)) % 360
+    }
+    const hue = (hash + 360) % 360
+    return {
+      border: `hsl(${hue} 75% 48%)`,
+      bg: `hsl(${hue} 85% 90%)`,
+      text: `hsl(${hue} 70% 30%)`,
+    }
+  }, [])
 
   if (!mounted) {
     return (
@@ -858,17 +881,6 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
             <p className={`text-xs uppercase tracking-wider ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Planificador de pensum</p>
             <h2 className="text-lg font-bold">Gestión Académica</h2>
             <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Vista {curriculumConfig?.viewId ?? 'principal'}</p>
-          </div>
-
-          <div className={`rounded-xl border p-3 ${theme === 'dark' ? 'border-slate-800 bg-slate-950/70' : 'border-slate-200 bg-slate-50'}`}>
-            <div className="mb-2 flex items-center justify-between">
-              <span className={`text-xs font-semibold ${theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}`}>Progreso total</span>
-              <span className="text-lg font-bold text-amber-500">{progressPercent}%</span>
-            </div>
-            <div className={`h-2 rounded-full ${theme === 'dark' ? 'bg-slate-800' : 'bg-slate-200'}`}>
-              <div className="h-2 rounded-full bg-indigo-500 transition-all" style={{ width: `${progressPercent}%` }} />
-            </div>
-            <p className={`mt-2 text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>{completedCredits} de {totalCredits} créditos</p>
           </div>
 
           <div className="space-y-3">
@@ -977,9 +989,21 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               </span>
             </div>
 
-            <div>
-              <h1 className={`text-2xl sm:text-3xl font-bold ${theme === 'dark' ? 'text-slate-100' : 'text-slate-900'}`}>Curriculum Dashboard</h1>
-              <p className={`text-sm ${theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}`}>Marca, organiza y consulta avance sin perder las reglas del pensum.</p>
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <h1 className={`text-2xl sm:text-3xl font-bold ${theme === 'dark' ? 'text-slate-100' : 'text-slate-900'}`}>Curriculum Dashboard</h1>
+                <p className={`text-sm ${theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}`}>Marca, organiza y consulta avance sin perder las reglas del pensum.</p>
+              </div>
+
+              <div className={`w-full max-w-xs rounded-xl border px-3 py-2.5 ${theme === 'dark' ? 'border-slate-800 bg-slate-950/60' : 'border-slate-200 bg-slate-50'} lg:w-[320px] lg:max-w-none`}>
+                <div className="mb-2 flex items-end justify-between">
+                  <p className="text-2xl font-extrabold leading-none text-amber-500">{progressPercent}%</p>
+                  <p className={`text-xs font-semibold ${theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}`}>{completedCredits} de {totalCredits} créditos</p>
+                </div>
+                <div className={`h-2 rounded-full ${theme === 'dark' ? 'bg-slate-800' : 'bg-slate-200'}`}>
+                  <div className="h-2 rounded-full bg-amber-400 transition-all" style={{ width: `${progressPercent}%` }} />
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1020,6 +1044,10 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                           const choice = optionalChoices.get(course.code)
                           const specialCount = choice && choice.countAs !== 'regular' ? choice.countAs : null
                           const replacedBy = replacedByMap.get(course.code)
+                          const dependencyKind = selectedPrereqSet.has(course.code)
+                            ? 'prereq'
+                            : (selectedCoreqSet.has(course.code) ? 'coreq' : null)
+                          const dependencyAccent = dependencyKind ? getCourseAccent(course.code).border : undefined
                           let homologatedBy: string | undefined
 
                           if (isOldCurriculum && completedCourses.has(course.code)) {
@@ -1039,6 +1067,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                               draggable={isDraggable(course)}
                               isSelected={selectedCourseCode === course.code}
                               detailVisible={!infoPanelCollapsed && selectedCourseCode === course.code}
+                              dependencyKind={dependencyKind}
+                              dependencyAccent={dependencyAccent}
                               onClick={() => handleCourseCardClick(course)}
                               onDetailClick={() => {
                                 const isSameCourse = selectedCourseCode === course.code
@@ -1119,7 +1149,24 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                 {selectedCourse?.prereq?.length ? (
                   <ul className="space-y-1">
                     {selectedCourse.prereq.map(code => (
-                      <li key={code} className={`rounded px-2 py-1 ${theme === 'dark' ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-700'}`}>{code}</li>
+                      <li
+                        key={code}
+                        className={`rounded border-l-4 px-2 py-1.5 ${theme === 'dark' ? 'bg-slate-800/90 text-slate-100' : 'bg-slate-100 text-slate-800'}`}
+                        style={{ borderLeftColor: getCourseAccent(code).border }}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="text-[12px] leading-tight">{indexes.courseMap.get(code)?.name ?? code}</span>
+                          <span
+                            className="rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase"
+                            style={{
+                              backgroundColor: getCourseAccent(code).bg,
+                              color: getCourseAccent(code).text,
+                            }}
+                          >
+                            {code}
+                          </span>
+                        </div>
+                      </li>
                     ))}
                   </ul>
                 ) : (
@@ -1132,7 +1179,24 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                 {selectedCourse?.coreq?.length ? (
                   <ul className="space-y-1">
                     {selectedCourse.coreq.map(code => (
-                      <li key={code} className={`rounded px-2 py-1 ${theme === 'dark' ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-700'}`}>{code}</li>
+                      <li
+                        key={code}
+                        className={`rounded border-l-4 px-2 py-1.5 ${theme === 'dark' ? 'bg-slate-800/90 text-slate-100' : 'bg-slate-100 text-slate-800'}`}
+                        style={{ borderLeftColor: getCourseAccent(code).border }}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="text-[12px] leading-tight">{indexes.courseMap.get(code)?.name ?? code}</span>
+                          <span
+                            className="rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase"
+                            style={{
+                              backgroundColor: getCourseAccent(code).bg,
+                              color: getCourseAccent(code).text,
+                            }}
+                          >
+                            {code}
+                          </span>
+                        </div>
+                      </li>
                     ))}
                   </ul>
                 ) : (
