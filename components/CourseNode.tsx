@@ -37,17 +37,19 @@ type CourseNodeProps = {
   homologatedBy?: string
   curriculumConfig?: CurriculumConfig
   draggable: boolean
+  isOverlay?: boolean
+  isSelected?: boolean
+  detailVisible?: boolean
   onClick: () => void
 }
 
-function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, curriculumConfig, draggable, onClick }: CourseNodeProps) {
+function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, onClick }: Readonly<CourseNodeProps>) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging, isOver } = useSortable({
     id: course.code,
     disabled: !draggable,
   })
 
   const colors = STATUS_COLORS[status]
-  const isLocked = status === 'locked'
   const dragHandleProps = useMemo(() => (draggable ? { ...listeners, ...attributes } : {}), [draggable, listeners, attributes])
   
   const style: CSSProperties = {
@@ -65,14 +67,16 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, c
   }
 
   return (
-    <div
+    <button
+      type="button"
       ref={setNodeRef}
       style={style}
-      className={`relative flex min-w-[112px] max-w-[112px] flex-shrink-0 flex-col gap-[2px] rounded-md border border-slate-300 p-1.5 shadow-sm transition-all sm:min-w-[132px] sm:max-w-[132px] sm:p-[6px] ${
+      className={`course-node relative flex h-[88px] ${isOverlay ? 'w-[138px] sm:w-[156px]' : 'w-full'} flex-shrink-0 flex-col gap-1 overflow-hidden rounded-md border border-slate-300 p-1.5 shadow-sm transition-all sm:h-[94px] sm:p-1.5 ${
         isDragging ? 'z-10 border-dashed opacity-50 shadow-md scale-95' : 'hover:shadow-md'
-      } ${isLocked ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'} ${isOver ? 'ring-1 ring-indigo-400' : ''}`}
+      } ${status === 'locked' ? 'opacity-45' : ''} ${isOver ? 'ring-1 ring-indigo-400' : ''} ${isSelected ? 'ring-2 ring-sky-400 ring-offset-1 ring-offset-transparent' : ''} cursor-pointer`}
       onClick={handleClick}
       data-dnd-draggable={draggable ? 'true' : 'false'}
+      title={detailVisible ? 'Ocultar detalle de materia' : 'Ver detalle de materia'}
     >
       {course.isOptional && !isElectiveLikeCourse(course, curriculumConfig) && (
         <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-500 text-[10px] font-bold text-white shadow-sm" title="Materia opcional">
@@ -103,36 +107,46 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, c
         </span>
       )}
 
-      <button
-        type="button"
+      <div
         className={`drag-handle absolute right-1 top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-600 shadow-sm transition-all sm:h-4 sm:w-4 ${
           draggable ? 'cursor-grab hover:text-gray-800 hover:shadow-md' : 'cursor-not-allowed opacity-20'
         }`}
         onClick={event => event.stopPropagation()}
         {...dragHandleProps}
-        disabled={!draggable}
-        aria-label="Reordenar"
+        aria-hidden="true"
       >
         <svg viewBox="0 0 20 20" className="h-[10px] w-[10px]" fill="currentColor">
           <path d="M7 4h6v2H7V4zm0 5h6v2H7V9zm0 5h6v2H7v-2z" />
         </svg>
-      </button>
+      </div>
 
-      <div className="flex flex-col gap-[2px] text-[10px] leading-[1.1] sm:text-[10.5px]" style={{ color: colors.text }}>
-        <p className="text-[10px] font-bold sm:text-[10.5px] sm:truncate" style={{ color: colors.text }}>
+      <div className="flex h-full flex-col gap-0.5 text-[10px] leading-[1.1] sm:text-[10.5px]" style={{ color: colors.text }}>
+        <p className="text-[10px] font-bold leading-tight sm:text-[10.5px] truncate" style={{ color: colors.text }}>
           {course.code}
         </p>
         <p className="line-clamp-2 text-[10px] font-medium leading-tight sm:text-[10.5px]" style={{ color: colors.text }}>
           {course.name}
         </p>
-        <div className="flex items-center justify-between text-[10px] font-semibold sm:text-[10.5px]" style={{ color: colors.text }}>
+        <div className="mt-auto flex items-center justify-between text-[10px] font-semibold sm:text-[10.5px]" style={{ color: colors.text }}>
           <span>{specialCount === 'electiva-prof' ? '3' : `${course.credits}`}</span>
           {status === 'completed' && (
             <span className="text-sm font-bold" style={{ color: colors.text }}>✓</span>
           )}
         </div>
+        <div className="flex justify-end">
+          <span
+            className="rounded-md border px-1.5 py-0.5 text-[8.5px] font-semibold leading-tight shadow-sm"
+            style={{
+              borderColor: detailVisible ? 'rgba(14, 165, 233, 0.95)' : 'rgba(148, 163, 184, 0.9)',
+              background: detailVisible ? 'linear-gradient(180deg, rgba(14, 165, 233, 0.95) 0%, rgba(2, 132, 199, 0.95) 100%)' : 'rgba(226, 232, 240, 0.92)',
+              color: detailVisible ? 'rgb(248, 250, 252)' : 'rgb(15, 23, 42)',
+            }}
+          >
+            {detailVisible ? 'Ocultar' : 'Detalle'}
+          </span>
+        </div>
       </div>
-    </div>
+    </button>
   )
 }
 

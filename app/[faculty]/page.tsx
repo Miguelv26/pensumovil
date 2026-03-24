@@ -8,9 +8,9 @@ export function generateStaticParams() {
 
 export default async function FacultyPage({
   params,
-}: {
+}: Readonly<{
   params: Promise<{ faculty: string }>;
-}) {
+}>) {
   const { faculty: facultyId } = await params;
   const faculty = getFaculty(facultyId);
 
@@ -19,34 +19,33 @@ export default async function FacultyPage({
   }
 
   return (
-    <div className="min-h-[100svh] p-6 flex items-center justify-center">
-      <div className="w-full max-w-xl rounded-2xl border bg-white p-8 shadow-xl">
-        <h1 className="text-2xl font-bold text-center mb-2">{faculty.name}</h1>
-        <p className="text-center text-slate-600 mb-8">Selecciona una carrera</p>
+    <main className="menu-hero min-h-[100svh] p-4 sm:p-6 flex items-center justify-center">
+      <section className="menu-card w-full max-w-3xl rounded-3xl p-6 sm:p-9">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <Link href="/" className="menu-chip" aria-label="Volver al selector de facultades">
+            ← Cambiar facultad
+          </Link>
+          <span className="menu-chip">Paso 2 de 3</span>
+        </div>
+
+        <p className="text-xs sm:text-sm text-slate-500 mb-2">Inicio / {faculty.name}</p>
+        <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-3">{faculty.name}</h1>
+        <p className="text-sm sm:text-base text-slate-700 mb-6 max-w-2xl">
+          Elige la carrera para abrir sus planes disponibles y consultar avance, prerrequisitos y homologaciones.
+        </p>
 
         <div className="space-y-3">
           {faculty.careers.map((c) => (
-            <Link
-              key={c.id}
-              href={`/${facultyId}/${c.id}`}
-              className="block w-full rounded-xl bg-indigo-600 px-5 py-4 text-center text-white font-semibold hover:bg-indigo-700"
-            >
-              {c.name}
+            <Link key={c.id} href={`/${facultyId}/${c.id}`} className="menu-cta" aria-label={`Ver vistas de ${c.name}`}>
+              <span className="flex flex-col">
+                <span>{c.name}</span>
+                <span className="text-xs font-medium text-slate-500">Abrir planes y herramientas de avance</span>
+              </span>
+              <span className="text-base" aria-hidden="true">→</span>
             </Link>
           ))}
         </div>
-
-        <div className="mt-8 text-center">
-                <Link
-                  href=".."
-                  className="fixed top-6 left-6 z-50 group flex items-center gap-2 px-5 py-2 rounded-full bg-blue-600 text-white font-bold shadow-lg transition-all duration-200 hover:scale-105 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400"
-                  style={{ textDecoration: 'none' }}
-                >
-                  <span className="inline-block transition-transform group-hover:-translate-x-1">←</span>
-                  <span>Volver</span>
-                </Link>
-        </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

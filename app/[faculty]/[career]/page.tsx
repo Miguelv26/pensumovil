@@ -7,9 +7,9 @@ export function generateStaticParams() {
 
 export default async function CareerMenuPage({
   params,
-}: {
+}: Readonly<{
   params: Promise<{ faculty: string; career: string }>;
-}) {
+}>) {
   const { faculty, career: careerId } = await params;
 
   const career = getCareer(faculty, careerId);
@@ -19,34 +19,38 @@ export default async function CareerMenuPage({
   }
 
   return (
-    <div className="min-h-[100svh] p-6 flex items-center justify-center">
-      <div className="w-full max-w-2xl rounded-2xl border bg-white p-8 shadow-xl">
-        <h1 className="text-3xl font-bold text-center mb-2">{career.name}</h1>
-        <p className="text-center text-slate-600 mb-8">¿Qué deseas ver?</p>
+    <main className="menu-hero min-h-[100svh] p-4 sm:p-6 flex items-center justify-center">
+      <section className="menu-card w-full max-w-3xl rounded-3xl p-6 sm:p-9">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <Link href={`/${faculty}`} className="menu-chip" aria-label="Volver al selector de carrera">
+            ← Cambiar carrera
+          </Link>
+          <span className="menu-chip">Paso 3 de 3</span>
+        </div>
+
+        <p className="text-xs sm:text-sm text-slate-500 mb-2">Inicio / {faculty} / {career.name}</p>
+        <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-3">{career.name}</h1>
+        <p className="text-sm sm:text-base text-slate-700 mb-6 max-w-2xl">
+          Selecciona la vista que necesitas. Puedes abrir el pensum actual, el anterior o el módulo de homologaciones.
+        </p>
 
         <div className="space-y-3">
           {career.views.map((v) => (
             <Link
               key={v.id}
               href={`/${faculty}/${careerId}/${v.id}`}
-              className="block w-full rounded-xl bg-blue-600 px-5 py-4 text-center text-white font-semibold hover:bg-blue-700"
+              className="menu-cta"
+              aria-label={`Abrir ${v.label}`}
             >
-              {v.label}
+              <span className="flex flex-col">
+                <span>{v.label}</span>
+                <span className="text-xs font-medium text-slate-500">Entrar a esta vista</span>
+              </span>
+              <span className="text-base" aria-hidden="true">→</span>
             </Link>
           ))}
         </div>
-
-        <div className="mt-8 text-center">
-            <Link
-              href=".."
-              className="fixed top-6 left-6 z-50 group flex items-center gap-2 px-5 py-2 rounded-full bg-blue-600 text-white font-bold shadow-lg transition-all duration-200 hover:scale-105 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400"
-              style={{ textDecoration: 'none' }}
-            >
-              <span className="inline-block transition-transform group-hover:-translate-x-1">←</span>
-              <span>Volver</span>
-            </Link>
-        </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
