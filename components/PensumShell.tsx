@@ -5,7 +5,6 @@ import HomologationsViewer from '@/components/HomologationsViewer'
 import type { CoursesDataset, CurriculumConfig } from '@/lib/types'
 import type { Homologations } from '@/lib/homologations'
 import Link from 'next/link'
-import { getHelpPanelComponent } from '@/lib/helpPanelRegistry'
 
 type Props = {
   mode: 'coursemap' | 'homologations'
@@ -59,9 +58,6 @@ export default function PensumShell({
     )
   }
 
-  // Explicit config-driven help panel selection (from registry).
-  const HelpPanelComponent = getHelpPanelComponent(curriculumConfig.helpPanel)
-  
   return (
     <>
       <CourseMapContainer
@@ -70,9 +66,10 @@ export default function PensumShell({
         referenceNewCurriculumCourses={referenceNewCurriculumCourses}
         storageKey={storageKey}
         curriculumConfig={curriculumConfig}
+        helpPanelId={curriculumConfig.helpPanel}
+        helpPanelRuleset={curriculumConfig.ruleset}
         onBackHref={onBackHref}
       />
-      {HelpPanelComponent && <HelpPanelComponent ruleset={curriculumConfig.ruleset} />}
     </>
   )
 }

@@ -3,7 +3,7 @@
 import { useMemo } from 'react'
 import CourseMap from '@/components/CourseMap'
 import { buildIndexes } from '@/lib/graph'
-import type { CoursesDataset, CurriculumConfig } from '@/lib/types'
+import type { CoursesDataset, CurriculumConfig, CurriculumRuleset } from '@/lib/types'
 import type { Homologations } from '@/lib/homologations'
 
 type CourseMapContainerProps = {
@@ -12,6 +12,8 @@ type CourseMapContainerProps = {
   referenceNewCurriculumCourses?: CoursesDataset['courses']
   storageKey?: string
   curriculumConfig: CurriculumConfig
+  helpPanelId?: string | null
+  helpPanelRuleset?: CurriculumRuleset
   onBackHref?: string
 }
 
@@ -21,6 +23,8 @@ export default function CourseMapContainer({
   referenceNewCurriculumCourses,
   storageKey,
   curriculumConfig,
+  helpPanelId,
+  helpPanelRuleset,
   onBackHref,
 }: CourseMapContainerProps) {
   const indexes = useMemo(() => (dataset ? buildIndexes(dataset.courses) : null), [dataset])
@@ -40,6 +44,8 @@ export default function CourseMapContainer({
       indexes={indexes}
       storageKey={storageKey}
       curriculumConfig={curriculumConfig}
+      helpPanelId={helpPanelId}
+      helpPanelRuleset={helpPanelRuleset}
       courses={dataset.courses}
       homologationsData={homologationsData}
       referenceNewCurriculumCourses={referenceNewCurriculumCourses}

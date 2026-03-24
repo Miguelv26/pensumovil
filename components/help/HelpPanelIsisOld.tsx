@@ -1,19 +1,26 @@
 import { useState } from 'react';
 import { useTheme } from '../../lib/themeContext';
 
+type HelpPanelIsisOldProps = {
+	isOpen?: boolean
+	onOpenChange?: (open: boolean) => void
+	hideFloatingTrigger?: boolean
+}
 
-export default function HelpPanelIsisOld() {
-	const [isOpen, setIsOpen] = useState(true);
+export default function HelpPanelIsisOld({ isOpen, onOpenChange, hideFloatingTrigger = false }: HelpPanelIsisOldProps) {
+	const [internalOpen, setInternalOpen] = useState(true);
+	const open = isOpen ?? internalOpen;
+	const setOpen = onOpenChange ?? setInternalOpen;
 	const { theme } = useTheme();
 
 		return (
 			<>
-				{isOpen && (
-					<div className="fixed inset-0 z-30 transition-opacity duration-300 backdrop-blur-sm bg-black/30" onClick={() => setIsOpen(false)}></div>
+				{open && (
+					<div className="fixed inset-0 z-30 transition-opacity duration-300 backdrop-blur-sm bg-black/30" onClick={() => setOpen(false)}></div>
 				)}
-				{!isOpen && (
+				{!open && !hideFloatingTrigger && (
 					<button
-						onClick={() => setIsOpen(true)}
+						onClick={() => setOpen(true)}
 						className={`fixed bottom-6 right-6 rounded-full w-14 h-14 flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-110 z-40 font-bold text-xl ${
 							theme === 'dark'
 								? 'bg-blue-700 hover:bg-blue-600 text-white'
@@ -24,10 +31,10 @@ export default function HelpPanelIsisOld() {
 						?
 					</button>
 				)}
-				{isOpen && (
+				{open && (
 					<div
 						className={`fixed inset-0 flex items-center justify-center z-40`}
-						onClick={() => setIsOpen(false)}
+						onClick={() => setOpen(false)}
 					>
 						<div
 							className={`relative w-full max-w-3xl mx-auto rounded-lg shadow-2xl max-h-[90vh] overflow-y-auto p-8 border-l-4 ${
@@ -40,7 +47,7 @@ export default function HelpPanelIsisOld() {
 							<div className="flex justify-between items-center mb-4">
 								<h3 className={`text-lg font-bold ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>¿Cómo usar PensuMovil ISIS Antiguo?</h3>
 								<button
-									onClick={() => setIsOpen(false)}
+									onClick={() => setOpen(false)}
 									className={`font-bold text-2xl px-2 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 transition ${theme === 'dark' ? 'text-gray-400 hover:text-gray-300' : 'text-gray-500 hover:text-gray-700'}`}
 									aria-label="Cerrar ayuda"
 								>

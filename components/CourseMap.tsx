@@ -15,7 +15,7 @@ import {
   DragOverlay,
 } from '@dnd-kit/core'
 import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable'
-import { Course, Indexes, CurriculumConfig } from '@/lib/types'
+import { Course, Indexes, CurriculumConfig, CurriculumRuleset } from '@/lib/types'
 import { calculateCourseStatuses } from '@/lib/graph'
 import {
   getCompletedCourses,
@@ -65,11 +65,14 @@ import {
   calculateSemesterCreditsByRules,
   calculateCompletedCreditsByRules,
 } from '@/lib/services/optionalCoursesService'
+import { getHelpPanelComponent } from '@/lib/helpPanelRegistry'
 
 export type CourseMapProps = {
   indexes: Indexes
   storageKey: string
   curriculumConfig?: CurriculumConfig
+  helpPanelId?: string | null
+  helpPanelRuleset?: CurriculumRuleset
   isOldCurriculum?: boolean
   courses: Course[]
   homologationsData?: Homologations
@@ -228,7 +231,7 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
 
 import { useTheme } from "@/lib/themeContext";
 
-export default function CourseMap({ indexes, storageKey, curriculumConfig, isOldCurriculum: isOldCurriculumProp, courses, homologationsData: homologationsDataProp, referenceNewCurriculumCourses, onBack }: Readonly<CourseMapProps>) {
+export default function CourseMap({ indexes, storageKey, curriculumConfig, helpPanelId, helpPanelRuleset, isOldCurriculum: isOldCurriculumProp, courses, homologationsData: homologationsDataProp, referenceNewCurriculumCourses, onBack }: Readonly<CourseMapProps>) {
   // Temporary compatibility fallback when parent still does not provide datasets.
   const homologationsData: Homologations = homologationsDataProp ?? { newToOld: {}, oldToNew: {} }
   const newCurriculumCourses = referenceNewCurriculumCourses ?? []
@@ -250,6 +253,12 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
   const [activeDragId, setActiveDragId] = useState<string | null>(null)
   const [extraCreditApproved, setExtraCreditApproved] = useState(false)
   const [nonReformedHighLoadApproved, setNonReformedHighLoadApproved] = useState(false)
+  const [showHelpPanel, setShowHelpPanel] = useState(false)
+
+  const HelpPanelComponent = useMemo(
+    () => getHelpPanelComponent(helpPanelId ?? curriculumConfig?.helpPanel ?? null),
+    [helpPanelId, curriculumConfig?.helpPanel]
+  )
 
   const isOldCurriculum = isOldCurriculumProp ?? curriculumConfig?.isOldCurriculum ?? false
 
@@ -920,6 +929,14 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
 
             <div className="space-y-2">
               <p className={`px-1 text-[11px] uppercase tracking-wide ${theme === 'dark' ? 'text-slate-500' : 'text-slate-500'}`}>Consulta</p>
+              {HelpPanelComponent && (
+                <button
+                  onClick={() => setShowHelpPanel(true)}
+                  className={`w-full rounded-lg px-3 py-2 text-left text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+                >
+                  Ayuda
+                </button>
+              )}
               <button
                 onClick={() => setShowHomologationsModal(true)}
                 className={`w-full rounded-lg px-3 py-2 text-left text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
@@ -1212,6 +1229,15 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, isOld
           storageKey={storageKey}
           curriculumConfig={curriculumConfig}
           isOldCurriculum={isOldCurriculum}
+        />
+      )}
+
+      {HelpPanelComponent && (
+        <HelpPanelComponent
+          ruleset={helpPanelRuleset ?? curriculumConfig?.ruleset}
+          isOpen={showHelpPanel}
+          onOpenChange={setShowHelpPanel}
+          hideFloatingTrigger
         />
       )}
     </div>
