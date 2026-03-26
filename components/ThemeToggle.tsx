@@ -1,24 +1,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 
 import { useTheme } from "../lib/themeContext";
 
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
-  const pathname = usePathname();
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const [hideInPensum, setHideInPensum] = useState(false);
-
-  // Pensum view pages follow /{faculty}/{career}/{view}
-  const isPensumView = /^\/[^/]+\/[^/]+\/[^/]+\/?$/.test(pathname);
+  const [dynamicRight, setDynamicRight] = useState<number | null>(null);
 
   useEffect(() => {
-    if (!isPensumView) {
-      setHideInPensum(false);
-      return;
-    }
-
     const COLLISION_MARGIN = 8;
 
     const intersects = (a: DOMRect, b: DOMRect) => {
@@ -34,12 +25,34 @@ export default function ThemeToggle() {
       const button = buttonRef.current;
       if (!button) {
         setHideInPensum(false);
+        setDynamicRight(null);
         return;
       }
 
+      const isPlannerView = Boolean(document.querySelector('.semester-card, .course-node'));
+      if (!isPlannerView) {
+        setHideInPensum(false);
+        setDynamicRight(null);
+        return;
+      }
+
+      // Check if detail panel is open (visible) and reposition toggle to the left of it
+      const detailPanel = document.querySelector('[data-course-detail-panel="true"]') as HTMLElement | null;
+      const isPanelVisible = detailPanel && window.getComputedStyle(detailPanel).display !== 'none' && window.innerWidth >= 1024;
+      
+      if (isPanelVisible && detailPanel) {
+        const panelRect = detailPanel.getBoundingClientRect();
+        // Move button to the left of the panel with some margin
+        const offset = Math.max(16, Math.round(window.innerWidth - panelRect.left + 12));
+        setDynamicRight(offset);
+      } else {
+        setDynamicRight(null);
+      }
+
       const buttonRect = button.getBoundingClientRect();
+      // Only check collision with pensum elements, NOT the detail panel close button
       const protectedElements = Array.from(
-        document.querySelectorAll('.top-bar, .semester-card, .course-node')
+        document.querySelectorAll('.semester-card, .course-node')
       ) as HTMLElement[];
 
       if (protectedElements.length === 0) {
@@ -62,43 +75,48 @@ export default function ThemeToggle() {
     const resizeObserver = new ResizeObserver(scheduleUpdate);
     resizeObserver.observe(document.body);
     const protectedElements = Array.from(
-      document.querySelectorAll('.top-bar, .semester-card, .course-node')
+      document.querySelectorAll('.semester-card, .course-node')
     ) as HTMLElement[];
     protectedElements.forEach((el) => resizeObserver.observe(el));
+    const detailPanel = document.querySelector('[data-course-detail-panel="true"]') as HTMLElement | null;
+    if (detailPanel) resizeObserver.observe(detailPanel);
+
+    const mutationObserver = new MutationObserver(scheduleUpdate);
+    mutationObserver.observe(document.body, { childList: true, subtree: true, attributes: true });
 
     return () => {
       window.removeEventListener('resize', scheduleUpdate);
       window.removeEventListener('scroll', scheduleUpdate);
       resizeObserver.disconnect();
+      mutationObserver.disconnect();
     };
-  }, [isPensumView, pathname]);
+  }, []);
 
   return (
     <button
       ref={buttonRef}
       onClick={toggleTheme}
-      className={`fixed top-4 right-3 sm:right-4 z-50 rounded-full px-3 py-2 sm:px-4 shadow transition ${isPensumView && hideInPensum ? 'inline-flex opacity-0 pointer-events-none' : 'inline-flex'}
+      className={`fixed top-4 right-3 sm:right-4 z-50 h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 ${hideInPensum ? 'inline-flex opacity-0 pointer-events-none scale-95' : 'inline-flex opacity-100 scale-100'}
         ${theme === 'dark'
-          ? 'bg-gray-800 text-gray-200 hover:bg-gray-700 border border-gray-700'
-          : 'bg-gray-200 text-gray-800 hover:bg-gray-300 border border-gray-300'}`}
+          ? 'border-slate-700 bg-slate-900/90 text-slate-100 shadow-[0_6px_18px_rgba(2,6,23,0.45)] hover:bg-slate-800'
+          : 'border-slate-300 bg-white text-slate-700 shadow-[0_6px_14px_rgba(15,23,42,0.14)] hover:bg-slate-100'}
+        focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 ${theme === 'dark' ? 'focus:ring-offset-slate-950' : 'focus:ring-offset-white'}`}
+      style={dynamicRight !== null ? { right: `${dynamicRight}px` } : undefined}
       aria-label="Cambiar tema"
       title={theme === "dark" ? "Cambiar a claro" : "Cambiar a oscuro"}
       type="button"
       key={theme}
     >
-      <span className="flex items-center gap-2">
-        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          {theme === "dark" ? (
-            <>
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.36 6.36-1.42-1.42M8.05 8.05 6.64 6.64m10.72 0-1.41 1.41M8.05 15.95 6.64 17.36" />
-            </>
-          ) : (
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          )}
+      {theme === "dark" ? (
+        <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.36 6.36-1.42-1.42M8.05 8.05 6.64 6.64m10.72 0-1.41 1.41M8.05 15.95 6.64 17.36" />
         </svg>
-        <span className="hidden sm:inline">{theme === "dark" ? "Claro" : "Oscuro"}</span>
-      </span>
+      ) : (
+        <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      )}
     </button>
   );
 }

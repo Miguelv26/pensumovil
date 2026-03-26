@@ -81,6 +81,7 @@ export type CourseMapProps = {
 type SemesterColumnProps = {
   semester: number
   credits: number
+  totalCredits: number
   courseCodes: string[]
   hasCourses: boolean
   children: ReactNode
@@ -97,7 +98,7 @@ type SemesterColumnProps = {
   onMoveRight?: (semester: number) => void
 }
 
-function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, onMarkSemesterComplete, isComplete, width, isCustom, onRemoveSemester, theme, isIntersemestral, onToggleIntersemestral, label, onMoveLeft, onMoveRight }: Readonly<SemesterColumnProps>) {
+function SemesterColumn({ semester, credits, totalCredits, courseCodes, hasCourses, children, onMarkSemesterComplete, isComplete, width, isCustom, onRemoveSemester, theme, isIntersemestral, onToggleIntersemestral, label, onMoveLeft, onMoveRight }: Readonly<SemesterColumnProps>) {
   const containerId = `semester-${semester}`
   const { setNodeRef, isOver } = useDroppable({ id: containerId })
 
@@ -127,7 +128,7 @@ function SemesterColumn({ semester, credits, courseCodes, hasCourses, children, 
         <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-1">
           <span className={`text-xs font-bold px-1.5 py-0.5 rounded text-xs ${
             isIntersemestral ? 'text-emerald-100 bg-emerald-700/40' : 'text-indigo-100 bg-indigo-700/40'
-          } whitespace-nowrap`}>{credits} Créditos</span>
+          } whitespace-nowrap`}>{credits}/{totalCredits} créditos</span>
           {isCustom && onMoveLeft && onMoveRight && (
             <div className="flex items-center gap-1">
               <button
@@ -507,6 +508,21 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     })
   }, [semesterOrder, laidOutCoursesBySemester, replacedByMap, optionalChoices, completedCourses, homologations, inverseHomologations])
 
+  const semesterTotalCredits = useMemo(() => {
+    const totals = new Map<number, number>()
+
+    semesterOrder.forEach(semester => {
+      const coursesInSemester = laidOutCoursesBySemester[semester] ?? []
+      const total = coursesInSemester.reduce((sum, course) => {
+        if (course.optionalGroup === 'additional-courses') return sum
+        return sum + (course.credits ?? 0)
+      }, 0)
+      totals.set(semester, total)
+    })
+
+    return totals
+  }, [semesterOrder, laidOutCoursesBySemester])
+
   const availableCLEs = useMemo(() => {
     return filterAvailableCLEs(coursesFromIndex, curriculumConfig)
   }, [coursesFromIndex, curriculumConfig])
@@ -770,6 +786,11 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const totalCredits = useMemo(() => getCurriculumTotalCredits(courses, curriculumConfig), [courses, curriculumConfig])
   const progressPercent = totalCredits > 0 ? Math.min(100, Math.round((completedCredits / totalCredits) * 100)) : 0
   const reformStatusLabel = curriculumConfig?.reformStatus === 'reformed' ? 'Plan reformado' : 'Plan no reformado'
+  const progressCareerLabel = useMemo(() => {
+    const ruleset = curriculumConfig?.ruleset?.toLowerCase() ?? ''
+    if (ruleset.includes('isis')) return 'Ingeniería de Sistemas'
+    return 'la carrera'
+  }, [curriculumConfig?.ruleset])
 
   const selectedCourse = useMemo(() => {
     if (selectedCourseCode) {
@@ -891,7 +912,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
 
   const dashboardColumnsClass = infoPanelCollapsed
     ? 'lg:grid-cols-[minmax(0,1fr)]'
-    : 'lg:grid-cols-[minmax(0,1fr)_300px]'
+    : 'lg:grid-cols-[minmax(0,1fr)_400px]'
 
   return (
     <div className={`h-[100svh] p-2 sm:p-3 overflow-hidden ${theme === 'dark' ? 'bg-slate-950' : 'bg-slate-100'}`}>
@@ -1006,7 +1027,10 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               <div className={`w-full rounded-xl border px-3 py-2.5 ${theme === 'dark' ? 'border-slate-800 bg-slate-950/60' : 'border-slate-200 bg-slate-50'}`}>
                 <div className="mb-2 flex items-end justify-between">
                   <p className="text-2xl font-extrabold leading-none text-amber-500">{progressPercent}%</p>
-                  <p className={`text-xs font-semibold ${theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}`}>{completedCredits} de {totalCredits} créditos</p>
+                  <div className="text-right">
+                    <p className={`text-xs font-semibold ${theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}`}>{completedCredits} de {totalCredits} créditos</p>
+                    <p className={`text-[11px] ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>De {progressCareerLabel}</p>
+                  </div>
                 </div>
                 <div className={`h-2 rounded-full ${theme === 'dark' ? 'bg-slate-800' : 'bg-slate-200'}`}>
                   <div className="h-2 rounded-full bg-amber-400 transition-all" style={{ width: `${progressPercent}%` }} />
@@ -1031,10 +1055,11 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                   const isInter = Array.isArray(intersemestrals) && intersemestrals.includes(semester)
 
                   return (
-                    <div key={semester} className={`${isCustom ? 'w-[280px]' : 'w-[200px]'} flex-shrink-0`}>
+                    <div key={semester} className={`${isCustom ? 'w-[280px]' : 'w-[220px]'} flex-shrink-0`}>
                       <SemesterColumn
                         semester={semester}
                         credits={semesterCredits.get(semester) ?? 0}
+                        totalCredits={semesterTotalCredits.get(semester) ?? 0}
                         courseCodes={courseCodes}
                         hasCourses={semesterCourses.length > 0}
                         isCustom={isCustom}
@@ -1134,14 +1159,14 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
         </section>
 
         {!infoPanelCollapsed && (
-          <aside className={`hidden rounded-2xl border p-4 lg:flex lg:flex-col ${theme === 'dark' ? 'border-slate-800 bg-slate-900/85 text-slate-100' : 'border-slate-300 bg-white text-slate-900'}`}>
+          <aside data-course-detail-panel="true" className={`hidden rounded-2xl border p-4 lg:flex lg:flex-col ${theme === 'dark' ? 'border-slate-800 bg-slate-900/85 text-slate-100' : 'border-slate-300 bg-white text-slate-900'}`}>
             <div className="space-y-2 border-b pb-3">
               <div className="flex items-start justify-between gap-2">
-                <p className={`text-[11px] uppercase tracking-wider ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Detalle de materia</p>
+                <p className={`text-[13px] uppercase tracking-wider ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Detalle de materia</p>
                 <button
                   type="button"
                   onClick={() => setInfoPanelCollapsed(true)}
-                  className={`rounded-md px-2 py-1 text-xs font-semibold transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+                  className={`course-detail-close rounded-md px-2 py-1 text-xs font-semibold transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
                 >
                   Cerrar
                 </button>
@@ -1167,9 +1192,9 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                         style={{ borderLeftColor: getCourseAccent(code).border }}
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <span className="text-[12px] leading-tight">{indexes.courseMap.get(code)?.name ?? code}</span>
+                          <span className="text-[13px] leading-tight">{indexes.courseMap.get(code)?.name ?? code}</span>
                           <span
-                            className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase ${theme === 'dark' ? 'border-slate-700' : 'border-slate-300'}`}
+                            className={`rounded border px-2 py-0.5 text-[11px] font-semibold uppercase ${theme === 'dark' ? 'border-slate-700' : 'border-slate-300'}`}
                             style={{
                               backgroundColor: getCourseAccent(code).bg,
                               color: getCourseAccent(code).text,
@@ -1218,22 +1243,26 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
 
               <div className="grid grid-cols-2 gap-2">
                 <div className={`rounded-lg border p-2 ${theme === 'dark' ? 'border-slate-700 bg-slate-800' : 'border-slate-300 bg-slate-50'}`}>
-                  <p className={`text-[11px] ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Créditos</p>
+                  <p className={`text-[13px] ${theme === 'dark' ? 'text-slate-800' : 'text-slate-500'}`}>Créditos</p>
                   <p className="text-lg font-bold">{selectedCourse?.credits ?? 0}</p>
                 </div>
                 <div className={`rounded-lg border p-2 ${theme === 'dark' ? 'border-slate-700 bg-slate-800' : 'border-slate-300 bg-slate-50'}`}>
-                  <p className={`text-[11px] ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Estado</p>
-                  <p className="text-lg font-bold">{selectedCourseStatus === 'locked' ? 'Bloq.' : 'Activa'}</p>
+                  <p className={`text-[13px] ${theme === 'dark' ? 'text-slate-800' : 'text-slate-500'}`}>Área</p>
+                  <p className={theme === 'dark' ? 'text-slate-300' : 'text-slate-700'}>
+                  {selectedCourse?.tags?.length
+                    ? ` ${selectedCourse.tags.join(', ')}.`
+                    : 'No hay descripción adicional disponible para esta materia.'}
+                </p>
                 </div>
               </div>
 
               <div>
                 <p className={`mb-1 text-xs uppercase tracking-wide ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Descripción</p>
-                <p className={theme === 'dark' ? 'text-slate-300' : 'text-slate-700'}>
-                  {selectedCourse?.tags?.length
-                    ? `Áreas relacionadas: ${selectedCourse.tags.join(', ')}.`
-                    : 'No hay descripción adicional disponible para esta materia.'}
-                </p>
+                <div className={`rounded-lg border p-3 min-h-[88px] ${theme === 'dark' ? 'border-slate-700 bg-slate-800 text-slate-300' : 'border-slate-300 bg-slate-50 text-slate-700'}`}>
+                  <p className="text-[13px] leading-relaxed">
+                    No hay descripción adicional disponible para esta materia.
+                  </p>
+                </div>
               </div>
 
               {isOldCurriculum && selectedCourse && selectedCourseHomologationCandidates.length > 0 && (
@@ -1282,7 +1311,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               onClick={() => {
                 if (selectedCourse) handleCourseCardClick(selectedCourse)
               }}
-              className={`mt-auto rounded-xl px-4 py-3 text-sm font-semibold transition ${selectedCourse && selectedCanToggle ? 'bg-indigo-600 text-white hover:bg-indigo-700' : 'bg-slate-300 text-slate-500 cursor-not-allowed'}`}
+              className={`mt-auto rounded-xl px-4 py-3 text-sm font-semibold transition ${selectedCourse && selectedCanToggle ? 'bg-indigo-600 text-white hover:bg-indigo-700' : (theme === 'dark' ? 'bg-slate-800 text-slate-300 cursor-not-allowed' : 'bg-slate-300 text-black cursor-not-allowed')}`}
             >
               {selectedCourse && completedCourses.has(selectedCourse.code) ? 'Marcar como pendiente' : 'Marcar completada'}
             </button>
