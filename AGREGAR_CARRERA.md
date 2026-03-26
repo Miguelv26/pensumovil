@@ -117,6 +117,7 @@ data/faculties/{faculty}/{newCareer}/
     {
       "code": "CARR-1001",
       "name": "Nombre del Curso",
+      "description": "No information available.",
       "credits": 3,
       "prereq": [],
       "coreq": [],
@@ -143,6 +144,7 @@ data/faculties/{faculty}/{newCareer}/
   - Si true, se marca como electiva o complementario
 
 **Campos opcionales** (ignorados si no están):
+- `description`: string (texto para panel de detalle; usa "No information available." por defecto)
 - `optionalGroup`: string (agrupa visualmente electivas)
 - `isHomologable`: boolean
 
@@ -154,6 +156,7 @@ data/faculties/{faculty}/{newCareer}/
     {
       "code": "TEST-1001",
       "name": "Introducción a TEST",
+      "description": "No information available.",
       "credits": 3,
       "prereq": [],
       "coreq": [],
@@ -163,6 +166,7 @@ data/faculties/{faculty}/{newCareer}/
     {
       "code": "TEST-2001",
       "name": "TEST Avanzado",
+      "description": "No information available.",
       "credits": 3,
       "prereq": ["TEST-1001"],
       "coreq": [],
@@ -669,6 +673,7 @@ Esta sección documenta exactamente los 5 cambios que se hicieron para validar q
     {
       "code": "TEST-1001",
       "name": "Introducción a TEST",
+      "description": "No information available.",
       "credits": 3,
       "prereq": [],
       "coreq": [],

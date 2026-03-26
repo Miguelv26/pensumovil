@@ -76,6 +76,7 @@ Guía detallada en [AGREGAR_CARRERA.md](AGREGAR_CARRERA.md).
 
 Resumen corto:
 1. Crear JSON de cursos y (si aplica) homologaciones en data/faculties/{faculty}/{career}/.
+  - En los JSON de cursos, agrega `description` por materia (cada curso) con valor inicial "No information available.".
 2. Registrar la carrera y sus vistas en [data/faculties/index.json](data/faculties/index.json).
 3. Importar y registrar esos JSON en [lib/dataRegistry.ts](lib/dataRegistry.ts).
 4. Verificar que la vista resuelva por [lib/viewRegistry.ts](lib/viewRegistry.ts).

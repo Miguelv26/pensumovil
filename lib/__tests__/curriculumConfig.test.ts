@@ -59,8 +59,8 @@ describe('credit policy configuration', () => {
 
   it('returns 16 credits for reformed semester 1', () => {
     const config = createCurriculumConfig({
-      viewId: 'nuevo',
-      storageKey: 'ingenieria-isis-nuevo',
+      viewId: '2025',
+      storageKey: 'ingenieria-isis-2025',
     })
 
     const cap = resolveConfiguredCreditCap({
@@ -80,8 +80,8 @@ describe('credit policy configuration', () => {
 
   it('returns 18 credits for reformed semester 2', () => {
     const config = createCurriculumConfig({
-      viewId: 'nuevo',
-      storageKey: 'ingenieria-isis-nuevo',
+      viewId: '2025',
+      storageKey: 'ingenieria-isis-2025',
     })
 
     const cap = resolveConfiguredCreditCap({
@@ -100,8 +100,8 @@ describe('credit policy configuration', () => {
 
   it('returns 18 credits for reformed semester 3+ without extra-credit approval', () => {
     const config = createCurriculumConfig({
-      viewId: 'nuevo',
-      storageKey: 'ingenieria-isis-nuevo',
+      viewId: '2025',
+      storageKey: 'ingenieria-isis-2025',
     })
 
     const cap = resolveConfiguredCreditCap({
@@ -121,8 +121,8 @@ describe('credit policy configuration', () => {
 
   it('returns 21 credits for reformed semester 3+ with extra-credit approval', () => {
     const config = createCurriculumConfig({
-      viewId: 'nuevo',
-      storageKey: 'ingenieria-isis-nuevo',
+      viewId: '2025',
+      storageKey: 'ingenieria-isis-2025',
     })
 
     const cap = resolveConfiguredCreditCap({
@@ -142,8 +142,8 @@ describe('credit policy configuration', () => {
 
   it('excludes non-counting courses from load-limit counting', () => {
     const config = createCurriculumConfig({
-      viewId: 'nuevo',
-      storageKey: 'ingenieria-isis-nuevo',
+      viewId: '2025',
+      storageKey: 'ingenieria-isis-2025',
     })
 
     const englishCourse: Course = {
@@ -190,19 +190,19 @@ describe('credit policy configuration', () => {
 
   it('resolves counterpart storage key for ISIS without behavior changes', () => {
     const newConfig = createCurriculumConfig({
-      viewId: 'nuevo',
-      storageKey: 'ingenieria-isis-nuevo',
+      viewId: '2025',
+      storageKey: 'ingenieria-isis-2025',
       counterpartViewId: 'antiguo',
     })
 
     const oldConfig = createCurriculumConfig({
       viewId: 'antiguo',
       storageKey: 'ingenieria-isis-antiguo',
-      counterpartViewId: 'nuevo',
+      counterpartViewId: '2025',
     })
 
-    expect(getCounterpartStorageKey('ingenieria-isis-nuevo', newConfig)).toBe('ingenieria-isis-antiguo')
-    expect(getCounterpartStorageKey('ingenieria-isis-antiguo', oldConfig)).toBe('ingenieria-isis-nuevo')
+    expect(getCounterpartStorageKey('ingenieria-isis-2025', newConfig)).toBe('ingenieria-isis-antiguo')
+    expect(getCounterpartStorageKey('ingenieria-isis-antiguo', oldConfig)).toBe('ingenieria-isis-2025')
   })
 
   it('resolves counterpart storage key for non-ISIS view ids without hardcoded names', () => {

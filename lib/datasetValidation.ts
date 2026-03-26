@@ -167,6 +167,10 @@ export function validateCoursesDataset(dataset: CoursesDataset, datasetKey: stri
       warn("courses", datasetKey, `${course.code}: category debería ser string.`);
     }
 
+    if (course.description !== undefined && typeof course.description !== "string") {
+      warn("courses", datasetKey, `${course.code}: description should be a string.`);
+    }
+
     // Detect CBU-identifiable courses without explicit area metadata.
     const isCBUDetected = isCBUCourse(course, { ruleset: context?.ruleset });
     if (isCBUDetected && !course.cbuArea) {

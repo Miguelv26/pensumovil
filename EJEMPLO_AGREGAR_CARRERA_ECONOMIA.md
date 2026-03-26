@@ -12,6 +12,10 @@ La carrera tendrá:
 
 **Meta**: Agregar carrera con CERO cambios en código lógica (solo configuración + datos).
 
+**Convención de metadata en JSON (actualizada)**:
+- Solo los cursos deben incluir `"description"` por materia.
+- Valor por defecto inicial por curso: `"No information available."`.
+
 ---
 
 ## Paso 1: Extender el catálogo (data/faculties/index.json)

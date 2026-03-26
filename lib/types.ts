@@ -1,6 +1,7 @@
 export type Course = {
   code: string
   name: string
+  description?: string // Detail panel description text for the course
   credits: number
   prereq: string[]
   coreq: string[]

@@ -1,6 +1,5 @@
 {
   "courses": [
-
     {
       "code": "ELEC-CIEN-1",
       "name": "ELECTIVA CIENTIFICA-1",
@@ -12,7 +11,8 @@
       ],
       "semester": 1,
       "optionalGroup": "electiva-cientifica",
-      "isOptional": true
+      "isOptional": true,
+      "description": "No information available."
     },
     {
       "code": "MATE-1201",
@@ -26,7 +26,8 @@
       "semester": null,
       "optionalGroup": "additional-courses",
       "isOptional": true,
-      "isHomologable": true
+      "isHomologable": true,
+      "description": "No information available."
     },
     {
       "code": "ISIS-1221",
@@ -37,7 +38,8 @@
       "tags": [
         "Programación y Software"
       ],
-      "semester": 1
+      "semester": 1,
+      "description": "No information available."
     },
     {
       "code": "ISIS-1001",
@@ -48,7 +50,8 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 1
+      "semester": 1,
+      "description": "Introducir a los estudiantes a la carrera y a la vida universitaria, mostrándoles tanto las oportunidades que ofrece la carrera como las oportunidades que les ofrece la Universidad."
     },
     {
       "code": "ESCR-1101",
@@ -59,18 +62,22 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 1
+      "semester": 1,
+      "description": "No information available."
     },
     {
       "code": "ESCR-1102",
       "name": "Escritura Universitaria 2",
       "credits": 2,
       "prereq": [],
-      "coreq": ["ESCR-1101"],
+      "coreq": [
+        "ESCR-1101"
+      ],
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 1
+      "semester": 1,
+      "description": "No information available."
     },
     {
       "code": "DERE-1300",
@@ -81,7 +88,8 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 1
+      "semester": 1,
+      "description": "No information available."
     },
     {
       "code": "CBCA-XXXX",
@@ -92,7 +100,8 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 2
+      "semester": 2,
+      "description": "No information available."
     },
     {
       "code": "MATE-1203",
@@ -103,7 +112,8 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 2
+      "semester": 2,
+      "description": "No information available."
     },
     {
       "code": "ISIS-1107",
@@ -116,7 +126,8 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 2
+      "semester": 2,
+      "description": "No information available."
     },
     {
       "code": "ISIS-1225",
@@ -129,7 +140,8 @@
       "tags": [
         "Programación y Software"
       ],
-      "semester": 2
+      "semester": 2,
+      "description": "No information available."
     },
     {
       "code": "CBCC-1177",
@@ -140,7 +152,8 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 2
+      "semester": 2,
+      "description": "No information available."
     },
     {
       "code": "CBCO-XXXX",
@@ -151,18 +164,22 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 2
+      "semester": 2,
+      "description": "No information available."
     },
     {
       "code": "FISI-1518",
       "name": "Física 1",
       "credits": 3,
       "prereq": [],
-      "coreq": ["MATE-1203"],
+      "coreq": [
+        "MATE-1203"
+      ],
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 3
+      "semester": 3,
+      "description": "No information available."
     },
     {
       "code": "MATE-1214",
@@ -175,7 +192,8 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 3
+      "semester": 3,
+      "description": "No information available."
     },
     {
       "code": "MATE-1105",
@@ -188,7 +206,8 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 3
+      "semester": 3,
+      "description": "No information available."
     },
     {
       "code": "ISIS-1106",
@@ -198,12 +217,15 @@
         "ISIS-1225",
         "ISIS-1107"
       ],
-      "coreq": ["ESCR-1102"],
+      "coreq": [
+        "ESCR-1102"
+      ],
       "tags": [
         "Programación y Software"
       ],
       "semester": 3,
-      "isHomologable": true
+      "isHomologable": true,
+      "description": "No information available."
     },
     {
       "code": "ISIS-1226",
@@ -216,7 +238,8 @@
       "tags": [
         "Programación y Software"
       ],
-      "semester": 3
+      "semester": 3,
+      "description": "No information available."
     },
     {
       "code": "LENG-2999",
@@ -227,7 +250,8 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 3
+      "semester": 3,
+      "description": "No information available."
     },
     {
       "code": "ISIS-1304",
@@ -240,7 +264,8 @@
       "tags": [
         "Infraestructura"
       ],
-      "semester": 3
+      "semester": 3,
+      "description": "No information available."
     },
     {
       "code": "FISI-1528",
@@ -254,7 +279,8 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 4,
-      "isHomologable": true
+      "isHomologable": true,
+      "description": "No information available."
     },
     {
       "code": "MATE-1207",
@@ -268,7 +294,8 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 4
+      "semester": 4,
+      "description": "No information available."
     },
     {
       "code": "ISIS-1105",
@@ -284,7 +311,8 @@
         "Programación y Software"
       ],
       "semester": 4,
-      "isHomologable": true
+      "isHomologable": true,
+      "description": "No information available."
     },
     {
       "code": "ISIS-2304",
@@ -298,7 +326,8 @@
         "Datos"
       ],
       "semester": 4,
-      "isHomologable": true
+      "isHomologable": true,
+      "description": "No information available."
     },
     {
       "code": "ISIS-2603",
@@ -313,7 +342,8 @@
         "Programación y Software"
       ],
       "semester": 4,
-      "isHomologable": true
+      "isHomologable": true,
+      "description": "No information available."
     },
     {
       "code": "ISIS-1404",
@@ -327,16 +357,23 @@
         "Negocios Digitales"
       ],
       "semester": 4,
-      "isHomologable": true
+      "isHomologable": true,
+      "description": "No information available."
     },
     {
       "code": "IIND-2401",
       "name": "Análisis de Decisión e Inversión",
       "credits": 3,
-      "prereq": ["MATE-1203", "ISIS-1001"],
+      "prereq": [
+        "MATE-1203",
+        "ISIS-1001"
+      ],
       "coreq": [],
-      "tags": ["Complemento de Ingeniería"],
-      "semester": 5
+      "tags": [
+        "Complemento de Ingeniería"
+      ],
+      "semester": 5,
+      "description": "No information available."
     },
     {
       "code": "IIND-2106",
@@ -350,7 +387,8 @@
       "tags": [
         "Datos"
       ],
-      "semester": 5
+      "semester": 5,
+      "description": "No information available."
     },
     {
       "code": "ISIS-2007",
@@ -365,7 +403,8 @@
         "Negocios Digitales"
       ],
       "semester": 5,
-      "isHomologable": true
+      "isHomologable": true,
+      "description": "No information available."
     },
     {
       "code": "ISIS-2503",
@@ -379,7 +418,8 @@
         "Programación y Software"
       ],
       "semester": 5,
-      "isHomologable": true
+      "isHomologable": true,
+      "description": "No information available."
     },
     {
       "code": "ISIS-2403",
@@ -393,7 +433,8 @@
         "Negocios Digitales"
       ],
       "semester": 5,
-      "isHomologable": true
+      "isHomologable": true,
+      "description": "No information available."
     },
     {
       "code": "ISIS-2203",
@@ -407,8 +448,9 @@
       "tags": [
         "Infraestructura"
       ],
-      "semester": 5
-    },    
+      "semester": 5,
+      "description": "No information available."
+    },
     {
       "code": "ISIS-3302",
       "name": "Modelado, Simulación y Optimización",
@@ -423,7 +465,8 @@
         "Datos"
       ],
       "semester": 6,
-      "isHomologable": true
+      "isHomologable": true,
+      "description": "No information available."
     },
     {
       "code": "ISIS-3301",
@@ -442,7 +485,8 @@
         "Negocios Digitales"
       ],
       "semester": 6,
-      "isHomologable": true
+      "isHomologable": true,
+      "description": "No information available."
     },
     {
       "code": "ISIS-3425",
@@ -460,7 +504,8 @@
       ],
       "semester": 6,
       "optionalGroup": "web-empresarial",
-      "isOptional": true
+      "isOptional": true,
+      "description": "No information available."
     },
     {
       "code": "ISIS-3710",
@@ -477,7 +522,8 @@
       "semester": 6,
       "optionalGroup": "web-empresarial",
       "isOptional": true,
-      "isHomologable": true
+      "isHomologable": true,
+      "description": "No information available."
     },
     {
       "code": "ISIS-3204",
@@ -492,7 +538,8 @@
       "tags": [
         "Infraestructura"
       ],
-      "semester": 6
+      "semester": 6,
+      "description": "No information available."
     },
     {
       "code": "CBPC-XXXX",
@@ -503,18 +550,18 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 6
+      "semester": 6,
+      "description": "No information available."
     },
     {
       "code": "CLE-1",
       "name": "CURSO DE LIBRE ELECCION 1",
       "credits": 3,
-      "prereq": [
-      ],
+      "prereq": [],
       "coreq": [],
-      "tags": [
-      ],
-      "semester": 6
+      "tags": [],
+      "semester": 6,
+      "description": "No information available."
     },
     {
       "code": "ELEC-CIEN-2",
@@ -527,7 +574,8 @@
       ],
       "semester": 7,
       "optionalGroup": "electiva-cientifica",
-      "isOptional": true
+      "isOptional": true,
+      "description": "No information available."
     },
     {
       "code": "ISIS-3510",
@@ -543,7 +591,8 @@
         "Programación y Software"
       ],
       "semester": 7,
-      "isHomologable": true
+      "isHomologable": true,
+      "description": "No information available."
     },
     {
       "code": "EP-1",
@@ -556,7 +605,8 @@
       "tags": [
         "Programación y Software"
       ],
-      "semester": 7
+      "semester": 7,
+      "description": "No information available."
     },
     {
       "code": "EP-2",
@@ -569,18 +619,18 @@
       "tags": [
         "Programación y Software"
       ],
-      "semester": 7
+      "semester": 7,
+      "description": "No information available."
     },
-        {
+    {
       "code": "CLE-2",
       "name": "CURSO DE LIBRE ELECCION 2",
       "credits": 3,
-      "prereq": [
-      ],
+      "prereq": [],
       "coreq": [],
-      "tags": [
-      ],
-      "semester": 7
+      "tags": [],
+      "semester": 7,
+      "description": "No information available."
     },
     {
       "code": "EP-3",
@@ -593,7 +643,8 @@
       "tags": [
         "Programación y Software"
       ],
-      "semester": 8
+      "semester": 8,
+      "description": "No information available."
     },
     {
       "code": "ISIS-3007",
@@ -607,7 +658,8 @@
       "tags": [
         "Proyectos"
       ],
-      "semester": 8
+      "semester": 8,
+      "description": "No information available."
     },
     {
       "code": "LENG-3999",
@@ -618,7 +670,8 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 8
+      "semester": 8,
+      "description": "No information available."
     },
     {
       "code": "ELEC-ING",
@@ -629,7 +682,8 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 8
+      "semester": 8,
+      "description": "No information available."
     },
     {
       "code": "CBU1-XXXX",
@@ -641,7 +695,8 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 8
+      "semester": 8,
+      "description": "No information available."
     },
     {
       "code": "CBU2-XXXX",
@@ -653,7 +708,8 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 8
+      "semester": 8,
+      "description": "No information available."
     },
     {
       "code": "CBU3-XXXX",
@@ -665,7 +721,8 @@
       "tags": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
-      "semester": 8
+      "semester": 8,
+      "description": "No information available."
     }
   ]
 }

@@ -9,7 +9,7 @@
           "name": "Ingeniería de Sistemas (ISIS)",
           "views": [
             {
-              "id": "nuevo",
+              "id": "2025",
               "label": "Pensum DISC Nuevo (2025-2 en adelante)",
               "kind": "coursemap",
               "file": "courses-isis-2025.json",
@@ -17,7 +17,7 @@
               "helpPanelId": "isis-2025-reformed",
               "counterpartViewId": "antiguo",
               "homologationsViewId": "homologaciones",
-              "referenceCurriculumViewId": "nuevo",
+              "referenceCurriculumViewId": "2025",
               "isReferenceCurriculum": true
             },
             {
@@ -28,7 +28,7 @@
               "ruleset": "isis-2026-2",
               "helpPanelId": "isis-2025-reformed",
               "homologationsViewId": "homologaciones",
-              "referenceCurriculumViewId": "nuevo"
+              "referenceCurriculumViewId": "2025"
             },
             {
               "id": "antiguo",
@@ -37,9 +37,9 @@
               "file": "courses-isis-old.json",
               "ruleset": "isis-old",
               "helpPanelId": "isis-old",
-              "counterpartViewId": "nuevo",
+              "counterpartViewId": "2025",
               "homologationsViewId": "homologaciones",
-              "referenceCurriculumViewId": "nuevo"
+              "referenceCurriculumViewId": "2025"
             },
             {
               "id": "homologaciones",

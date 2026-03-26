@@ -24,6 +24,7 @@
 ```
 1. Editar data/faculties/index.json: +20 líneas (solo JSON)
 2. Agregar 3 archivos JSON de datasets (courses-*.json, homologations-*.json)
+  - En cada curso del JSON courses-*.json, agregar `description`: "No information available."
 3. (Opcional) Agregar 2 componentes React para help panels custom
 
 CERO cambios en lógica TypeScript

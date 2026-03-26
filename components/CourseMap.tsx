@@ -1260,7 +1260,11 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                 <p className={`mb-1 text-xs uppercase tracking-wide ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Descripción</p>
                 <div className={`rounded-lg border p-3 min-h-[88px] ${theme === 'dark' ? 'border-slate-700 bg-slate-800 text-slate-300' : 'border-slate-300 bg-slate-50 text-slate-700'}`}>
                   <p className="text-[13px] leading-relaxed">
-                    No hay descripción adicional disponible para esta materia.
+                    {selectedCourse?.description?.trim().length
+                      ? selectedCourse.description
+                      : selectedCourse?.tags?.length
+                      ? `Áreas relacionadas: ${selectedCourse.tags.join(', ')}.`
+                      : 'No hay descripción adicional disponible para esta materia.'}
                   </p>
                 </div>
               </div>

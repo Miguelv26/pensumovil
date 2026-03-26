@@ -1,43 +1,103 @@
 {
   "newToOld": {
-    "ISIS-2111": ["ISIS-1106"],
-    "ISIS-2112": ["ISIS-1105"],
-    "ISIS-1511": ["ISIS-2304"],
-    "ISIS-2211": ["ISIS-2603"],
-    "ISIS-2212": ["ISIS-2503"],
-    "ISIS-2213": ["ISIS-3710"],
-    "ISIS-3211": ["ISIS-3510"],
-    "ISIS-2011": ["ISIS-2007"],
-    "ISIS-2411": ["ISIS-2403"],
-
-    "ISIS-1611": ["ISIS-3302", "ISIS-1404"],
-
-    "ISIS-2611": ["ISIS-3301", "ISIS-3302", "ISIS-3XXX"],
-
-    "ISIS-3311": ["ISIS-3302", "ISIS-3XXX"],
-
-    "ISIS-3212": ["ISIS-3XXX"],
-
-    "FISI-A": ["FISI-1528"],
-    "FISI-B": ["FISI-1528"]
+    "ISIS-2111": [
+      "ISIS-1106"
+    ],
+    "ISIS-2112": [
+      "ISIS-1105"
+    ],
+    "ISIS-1511": [
+      "ISIS-2304"
+    ],
+    "ISIS-2211": [
+      "ISIS-2603"
+    ],
+    "ISIS-2212": [
+      "ISIS-2503"
+    ],
+    "ISIS-2213": [
+      "ISIS-3710"
+    ],
+    "ISIS-3211": [
+      "ISIS-3510"
+    ],
+    "ISIS-2011": [
+      "ISIS-2007"
+    ],
+    "ISIS-2411": [
+      "ISIS-2403"
+    ],
+    "ISIS-1611": [
+      "ISIS-3302",
+      "ISIS-1404"
+    ],
+    "ISIS-2611": [
+      "ISIS-3301",
+      "ISIS-3302",
+      "ISIS-3XXX"
+    ],
+    "ISIS-3311": [
+      "ISIS-3302",
+      "ISIS-3XXX"
+    ],
+    "ISIS-3212": [
+      "ISIS-3XXX"
+    ],
+    "FISI-A": [
+      "FISI-1528"
+    ],
+    "FISI-B": [
+      "FISI-1528"
+    ]
   },
   "oldToNew": {
-    "ISIS-1106": ["ISIS-2111"],
-    "ISIS-1105": ["ISIS-2112"],
-    "ISIS-2304": ["ISIS-1511"],
-    "ISIS-2603": ["ISIS-2211"],
-    "ISIS-2503": ["ISIS-2212"],
-    "ISIS-3710": ["ISIS-2213"],
-    "ISIS-3510": ["ISIS-3211"],
-    "ISIS-2007": ["ISIS-2011"],
-    "ISIS-2403": ["ISIS-2411"],
-
-    "ISIS-3302": ["ISIS-1611", "ISIS-2611", "ISIS-3311"],
-    "ISIS-1404": ["ISIS-1611"],
-    "ISIS-3301": ["ISIS-2611"],
-    "ISIS-3XXX": ["ISIS-2611", "ISIS-3311", "ISIS-3212"],
-
-    "FISI-1528": ["FISI-A", "FISI-B"]
+    "ISIS-1106": [
+      "ISIS-2111"
+    ],
+    "ISIS-1105": [
+      "ISIS-2112"
+    ],
+    "ISIS-2304": [
+      "ISIS-1511"
+    ],
+    "ISIS-2603": [
+      "ISIS-2211"
+    ],
+    "ISIS-2503": [
+      "ISIS-2212"
+    ],
+    "ISIS-3710": [
+      "ISIS-2213"
+    ],
+    "ISIS-3510": [
+      "ISIS-3211"
+    ],
+    "ISIS-2007": [
+      "ISIS-2011"
+    ],
+    "ISIS-2403": [
+      "ISIS-2411"
+    ],
+    "ISIS-3302": [
+      "ISIS-1611",
+      "ISIS-2611",
+      "ISIS-3311"
+    ],
+    "ISIS-1404": [
+      "ISIS-1611"
+    ],
+    "ISIS-3301": [
+      "ISIS-2611"
+    ],
+    "ISIS-3XXX": [
+      "ISIS-2611",
+      "ISIS-3311",
+      "ISIS-3212"
+    ],
+    "FISI-1528": [
+      "FISI-A",
+      "FISI-B"
+    ]
   },
   "oldCourseNames": {
     "ISIS-1106": "Lenguajes y Máquinas",

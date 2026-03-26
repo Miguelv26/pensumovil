@@ -42,7 +42,7 @@ function isLegacyIsisRuleset(ruleset: CurriculumRuleset): boolean {
 // These helpers preserve old ISIS behavior when catalog metadata is missing.
 function resolveLegacyRulesetFallback(viewId: string, storageKey: string): CurriculumRuleset {
   if (viewId === '2026' || storageKey.includes('2026')) return LEGACY_ISIS_2026_2_RULESET
-  if (viewId === 'nuevo' || storageKey.includes('nuevo')) return LEGACY_ISIS_2025_RULESET
+  if (viewId === '2025' || storageKey.includes('2025')) return LEGACY_ISIS_2025_RULESET
   if (viewId === 'antiguo' || storageKey.includes('antiguo')) return LEGACY_ISIS_OLD_RULESET
   return LEGACY_ISIS_OLD_RULESET
 }
@@ -155,13 +155,11 @@ type ResolveLegacyMaxCreditsParams = {
 
 export function resolveLegacyMaxCreditsPerSemester(input: string | ResolveLegacyMaxCreditsParams): number {
   if (typeof input === 'string') {
-    // Temporary compatibility fallback for old callsites that only pass storageKey.
-    // We intentionally avoid relying only on "2025" because canonical keys are like "...-nuevo".
     const legacyStorageKey = input
-    if (legacyStorageKey.includes('nuevo')) return LEGACY_MAX_CREDITS_2025
+    if (legacyStorageKey.includes('2025')) return LEGACY_MAX_CREDITS_2025
     if (legacyStorageKey.includes('antiguo')) return LEGACY_MAX_CREDITS_OLD
     if (legacyStorageKey.includes('2026')) return LEGACY_MAX_CREDITS_2025
-    return legacyStorageKey.includes('2025') ? LEGACY_MAX_CREDITS_2025 : LEGACY_MAX_CREDITS_OLD
+    return LEGACY_MAX_CREDITS_OLD
   }
 
   if (input.ruleset) {
@@ -169,11 +167,11 @@ export function resolveLegacyMaxCreditsPerSemester(input: string | ResolveLegacy
   }
 
   // Compatibility fallback when ruleset is not available yet.
-  if (input.viewId === 'nuevo') return LEGACY_MAX_CREDITS_2025
+  if (input.viewId === '2025') return LEGACY_MAX_CREDITS_2025
   if (input.viewId === 'antiguo') return LEGACY_MAX_CREDITS_OLD
-  if (input.storageKey?.includes('nuevo')) return LEGACY_MAX_CREDITS_2025
+  if (input.storageKey?.includes('2025')) return LEGACY_MAX_CREDITS_2025
   if (input.storageKey?.includes('antiguo')) return LEGACY_MAX_CREDITS_OLD
-  return input.storageKey?.includes('2025') ? LEGACY_MAX_CREDITS_2025 : LEGACY_MAX_CREDITS_OLD
+  return LEGACY_MAX_CREDITS_OLD
 }
 
 type ResolveConfiguredCreditCapParams = {
@@ -317,7 +315,7 @@ function resolveCreditCapPolicy(ruleset: CurriculumRuleset, allowLegacyFallback:
 }
 
 function resolveCounterpartViewIdLegacy(viewId: string, faculty?: string, career?: string): string | undefined {
-  // NEW: Try to resolve from catalog first (declarative way)
+  // Try to resolve from catalog first (declarative way)
   if (faculty && career) {
     const counterpart = resolveCounterpartView(faculty, career, viewId)
     if (counterpart !== undefined) {
@@ -326,9 +324,8 @@ function resolveCounterpartViewIdLegacy(viewId: string, faculty?: string, career
   }
 
   // LEGACY fallback when counterpart metadata is not provided by the catalog/view.
-  // 2026-2 is not a homologation/comparison view, so no counterpart.
-  if (viewId === 'nuevo') return 'antiguo'
-  if (viewId === 'antiguo') return 'nuevo'
+  if (viewId === '2025') return 'antiguo'
+  if (viewId === 'antiguo') return '2025'
   return undefined
 }
 
@@ -461,8 +458,7 @@ export function createCurriculumConfig({ viewId, storageKey, ruleset, helpPanelI
     cbuValidationRule,
     isNewCurriculum,
     isOldCurriculum,
-    // Temporary compatibility value used by existing UI hooks.
-    // Now resolved from explicit ruleset first (no fragile "includes('2025')" dependency).
+    // Compatibility value resolved from explicit ruleset.
     maxCreditsPerSemester: resolveLegacyMaxCreditsPerSemester({ ruleset: resolvedRuleset }),
     academicBehavior,
     optionalCoursesIdentification,
@@ -473,7 +469,7 @@ export function createCurriculumConfig({ viewId, storageKey, ruleset, helpPanelI
 }
 
 /**
- * Resolves counterpart storage key (nuevo <-> antiguo), preserving current fallback behavior.
+ * Resolves counterpart storage key (2025 <-> antiguo), preserving current fallback behavior.
  */
 export function getCounterpartStorageKey(storageKey: string, config?: CurriculumConfig): string {
   if (config?.counterpartViewId && config.viewId) {
@@ -484,8 +480,8 @@ export function getCounterpartStorageKey(storageKey: string, config?: Curriculum
   }
 
   // Legacy fallback for older storage key patterns/callsites.
-  const legacyIsNew = storageKey.includes('nuevo')
-  return legacyIsNew
-    ? storageKey.replace('nuevo', 'antiguo')
-    : storageKey.replace('antiguo', 'nuevo')
+  const isNew = storageKey.includes('2025')
+  return isNew
+    ? storageKey.replace('2025', 'antiguo')
+    : storageKey.replace('antiguo', '2025')
 }

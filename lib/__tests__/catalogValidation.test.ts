@@ -45,7 +45,7 @@ describe('catalog validation', () => {
               id: 'c1',
               views: [
                 {
-                  id: 'nuevo',
+                  id: '2025',
                   kind: 'coursemap',
                   file: 'courses-new.json',
                   ruleset: 'r1',

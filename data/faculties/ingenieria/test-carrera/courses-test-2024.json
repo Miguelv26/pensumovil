@@ -6,8 +6,11 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "tags": ["Fundamentos"],
-      "semester": 1
+      "tags": [
+        "Fundamentos"
+      ],
+      "semester": 1,
+      "description": "No information available."
     },
     {
       "code": "TEST-1002",
@@ -15,26 +18,39 @@
       "credits": 4,
       "prereq": [],
       "coreq": [],
-      "tags": ["Matemáticas"],
-      "semester": 1
+      "tags": [
+        "Matemáticas"
+      ],
+      "semester": 1,
+      "description": "No information available."
     },
     {
       "code": "TEST-2001",
       "name": "TEST Avanzado",
       "credits": 3,
-      "prereq": ["TEST-1001"],
+      "prereq": [
+        "TEST-1001"
+      ],
       "coreq": [],
-      "tags": ["Núcleo"],
-      "semester": 2
+      "tags": [
+        "Núcleo"
+      ],
+      "semester": 2,
+      "description": "No information available."
     },
     {
       "code": "TEST-2002",
       "name": "Matemáticas II",
       "credits": 4,
-      "prereq": ["TEST-1002"],
+      "prereq": [
+        "TEST-1002"
+      ],
       "coreq": [],
-      "tags": ["Matemáticas"],
-      "semester": 2
+      "tags": [
+        "Matemáticas"
+      ],
+      "semester": 2,
+      "description": "No information available."
     },
     {
       "code": "TEST-ELEC-001",
@@ -42,10 +58,12 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "tags": ["Electivas"],
+      "tags": [
+        "Electivas"
+      ],
       "semester": 2,
-      "isOptional": true
+      "isOptional": true,
+      "description": "No information available."
     }
   ]
 }
-

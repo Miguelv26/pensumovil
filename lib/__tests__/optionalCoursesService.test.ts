@@ -46,8 +46,8 @@ describe('optionalCoursesService classification', () => {
 
   it('uses ruleset-config prefixes when metadata is absent', () => {
     const config = createCurriculumConfig({
-      viewId: 'nuevo',
-      storageKey: 'ingenieria-isis-nuevo',
+      viewId: '2025',
+      storageKey: 'ingenieria-isis-2025',
       ruleset: 'isis-2025',
     })
 
