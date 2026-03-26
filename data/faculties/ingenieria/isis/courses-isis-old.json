@@ -12,7 +12,7 @@
       "semester": 1,
       "optionalGroup": "electiva-cientifica",
       "isOptional": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "MATE-1201",
@@ -27,7 +27,7 @@
       "optionalGroup": "additional-courses",
       "isOptional": true,
       "isHomologable": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-1221",
@@ -39,7 +39,7 @@
         "Programación y Software"
       ],
       "semester": 1,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-1001",
@@ -63,7 +63,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 1,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ESCR-1102",
@@ -77,7 +77,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 1,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "DERE-1300",
@@ -89,7 +89,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 1,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "CBCA-XXXX",
@@ -101,7 +101,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 2,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "MATE-1203",
@@ -113,7 +113,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 2,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-1107",
@@ -127,7 +127,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 2,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-1225",
@@ -141,7 +141,7 @@
         "Programación y Software"
       ],
       "semester": 2,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "CBCC-1177",
@@ -153,7 +153,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 2,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "CBCO-XXXX",
@@ -165,7 +165,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 2,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "FISI-1518",
@@ -179,7 +179,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 3,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "MATE-1214",
@@ -193,7 +193,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 3,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "MATE-1105",
@@ -207,7 +207,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 3,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-1106",
@@ -225,7 +225,7 @@
       ],
       "semester": 3,
       "isHomologable": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-1226",
@@ -239,7 +239,7 @@
         "Programación y Software"
       ],
       "semester": 3,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "LENG-2999",
@@ -251,7 +251,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 3,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-1304",
@@ -265,7 +265,7 @@
         "Infraestructura"
       ],
       "semester": 3,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "FISI-1528",
@@ -280,7 +280,7 @@
       ],
       "semester": 4,
       "isHomologable": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "MATE-1207",
@@ -295,7 +295,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 4,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-1105",
@@ -312,7 +312,7 @@
       ],
       "semester": 4,
       "isHomologable": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-2304",
@@ -327,7 +327,7 @@
       ],
       "semester": 4,
       "isHomologable": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-2603",
@@ -343,7 +343,7 @@
       ],
       "semester": 4,
       "isHomologable": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-1404",
@@ -358,7 +358,7 @@
       ],
       "semester": 4,
       "isHomologable": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "IIND-2401",
@@ -373,7 +373,7 @@
         "Complemento de Ingeniería"
       ],
       "semester": 5,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "IIND-2106",
@@ -388,7 +388,7 @@
         "Datos"
       ],
       "semester": 5,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-2007",
@@ -404,7 +404,7 @@
       ],
       "semester": 5,
       "isHomologable": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-2503",
@@ -419,7 +419,7 @@
       ],
       "semester": 5,
       "isHomologable": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-2403",
@@ -434,7 +434,7 @@
       ],
       "semester": 5,
       "isHomologable": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-2203",
@@ -449,7 +449,7 @@
         "Infraestructura"
       ],
       "semester": 5,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-3302",
@@ -466,7 +466,7 @@
       ],
       "semester": 6,
       "isHomologable": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-3301",
@@ -486,7 +486,7 @@
       ],
       "semester": 6,
       "isHomologable": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-3425",
@@ -505,7 +505,7 @@
       "semester": 6,
       "optionalGroup": "web-empresarial",
       "isOptional": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-3710",
@@ -523,7 +523,7 @@
       "optionalGroup": "web-empresarial",
       "isOptional": true,
       "isHomologable": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-3204",
@@ -539,7 +539,7 @@
         "Infraestructura"
       ],
       "semester": 6,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "CBPC-XXXX",
@@ -551,7 +551,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 6,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "CLE-1",
@@ -561,7 +561,7 @@
       "coreq": [],
       "tags": [],
       "semester": 6,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ELEC-CIEN-2",
@@ -575,7 +575,7 @@
       "semester": 7,
       "optionalGroup": "electiva-cientifica",
       "isOptional": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-3510",
@@ -592,7 +592,7 @@
       ],
       "semester": 7,
       "isHomologable": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "EP-1",
@@ -606,7 +606,7 @@
         "Programación y Software"
       ],
       "semester": 7,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "EP-2",
@@ -620,7 +620,7 @@
         "Programación y Software"
       ],
       "semester": 7,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "CLE-2",
@@ -630,7 +630,7 @@
       "coreq": [],
       "tags": [],
       "semester": 7,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "EP-3",
@@ -644,7 +644,7 @@
         "Programación y Software"
       ],
       "semester": 8,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ISIS-3007",
@@ -659,7 +659,7 @@
         "Proyectos"
       ],
       "semester": 8,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "LENG-3999",
@@ -671,7 +671,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 8,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "ELEC-ING",
@@ -683,7 +683,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 8,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "CBU1-XXXX",
@@ -696,7 +696,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 8,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "CBU2-XXXX",
@@ -709,7 +709,7 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 8,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "CBU3-XXXX",
@@ -722,7 +722,8 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 8,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     }
   ]
 }
+

@@ -231,7 +231,7 @@ function SemesterColumn({ semester, credits, totalCredits, courseCodes, hasCours
 import { useTheme } from "@/lib/themeContext";
 
 export default function CourseMap({ indexes, storageKey, curriculumConfig, helpPanelId, helpPanelRuleset, isOldCurriculum: isOldCurriculumProp, courses, homologationsData: homologationsDataProp, referenceNewCurriculumCourses, onBack }: Readonly<CourseMapProps>) {
-  // Temporary compatibility fallback when parent still does not provide datasets.
+  // Fallback temporal de compatibilidad cuando el padre aun no provee datasets.
   const homologationsData: Homologations = homologationsDataProp ?? { newToOld: {}, oldToNew: {} }
   const newCurriculumCourses = referenceNewCurriculumCourses ?? []
   const { theme } = useTheme();
@@ -296,7 +296,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     }
   }, [selectedCourseCode, indexes.courseMap])
 
-  // Create inverse mapping for old curriculum: oldCourse -> newCourse
+  // Crear mapeo inverso para pensum antiguo: cursoAntiguo -> cursoNuevo
   const inverseHomologations = useMemo(() => {
     return buildInverseHomologationMap(homologations, isOldCurriculum)
   }, [homologations, isOldCurriculum])
@@ -313,7 +313,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     hasExtraCreditApproval?: boolean
     hasNonReformedHighLoadApproval?: boolean
   }) => {
-    // Prefer explicit policy from curriculum config; keep numeric fallback for compatibility.
+    // Preferir politica explicita desde curriculum config; mantener fallback numerico por compatibilidad.
     return resolveConfiguredCreditCap({
       curriculumConfig,
       storageKey,
@@ -876,7 +876,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const selectedCanToggle = Boolean(selectedCourse && (selectedCourseStatus !== 'locked' || selectedCourse.isHomologable))
 
   const getCourseAccent = useCallback((code: string) => {
-    // Deterministic hue per course code so the same course keeps the same color.
+    // Tono deterministico por codigo de curso para mantener el mismo color siempre.
     let hash = 0
     for (let i = 0; i < code.length; i += 1) {
       hash = (hash * 31 + code.charCodeAt(i)) % 360

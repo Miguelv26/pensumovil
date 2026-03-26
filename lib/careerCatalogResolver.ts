@@ -1,11 +1,11 @@
 /**
- * CareerCatalogResolver: Unified view of career definitions from catalog
- * 
- * Centralizes all metadata about faculties, careers, and views in a single
- * source of truth (data/faculties/index.json). Replaces scattered hardcoding
- * with declarative configuration lookups.
- * 
- * Usage:
+ * CareerCatalogResolver: vista unificada de definiciones de carrera desde el catalogo.
+ *
+ * Centraliza toda la metadata de facultades, carreras y vistas en una sola
+ * fuente de verdad (data/faculties/index.json). Reemplaza hardcode disperso
+ * por busquedas declarativas de configuracion.
+ *
+ * Uso:
  *   const view = resolveCatalogView('ingenieria', 'isis', 'nuevo')
  *   console.log(view.ruleset) // 'isis-2025'
  *   console.log(view.counterpartViewId) // 'antiguo'
@@ -43,10 +43,10 @@ export interface CareerDefinition {
 }
 
 /**
- * Resolve a single view from the catalog.
- * Returns the full metadata for that view: ruleset, helpPanelId, counterpart, etc.
- * 
- * Returns null if view not found (allows graceful fallback in callers).
+ * Resuelve una vista individual desde el catalogo.
+ * Devuelve la metadata completa de esa vista: ruleset, helpPanelId, counterpart, etc.
+ *
+ * Devuelve null si no existe la vista (permite fallback controlado en los callers).
  */
 export function resolveCatalogView(
   faculty: string,
@@ -64,7 +64,7 @@ export function resolveCatalogView(
   const view = catalogCareer.views.find(v => v.id === viewId)
   if (!view) return null
 
-  // Normalize to ViewDefinition (match expected shape)
+  // Normaliza a ViewDefinition (alinea la forma esperada)
   const kind = (view as any).kind as 'coursemap' | 'homologations'
   return {
     viewId: view.id,
@@ -81,8 +81,8 @@ export function resolveCatalogView(
 }
 
 /**
- * Resolve a single view from the catalog using its dataset filename.
- * Useful when callers already have the file value and need catalog metadata.
+ * Resuelve una vista individual desde el catalogo usando su nombre de archivo dataset.
+ * Util cuando el caller ya tiene el valor de file y necesita metadata del catalogo.
  */
 export function resolveCatalogViewByFile(
   faculty: string,
@@ -116,8 +116,8 @@ export function resolveCatalogViewByFile(
 }
 
 /**
- * Resolve the entire career definition.
- * Useful for listing all available views for a career.
+ * Resuelve la definicion completa de una carrera.
+ * Util para listar todas las vistas disponibles de la carrera.
  */
 export function resolveCareersCareer(
   faculty: string,
@@ -154,14 +154,14 @@ export function resolveCareersCareer(
 }
 
 /**
- * Derive ruleset from view catalog metadata.
- * 
- * This replaces the old pattern-matching logic:
- * - Instead of: if (viewId === 'nuevo') return 'isis-2025'
- * - We do: viewDef.ruleset from catalog
- * 
- * Returns undefined when ruleset is missing.
- * Callers that need strict behavior should validate explicitly.
+ * Deriva el ruleset desde la metadata de la vista en catalogo.
+ *
+ * Esto reemplaza la logica anterior basada en pattern matching:
+ * - En vez de: if (viewId === 'nuevo') return 'isis-2025'
+ * - Se usa: viewDef.ruleset desde catalogo
+ *
+ * Devuelve undefined cuando falta ruleset.
+ * Los callers que requieran modo estricto deben validar de forma explicita.
  */
 export function deriveRulesetFromView(view: ViewDefinition | null): string | undefined {
   if (!view || !view.ruleset) return undefined
@@ -169,12 +169,12 @@ export function deriveRulesetFromView(view: ViewDefinition | null): string | und
 }
 
 /**
- * Resolve ruleset for a catalog view with strict validation.
+ * Resuelve ruleset para una vista del catalogo con validacion estricta.
  *
- * - For coursemap views, ruleset must be present in that view.
- * - For homologations views, ruleset is inferred from the reference/primary coursemap view.
+ * - En vistas coursemap, ruleset debe estar presente en esa vista.
+ * - En vistas homologations, ruleset se infiere desde la vista coursemap de referencia/principal.
  *
- * Throws when catalog metadata is incomplete, instead of silently defaulting.
+ * Lanza error cuando la metadata del catalogo es incompleta, en lugar de asumir defaults silenciosos.
  */
 export function resolveCatalogRuleset(
   faculty: string,
@@ -230,14 +230,14 @@ export function resolveCatalogRuleset(
 }
 
 /**
- * Resolve counterpart view for a given view.
- * Example: for "nuevo", returns "antiguo" (if defined in catalog).
- * 
- * This replaces:
+ * Resuelve la vista contraparte para una vista dada.
+ * Ejemplo: para "nuevo", devuelve "antiguo" (si esta definida en catalogo).
+ *
+ * Esto reemplaza:
  * - if (viewId === 'nuevo') return 'antiguo'
  * - if (viewId === 'antiguo') return 'nuevo'
- * 
- * Now reads declaratively from catalog.counterpartViewId.
+ *
+ * Ahora se lee de forma declarativa desde catalog.counterpartViewId.
  */
 export function resolveCounterpartView(
   faculty: string,
@@ -249,8 +249,8 @@ export function resolveCounterpartView(
 }
 
 /**
- * Resolve homologations view if it exists.
- * Example: for ISIS, returns "homologaciones" view if defined.
+ * Resuelve la vista de homologaciones si existe.
+ * Ejemplo: para ISIS, devuelve la vista "homologaciones" si esta definida.
  */
 export function resolveHomologationsView(
   faculty: string,
@@ -264,10 +264,10 @@ export function resolveHomologationsView(
 }
 
 /**
- * Resolve reference curriculum view (the "new"/"reformed" version).
- * Used when comparing old vs new curriculum.
- * 
- * Example: for "antiguo", returns the "nuevo" view for comparison.
+ * Resuelve la vista curricular de referencia (la version "nueva"/"reformada").
+ * Se usa al comparar pensum antiguo vs nuevo.
+ *
+ * Ejemplo: para "antiguo", devuelve la vista "nuevo" para comparacion.
  */
 export function resolveReferenceCurriculumView(
   faculty: string,
@@ -281,25 +281,25 @@ export function resolveReferenceCurriculumView(
 }
 
 /**
- * Determine if a view is the "reference" (new/reformed) curriculum.
- * Utility function for checking view type without string comparison.
+ * Determina si una vista es el curriculo de "referencia" (nuevo/reformado).
+ * Funcion utilitaria para verificar tipo de vista sin comparar strings.
  */
 export function isReferenceCurriculumView(view: ViewDefinition | null): boolean {
   return view?.isReferenceCurriculum === true
 }
 
 /**
- * PASO 5A: Resolve dataset file path from catalog metadata.
- * 
- * This enables dynamic loading of datasets WITHOUT hardcoding imports in dataRegistry.ts.
- * 
- * Usage:
+ * PASO 5A: Resuelve ruta de archivo dataset desde metadata del catalogo.
+ *
+ * Esto permite carga dinamica de datasets SIN hardcodear imports en dataRegistry.ts.
+ *
+ * Uso:
  *   const filename = view.file  // 'courses-isis-2025.json'
  *   const path = resolveDatasetPath('ingenieria', 'isis', 'nuevo')
- *   // Returns: '@/data/ingenieria/isis/courses-isis-2025.json'
- * 
- * This path can be used with require() or dynamic import() to load ANY career's dataset
- * without pre-registering in dataRegistry.
+ *   // Devuelve: '@/data/ingenieria/isis/courses-isis-2025.json'
+ *
+ * Esta ruta puede usarse con require() o import() dinamico para cargar datasets
+ * de cualquier carrera sin prerregistro manual en dataRegistry.
  */
 export function resolveDatasetPath(
   faculty: string,
@@ -309,23 +309,23 @@ export function resolveDatasetPath(
   const view = resolveCatalogView(faculty, career, viewId)
   if (!view || !view.file) return null
   
-  // Build path relative to data/ directory
+  // Construye ruta relativa al directorio data/
   return `@/data/faculties/${faculty}/${career}/${view.file}`
 }
 
 /**
- * PASO 5A: Load courses dataset dynamically using require.
- * 
- * Replaces the old approach of hardcoding imports in dataRegistry.ts.
- * Allows ANY career's dataset to be loaded without code changes.
- * 
- * This function:
- * 1. Reads the file path from catalog metadata
- * 2. Uses require() to load it dynamically at build time
- * 3. Validates the loaded data
- * 4. Returns the dataset
- * 
- * Fallback: Returns null if file not found (caller handles)
+ * PASO 5A: Carga dataset de cursos dinamicamente usando require.
+ *
+ * Reemplaza el enfoque anterior de imports hardcodeados en dataRegistry.ts.
+ * Permite cargar datasets de cualquier carrera sin cambios de codigo.
+ *
+ * Esta funcion:
+ * 1. Lee la ruta del archivo desde metadata del catalogo
+ * 2. Usa require() para cargarla dinamicamente en build time
+ * 3. Valida los datos cargados
+ * 4. Devuelve el dataset
+ *
+ * Fallback: devuelve null si no encuentra el archivo (lo maneja el caller)
  */
 export function loadCoursesDatasetDynamic(
   faculty: string,
@@ -333,11 +333,11 @@ export function loadCoursesDatasetDynamic(
   filename: string
 ) {
   try {
-    // Construct path: data/faculties/faculty/career/filename.json
+    // Construye ruta: data/faculties/faculty/career/filename.json
     const modulePath = `../data/faculties/${faculty}/${career}/${filename}`
     
-    // Use require to load at build time
-    // Next.js handles this correctly during build
+    // Usa require para cargar en build time
+    // Next.js maneja correctamente este flujo durante el build
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const dataset = require(modulePath)
     
@@ -352,9 +352,9 @@ export function loadCoursesDatasetDynamic(
 }
 
 /**
- * PASO 5A: Load homologations dataset dynamically using require.
- * 
- * Same pattern as loadCoursesDatasetDynamic but for homologations.
+ * PASO 5A: Carga dataset de homologaciones dinamicamente usando require.
+ *
+ * Mismo patron de loadCoursesDatasetDynamic, aplicado a homologaciones.
  */
 export function loadHomologationsDatasetDynamic(
   faculty: string,
@@ -378,18 +378,18 @@ export function loadHomologationsDatasetDynamic(
 }
 
 /**
- * PASO 5B: Resolve homologation rules for a given ruleset.
- * 
- * Replaces hardcoded ISIS-3XXX pattern checks with declarative rules from catalog.
- * 
- * Usage:
+ * PASO 5B: Resuelve reglas de homologacion para un ruleset dado.
+ *
+ * Reemplaza validaciones hardcodeadas de patron ISIS-3XXX por reglas declarativas del catalogo.
+ *
+ * Uso:
  *   const rules = resolveHomologationRules('isis-2025')
- *   // Returns: { threeHundredSeriesPattern: 'ISIS-3', homologationRules: {...} }
- * 
- * This enables:
- * - Different rules per ruleset/career (ISIS vs Economía vs Industrial)
- * - Declaring rules in JSON, not in TypeScript
- * - Safe fallback if rules not defined
+ *   // Devuelve: { threeHundredSeriesPattern: 'ISIS-3', homologationRules: {...} }
+ *
+ * Esto habilita:
+ * - Reglas distintas por ruleset/carrera (ISIS vs Economia vs Industrial)
+ * - Declarar reglas en JSON, no en TypeScript
+ * - Fallback seguro si las reglas no estan definidas
  */
 export function resolveHomologationRules(rulesetId: string | undefined) {
   ensureCatalogValidated()
@@ -408,13 +408,13 @@ export function resolveHomologationRules(rulesetId: string | undefined) {
 }
 
 /**
- * PASO 5B: Get the "three hundred series" pattern for a ruleset.
- * 
- * Example:
+ * PASO 5B: Obtiene el patron de "serie trescientos" para un ruleset.
+ *
+ * Ejemplo:
  * - isis-2025: "ISIS-3"
- * - economia-2024: "ECO-3" (hypothetical)
- * 
- * Used instead of hardcoding: if (oldCourseCode.startsWith('ISIS-3'))
+ * - economia-2024: "ECO-3" (hipotetico)
+ *
+ * Se usa en lugar de hardcodear: if (oldCourseCode.startsWith('ISIS-3'))
  */
 export function getThreeHundredSeriesPattern(rulesetId: string | undefined): string | null {
   if (!rulesetId) return null

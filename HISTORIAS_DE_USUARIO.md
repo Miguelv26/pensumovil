@@ -1,37 +1,19 @@
-# Historias de Usuario - PensuMovil
+# Historias De Usuario
 
-## Funcionalidades Implementadas
+## Ya cubierto por la aplicación
 
-### Como usuario quiero poder:
+1. Seleccionar facultad, carrera y vista curricular.
+2. Marcar cursos completados.
+3. Reorganizar cursos por semestre.
+4. Consultar homologaciones cuando la vista existe.
+5. Ver avance de créditos y estado de prerrequisitos.
+6. Persistir progreso en almacenamiento local.
+7. Alternar tema visual.
 
-1. Seleccionar mi pensum (antiguo o 2025-2).
-2. Marcar mis cursos como completados.
-3. Arrastrar los cursos entre semestres para acomodarlos a mi manera (drag & drop).
-4. Tener un apartado de homologaciones para entender un poco más.
-5. Ver progreso de créditos completados.
-6. Seguir mis límites de créditos según mi pensum (21 nuevo o 25 antiguo).
-7. Gestionar homologaciones entre pensums (Pensum antiguo).
-8. Marcar semestres completos con checkbox.
-9. Agregar/eliminar semestres personalizados.
-10. Marcar semestres como intersemestrales.
-11. Cambiar tema claro/oscuro.
-12. Restablecer orden de semestres.
-13. Limpiar todos los cursos.
-14. Tener un botón para aclarar mis dudas sobre el pensum y electivas.
+## Pendiente / mejoras
 
-16. Contar créditos correctamente sin errores para casos especiales (Homologaciones o Caso WEB/EMPRESARIAL) 
-17. Mover semestres vacíos con botones.
-
-
-## Por Hacer
-
-- Exportar pensum en PDF.
-- Compartir pensum por link o de alguna manera que no se borre el progreso si cambio de teléfono o computador.
-- Tener historial de cambios y poder revertirlos.
-- Buscar/filtrar cursos.
-- Agregar notas personales a cursos o ver más información sobre ellos.
-- Ver requisitos de manera interactiva.
-- Tener sugerencias automáticas de semestres (Basado en opiniones de estudiantes para calcular la carga).
-- Hacer validación para saber si se puede extracreditar y cambiar así los limites de créditos por semestre.
-- Mejorar interfaz (Como Admin).
-- Validar requisitos de grado.
+1. Exportar o compartir el plan.
+2. Historial de cambios y reversión.
+3. Búsqueda y filtros de cursos.
+4. Reglas de grado más completas.
+5. Mejoras de UX para administración de pensum.

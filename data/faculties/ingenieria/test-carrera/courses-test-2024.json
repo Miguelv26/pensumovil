@@ -10,7 +10,7 @@
         "Fundamentos"
       ],
       "semester": 1,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "TEST-1002",
@@ -22,7 +22,7 @@
         "Matemáticas"
       ],
       "semester": 1,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "TEST-2001",
@@ -36,7 +36,7 @@
         "Núcleo"
       ],
       "semester": 2,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "TEST-2002",
@@ -50,7 +50,7 @@
         "Matemáticas"
       ],
       "semester": 2,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     },
     {
       "code": "TEST-ELEC-001",
@@ -63,7 +63,8 @@
       ],
       "semester": 2,
       "isOptional": true,
-      "description": "No information available."
+      "description": "No hay informacion disponible."
     }
   ]
 }
+

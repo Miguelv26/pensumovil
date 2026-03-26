@@ -35,7 +35,7 @@ export default async function CareerViewPage({
     ruleset: def.ruleset,
     helpPanelId: def.kind === 'coursemap' ? def.helpPanelId : undefined,
     counterpartViewId: def.kind === 'coursemap' ? def.counterpartViewId : undefined,
-    // NEW: Pass catalog metadata for declarative ruleset/counterpart resolution
+    // NUEVO: pasar metadata de catalogo para resolver ruleset/contraparte de forma declarativa
     faculty,
     career,
   });

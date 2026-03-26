@@ -19,8 +19,8 @@ type CreateCurriculumConfigParams = {
   ruleset?: CurriculumRuleset
   helpPanelId?: string | null
   counterpartViewId?: string
-  // NEW: Optional catalog metadata for declarative lookup. If not provided,
-  // falls back to legacy magic strings (viewId === 'nuevo', etc.)
+  // NUEVO: metadata opcional de catalogo para resolucion declarativa.
+  // Si no se provee, usa fallback legacy con strings magicos (viewId === 'nuevo', etc.)
   faculty?: string
   career?: string
 }
@@ -38,8 +38,8 @@ function isLegacyIsisRuleset(ruleset: CurriculumRuleset): boolean {
   return ruleset === LEGACY_ISIS_OLD_RULESET || ruleset === LEGACY_ISIS_2025_RULESET || ruleset === LEGACY_ISIS_2026_2_RULESET
 }
 
-// Legacy compatibility section.
-// These helpers preserve old ISIS behavior when catalog metadata is missing.
+// Seccion de compatibilidad legacy.
+// Estos helpers preservan el comportamiento ISIS anterior cuando falta metadata de catalogo.
 function resolveLegacyRulesetFallback(viewId: string, storageKey: string): CurriculumRuleset {
   if (viewId === '2026' || storageKey.includes('2026')) return LEGACY_ISIS_2026_2_RULESET
   if (viewId === '2025' || storageKey.includes('2025')) return LEGACY_ISIS_2025_RULESET
@@ -166,7 +166,7 @@ export function resolveLegacyMaxCreditsPerSemester(input: string | ResolveLegacy
     return input.ruleset === 'isis-old' ? LEGACY_MAX_CREDITS_OLD : LEGACY_MAX_CREDITS_2025
   }
 
-  // Compatibility fallback when ruleset is not available yet.
+  // Fallback de compatibilidad cuando aun no hay ruleset disponible.
   if (input.viewId === '2025') return LEGACY_MAX_CREDITS_2025
   if (input.viewId === 'antiguo') return LEGACY_MAX_CREDITS_OLD
   if (input.storageKey?.includes('2025')) return LEGACY_MAX_CREDITS_2025
@@ -184,12 +184,12 @@ export function resolveConfiguredCreditCap({ curriculumConfig, storageKey, conte
   const policy = curriculumConfig?.creditCapPolicy
 
   if (!policy) {
-    // Temporary compatibility fallback for callers not migrated to explicit policy yet.
+    // Fallback temporal de compatibilidad para callers no migrados a politica explicita.
     return resolveLegacyMaxCreditsPerSemester(storageKey)
   }
 
   if (policy.kind === 'none') {
-    // Explicit non-reformed behavior: 20 default, 25 only with approval condition.
+    // Comportamiento explicito no reformado: 20 por defecto, 25 solo con condicion de aprobacion.
     return context.hasNonReformedHighLoadApproval
       ? policy.maxCreditsPerSemesterWithApproval
       : policy.defaultMaxCreditsPerSemester
@@ -216,7 +216,7 @@ export function resolveConfiguredCreditCap({ curriculumConfig, storageKey, conte
     return policy.extracreditation.maxCredits
   }
 
-  // Eligibility is unknown: only lift to 21 when user explicitly enables manual approval.
+  // Si la elegibilidad es desconocida: subir a 21 solo cuando el usuario habilita aprobacion manual.
   if (!context.hasExtraCreditApproval) {
     return base
   }
@@ -268,17 +268,17 @@ export function countsTowardConfiguredLoadLimit({ course, curriculumConfig }: Re
 function resolveRuleset({ viewId, storageKey, ruleset, faculty, career }: CreateCurriculumConfigParams): CurriculumRuleset {
   if (ruleset) return ruleset
 
-  // Strict catalog-driven path: metadata must be complete.
+  // Ruta estricta guiada por catalogo: la metadata debe estar completa.
   if (faculty && career) {
     return resolveCatalogRuleset(faculty, career, viewId) as CurriculumRuleset
   }
 
-  // Explicit legacy-only fallback (non-catalog callers).
+  // Fallback explicito solo-legacy (callers fuera del catalogo).
   return resolveLegacyRulesetFallback(viewId, storageKey)
 }
 
 function resolveHelpPanel(ruleset: CurriculumRuleset, allowLegacyFallback: boolean): CurriculumConfig['helpPanel'] {
-  // Metadata/registry path (primary)
+  // Ruta principal por metadata/registro.
   const config = tryGetCareerRulesetConfig(ruleset)
   if (config) return config.helpPanelId ?? null
 
@@ -290,7 +290,7 @@ function resolveHelpPanel(ruleset: CurriculumRuleset, allowLegacyFallback: boole
 }
 
 function resolveReformStatus(ruleset: CurriculumRuleset, allowLegacyFallback: boolean): CurriculumReformStatus {
-  // Metadata/registry path (primary)
+  // Ruta principal por metadata/registro.
   const config = tryGetCareerRulesetConfig(ruleset)
   if (config?.creditCapPolicy.kind === 'none') return 'non-reformed'
   if (config?.creditCapPolicy.kind === 'normative') return 'reformed'
@@ -303,7 +303,7 @@ function resolveReformStatus(ruleset: CurriculumRuleset, allowLegacyFallback: bo
 }
 
 function resolveCreditCapPolicy(ruleset: CurriculumRuleset, allowLegacyFallback: boolean): CreditCapPolicy {
-  // Metadata/registry path (primary)
+  // Ruta principal por metadata/registro.
   const config = tryGetCareerRulesetConfig(ruleset)
   if (config?.creditCapPolicy) return config.creditCapPolicy
 
@@ -315,7 +315,7 @@ function resolveCreditCapPolicy(ruleset: CurriculumRuleset, allowLegacyFallback:
 }
 
 function resolveCounterpartViewIdLegacy(viewId: string, faculty?: string, career?: string): string | undefined {
-  // Try to resolve from catalog first (declarative way)
+  // Intentar resolver primero desde catalogo (enfoque declarativo).
   if (faculty && career) {
     const counterpart = resolveCounterpartView(faculty, career, viewId)
     if (counterpart !== undefined) {
@@ -323,14 +323,14 @@ function resolveCounterpartViewIdLegacy(viewId: string, faculty?: string, career
     }
   }
 
-  // LEGACY fallback when counterpart metadata is not provided by the catalog/view.
+  // Fallback LEGACY cuando la metadata de contraparte no viene en catalogo/vista.
   if (viewId === '2025') return 'antiguo'
   if (viewId === 'antiguo') return '2025'
   return undefined
 }
 
 function resolveCBUValidationRule(ruleset: CurriculumRuleset, allowLegacyFallback: boolean): CBUValidationRule | undefined {
-  // Metadata/registry path (primary)
+  // Ruta principal por metadata/registro.
   const config = tryGetCareerRulesetConfig(ruleset)
   if (config) return config.cbuValidationRule
 
@@ -383,7 +383,7 @@ export function resolveConfiguredTotalCredits(courses: Course[], curriculumConfi
     return curriculumConfig.academicBehavior.totalCredits
   }
 
-  // Compatibility fallback if config is unavailable.
+  // Fallback de compatibilidad si la configuracion no esta disponible.
   const computedTotal = courses.reduce((sum, course) => sum + (course.credits || 0), 0)
   return computedTotal > 0 ? computedTotal : LEGACY_TOTAL_CREDITS
 }
@@ -427,9 +427,9 @@ export function resolveCurriculumMaxCreditsPerSemester(storageKey: string, curri
 }
 
 /**
- * Minimal explicit config that mirrors current behavior.
- * It keeps legacy string-based inference as fallback.
- * Prefers helpPanelId from catalog (declarative) if available.
+ * Configuracion explicita minima que replica el comportamiento actual.
+ * Mantiene inferencia legacy basada en strings como fallback.
+ * Prioriza helpPanelId desde catalogo (declarativo) cuando esta disponible.
  */
 export function createCurriculumConfig({ viewId, storageKey, ruleset, helpPanelId, counterpartViewId, faculty, career }: CreateCurriculumConfigParams): CurriculumConfig {
   const allowLegacyFallback = !(faculty && career)
@@ -440,11 +440,11 @@ export function createCurriculumConfig({ viewId, storageKey, ruleset, helpPanelI
   const academicBehavior = resolveAcademicBehavior(resolvedRuleset, allowLegacyFallback)
   const optionalCoursesIdentification = resolveOptionalCoursesIdentification(resolvedRuleset, allowLegacyFallback)
   const reverseHomologationBehavior = resolveReverseHomologationBehavior(resolvedRuleset, allowLegacyFallback)
-  // Explicitly derived from resolved ruleset; avoids fragile view/storage string inference.
+  // Derivado explicitamente desde ruleset resuelto; evita inferencia fragil por strings de vista/storage.
   const isNewCurriculum = resolvedRuleset !== 'isis-old'
   const isOldCurriculum = resolvedRuleset === 'isis-old'
 
-  // Explicit null means "no panel" and must not fallback to ruleset defaults.
+  // null explicito significa "sin panel" y no debe caer a defaults del ruleset.
   const resolvedHelpPanel = helpPanelId !== undefined
     ? helpPanelId
     : resolveHelpPanel(resolvedRuleset, allowLegacyFallback)
@@ -458,7 +458,7 @@ export function createCurriculumConfig({ viewId, storageKey, ruleset, helpPanelI
     cbuValidationRule,
     isNewCurriculum,
     isOldCurriculum,
-    // Compatibility value resolved from explicit ruleset.
+    // Valor de compatibilidad resuelto desde ruleset explicito.
     maxCreditsPerSemester: resolveLegacyMaxCreditsPerSemester({ ruleset: resolvedRuleset }),
     academicBehavior,
     optionalCoursesIdentification,
@@ -469,7 +469,7 @@ export function createCurriculumConfig({ viewId, storageKey, ruleset, helpPanelI
 }
 
 /**
- * Resolves counterpart storage key (2025 <-> antiguo), preserving current fallback behavior.
+ * Resuelve la storage key de contraparte (2025 <-> antiguo), preservando el fallback actual.
  */
 export function getCounterpartStorageKey(storageKey: string, config?: CurriculumConfig): string {
   if (config?.counterpartViewId && config.viewId) {
@@ -479,7 +479,7 @@ export function getCounterpartStorageKey(storageKey: string, config?: Curriculum
     }
   }
 
-  // Legacy fallback for older storage key patterns/callsites.
+  // Fallback legacy para patrones/callsites antiguos de storage key.
   const isNew = storageKey.includes('2025')
   return isNew
     ? storageKey.replace('2025', 'antiguo')

@@ -1,19 +1,19 @@
 export type Course = {
   code: string
   name: string
-  description?: string // Detail panel description text for the course
+  description?: string // Texto descriptivo del curso para el panel de detalle
   credits: number
   prereq: string[]
   coreq: string[]
   tags: string[]
-  semester?: number | null // Optional semester number for layout; null means fuera del pensum principal
-  optionalGroup?: string // Group ID for mutually exclusive courses
-  isOptional?: boolean // Whether this course is optional
-  isHomologable?: boolean // Whether the course can be homologated (marked completed sin prerrequisitos)
-  countsTowardLoadLimit?: boolean // Explicit override for normative load cap counting
-  cbuArea?: string // Area CBU classification (e.g., "Pensamiento Científico")
-  optionalType?: string // Explicit optional classification (e.g., "cle", "electiva-prof", "electiva-cien")
-  category?: string // Generic metadata category for configurable classification
+  semester?: number | null // Numero de semestre opcional para layout; null significa fuera del pensum principal
+  optionalGroup?: string // ID de grupo para cursos mutuamente excluyentes
+  isOptional?: boolean // Indica si el curso es opcional
+  isHomologable?: boolean // Indica si el curso puede homologarse (marcado completado sin prerrequisitos)
+  countsTowardLoadLimit?: boolean // Forzado explicito para conteo de tope de carga normativa
+  cbuArea?: string // Clasificacion de area CBU (ej: "Pensamiento Científico")
+  optionalType?: string // Clasificacion opcional explicita (ej: "cle", "electiva-prof", "electiva-cien")
+  category?: string // Categoria de metadata generica para clasificacion configurable
 }
 
 export type CoursesDataset = {
@@ -24,7 +24,7 @@ export type CBUValidationRule = {
   minCourses: number
   minCredits: number
   minAreas: number
-  equivalentAreas?: string[][] // Area groups that count as a single area
+  equivalentAreas?: string[][] // Grupos de areas que cuentan como una sola area
 }
 
 export type CBUIdentificationConfig = {
@@ -47,8 +47,8 @@ export type CBUValidationResult = {
 
 export type BuiltInCurriculumRuleset = 'isis-old' | 'isis-2025' | 'isis-2026-2'
 
-// Keep built-in IntelliSense while allowing new catalog-defined rulesets
-// without editing core types.
+// Mantiene IntelliSense para rulesets integrados permitiendo nuevos rulesets
+// definidos en catalogo sin editar los tipos base.
 export type CurriculumRuleset = BuiltInCurriculumRuleset | (string & {})
 
 export type CurriculumReformStatus = 'reformed' | 'non-reformed'
@@ -154,13 +154,13 @@ export type CourseStatus = 'completed' | 'unlocked' | 'locked' | 'incomplete-ele
 export type CourseNodeData = {
   course: Course
   status: CourseStatus
-  specialCount?: 'electiva-prof' | 'cle' | null // How this course is being counted
-  replacedBy?: string // Code of the course that replaces this one
-  homologatedBy?: string // Code of the old course that homologated this new course
+  specialCount?: 'electiva-prof' | 'cle' | null // Como se esta contabilizando este curso
+  replacedBy?: string // Codigo del curso que reemplaza a este
+  homologatedBy?: string // Codigo del curso antiguo que homologo este curso nuevo
 }
 
 export type Subgraph = {
   nodes: Array<{ id: string; kind: NodeKind }>
   edges: Array<{ id: string; source: string; target: string }>
-  layers: Map<string, number> // for simple layout positioning
+  layers: Map<string, number> // Para posicionamiento simple del layout
 }

@@ -29,7 +29,7 @@ export default function HomologationModal({
   const [selectedOldCode, setSelectedOldCode] = useState<string>('')
   const oldEquivalents = getOldEquivalents(homologationsData, newCourseCode)
 
-  // Handle ESC key to close modal
+  // Manejar tecla ESC para cerrar el modal
   useEffect(() => {
     const handleEscKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -44,7 +44,7 @@ export default function HomologationModal({
   const getOldCourseName = (code: string) => 
     homologationsData.oldCourseNames?.[code] || code
 
-  // Check if a course is unavailable
+  // Verificar si un curso no esta disponible
   const isUnavailable = (code: string) => 
     completedCourses.has(code) || alreadyHomologated.has(code)
   

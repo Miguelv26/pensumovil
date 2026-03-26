@@ -35,11 +35,11 @@ function hasCBUMetadata(course: Course): boolean {
 }
 
 /**
- * Checks if a course is a CBU course.
- * Resolution hierarchy:
- * 1) explicit metadata (cbuArea)
- * 2) ruleset/config-defined CBU prefixes
- * 3) legacy CBU prefix fallback (only when enabled)
+ * Verifica si un curso es CBU.
+ * Jerarquia de resolucion:
+ * 1) metadata explicita (cbuArea)
+ * 2) prefijos CBU definidos por ruleset/configuracion
+ * 3) fallback legacy de prefijo CBU (solo si esta habilitado)
  */
 export function isCBUCourse(course: Course, context?: CBUDetectionContext): boolean {
   if (hasCBUMetadata(course)) return true
@@ -58,15 +58,15 @@ export function isCBUCourse(course: Course, context?: CBUDetectionContext): bool
 }
 
 /**
- * Filters only CBU courses from a list.
+ * Filtra solo cursos CBU de una lista.
  */
 export function filterCBUCourses(courses: Course[], context?: CBUDetectionContext): Course[] {
   return courses.filter(course => isCBUCourse(course, context))
 }
 
 /**
- * Groups CBU courses by area, resolving equivalences.
- * If equivalentAreas is provided, groups multiple areas as one.
+ * Agrupa cursos CBU por area, resolviendo equivalencias.
+ * Si equivalentAreas existe, agrupa varias areas como una sola.
  */
 export function groupCBUByArea(
   cbuCourses: Course[],
@@ -82,7 +82,7 @@ export function groupCBUByArea(
     grouped[area].push(course.code)
   })
 
-  // If there are equivalent areas, merge them
+  // Si existen areas equivalentes, fusionarlas
   if (equivalentAreas && equivalentAreas.length > 0) {
     const merged: Record<string, string[]> = {}
     const processed = new Set<string>()
@@ -90,7 +90,7 @@ export function groupCBUByArea(
     equivalentAreas.forEach(equivalentGroup => {
       const existingAreas = equivalentGroup.filter(area => area in grouped)
       if (existingAreas.length > 0) {
-        const mergedKey = existingAreas[0] // Use first area as key
+        const mergedKey = existingAreas[0] // Usar la primera area como clave
         if (!processed.has(mergedKey)) {
           const allCodes = existingAreas.flatMap(area => grouped[area] ?? [])
           merged[mergedKey] = allCodes
@@ -99,7 +99,7 @@ export function groupCBUByArea(
       }
     })
 
-    // Add non-equivalent areas
+    // Agregar areas no equivalentes
     Object.keys(grouped).forEach(area => {
       if (!processed.has(area)) {
         merged[area] = grouped[area]
@@ -113,8 +113,8 @@ export function groupCBUByArea(
 }
 
 /**
- * Validates CBU requirements for a set of completed courses.
- * Returns detailed breakdown of compliance and violations.
+ * Valida requisitos CBU para un conjunto de cursos completados.
+ * Devuelve desglose detallado de cumplimiento y violaciones.
  */
 export function validateCBU(
   completedCourses: Set<string>,

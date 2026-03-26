@@ -15,7 +15,7 @@ import { useTheme } from "@/lib/themeContext";
 export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<ElectivasInfoModalProps, 'theme'>) {
   const { theme } = useTheme();
   const content = getElectivesInfoContent(curriculumConfig?.ruleset)
-  // Handle ESC key to close modal
+  // Manejar tecla ESC para cerrar el modal
   useEffect(() => {
     const handleEscKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {

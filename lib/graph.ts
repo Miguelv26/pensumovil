@@ -38,7 +38,7 @@ export function buildSubgraph(
 
   const edges: Array<{ id: string; source: string; target: string }> = []
 
-  // For every node in discovered, add edges that connect within discovered
+  // Para cada nodo descubierto, agregar aristas que conecten dentro del conjunto descubierto
   for (const code of discovered) {
     const c = courseMap.get(code)
     if (!c) continue
@@ -58,7 +58,7 @@ export function buildSubgraph(
           ? 'prereq'
           : isDependentNode.has(id)
             ? 'dependent'
-            : 'prereq' // default if isolated via prereq traversal
+            : 'prereq' // por defecto si quedo aislado al recorrer prerequisitos
     return { id, kind }
   })
 
@@ -123,8 +123,8 @@ function bfsDependents(
 }
 
 /**
- * Calculates which courses are unlocked based on completed courses
- * A course is unlocked if all its prerequisites are completed
+ * Calcula que cursos quedan desbloqueados segun los cursos completados
+ * Un curso esta desbloqueado si todos sus prerequisitos estan completados
  */
 export function calculateCourseStatuses(
   completedCourses: Set<string>,
@@ -137,7 +137,7 @@ export function calculateCourseStatuses(
     if (completedCourses.has(code)) {
       statusMap.set(code, 'completed')
     } else {
-      // Check if all prerequisites are completed
+      // Verificar si todos los prerequisitos estan completados
       const allPrereqsCompleted = course.prereq.every(prereqCode => 
         completedCourses.has(prereqCode)
       )

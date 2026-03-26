@@ -6,7 +6,7 @@ import type { CoursesDataset } from "@/lib/types";
 export function getCoursesDataset(faculty: string, career: string, file: string): CoursesDataset {
   const key = `${faculty}/${career}/${file}`;
   
-  // PASO 5A: Try dynamic load from catalog metadata FIRST
+  // PASO 5A: intentar carga dinamica desde metadata del catalogo PRIMERO
   const view = resolveCatalogViewByFile(faculty, career, file);
   if (view) {
     const dynamicData = loadCoursesDatasetDynamic(faculty, career, file);
@@ -16,7 +16,7 @@ export function getCoursesDataset(faculty: string, career: string, file: string)
     }
   }
   
-  // LEGACY FALLBACK: If dynamic load fails, try registry
+  // FALLBACK LEGACY: si falla la carga dinamica, intentar registro estatico
   const ds = coursesFiles[key];
   if (!ds) throw new Error(`Dataset no registrado: ${key}`);
   validateCoursesDataset(ds, key, { ruleset: view?.ruleset });

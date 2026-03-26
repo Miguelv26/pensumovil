@@ -12,8 +12,8 @@ function getVersionedStateKey(storageKey: string): string {
 
 export type OptionalCourseChoice = {
   courseCode: string
-  countAs: 'regular' | 'electiva-prof' | 'cle' // 'regular' means it counts as its original type
-  replacesCourse?: string // Course code this replaces (e.g., 'CLE-1' or 'ELEC-PROF-2')
+  countAs: 'regular' | 'electiva-prof' | 'cle' // 'regular' significa que cuenta como su tipo original
+  replacesCourse?: string // Codigo de curso que este reemplaza (ej: 'CLE-1' o 'ELEC-PROF-2')
 }
 
 export type HomologationMapping = {
@@ -226,7 +226,7 @@ export function toggleCourseCompletion(code: string, storageKey: string): Set<st
   const completed = getCompletedCourses(storageKey)
   if (completed.has(code)) {
     completed.delete(code)
-    // Also remove from optional choices if it exists
+    // Tambien remover de elecciones opcionales si existe
     const choices = getOptionalChoices(storageKey)
     if (choices.has(code)) {
       choices.delete(code)

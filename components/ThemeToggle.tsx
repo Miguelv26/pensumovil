@@ -36,13 +36,13 @@ export default function ThemeToggle() {
         return;
       }
 
-      // Check if detail panel is open (visible) and reposition toggle to the left of it
+      // Verificar si el panel de detalle esta abierto (visible) y mover el toggle a su izquierda
       const detailPanel = document.querySelector('[data-course-detail-panel="true"]') as HTMLElement | null;
       const isPanelVisible = detailPanel && window.getComputedStyle(detailPanel).display !== 'none' && window.innerWidth >= 1024;
       
       if (isPanelVisible && detailPanel) {
         const panelRect = detailPanel.getBoundingClientRect();
-        // Move button to the left of the panel with some margin
+        // Mover el boton a la izquierda del panel con un margen
         const offset = Math.max(16, Math.round(window.innerWidth - panelRect.left + 12));
         setDynamicRight(offset);
       } else {
@@ -50,7 +50,7 @@ export default function ThemeToggle() {
       }
 
       const buttonRect = button.getBoundingClientRect();
-      // Only check collision with pensum elements, NOT the detail panel close button
+      // Revisar colision solo con elementos del pensum, NO con el boton de cierre del panel de detalle
       const protectedElements = Array.from(
         document.querySelectorAll('.semester-card, .course-node')
       ) as HTMLElement[];

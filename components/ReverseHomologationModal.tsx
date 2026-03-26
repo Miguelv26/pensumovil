@@ -10,7 +10,7 @@ type ReverseHomologationModalProps = {
   onConfirm: (selectedOldCode: string) => void
   onClose: () => void
   completedCourses: Set<string>
-  alreadyHomologated: Set<string> // Set of old courses already used for homologation
+  alreadyHomologated: Set<string> // Conjunto de cursos antiguos ya usados para homologacion
   homologationsData: Homologations
   reverseHomologationBehavior?: ReverseHomologationBehaviorConfig
   theme: 'light' | 'dark'
@@ -39,7 +39,7 @@ export default function ReverseHomologationModal({
 
   const isOptionCompleted = (optionCode: string) => completedCourses.has(optionCode)
   
-  // Handle ESC key to close modal
+  // Manejar tecla ESC para cerrar el modal
   useEffect(() => {
     const handleEscKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -54,7 +54,7 @@ export default function ReverseHomologationModal({
   const getOldCourseName = (code: string) => 
     homologationsData.oldCourseNames?.[code] || code
 
-  // Check if a course is unavailable
+  // Verificar si un curso no esta disponible
   const isUnavailable = (code: string) => 
     completedCourses.has(code) || alreadyHomologated.has(code)
   

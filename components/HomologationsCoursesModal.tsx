@@ -22,7 +22,7 @@ export default function HomologationsCoursesModal({
   onClose,
 }: Omit<HomologationsCoursesModalProps, 'theme'>) {
   const { theme } = useTheme();
-  // Handle ESC key to close modal
+  // Manejar tecla ESC para cerrar el modal
   useEffect(() => {
     const handleEscKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {

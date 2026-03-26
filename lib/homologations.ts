@@ -1,4 +1,4 @@
-import { loadHomologationsDatasetDynamic, resolveCatalogViewByFile, getThreeHundredSeriesPattern, resolveHomologationRules } from "@/lib/careerCatalogResolver";
+import { loadHomologationsDatasetDynamic, resolveCatalogViewByFile, resolveHomologationRules } from "@/lib/careerCatalogResolver";
 import { homologationsFiles } from "@/lib/dataRegistry";
 import { validateHomologationsDataset } from "@/lib/datasetValidation";
 
@@ -12,7 +12,7 @@ export type Homologations = {
 export function getHomologationsDataset(faculty: string, career: string, file: string): Homologations {
   const key = `${faculty}/${career}/${file}`;
   
-  // PASO 5A: Try dynamic load from catalog metadata FIRST
+  // PASO 5A: intentar carga dinamica desde metadata del catalogo PRIMERO
   const view = resolveCatalogViewByFile(faculty, career, file);
   if (view) {
     const dynamicData = loadHomologationsDatasetDynamic(faculty, career, file);
@@ -22,7 +22,7 @@ export function getHomologationsDataset(faculty: string, career: string, file: s
     }
   }
   
-  // LEGACY FALLBACK: If dynamic load fails, try registry
+  // FALLBACK LEGACY: si falla la carga dinamica, intentar registro estatico
   const ds = homologationsFiles[key];
   if (!ds) throw new Error(`Homologaciones no registradas: ${key}`);
   validateHomologationsDataset(ds, key);
@@ -44,32 +44,32 @@ export interface HomologationResult {
 }
 
 /**
- * PASO 5B: Calculate homologation credits based on declarative rules.
- * 
- * Instead of hardcoded: if (oldCourseCode.startsWith('ISIS-3'))
- * Now reads from catalog: rulesets[ruleset].threeHundredSeriesPattern
- * 
- * Usage:
+ * PASO 5B: Calcula creditos de homologacion con reglas declarativas.
+ *
+ * En lugar de hardcodear: if (oldCourseCode.startsWith('ISIS-3'))
+ * ahora se lee desde catalogo: rulesets[ruleset].threeHundredSeriesPattern
+ *
+ * Uso:
  *   const result = calculateHomologationCredits(
  *     'ELEC-PROF-001',
  *     'ISIS-3001',
- *     'isis-2025'  // ← Ruleset from catalog
+ *     'isis-2025'  // ← ruleset del catalogo
  *   )
- * 
- * If ruleset not provided, falls back to legacy hardcoding (backward compatible).
+ *
+ * Si no se provee ruleset, cae a logica hardcodeada legacy (retrocompatible).
  */
 export function calculateHomologationCredits(
   newCourseCode: string,
   oldCourseCode: string,
   ruleset?: string
 ): HomologationResult {
-  // Try declarative approach if ruleset provided
+  // Intentar enfoque declarativo cuando se provee ruleset
   if (ruleset) {
     const rulesetRules = resolveHomologationRules(ruleset);
     if (rulesetRules) {
       const threeHundredPattern = rulesetRules.threeHundredSeriesPattern;
       
-      // Check if old code matches the three-hundred-series pattern
+      // Verificar si el codigo antiguo coincide con el patron de serie trescientos
       if (threeHundredPattern && oldCourseCode.startsWith(threeHundredPattern)) {
         const isElectivaProfesional = newCourseCode.includes('ELEC-PROF') || 
                                       newCourseCode.includes('Electiva Profesional');
@@ -85,7 +85,7 @@ export function calculateHomologationCredits(
     }
   }
   
-  // LEGACY FALLBACK: Hardcoded pattern matching (if no ruleset or not in catalog)
+  // FALLBACK LEGACY: comparacion por patrones hardcodeada (si no hay ruleset o no existe en catalogo)
   const isElectivaProfesional = newCourseCode.includes('ELEC-PROF') || 
                                  newCourseCode.includes('Electiva Profesional');
   const isISIS3XXX = oldCourseCode.startsWith('ISIS-3');

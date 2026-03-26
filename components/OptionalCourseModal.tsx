@@ -32,7 +32,7 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
     } else if (selectedOption === 'electiva-prof' && selectedReplacement) {
       onChoice(course.code, 'electiva-prof', selectedReplacement)
     } else if (selectedOption === 'cientifica' && selectedReplacement) {
-      // For additional courses, they homologate the selected course
+      // Para cursos adicionales, homologan el curso seleccionado
       onChoice(course.code, 'cle', selectedReplacement)
     }
     

@@ -1,13 +1,13 @@
 /**
- * Help Panel Registry
+ * Registro de paneles de ayuda
  *
- * Centralized mapping of helpPanelId → React component.
- * Allows new careers to declare their help panels declaratively in the catalog,
- * without hardcoding component imports throughout the app.
+ * Mapeo centralizado de helpPanelId → componente de React.
+ * Permite que nuevas carreras declaren sus paneles de ayuda de forma declarativa en el catalogo,
+ * sin hardcodear imports de componentes en toda la app.
  *
- * Pattern: helpPanelId (from catalog) → component function
- * - null or undefined = no help panel
- * - string = registered help panel component
+ * Patron: helpPanelId (desde el catalogo) → funcion de componente
+ * - null o undefined = sin panel de ayuda
+ * - string = componente de panel de ayuda registrado
  */
 
 'use client'
@@ -30,15 +30,15 @@ export function registerHelpPanel(helpPanelId: string, component: HelpPanelCompo
 }
 
 /**
- * Get help panel component by ID.
- * @param helpPanelId - Help panel identifier from catalog or config
- * @returns Component function or null if no help panel
+ * Obtiene el componente del panel de ayuda por ID.
+ * @param helpPanelId - Identificador del panel de ayuda desde catalogo o configuracion
+ * @returns Funcion componente o null si no hay panel de ayuda
  */
 export function getHelpPanelComponent(helpPanelId: HelpPanelId | string | null | undefined): HelpPanelComponent | null {
   if (!helpPanelId) return null
 
   const component = helpPanelRegistry[helpPanelId]
   
-  // If not found, no help panel (graceful degradation)
+  // Si no se encuentra, no hay panel de ayuda (degradacion elegante)
   return component ?? null
 }

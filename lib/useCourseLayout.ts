@@ -130,7 +130,7 @@ function deriveOrders(
     orders.set(semester, entries.map(item => item.code))
   })
 
-  // Ensure semesters with no user entries still exist with default order
+  // Asegura que semestres sin entradas del usuario sigan existiendo con orden por defecto
   defaults.semesters.forEach(semester => {
     if (!orders.has(semester)) {
       orders.set(semester, [...(orderBySemester.get(semester) ?? [])])
@@ -324,8 +324,8 @@ export function useCourseLayout(
 
       const enforcedResult = enforcePrereqOrdering(orders, courseByCode)
 
-      // Apply dependent moves automatically to preserve prerequisite ordering.
-      // Avoid modal confirmations here because they can interrupt drag flows on some environments.
+      // Aplicar movimientos dependientes automaticamente para preservar el orden de prerequisitos.
+      // Evitar confirmaciones modales aqui porque pueden interrumpir el flujo de arrastre en algunos entornos.
 
       const creditTotals = Array.from(enforcedResult.orders.entries()).map(([semester, codes]) => {
         const total = codes.reduce((sum, code) => {

@@ -9,7 +9,7 @@
           "credits": 3,
           "isElective": false,
           "prerequisites": [],
-          "description": "No information available."
+          "description": "No hay informacion disponible."
         },
         {
           "code": "TEST-1002",
@@ -17,7 +17,7 @@
           "credits": 4,
           "isElective": false,
           "prerequisites": [],
-          "description": "No information available."
+          "description": "No hay informacion disponible."
         }
       ]
     },
@@ -32,7 +32,7 @@
           "prerequisites": [
             "TEST-1001"
           ],
-          "description": "No information available."
+          "description": "No hay informacion disponible."
         },
         {
           "code": "TEST-2002",
@@ -42,7 +42,7 @@
           "prerequisites": [
             "TEST-1002"
           ],
-          "description": "No information available."
+          "description": "No hay informacion disponible."
         },
         {
           "code": "TEST-ELEC-001",
@@ -50,9 +50,10 @@
           "credits": 3,
           "isElective": true,
           "prerequisites": [],
-          "description": "No information available."
+          "description": "No hay informacion disponible."
         }
       ]
     }
   ]
 }
+

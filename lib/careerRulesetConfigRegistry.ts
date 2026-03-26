@@ -1,11 +1,11 @@
 /**
- * Career Ruleset Configuration Registry
+ * Registro de configuracion de rulesets por carrera.
  *
- * Centralized, declarative definition of curriculum policies for each ruleset.
- * This removes hardcoded logic from curriculumConfig.ts and makes it trivial to add
- * new rulesets for new careers.
+ * Define de forma centralizada y declarativa las politicas curriculares de cada ruleset.
+ * Esto elimina logica hardcodeada en curriculumConfig.ts y facilita agregar
+ * nuevos rulesets para nuevas carreras.
  *
- * Structure:
+ * Estructura:
  * {
  *   ruleset-id: {
  *     creditCapPolicy: {...}
@@ -14,7 +14,7 @@
  *   }
  * }
  *
- * Usage: In curriculumConfig.ts, lookup policies from this registry instead of hardcoding.
+ * Uso: en curriculumConfig.ts, consultar politicas desde este registro en lugar de hardcodear.
  */
 
 import type {
@@ -37,11 +37,11 @@ export type CareerRulesetConfig = {
 }
 
 /**
- * Registry of curriculum policies and configurations for each ruleset.
- * Add new rulesets here when introducing new careers.
+ * Registro de politicas y configuraciones curriculares por ruleset.
+ * Agrega aqui nuevos rulesets al introducir nuevas carreras.
  */
 export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = {
-  // ISIS old curriculum (pre-2025-2)
+  // Curriculo ISIS antiguo (pre-2025-2)
   'isis-old': {
     creditCapPolicy: {
       kind: 'none',
@@ -78,7 +78,7 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
     },
   },
 
-  // ISIS 2025-2 curriculum (reformed)
+  // Curriculo ISIS 2025-2 (reformado)
   'isis-2025': {
     creditCapPolicy: {
       kind: 'normative',
@@ -133,7 +133,7 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
     },
   },
 
-  // ISIS 2026-2 curriculum (reformed, with area equivalencies)
+  // Curriculo ISIS 2026-2 (reformado, con equivalencias de areas)
   'isis-2026-2': {
     creditCapPolicy: {
       kind: 'normative',
@@ -157,7 +157,7 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
       minCourses: 5,
       minCredits: 12,
       minAreas: 2,
-      // Pensamiento Científico and CTS count as a single area
+      // Pensamiento Científico y CTS cuentan como una sola area
       equivalentAreas: [['Pensamiento Científico', 'Ciencia, Tecnología y Sociedad']],
     },
     cbuIdentification: {
@@ -190,7 +190,7 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
     },
   },
 
-  // Generic test curriculum (catalog-driven smoke path)
+  // Curriculo generico de prueba (flujo smoke guiado por catalogo)
   'test-2024': {
     creditCapPolicy: {
       kind: 'none',
@@ -220,8 +220,8 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
 }
 
 /**
- * Get configuration for a specific ruleset.
- * Throws if ruleset is not registered (fail-fast for bugs).
+ * Obtiene la configuracion de un ruleset especifico.
+ * Lanza error si el ruleset no esta registrado (fail-fast para detectar bugs).
  */
 export function getCareerRulesetConfig(ruleset: string): CareerRulesetConfig {
   const config = careerRulesetConfigRegistry[ruleset]
@@ -234,8 +234,8 @@ export function getCareerRulesetConfig(ruleset: string): CareerRulesetConfig {
 }
 
 /**
- * Safe lookup with fallback.
- * Returns undefined if ruleset not found (graceful degradation).
+ * Busqueda segura con fallback.
+ * Devuelve undefined si el ruleset no existe (degradacion elegante).
  */
 export function tryGetCareerRulesetConfig(ruleset: string | undefined): CareerRulesetConfig | undefined {
   if (!ruleset) return undefined

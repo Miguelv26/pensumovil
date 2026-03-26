@@ -83,17 +83,28 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, c
     }
   }
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      if (!isDragging) {
+        onClick()
+      }
+    }
+  }
+
   return (
-    <button
-      type="button"
+    <div
       ref={setNodeRef}
       style={style}
       className={`course-node relative flex h-[92px] ${isOverlay ? 'w-[138px] sm:w-[156px]' : 'w-full'} flex-shrink-0 flex-col gap-1 overflow-hidden rounded-md p-1.5 transition-all sm:h-[98px] sm:p-1.5 ${
         isDragging ? 'z-10 border-dashed opacity-50 scale-95' : ''
       } ${status === 'locked' && !showSelectionAura && !dependencyKind ? 'opacity-45' : ''} ${isOver ? 'ring-1 ring-indigo-400' : ''} ${selectedRingClass} cursor-pointer`}
       onClick={handleClick}
+      onKeyDown={handleKeyDown}
       data-dnd-draggable={draggable ? 'true' : 'false'}
       title={detailVisible ? 'Ocultar detalle de materia' : 'Ver detalle de materia'}
+      role="button"
+      tabIndex={0}
     >
       {course.isOptional && !isElectiveLikeCourse(course, curriculumConfig) && (
         <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-500 text-[10px] font-bold text-white shadow-sm" title="Materia opcional">
@@ -186,7 +197,7 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, c
           </button>
         </div>
       </div>
-    </button>
+    </div>
   )
 }
 
