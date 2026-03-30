@@ -64,7 +64,9 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, c
     border: `2px solid ${colors.border}`,
     boxShadow: showSelectionAura
       ? '0 0 0 2px rgba(14, 165, 233, 0.98), 0 0 0 5px rgba(14, 165, 233, 0.25), 0 0 14px rgba(14, 165, 233, 0.28)'
-      : '0 2px 5px rgba(15, 23, 42, 0.16)',
+      : isDragging
+        ? '0 0 0 2px rgba(59, 130, 246, 0.85), 0 0 0 5px rgba(59, 130, 246, 0.2), 0 0 14px rgba(59, 130, 246, 0.3)'
+        : '0 2px 5px rgba(15, 23, 42, 0.16)',
   }
 
   const selectedRingClass = showSelectionAura ? 'ring-0' : ''
@@ -97,14 +99,15 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, c
       ref={setNodeRef}
       style={style}
       className={`course-node relative flex h-[92px] ${isOverlay ? 'w-[138px] sm:w-[156px]' : 'w-full'} flex-shrink-0 flex-col gap-1 overflow-hidden rounded-md p-1.5 transition-all sm:h-[98px] sm:p-1.5 ${
-        isDragging ? 'z-10 border-dashed opacity-50 scale-95' : ''
+        isDragging ? 'z-10 border-dashed opacity-50 scale-95 ring-2 ring-blue-500' : ''
       } ${status === 'locked' && !showSelectionAura && !dependencyKind ? 'opacity-45' : ''} ${isOver ? 'ring-1 ring-indigo-400' : ''} ${selectedRingClass} cursor-pointer`}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       data-dnd-draggable={draggable ? 'true' : 'false'}
-      title={detailVisible ? 'Ocultar detalle de materia' : 'Ver detalle de materia'}
+      title={isDragging ? 'Arrastrando... suelta para soltar' : detailVisible ? 'Ocultar detalle de materia' : 'Presiona durante 0.15s para arrastrar, o haz clic para ver detalle'}
       role="button"
       tabIndex={0}
+      {...dragHandleProps}
     >
       {course.isOptional && !isElectiveLikeCourse(course, curriculumConfig) && (
         <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-500 text-[10px] font-bold text-white shadow-sm" title="Materia opcional">
@@ -153,19 +156,6 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, c
           </span>
         </span>
       )}
-
-      <div
-        className={`drag-handle absolute right-1 top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-600 shadow-sm transition-all sm:h-4 sm:w-4 ${
-          draggable ? 'cursor-grab hover:text-gray-800 hover:shadow-md' : 'cursor-not-allowed opacity-20'
-        }`}
-        onClick={event => event.stopPropagation()}
-        {...dragHandleProps}
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 20 20" className="h-[10px] w-[10px]" fill="currentColor">
-          <path d="M7 4h6v2H7V4zm0 5h6v2H7V9zm0 5h6v2H7v-2z" />
-        </svg>
-      </div>
 
       <div className="grid h-full grid-rows-[auto_minmax(0,1fr)_auto_auto] gap-0.5 text-[10px] leading-[1.1] sm:text-[10.5px]" style={{ color: colors.text }}>
         <p className="text-[10px] font-bold leading-tight sm:text-[10.5px] truncate" style={{ color: colors.text }}>

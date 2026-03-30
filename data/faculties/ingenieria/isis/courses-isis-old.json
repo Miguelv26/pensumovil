@@ -7,7 +7,7 @@
       "prereq": [],
       "coreq": [],
       "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
+        "Complemento de Ingeniería"
       ],
       "semester": 1,
       "optionalGroup": "electiva-cientifica",
@@ -48,7 +48,7 @@
       "prereq": [],
       "coreq": [],
       "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
+        "Proyectos"
       ],
       "semester": 1,
       "description": "Introducir a los estudiantes a la carrera y a la vida universitaria, mostrándoles tanto las oportunidades que ofrece la carrera como las oportunidades que les ofrece la Universidad."
@@ -124,7 +124,7 @@
       ],
       "coreq": [],
       "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
+        "Ciencias de la Computación"
       ],
       "semester": 2,
       "description": "No hay informacion disponible."
@@ -385,7 +385,7 @@
       ],
       "coreq": [],
       "tags": [
-        "Datos"
+        "Complemento de Ingeniería"
       ],
       "semester": 5,
       "description": "No hay informacion disponible."
@@ -400,7 +400,7 @@
       ],
       "coreq": [],
       "tags": [
-        "Negocios Digitales"
+        "Proyectos"
       ],
       "semester": 5,
       "isHomologable": true,
@@ -570,7 +570,7 @@
       "prereq": [],
       "coreq": [],
       "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
+        "Complemento de Ingeniería"
       ],
       "semester": 7,
       "optionalGroup": "electiva-cientifica",
@@ -603,7 +603,7 @@
       ],
       "coreq": [],
       "tags": [
-        "Programación y Software"
+        "Electivas Profesionales"
       ],
       "semester": 7,
       "description": "No hay informacion disponible."
@@ -617,7 +617,7 @@
       ],
       "coreq": [],
       "tags": [
-        "Programación y Software"
+        "Electivas Profesionales"
       ],
       "semester": 7,
       "description": "No hay informacion disponible."
@@ -641,7 +641,7 @@
       ],
       "coreq": [],
       "tags": [
-        "Programación y Software"
+        "Electivas Profesionales"
       ],
       "semester": 8,
       "description": "No hay informacion disponible."
@@ -680,7 +680,7 @@
       "prereq": [],
       "coreq": [],
       "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
+        "Complemento de Ingeniería"
       ],
       "semester": 8,
       "description": "No hay informacion disponible."
@@ -726,4 +726,3 @@
     }
   ]
 }
-

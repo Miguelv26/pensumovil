@@ -65,6 +65,32 @@ import {
 } from '@/lib/services/optionalCoursesService'
 import { getHelpPanelComponent } from '@/lib/helpPanelRegistry'
 
+type CourseAccent = {
+  border: string
+  bg: string
+  text: string
+}
+
+const AREA_ACCENTS: Record<string, CourseAccent> = {
+  'programacion y software': { border: '#3b82f6', bg: '#dbeafe', text: '#1e3a8a' },
+  'inteligencia artificial': { border: '#6d28d9', bg: '#ede9fe', text: '#4c1d95' },
+  'inteligencia artificial (ia)': { border: '#6d28d9', bg: '#ede9fe', text: '#4c1d95' },
+  'infraestructura': { border: '#6b2e53', bg: '#f3e8ef', text: '#4a1235' },
+  'ciencias de la computacion': { border: '#0f9f74', bg: '#d1fae5', text: '#065f46' },
+  'datos': { border: '#3b5c99', bg: '#dbe4f6', text: '#1e3a73' },
+  'negocios digitales': { border: '#2eb548', bg: '#dcfce7', text: '#166534' },
+  'proyectos': { border: '#2f4258', bg: '#e2e8f0', text: '#1e293b' },
+  'electivas profesionales': { border: '#ef5a6f', bg: '#ffe4e8', text: '#9f1239' },
+  'fundamentos de ingenieria y ciencias - educacion general': { border: '#7a4a00', bg: '#f3e4cc', text: '#78350f' },
+  'complemento de ingenieria': { border: '#4a67a8', bg: '#dbeafe', text: '#1e3a8a' },
+}
+
+const normalizeAreaKey = (value: string) => value
+  .normalize('NFD')
+  .replace(/\p{Diacritic}/gu, '')
+  .toLowerCase()
+  .trim()
+
 export type CourseMapProps = {
   indexes: Indexes
   storageKey: string
@@ -401,11 +427,11 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   }, [laidOutCoursesBySemester, semesterOrder])
 
   const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
+    useSensor(PointerSensor, { activationConstraint: { delay: 150, tolerance: 5 } }),
     useSensor(TouchSensor, { 
       activationConstraint: { 
-        delay: 5000,
-        tolerance: 10
+        delay: 150,
+        tolerance: 5
       } 
     }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
@@ -876,7 +902,21 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const selectedCanToggle = Boolean(selectedCourse && (selectedCourseStatus !== 'locked' || selectedCourse.isHomologable))
 
   const getCourseAccent = useCallback((code: string) => {
-    // Tono deterministico por codigo de curso para mantener el mismo color siempre.
+    const course = indexes.courseMap.get(code) ?? newCurriculumCourses.find(item => item.code === code)
+    const areaCandidates = [
+      ...(course?.tags ?? []),
+      course?.category,
+      course?.cbuArea,
+    ].filter((value): value is string => typeof value === 'string' && value.trim().length > 0)
+
+    for (const area of areaCandidates) {
+      const areaAccent = AREA_ACCENTS[normalizeAreaKey(area)]
+      if (areaAccent) {
+        return areaAccent
+      }
+    }
+
+    // Fallback: conserva comportamiento estable cuando un área no existe en la leyenda.
     let hash = 0
     for (let i = 0; i < code.length; i += 1) {
       hash = (hash * 31 + code.charCodeAt(i)) % 360
@@ -887,7 +927,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
       bg: `hsl(${hue}, 85%, 90%)`,
       text: `hsl(${hue}, 70%, 30%)`,
     }
-  }, [])
+  }, [indexes.courseMap, newCurriculumCourses])
 
   const resolveCourseDisplayNameByCode = useCallback((code?: string) => {
     if (!code) return undefined
