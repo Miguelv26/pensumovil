@@ -5,9 +5,11 @@ import CourseMap from '@/components/CourseMap'
 import { buildIndexes } from '@/lib/graph'
 import type { CoursesDataset, CurriculumConfig, CurriculumRuleset } from '@/lib/types'
 import type { Homologations } from '@/lib/homologations'
+import type { ScienceElectivesDataset } from '@/lib/scienceElectives'
 
 type CourseMapContainerProps = {
   dataset?: CoursesDataset
+  scienceElectivesData?: ScienceElectivesDataset | null
   homologationsData?: Homologations
   referenceNewCurriculumCourses?: CoursesDataset['courses']
   storageKey?: string
@@ -19,6 +21,7 @@ type CourseMapContainerProps = {
 
 export default function CourseMapContainer({
   dataset,
+  scienceElectivesData,
   homologationsData,
   referenceNewCurriculumCourses,
   storageKey,
@@ -47,6 +50,7 @@ export default function CourseMapContainer({
       helpPanelId={helpPanelId}
       helpPanelRuleset={helpPanelRuleset}
       courses={dataset.courses}
+      scienceElectivesData={scienceElectivesData}
       homologationsData={homologationsData}
       referenceNewCurriculumCourses={referenceNewCurriculumCourses}
       onBack={handleBack}

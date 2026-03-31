@@ -35,6 +35,7 @@ type CourseNodeProps = {
   specialCount?: 'electiva-prof' | 'cle' | null
   replacedBy?: string
   homologatedBy?: string
+  scienceHomologatedBy?: string
   curriculumConfig?: CurriculumConfig
   draggable: boolean
   isOverlay?: boolean
@@ -47,7 +48,7 @@ type CourseNodeProps = {
   onDetailClick?: () => void
 }
 
-function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, dependencyKind = null, dependencyAccent, theme = 'light', onClick, onDetailClick }: Readonly<CourseNodeProps>) {
+function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, scienceHomologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, dependencyKind = null, dependencyAccent, theme = 'light', onClick, onDetailClick }: Readonly<CourseNodeProps>) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging, isOver } = useSortable({
     id: course.code,
     disabled: !draggable,
@@ -138,19 +139,45 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, c
         <span
           className="absolute bottom-1 left-2 z-40 flex h-5 w-5 items-center justify-center rounded text-[7px] font-bold uppercase text-white shadow-md"
           style={{ backgroundColor: dependencyAccent }}
-          title={dependencyKind === 'prereq' ? 'Es prerrequisito de la materia seleccionada' : 'Es corequisito de la materia seleccionada'}
+          title={dependencyKind === 'prereq' ? 'Es prerrequisito de la materia seleccionada' : 'Es correquisito de la materia seleccionada'}
         >
           {dependencyKind === 'prereq' ? 'Pre' : 'Co'}
         </span>
       )}
 
-      {(homologatedBy || replacedBy) && (
+      {homologatedBy && (
         <span
-          className={`absolute bottom-1 left-10 z-40 inline-flex min-h-[22px] w-[80px] max-w-[80px] items-center justify-center rounded-sm px-1 py-0.5 text-center text-[9px] font-bold leading-[1] text-white shadow-sm whitespace-normal break-words ${homologatedBy ? 'bg-blue-600' : 'bg-orange-600'}`}
-          title={homologatedBy ? `Homologado con ${homologatedBy}` : `Reemplazado por ${replacedBy}`}
+          className="absolute bottom-1 left-10 z-40 inline-flex min-h-[22px] w-[80px] max-w-[80px] items-center justify-center rounded-sm bg-blue-600 px-1 py-0.5 text-center text-[9px] font-bold leading-[1] text-white shadow-sm whitespace-normal break-words"
+          title={`Homologado con ${homologatedBy}`}
         >
           <span>
-            {homologatedBy ?? replacedBy}
+            {homologatedBy}
+            <br />
+            (3/{`${course.credits}`} cr)
+          </span>
+        </span>
+      )}
+
+      {!homologatedBy && scienceHomologatedBy && (
+        <span
+          className="absolute bottom-1 left-10 z-40 inline-flex min-h-[22px] w-[80px] max-w-[80px] items-center justify-center rounded-sm bg-orange-500 px-1 py-0.5 text-center text-[9px] font-bold leading-[1] text-white shadow-sm whitespace-normal break-words"
+          title={`Electiva de ciencias homologada con ${scienceHomologatedBy}`}
+        >
+          <span>
+            {scienceHomologatedBy}
+            <br />
+            (3/{`${course.credits}`} cr)
+          </span>
+        </span>
+      )}
+
+      {!homologatedBy && !scienceHomologatedBy && replacedBy && (
+        <span
+          className="absolute bottom-1 left-10 z-40 inline-flex min-h-[22px] w-[80px] max-w-[80px] items-center justify-center rounded-sm bg-orange-600 px-1 py-0.5 text-center text-[9px] font-bold leading-[1] text-white shadow-sm whitespace-normal break-words"
+          title={`Reemplazado por ${replacedBy}`}
+        >
+          <span>
+            {replacedBy}
             <br />
             (3/{`${course.credits}`} cr)
           </span>

@@ -37,20 +37,6 @@
       "description": "No hay informacion disponible."
     },
     {
-      "code": "MATE-1201",
-      "name": "Precálculo",
-      "credits": 3,
-      "prereq": [],
-      "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
-      "semester": null,
-      "optionalGroup": "additional-courses",
-      "isOptional": true,
-      "description": "No hay informacion disponible."
-    },
-    {
       "code": "PCC-XXXX",
       "name": "Pensar, Comunicar y Colaborar",
       "credits": 3,

@@ -15,21 +15,6 @@
       "description": "No hay informacion disponible."
     },
     {
-      "code": "MATE-1201",
-      "name": "Precálculo",
-      "credits": 3,
-      "prereq": [],
-      "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
-      "semester": null,
-      "optionalGroup": "additional-courses",
-      "isOptional": true,
-      "isHomologable": true,
-      "description": "No hay informacion disponible."
-    },
-    {
       "code": "ISIS-1221",
       "name": "Introducción a la Programación",
       "credits": 3,

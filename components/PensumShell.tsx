@@ -4,11 +4,13 @@ import CourseMapContainer from '@/components/CourseMapContainer'
 import HomologationsViewer from '@/components/HomologationsViewer'
 import type { CoursesDataset, CurriculumConfig } from '@/lib/types'
 import type { Homologations } from '@/lib/homologations'
+import type { ScienceElectivesDataset } from '@/lib/scienceElectives'
 import Link from 'next/link'
 
 type Props = {
   mode: 'coursemap' | 'homologations'
   dataset?: CoursesDataset
+  scienceElectivesData?: ScienceElectivesDataset | null
   homologationsData?: Homologations
   homologationsSourceViewLabel?: string
   homologationsTargetViewLabel?: string
@@ -23,6 +25,7 @@ type Props = {
 export default function PensumShell({
   mode,
   dataset,
+  scienceElectivesData,
   homologationsData,
   homologationsSourceViewLabel,
   homologationsTargetViewLabel,
@@ -62,6 +65,7 @@ export default function PensumShell({
     <>
       <CourseMapContainer
         dataset={dataset}
+        scienceElectivesData={scienceElectivesData}
         homologationsData={homologationsData}
         referenceNewCurriculumCourses={referenceNewCurriculumCourses}
         storageKey={storageKey}

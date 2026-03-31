@@ -324,7 +324,7 @@ export function useCourseLayout(
 
       const enforcedResult = enforcePrereqOrdering(orders, courseByCode)
 
-      // Aplicar movimientos dependientes automaticamente para preservar el orden de prerequisitos.
+      // Aplicar movimientos dependientes automaticamente para preservar el orden de prerrequisitos.
       // Evitar confirmaciones modales aqui porque pueden interrumpir el flujo de arrastre en algunos entornos.
 
       const creditTotals = Array.from(enforcedResult.orders.entries()).map(([semester, codes]) => {

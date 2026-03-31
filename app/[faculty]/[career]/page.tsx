@@ -116,7 +116,7 @@ export default async function CareerMenuPage({
           Programas / {career.name} / Versiones de Pensum
         </p>
         <h1 className="menu-heading text-2xl sm:text-4xl lg:text-[2.75rem] font-bold mb-2 menu-animate menu-animate-delay-1">
-          Select Curriculum Version
+          Selecciona la versión de pensum que quieres explorar
         </h1>
         <p className="menu-subheading text-sm sm:text-[0.95rem] mb-5 max-w-3xl menu-animate menu-animate-delay-2">
           Elige la vista que necesitas para explorar esta carrera. Puedes entrar al plan principal, revisar variantes y
@@ -139,16 +139,16 @@ export default async function CareerMenuPage({
                 {getViewDescription(primaryView.label, primaryView.id)}
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
-                <div className="rounded-xl border border-sky-300/45 dark:border-sky-900/60 bg-white/70 dark:bg-slate-950/50 p-3">
-                  <p className="text-[10px] uppercase menu-copy-muted tracking-[0.08em] mb-1">Tipo</p>
+                <div className="menu-stat-card p-3">
+                  <p className="menu-stat-label mb-1">Tipo</p>
                   <p className="text-base font-bold menu-copy-strong">{primaryTypeLabel}</p>
                 </div>
-                <div className="rounded-xl border border-sky-300/45 dark:border-sky-900/60 bg-white/70 dark:bg-slate-950/50 p-3">
-                  <p className="text-[10px] uppercase menu-copy-muted tracking-[0.08em] mb-1">Créditos</p>
+                <div className="menu-stat-card p-3">
+                  <p className="menu-stat-label mb-1">Créditos</p>
                   <p className="text-base font-bold menu-copy-strong">{primaryTotalCredits}</p>
                 </div>
-                <div className="rounded-xl border border-sky-300/45 dark:border-sky-900/60 bg-white/70 dark:bg-slate-950/50 p-3 col-span-2 sm:col-span-1">
-                  <p className="text-[10px] uppercase menu-copy-muted tracking-[0.08em] mb-1">Semestres</p>
+                <div className="menu-stat-card p-3 col-span-2 sm:col-span-1">
+                  <p className="menu-stat-label mb-1">Semestres</p>
                   <p className="text-base font-bold menu-copy-strong">{primaryTotalSemesters}</p>
                 </div>
               </div>
@@ -184,16 +184,16 @@ export default async function CareerMenuPage({
 
                   {viewStats && (
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
-                      <div className="rounded-xl border border-sky-300/45 dark:border-sky-900/60 bg-white/70 dark:bg-slate-950/50 p-2">
-                        <p className="text-[10px] uppercase menu-copy-muted tracking-[0.08em] mb-1">Tipo</p>
+                      <div className="menu-stat-card p-2">
+                        <p className="menu-stat-label mb-1">Tipo</p>
                         <p className="text-xs font-bold menu-copy-strong">{viewStats.typeLabel}</p>
                       </div>
-                      <div className="rounded-xl border border-sky-300/45 dark:border-sky-900/60 bg-white/70 dark:bg-slate-950/50 p-2">
-                        <p className="text-[10px] uppercase menu-copy-muted tracking-[0.08em] mb-1">Créditos</p>
+                      <div className="menu-stat-card p-2">
+                        <p className="menu-stat-label mb-1">Créditos</p>
                         <p className="text-xs font-bold menu-copy-strong">{viewStats.totalCredits}</p>
                       </div>
-                      <div className="rounded-xl border border-sky-300/45 dark:border-sky-900/60 bg-white/70 dark:bg-slate-950/50 p-2 col-span-2 sm:col-span-1">
-                        <p className="text-[10px] uppercase menu-copy-muted tracking-[0.08em] mb-1">Semestres</p>
+                      <div className="menu-stat-card p-2 col-span-2 sm:col-span-1">
+                        <p className="menu-stat-label mb-1">Semestres</p>
                         <p className="text-xs font-bold menu-copy-strong">{viewStats.totalSemesters}</p>
                       </div>
                     </div>
