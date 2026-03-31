@@ -3,37 +3,77 @@ import { getFaculties } from "@/lib/catalog";
 
 export default function PensuMovilFacultiesPage() {
   const faculties = getFaculties();
+  const comingSoonFaculties = ["Ciencias", "Artes y Humanidades", "Economía"];
 
   return (
-    <main className="menu-hero min-h-[100svh] p-4 sm:p-6 flex items-center justify-center">
-      <section className="menu-card w-full max-w-3xl rounded-3xl p-6 sm:p-9">
-        <div className="mb-4 flex flex-wrap gap-2">
-          <span className="menu-chip">Planificador académico</span>
-          <span className="menu-chip">Administrativos y estudiantes</span>
+    <main className="menu-shell min-h-[100svh] p-3 sm:p-4 lg:p-5 flex items-start justify-center">
+      <section className="menu-panel w-full max-w-[1380px] rounded-3xl p-4 sm:p-6 lg:p-6">
+        <div className="mb-5 flex flex-wrap items-center gap-2 menu-animate">
+          <span className="menu-chip">Programas</span>
+          <span className="menu-chip">Selección de Facultad</span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-3">PensuMovil</h1>
-        <p className="text-sm sm:text-base text-slate-700 mb-6 max-w-2xl">
-          Explora el pensum de tu carrera, revisa prerrequisitos y haz seguimiento al avance de forma visual.
-          Empieza eligiendo una facultad.
+        <p className="menu-breadcrumb text-[11px] sm:text-xs font-semibold uppercase mb-2 menu-animate menu-animate-delay-1">
+          Observatorio académico
+        </p>
+        <h1 className="menu-heading text-2xl sm:text-4xl lg:text-[2.75rem] font-bold mb-2 menu-animate menu-animate-delay-1">
+          Selecciona tu Facultad
+        </h1>
+        <p className="menu-subheading text-sm sm:text-[0.95rem] mb-5 max-w-3xl menu-animate menu-animate-delay-2">
+          Elige el área para iniciar tu ruta de consulta. Cada facultad te lleva a sus carreras y luego a las versiones
+          de pensum y homologaciones disponibles.
         </p>
 
-        <div className="mb-5 flex items-center gap-2 text-sm text-slate-700">
-          <span className="menu-step">1</span>
-          <span>Selecciona una facultad</span>
-        </div>
-
-        <div className="space-y-3">
+        <div className="menu-grid menu-animate menu-animate-delay-2">
           {faculties.map((f) => (
-            <Link key={f.id} href={`/${f.id}`} className="menu-cta" aria-label={`Ir a ${f.name}`}>
-              <span className="flex flex-col">
-                <span>{f.name}</span>
-                <span className="text-xs font-medium text-slate-500">{f.careers.length} carrera(s) disponible(s)</span>
-              </span>
-              <span className="text-base" aria-hidden="true">→</span>
+            <Link
+              key={f.id}
+              href={`/${f.id}`}
+              className="menu-option-card menu-option-card--feature group"
+              aria-label={`Ir a ${f.name}`}
+            >
+              <div className="mb-6 flex items-start justify-between gap-3">
+                <span className="menu-badge">Activa</span>
+                <span className="menu-link text-xl" aria-hidden="true">⌁</span>
+              </div>
+              <div className="space-y-2">
+                <h2 className="text-xl font-bold menu-copy-strong">{f.name}</h2>
+                <p className="text-sm menu-copy">
+                  {f.careers.length} carrera(s) configurada(s). Núcleo principal para explorar planes y rutas académicas.
+                </p>
+              </div>
+              <div className="mt-6 flex items-center justify-between gap-3">
+                <span className="menu-button">Entrar</span>
+                <span className="text-sm font-semibold menu-link group-hover:opacity-80">Ver carreras →</span>
+              </div>
             </Link>
           ))}
+
+          {comingSoonFaculties.map((name) => (
+            <article key={name} className="menu-option-card menu-option-card--muted">
+              <div className="mb-6 flex items-start justify-between gap-3">
+                <span className="menu-badge">Próximamente</span>
+                <span className="menu-copy-muted text-xl" aria-hidden="true">◌</span>
+              </div>
+              <div className="space-y-2">
+                <h2 className="text-xl font-bold menu-copy-strong">{name}</h2>
+                <p className="text-sm menu-copy-muted">
+                  Catálogo en preparación. Esta sección se habilitará cuando terminemos la parametrización inicial.
+                </p>
+              </div>
+              <div className="mt-6">
+                <span className="menu-button menu-button--ghost">Sin acceso por ahora</span>
+              </div>
+            </article>
+          ))}
         </div>
+
+        <aside className="menu-note rounded-2xl p-4 mt-5 menu-animate menu-animate-delay-3">
+          <p className="text-xs sm:text-sm">
+            Nota: esta vista sigue en evolución. La estructura ya refleja el flujo final, y se irán sumando facultades
+            y carreras a medida que completes la carga de catálogos.
+          </p>
+        </aside>
       </section>
     </main>
   );

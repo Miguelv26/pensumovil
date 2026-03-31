@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getCareer, getAllCareerRoutes } from "@/lib/catalog";
+import { getCoursesDataset } from "@/lib/curriculum";
 
 export function generateStaticParams() {
   return getAllCareerRoutes();
@@ -18,38 +19,201 @@ export default async function CareerMenuPage({
     return <div className="p-6">Carrera no encontrada.</div>;
   }
 
+  const getViewPriority = (view: (typeof career.views)[number]) => {
+    const source = `${view.id} ${view.label}`.toLowerCase();
+    const yearMatch = source.match(/(20\d{2})(?:[^\d]+(\d))?/);
+    const year = yearMatch ? Number(yearMatch[1]) : 0;
+    const period = yearMatch?.[2] ? Number(yearMatch[2]) : 0;
+
+    let score = year * 10 + period;
+
+    if (view.kind === "coursemap") {
+      score += 100000;
+    }
+    if (source.includes("antigu") || source.includes("old") || source.includes("legacy")) {
+      score -= 5000;
+    }
+    if (source.includes("homolog")) {
+      score -= 10000;
+    }
+
+    return score;
+  };
+
+  const primaryView = [...career.views].sort((a, b) => getViewPriority(b) - getViewPriority(a))[0];
+  const secondaryViews = career.views.filter((v) => v.id !== primaryView?.id);
+
+  const primaryCourses = primaryView?.kind === "coursemap"
+    ? getCoursesDataset(faculty, careerId, primaryView.file).courses
+    : [];
+
+  const primaryTotalCredits = primaryCourses.reduce((sum, course) => sum + (course.credits ?? 0), 0);
+  const primaryTotalSemesters = primaryCourses.reduce((maxSemester, course) => {
+    const semester = typeof course.semester === "number" ? course.semester : 0;
+    return semester > maxSemester ? semester : maxSemester;
+  }, 0);
+
+  const getCurriculumTypeLabel = (viewId: string, label: string) => {
+    const source = `${viewId} ${label}`.toLowerCase();
+    const yearMatch = source.match(/(20\d{2})/);
+    const year = yearMatch ? Number(yearMatch[1]) : null;
+    const isLegacy = source.includes("antigu") || source.includes("old") || source.includes("legacy");
+
+    if (isLegacy) return "No reformado";
+    if (year !== null && year < 2025) return "No reformado";
+    return "Reformado";
+  };
+
+  const primaryTypeLabel = primaryView
+    ? getCurriculumTypeLabel(primaryView.id, primaryView.label)
+    : "Reformado";
+
+  const getViewStats = (view: (typeof career.views)[number]) => {
+    if (view.kind !== "coursemap") {
+      return null;
+    }
+
+    const viewCourses = getCoursesDataset(faculty, careerId, view.file).courses;
+    const totalCredits = viewCourses.reduce((sum, course) => sum + (course.credits ?? 0), 0);
+    const totalSemesters = viewCourses.reduce((maxSemester, course) => {
+      const semester = typeof course.semester === "number" ? course.semester : 0;
+      return semester > maxSemester ? semester : maxSemester;
+    }, 0);
+
+    return {
+      typeLabel: getCurriculumTypeLabel(view.id, view.label),
+      totalCredits,
+      totalSemesters,
+    };
+  };
+
+  const getViewDescription = (label: string, viewId: string) => {
+    const id = viewId.toLowerCase();
+    const normalized = label.toLowerCase();
+
+    if (id.includes("homolog") || normalized.includes("homolog")) {
+      return "Compara equivalencias y revisa transiciones entre trayectorias curriculares.";
+    }
+    if (id.includes("antigu") || normalized.includes("antigu") || normalized.includes("legacy")) {
+      return "Plan previo para estudiantes admitidos bajo estructura anterior.";
+    }
+    if (id.includes("2026") || normalized.includes("reforma")) {
+      return "Vista de reforma curricular para analizar cambios académicos y secuencias.";
+    }
+    return "Ruta principal para seguimiento académico, prerrequisitos y planeación de avance.";
+  };
+
   return (
-    <main className="menu-hero min-h-[100svh] p-4 sm:p-6 flex items-center justify-center">
-      <section className="menu-card w-full max-w-3xl rounded-3xl p-6 sm:p-9">
-        <div className="mb-4 flex items-center justify-between gap-3">
+    <main className="menu-shell min-h-[100svh] p-3 sm:p-4 lg:p-5 flex items-start justify-center">
+      <section className="menu-panel w-full max-w-[1380px] rounded-3xl p-4 sm:p-6 lg:p-6">
+        <div className="mb-4 flex items-center gap-3 menu-animate">
           <Link href={`/${faculty}`} className="menu-chip" aria-label="Volver al selector de carrera">
             ← Cambiar carrera
           </Link>
-          <span className="menu-chip">Paso 3 de 3</span>
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-500 mb-2">Inicio / {faculty} / {career.name}</p>
-        <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-3">{career.name}</h1>
-        <p className="text-sm sm:text-base text-slate-700 mb-6 max-w-2xl">
-          Selecciona la vista que necesitas. Puedes abrir el pensum actual, el anterior o el módulo de homologaciones.
+        <p className="menu-breadcrumb text-[11px] sm:text-xs font-semibold uppercase mb-2 menu-animate menu-animate-delay-1">
+          Programas / {career.name} / Versiones de Pensum
+        </p>
+        <h1 className="menu-heading text-2xl sm:text-4xl lg:text-[2.75rem] font-bold mb-2 menu-animate menu-animate-delay-1">
+          Select Curriculum Version
+        </h1>
+        <p className="menu-subheading text-sm sm:text-[0.95rem] mb-5 max-w-3xl menu-animate menu-animate-delay-2">
+          Elige la vista que necesitas para explorar esta carrera. Puedes entrar al plan principal, revisar variantes y
+          usar el módulo de homologaciones.
         </p>
 
-        <div className="space-y-3">
-          {career.views.map((v) => (
+        <div className="grid gap-4 menu-animate menu-animate-delay-2">
+          {primaryView && (
             <Link
-              key={v.id}
-              href={`/${faculty}/${careerId}/${v.id}`}
-              className="menu-cta"
-              aria-label={`Abrir ${v.label}`}
+              href={`/${faculty}/${careerId}/${primaryView.id}`}
+              className="menu-option-card menu-option-card--feature group min-h-[220px]"
+              aria-label={`Abrir ${primaryView.label}`}
             >
-              <span className="flex flex-col">
-                <span>{v.label}</span>
-                <span className="text-xs font-medium text-slate-500">Entrar a esta vista</span>
-              </span>
-              <span className="text-base" aria-hidden="true">→</span>
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <span className="menu-badge">Pensum</span>
+                <span className="menu-link text-xl" aria-hidden="true">◈</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold menu-copy-strong mb-2">{primaryView.label}</h2>
+              <p className="text-sm menu-copy max-w-xl mb-3">
+                {getViewDescription(primaryView.label, primaryView.id)}
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
+                <div className="rounded-xl border border-sky-300/45 dark:border-sky-900/60 bg-white/70 dark:bg-slate-950/50 p-3">
+                  <p className="text-[10px] uppercase menu-copy-muted tracking-[0.08em] mb-1">Tipo</p>
+                  <p className="text-base font-bold menu-copy-strong">{primaryTypeLabel}</p>
+                </div>
+                <div className="rounded-xl border border-sky-300/45 dark:border-sky-900/60 bg-white/70 dark:bg-slate-950/50 p-3">
+                  <p className="text-[10px] uppercase menu-copy-muted tracking-[0.08em] mb-1">Créditos</p>
+                  <p className="text-base font-bold menu-copy-strong">{primaryTotalCredits}</p>
+                </div>
+                <div className="rounded-xl border border-sky-300/45 dark:border-sky-900/60 bg-white/70 dark:bg-slate-950/50 p-3 col-span-2 sm:col-span-1">
+                  <p className="text-[10px] uppercase menu-copy-muted tracking-[0.08em] mb-1">Semestres</p>
+                  <p className="text-base font-bold menu-copy-strong">{primaryTotalSemesters}</p>
+                </div>
+              </div>
+              <div className="mt-auto pt-2 flex items-center justify-between gap-3">
+                <span className="menu-button">Seleccionar vista</span>
+                <span className="text-sm font-semibold menu-link group-hover:opacity-80">Ver detalle →</span>
+              </div>
             </Link>
-          ))}
+          )}
         </div>
+
+        {secondaryViews.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mt-4 menu-animate menu-animate-delay-3">
+            {secondaryViews.map((view) => {
+              const isHomologations = view.id.toLowerCase().includes("homolog") || view.label.toLowerCase().includes("homolog");
+              const viewStats = isHomologations ? null : getViewStats(view);
+
+              return (
+                <Link
+                  key={view.id}
+                  href={`/${faculty}/${careerId}/${view.id}`}
+                  className={`menu-option-card group min-h-[220px] flex flex-col ${isHomologations ? "border-emerald-400/45 dark:border-emerald-500/35 bg-gradient-to-br from-emerald-100/70 to-sky-50/70 dark:from-emerald-950/45 dark:to-slate-950/70" : ""}`}
+                  aria-label={`Abrir ${view.label}`}
+                >
+                  <div className="mb-4 flex items-start justify-between gap-3">
+                    <span className="menu-badge">{isHomologations ? "Homologaciones" : "Pensum"}</span>
+                    <span className={`text-lg ${isHomologations ? "menu-success" : "menu-copy-muted"}`} aria-hidden="true">
+                      {isHomologations ? "✦" : "⋯"}
+                    </span>
+                  </div>
+                  <h2 className="text-xl font-bold menu-copy-strong mb-2">{view.label}</h2>
+                  <p className="text-sm menu-copy mb-3">{getViewDescription(view.label, view.id)}</p>
+
+                  {viewStats && (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
+                      <div className="rounded-xl border border-sky-300/45 dark:border-sky-900/60 bg-white/70 dark:bg-slate-950/50 p-2">
+                        <p className="text-[10px] uppercase menu-copy-muted tracking-[0.08em] mb-1">Tipo</p>
+                        <p className="text-xs font-bold menu-copy-strong">{viewStats.typeLabel}</p>
+                      </div>
+                      <div className="rounded-xl border border-sky-300/45 dark:border-sky-900/60 bg-white/70 dark:bg-slate-950/50 p-2">
+                        <p className="text-[10px] uppercase menu-copy-muted tracking-[0.08em] mb-1">Créditos</p>
+                        <p className="text-xs font-bold menu-copy-strong">{viewStats.totalCredits}</p>
+                      </div>
+                      <div className="rounded-xl border border-sky-300/45 dark:border-sky-900/60 bg-white/70 dark:bg-slate-950/50 p-2 col-span-2 sm:col-span-1">
+                        <p className="text-[10px] uppercase menu-copy-muted tracking-[0.08em] mb-1">Semestres</p>
+                        <p className="text-xs font-bold menu-copy-strong">{viewStats.totalSemesters}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="mt-auto pt-2 text-sm font-semibold menu-link group-hover:opacity-80">
+                    {isHomologations ? "Open Calculator →" : "Explorar versión →"}
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        )}
+
+        <aside className="menu-note rounded-2xl p-4 mt-5">
+          <p className="text-xs sm:text-sm">
+            Sugerencia operativa: si cambias de pensum por transferencia o reforma, usa primero el módulo de
+            homologaciones para validar equivalencias antes de planear materias.
+          </p>
+        </aside>
       </section>
     </main>
   );

@@ -245,6 +245,277 @@
   color: #475569; /* slate-600: más oscuro en tema oscuro */
 }
 
+.menu-shell {
+  background:
+    radial-gradient(circle at 8% 14%, rgba(56, 189, 248, 0.22), transparent 32%),
+    radial-gradient(circle at 93% 8%, rgba(59, 130, 246, 0.16), transparent 34%),
+    radial-gradient(circle at 60% 94%, rgba(30, 64, 175, 0.14), transparent 42%),
+    linear-gradient(140deg, #f8fbff 0%, #eef5ff 45%, #e8f2ff 100%);
+}
+
+.theme-dark .menu-shell {
+  background:
+    radial-gradient(circle at 10% 18%, rgba(59, 130, 246, 0.2), transparent 34%),
+    radial-gradient(circle at 88% 7%, rgba(45, 212, 191, 0.14), transparent 30%),
+    radial-gradient(circle at 62% 92%, rgba(15, 23, 42, 0.26), transparent 42%),
+    linear-gradient(130deg, #020617 0%, #09102a 45%, #0d1a35 100%);
+}
+
+.menu-panel {
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(241, 248, 255, 0.94));
+  box-shadow: 0 18px 48px rgba(30, 64, 175, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.theme-dark .menu-panel {
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  background: linear-gradient(155deg, rgba(2, 6, 23, 0.84), rgba(11, 22, 43, 0.86));
+  box-shadow: 0 18px 52px rgba(2, 6, 23, 0.48), inset 0 1px 0 rgba(148, 163, 184, 0.16);
+}
+
+.menu-breadcrumb {
+  color: #1d4ed8;
+  letter-spacing: 0.08em;
+}
+
+.theme-dark .menu-breadcrumb {
+  color: #93c5fd;
+}
+
+.menu-heading {
+  color: #0f172a;
+}
+
+.theme-dark .menu-heading {
+  color: #e2e8f0;
+}
+
+.menu-subheading {
+  color: #334155;
+}
+
+.theme-dark .menu-subheading {
+  color: #94a3b8;
+}
+
+.menu-grid {
+  display: grid;
+  gap: 0.95rem;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.menu-option-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(233, 244, 255, 0.95));
+  padding: 0.85rem;
+  color: #1e3a8a;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.theme-dark .menu-option-card {
+  border: 1px solid rgba(59, 130, 246, 0.24);
+  background: linear-gradient(140deg, rgba(4, 15, 35, 0.95), rgba(9, 24, 52, 0.9));
+  color: #dbeafe;
+}
+
+.menu-option-card::after {
+  content: "";
+  position: absolute;
+  right: -38px;
+  bottom: -42px;
+  width: 125px;
+  height: 125px;
+  border-radius: 999px;
+  border: 1px solid rgba(96, 165, 250, 0.16);
+  opacity: 0.6;
+}
+
+.menu-option-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(30, 64, 175, 0.55);
+  box-shadow: 0 12px 28px rgba(30, 64, 175, 0.2);
+}
+
+.theme-dark .menu-option-card:hover {
+  border-color: rgba(125, 211, 252, 0.6);
+  box-shadow: 0 18px 36px rgba(2, 6, 23, 0.45);
+}
+
+.menu-option-card--muted {
+  border-color: rgba(148, 163, 184, 0.6);
+  background: linear-gradient(145deg, rgba(248, 250, 252, 0.96), rgba(241, 245, 249, 0.96));
+  color: #475569;
+}
+
+.theme-dark .menu-option-card--muted {
+  border-color: rgba(71, 85, 105, 0.55);
+  background: linear-gradient(140deg, rgba(7, 13, 28, 0.84), rgba(15, 23, 42, 0.8));
+  color: #94a3b8;
+}
+
+.menu-option-card--muted::after {
+  border-color: rgba(71, 85, 105, 0.18);
+}
+
+.menu-option-card--feature {
+  border-color: rgba(59, 130, 246, 0.45);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(191, 219, 254, 0.7), transparent 38%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(219, 234, 254, 0.96));
+}
+
+.theme-dark .menu-option-card--feature {
+  border-color: rgba(147, 197, 253, 0.65);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(37, 99, 235, 0.32), transparent 35%),
+    linear-gradient(145deg, rgba(8, 22, 51, 0.95), rgba(10, 35, 76, 0.92));
+}
+
+.menu-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: rgba(219, 234, 254, 0.85);
+  color: #1d4ed8;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.54rem;
+}
+
+.theme-dark .menu-badge {
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  background: rgba(30, 64, 175, 0.32);
+  color: #bfdbfe;
+}
+
+.menu-note {
+  border: 1px solid rgba(148, 163, 184, 0.48);
+  background: rgba(255, 255, 255, 0.8);
+  color: #334155;
+}
+
+.theme-dark .menu-note {
+  border: 1px solid rgba(71, 85, 105, 0.55);
+  background: rgba(2, 6, 23, 0.44);
+  color: #94a3b8;
+}
+
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  background: linear-gradient(130deg, #dbeafe, #bfdbfe);
+  color: #1e3a8a;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.8rem;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.menu-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.24);
+}
+
+.menu-button--ghost {
+  background: transparent;
+  color: #1d4ed8;
+}
+
+.theme-dark .menu-button--ghost {
+  color: #93c5fd;
+}
+
+.menu-copy-strong {
+  color: #0f172a;
+}
+
+.theme-dark .menu-copy-strong {
+  color: #e2e8f0;
+}
+
+.menu-copy {
+  color: #334155;
+}
+
+.theme-dark .menu-copy {
+  color: #cbd5e1;
+}
+
+.menu-copy-muted {
+  color: #64748b;
+}
+
+.theme-dark .menu-copy-muted {
+  color: #94a3b8;
+}
+
+.menu-link {
+  color: #1d4ed8;
+}
+
+.theme-dark .menu-link {
+  color: #bae6fd;
+}
+
+.menu-success {
+  color: #047857;
+}
+
+.theme-dark .menu-success {
+  color: #6ee7b7;
+}
+
+@keyframes menu-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-animate {
+  animation: menu-fade-up 420ms ease both;
+}
+
+.menu-animate-delay-1 {
+  animation-delay: 60ms;
+}
+
+.menu-animate-delay-2 {
+  animation-delay: 120ms;
+}
+
+.menu-animate-delay-3 {
+  animation-delay: 180ms;
+}
+
 html, body, #__next {
   height: 100%;
 }
