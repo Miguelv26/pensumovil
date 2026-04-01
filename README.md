@@ -50,6 +50,48 @@ npm run build
 npm run test:run
 ```
 
+## Actualizar electivas científicas desde Uniandes
+
+```bash
+npm run update:electivas
+```
+
+Este comando descarga y procesa la página oficial de electivas reguladas y actualiza `data/faculties/ingenieria/isis/electives-science-isis.json`.
+
+### Cómo se implementó
+
+1. Se agregó el script `Scripts/update-electivas-reguladas.mjs`.
+2. El script descarga la fuente oficial: `https://sistemas.uniandes.edu.co/es/isis-activos/electivas/reguladas`.
+3. Identifica cada bloque por semestre usando encabezados `Cursos electivos ...`.
+4. Convierte formato Uniandes a formato app:
+  - `YYYY-10` -> `YYYY-1`
+  - `YYYY-20` -> `YYYY-2`
+5. Extrae cursos de dos maneras:
+  - Formato moderno: tablas bajo `Créditos de electivas científicas`.
+  - Formato legado: extracción por patrón de texto cuando no hay tabla estructurada.
+6. Normaliza códigos a `ABCD-1234`, elimina duplicados y guarda JSON ordenado de semestre más reciente a más antiguo.
+
+### Verificación rápida
+
+Después de ejecutar el comando, valida en consola la lista de semestres detectados y revisa el archivo generado:
+
+```bash
+npm run update:electivas
+```
+
+Salida esperada (ejemplo): semestres desde `2025-2` hasta `2013-2`.
+
+### ¿Esto se actualiza solo?
+
+- Localmente: no, solo se actualiza cuando ejecutas `npm run update:electivas`.
+- En GitHub: sí, si está activo el workflow `.github/workflows/update-electivas.yml`.
+
+El workflow quedó configurado para:
+
+1. Ejecutarse diariamente.
+2. Permitir ejecución manual desde Actions (`workflow_dispatch`).
+3. Actualizar el JSON y hacer commit automático solo si detecta cambios.
+
 ## Agregar o editar una carrera
 
 - Guía operativa: `AGREGAR_CARRERA.md`

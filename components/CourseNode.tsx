@@ -105,7 +105,7 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, s
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       data-dnd-draggable={draggable ? 'true' : 'false'}
-      title={isDragging ? 'Arrastrando... suelta para soltar' : detailVisible ? 'Ocultar detalle de materia' : 'Presiona durante 0.15s para arrastrar, o haz clic para ver detalle'}
+      title={isDragging ? 'Arrastrando... suelta para soltar' : detailVisible ? 'Ocultar detalle de materia' : 'Mantén presionado para arrastrar, o haz clic marcar como completado'}
       role="button"
       tabIndex={0}
       {...dragHandleProps}

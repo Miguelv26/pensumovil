@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "update:electivas": "node Scripts/update-electivas-reguladas.mjs",
     "test": "vitest",
     "test:run": "vitest run"
   },

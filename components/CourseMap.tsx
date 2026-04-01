@@ -429,12 +429,26 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     return map
   }, [laidOutCoursesBySemester, semesterOrder])
 
+  // Configuracion de drag:
+  // - PointerSensor: mouse/trackpad (incluye touchpad en laptop).
+  // - TouchSensor: pantallas tactiles (celular/tablet).
+  // Puedes ajustar por sensor:
+  // - delay (ms): tiempo minimo de presion antes de empezar a arrastrar.
+  // - tolerance (px): cuanto puede moverse el dedo/cursor durante ese delay sin activar drag.
+  // Si en touchpad se mueve por error, sube delay y/o tolerance en PointerSensor.
   const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { delay: 10, tolerance: 0 } }),
-    useSensor(TouchSensor, { 
+    useSensor(PointerSensor, { 
+      // Para mouse/touchpad: prioriza evitar arrastres accidentales al hacer clic.
       activationConstraint: { 
-        delay: 10,
-        tolerance: 0
+        delay: 90,
+        tolerance: 10
+      } 
+    }),
+    useSensor(TouchSensor, { 
+      // Para pantallas tactiles: normalmente requiere un poco mas de margen.
+      activationConstraint: { 
+        delay: 260,
+        tolerance: 12
       } 
     }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
