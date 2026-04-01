@@ -139,7 +139,7 @@ function SemesterColumn({ semester, credits, totalCredits, courseCodes, hasCours
 
   return (
     <div
-      className="semester-card flex min-w-[18rem] flex-col gap-1 rounded-lg border border-slate-300 shadow-sm sm:min-w-0"
+      className="semester-card flex min-w-0 flex-col gap-1 rounded-lg border border-slate-300 shadow-sm"
       style={width ? { width: '100%', maxWidth: width, margin: '0 auto' } : undefined}
     >
       <div className={`flex flex-wrap items-center justify-between gap-1 border-b border-slate-300 px-2 py-1.5 sm:gap-1 sm:px-3 rounded-t-lg ${
@@ -640,25 +640,64 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     return map
   }, [engineeringElectivesData])
 
-  const webEmpresarialUnifiedChoice = useMemo(() => {
-    return Array.from(optionalChoices.values()).find(choice => {
-      if (choice.countAs === 'regular') return false
-      const selectedCourse = indexes.courseMap.get(choice.courseCode)
-      return selectedCourse?.optionalGroup === 'web-empresarial'
-    })
-  }, [optionalChoices, indexes.courseMap])
-
   const resolveChoiceForCourse = useCallback((course: Course) => {
     const directChoice = optionalChoices.get(course.code)
     if (directChoice) return directChoice
 
-    // SISEMP/WEB comparten decisión de conteo; reflejar badge consistente en ambas.
+    return undefined
+  }, [optionalChoices])
+
+  const resolveUnifiedCompletionCodes = useCallback((courseCode: string) => {
+    const course = indexes.courseMap.get(courseCode)
+    if (!course) return [courseCode]
+
     if (course.optionalGroup === 'web-empresarial') {
-      return webEmpresarialUnifiedChoice
+      const webGroupCodes = Array.from(indexes.courseMap.values())
+        .filter(item => item.optionalGroup === 'web-empresarial')
+        .map(item => item.code)
+      return webGroupCodes.length > 0 ? webGroupCodes : [courseCode]
     }
 
-    return undefined
-  }, [optionalChoices, webEmpresarialUnifiedChoice])
+    const semester = semesterByCourse.get(courseCode)
+    if (semester === undefined) return [courseCode]
+
+    const semesterCourses = laidOutCoursesBySemester[semester] ?? []
+    const position = semesterCourses.findIndex(item => item.code === courseCode)
+    if (position < 0) return [courseCode]
+
+    if (isPairableProfessionalElective(course)) {
+      const prev = semesterCourses[position - 1]
+      if (prev && isPairableProfessionalElective(prev)) {
+        return [prev.code, courseCode]
+      }
+      const next = semesterCourses[position + 1]
+      if (next && isPairableProfessionalElective(next)) {
+        return [courseCode, next.code]
+      }
+    }
+
+    if (isGroupableCLE(course)) {
+      let start = position
+      while (start - 1 >= 0 && isGroupableCLE(semesterCourses[start - 1])) {
+        start -= 1
+      }
+
+      let end = position
+      while (end + 1 < semesterCourses.length && isGroupableCLE(semesterCourses[end + 1])) {
+        end += 1
+      }
+
+      const segment = semesterCourses.slice(start, end + 1)
+      for (let chunkStart = 0; chunkStart < segment.length; chunkStart += 4) {
+        const chunk = segment.slice(chunkStart, chunkStart + 4)
+        if (chunk.some(item => item.code === courseCode)) {
+          return chunk.map(item => item.code)
+        }
+      }
+    }
+
+    return [courseCode]
+  }, [indexes.courseMap, semesterByCourse, laidOutCoursesBySemester, isPairableProfessionalElective, isGroupableCLE])
 
   const handleCourseToggle = useCallback((courseCode: string) => {
     const course = indexes.courseMap.get(courseCode)
@@ -780,16 +819,16 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
 
     if (replacesCourse && countAs !== 'regular') {
       const newCompleted = new Set(completedCourses)
-      newCompleted.add(replacesCourse)
+      resolveUnifiedCompletionCodes(replacesCourse).forEach(code => newCompleted.add(code))
       setCompletedCourses(newCompleted)
       saveCompletedCourses(newCompleted, storageKey)
     }
-  }, [optionalChoices, storageKey, completedCourses])
+  }, [optionalChoices, storageKey, completedCourses, resolveUnifiedCompletionCodes])
 
   const handleHomologationConfirm = useCallback((selectedOldCode: string) => {
     if (!homologationCourse) return
     const newCompleted = new Set(completedCourses)
-    newCompleted.add(homologationCourse.code)
+    resolveUnifiedCompletionCodes(homologationCourse.code).forEach(code => newCompleted.add(code))
     saveCompletedCourses(newCompleted, storageKey)
     setCompletedCourses(newCompleted)
 
@@ -807,13 +846,13 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
 
     setShowHomologationModal(false)
     setHomologationCourse(null)
-  }, [homologationCourse, completedCourses, storageKey, otherVersionKey])
+  }, [homologationCourse, completedCourses, storageKey, otherVersionKey, resolveUnifiedCompletionCodes])
 
   const handleReverseHomologationConfirm = useCallback((selectedOldCode: string) => {
     if (!reverseHomologationCourse) return
 
     const newCompleted = new Set(completedCourses)
-    newCompleted.add(reverseHomologationCourse.code)
+    resolveUnifiedCompletionCodes(reverseHomologationCourse.code).forEach(code => newCompleted.add(code))
     newCompleted.add(selectedOldCode)
 
     saveCompletedCourses(newCompleted, storageKey)
@@ -833,7 +872,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
 
     setShowReverseHomologationModal(false)
     setReverseHomologationCourse(null)
-  }, [reverseHomologationCourse, completedCourses, storageKey, otherVersionKey])
+  }, [reverseHomologationCourse, completedCourses, storageKey, otherVersionKey, resolveUnifiedCompletionCodes])
 
   const closeHomologationModal = useCallback(() => {
     setShowHomologationModal(false)
@@ -1055,7 +1094,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     const newCompleted = new Set(completedCourses)
 
     if (currentlyMappedOld === selectedCourse.code) {
-      newCompleted.delete(newCourseCode)
+      resolveUnifiedCompletionCodes(newCourseCode).forEach(code => newCompleted.delete(code))
 
       removeHomologation(newCourseCode, storageKey)
       removeHomologation(newCourseCode, otherVersionKey)
@@ -1075,8 +1114,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
       return
     }
 
-    newCompleted.add(newCourseCode)
-    newCompleted.add(selectedCourse.code)
+    resolveUnifiedCompletionCodes(newCourseCode).forEach(code => newCompleted.add(code))
+    resolveUnifiedCompletionCodes(selectedCourse.code).forEach(code => newCompleted.add(code))
     saveCompletedCourses(newCompleted, storageKey)
     setCompletedCourses(newCompleted)
 
@@ -1087,7 +1126,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     const otherVersionHomologs = getHomologations(otherVersionKey)
     const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
     setHomologations(mergedHomologs)
-  }, [isOldCurriculum, selectedCourse, homologations, completedCourses, storageKey, otherVersionKey])
+  }, [isOldCurriculum, selectedCourse, homologations, completedCourses, storageKey, otherVersionKey, resolveUnifiedCompletionCodes])
 
   const handleScienceElectiveSelectionToggle = useCallback((sourceCourseCode: string) => {
     if (!selectedCourse) return
@@ -1105,7 +1144,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
       const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
       setHomologations(mergedHomologs)
 
-      newCompleted.delete(selectedCourse.code)
+      resolveUnifiedCompletionCodes(selectedCourse.code).forEach(code => newCompleted.delete(code))
       saveCompletedCourses(newCompleted, storageKey)
       setCompletedCourses(newCompleted)
       return
@@ -1119,10 +1158,10 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
     setHomologations(mergedHomologs)
 
-    newCompleted.add(selectedCourse.code)
+    resolveUnifiedCompletionCodes(selectedCourse.code).forEach(code => newCompleted.add(code))
     saveCompletedCourses(newCompleted, storageKey)
     setCompletedCourses(newCompleted)
-  }, [selectedCourse, isScientificElectiveCode, homologations, completedCourses, storageKey, otherVersionKey])
+  }, [selectedCourse, isScientificElectiveCode, homologations, completedCourses, storageKey, otherVersionKey, resolveUnifiedCompletionCodes])
 
   const handleEngineeringElectiveSelectionToggle = useCallback((sourceCourseCode: string) => {
     if (!selectedCourse) return
@@ -1140,7 +1179,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
       const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
       setHomologations(mergedHomologs)
 
-      newCompleted.delete(selectedCourse.code)
+      resolveUnifiedCompletionCodes(selectedCourse.code).forEach(code => newCompleted.delete(code))
       saveCompletedCourses(newCompleted, storageKey)
       setCompletedCourses(newCompleted)
       return
@@ -1154,10 +1193,10 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
     setHomologations(mergedHomologs)
 
-    newCompleted.add(selectedCourse.code)
+    resolveUnifiedCompletionCodes(selectedCourse.code).forEach(code => newCompleted.add(code))
     saveCompletedCourses(newCompleted, storageKey)
     setCompletedCourses(newCompleted)
-  }, [selectedCourse, isEngineeringElectiveCode, homologations, completedCourses, storageKey, otherVersionKey])
+  }, [selectedCourse, isEngineeringElectiveCode, homologations, completedCourses, storageKey, otherVersionKey, resolveUnifiedCompletionCodes])
 
   const selectedPrereqSet = useMemo(
     () => (infoPanelCollapsed ? new Set<string>() : new Set(selectedCourse?.prereq ?? [])),
@@ -1224,8 +1263,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     : 'lg:grid-cols-[minmax(0,1fr)_400px]'
 
   return (
-    <div className={`h-[100svh] p-2 sm:p-3 overflow-hidden ${theme === 'dark' ? 'bg-slate-950' : 'bg-slate-100'}`}>
-      <div className={`grid h-full grid-cols-1 gap-3 ${dashboardColumnsClass}`}>
+    <div className={`min-h-[100svh] p-2 sm:p-3 overflow-x-hidden overflow-y-auto ${theme === 'dark' ? 'bg-slate-950' : 'bg-slate-100'}`}>
+      <div className={`grid min-h-[calc(100svh-1rem)] grid-cols-1 gap-3 sm:min-h-[calc(100svh-1.5rem)] ${dashboardColumnsClass}`}>
         <section className={`rounded-2xl border p-3 sm:p-4 min-h-0 flex flex-col ${theme === 'dark' ? 'border-slate-800 bg-slate-900/70' : 'border-slate-200 bg-white/95'}`}>
           <div className="mb-3 flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -1349,7 +1388,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               onDragStart={handleDragStart}
               onDragEnd={handleDragEnd}
             >
-              <div className="flex min-w-max items-start gap-3 px-1 pb-2">
+              <div className="flex min-w-max snap-x snap-mandatory touch-pan-x items-start gap-2.5 px-1 pb-2 sm:gap-3">
                 {semesterOrder.map(semester => {
                   const semesterCourses = laidOutCoursesBySemester[semester] ?? []
                   const courseCodes = semesterCourses.map(course => course.code)
@@ -1358,7 +1397,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                   const isInter = Array.isArray(intersemestrals) && intersemestrals.includes(semester)
 
                   return (
-                    <div key={semester} className={`${isCustom ? 'w-[280px]' : 'w-[220px]'} flex-shrink-0`}>
+                    <div key={semester} className={`${isCustom ? 'w-[84vw] max-w-[320px] sm:w-[280px] sm:max-w-none' : 'w-[78vw] max-w-[300px] sm:w-[220px] sm:max-w-none'} snap-start flex-shrink-0`}>
                       <SemesterColumn
                         semester={semester}
                         credits={semesterCredits.get(semester) ?? 0}
@@ -1381,7 +1420,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                             compact = false,
                             pairPrimaryCode?: string,
                             pairPeer?: Course,
-                            unifiedGroupCodes?: string[]
+                            unifiedGroupCodes?: string[],
+                            compactVariant: 'default' | 'slightly-larger' = 'default'
                           ) => {
                             const status = courseStatuses.get(course.code) ?? 'locked'
                             const choice = resolveChoiceForCourse(course)
@@ -1460,7 +1500,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                             const isPairDetailVisible = hasUnifiedGroup
                               ? isPairSelected && !infoPanelCollapsed
                               : pairPrimaryCode
-                                ? isPairSelected
+                                ? isPairSelected && !infoPanelCollapsed
                                 : (!infoPanelCollapsed && selectedCourseCode === course.code)
 
                             const selectTargetCode = hasUnifiedGroup
@@ -1475,6 +1515,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                                 specialCount={specialCount}
                                 creditDisplay={creditDisplay}
                                 compact={compact}
+                                compactVariant={compactVariant}
                                 replacedBy={hideInlineMetaBadges ? undefined : replacedBy}
                                 homologatedBy={hideInlineMetaBadges ? undefined : unifiedHomologatedBy}
                                 scienceHomologatedBy={hideInlineMetaBadges ? undefined : unifiedScienceHomologatedBy}
@@ -1489,14 +1530,16 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                                   if (hasUnifiedGroup) {
                                     handleUnifiedGroupToggle(unifiedGroupCodes)
                                     setSelectedCourseCode(selectTargetCode)
+                                    setInfoPanelCollapsed(true)
                                     return
                                   }
                                   if (pairPrimaryCode) {
-                                    const pairSecondCode = pairPeer?.code
-                                    if (pairSecondCode) {
-                                      handleProfessionalElectivePairToggle(pairPrimaryCode, pairSecondCode)
-                                    }
+                                    const pairCodes = pairPeer?.code
+                                      ? [course.code, pairPeer.code]
+                                      : [pairPrimaryCode, course.code]
+                                    handleUnifiedGroupToggle(pairCodes)
                                     setSelectedCourseCode(selectTargetCode)
+                                    setInfoPanelCollapsed(true)
                                     return
                                   }
                                   setSelectedCourseCode(selectTargetCode)
@@ -1539,6 +1582,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                                       if (event.target !== event.currentTarget) return
                                       handleUnifiedGroupToggle(cleGroupCodes)
                                       setSelectedCourseCode(detailTargetCode)
+                                      setInfoPanelCollapsed(true)
                                     }}
                                   >
                                     <div className="space-y-0.5">
@@ -1586,11 +1630,12 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                                     if (event.target !== event.currentTarget) return
                                     handleUnifiedGroupToggle([current.code, next.code])
                                     setSelectedCourseCode(detailTargetCode)
+                                    setInfoPanelCollapsed(true)
                                   }}
                                 >
                                   <div className="space-y-0.5">
-                                    {renderCourseNode(current, true, current.code, next)}
-                                    {renderCourseNode(next, true, current.code, current)}
+                                    {renderCourseNode(current, true, current.code, next, undefined, 'slightly-larger')}
+                                    {renderCourseNode(next, true, current.code, current, undefined, 'slightly-larger')}
                                   </div>
                                   {pairReplacedBy && (
                                     <div className="mt-1 flex justify-center">
@@ -1698,6 +1743,64 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               </DragOverlay>
             </DndContext>
           </main>
+
+          {selectedCourse && !infoPanelCollapsed && (
+            <div className={`mt-3 rounded-xl border p-3 lg:hidden ${theme === 'dark' ? 'border-slate-800 bg-slate-950/70 text-slate-100' : 'border-slate-200 bg-white text-slate-900'}`}>
+              <div className="mb-2 flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className={`text-[11px] uppercase tracking-wider ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Detalle de materia</p>
+                  <h3 className="truncate text-sm font-bold leading-tight sm:text-base">{selectedCourse.name}</h3>
+                </div>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <span className={`rounded px-2 py-1 text-[11px] font-semibold ${selectedCourseStatus === 'completed' ? (theme === 'dark' ? 'bg-emerald-900/40 text-emerald-200' : 'bg-emerald-100 text-emerald-700') : selectedCourseStatus === 'unlocked' ? (theme === 'dark' ? 'bg-sky-900/40 text-sky-200' : 'bg-sky-100 text-sky-700') : (theme === 'dark' ? 'bg-slate-700 text-slate-200' : 'bg-slate-200 text-slate-600')}`}>
+                    {selectedCourseStatus === 'completed' ? 'Completada' : selectedCourseStatus === 'unlocked' ? 'Disponible' : 'Bloqueada'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setInfoPanelCollapsed(true)}
+                    className={`rounded-md px-2 py-1 text-[11px] font-semibold transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+                  >
+                    Cerrar
+                  </button>
+                </div>
+              </div>
+
+              <div className="mb-2 flex flex-wrap items-center gap-2 text-[11px]">
+                <span className={`rounded px-2 py-0.5 font-semibold ${theme === 'dark' ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-700'}`}>{selectedCourse.code}</span>
+                <span className={`rounded px-2 py-0.5 ${theme === 'dark' ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-600'}`}>{selectedCourse.credits} créditos</span>
+              </div>
+
+              <div className="grid gap-2 text-xs sm:grid-cols-2">
+                <div className={`rounded-lg border p-2 ${theme === 'dark' ? 'border-slate-700 bg-slate-900/60' : 'border-slate-200 bg-slate-50'}`}>
+                  <p className={`mb-1 text-[11px] font-semibold uppercase ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Prerrequisitos</p>
+                  <p className="line-clamp-3 leading-relaxed">
+                    {selectedCourse.prereq?.length
+                      ? selectedCourse.prereq.map(code => indexes.courseMap.get(code)?.name ?? code).join(', ')
+                      : 'Ninguno'}
+                  </p>
+                </div>
+                <div className={`rounded-lg border p-2 ${theme === 'dark' ? 'border-slate-700 bg-slate-900/60' : 'border-slate-200 bg-slate-50'}`}>
+                  <p className={`mb-1 text-[11px] font-semibold uppercase ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Correquisitos</p>
+                  <p className="line-clamp-3 leading-relaxed">
+                    {selectedCourse.coreq?.length
+                      ? selectedCourse.coreq.map(code => indexes.courseMap.get(code)?.name ?? code).join(', ')
+                      : 'Ninguno'}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                disabled={!selectedCanToggle}
+                onClick={() => {
+                  if (selectedCourse) handleCourseCardClick(selectedCourse)
+                }}
+                className={`mt-3 w-full rounded-lg px-3 py-2 text-sm font-semibold transition ${selectedCanToggle ? 'bg-indigo-600 text-white hover:bg-indigo-700' : (theme === 'dark' ? 'cursor-not-allowed bg-slate-800 text-slate-300' : 'cursor-not-allowed bg-slate-300 text-black')}`}
+              >
+                {completedCourses.has(selectedCourse.code) ? 'Marcar como pendiente' : 'Marcar completada'}
+              </button>
+            </div>
+          )}
         </section>
 
         {!infoPanelCollapsed && (

@@ -35,6 +35,7 @@ type CourseNodeProps = {
   specialCount?: 'electiva-prof' | 'cle' | null
   creditDisplay?: string
   compact?: boolean
+  compactVariant?: 'default' | 'slightly-larger'
   replacedBy?: string
   homologatedBy?: string
   scienceHomologatedBy?: string
@@ -50,7 +51,7 @@ type CourseNodeProps = {
   onDetailClick?: () => void
 }
 
-function CourseNode({ course, status, specialCount, creditDisplay, compact = false, replacedBy, homologatedBy, scienceHomologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, dependencyKind = null, dependencyAccent, theme = 'light', onClick, onDetailClick }: Readonly<CourseNodeProps>) {
+function CourseNode({ course, status, specialCount, creditDisplay, compact = false, compactVariant = 'default', replacedBy, homologatedBy, scienceHomologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, dependencyKind = null, dependencyAccent, theme = 'light', onClick, onDetailClick }: Readonly<CourseNodeProps>) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging, isOver } = useSortable({
     id: course.code,
     disabled: !draggable,
@@ -74,6 +75,9 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
 
   const selectedRingClass = showSelectionAura ? 'ring-0' : ''
   const compactMode = compact && !isOverlay
+  const compactClass = compactVariant === 'slightly-larger'
+    ? 'h-[47px] sm:h-[49px] p-1.5'
+    : 'h-[43px] sm:h-[45px] p-1'
   const replacementCountedCredits = specialCount === 'electiva-prof' ? 2 : course.credits
 
   const handleClick = (e: React.MouseEvent) => {
@@ -103,7 +107,7 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
     <div
       ref={setNodeRef}
       style={style}
-      className={`course-node relative flex ${compactMode ? 'h-[42px] sm:h-[44px] p-1' : 'h-[92px] p-1.5 sm:h-[98px] sm:p-1.5'} ${isOverlay ? 'w-[138px] sm:w-[156px]' : 'w-full'} flex-shrink-0 flex-col gap-1 overflow-hidden rounded-md transition-all ${
+      className={`course-node relative flex ${compactMode ? compactClass : 'h-[92px] p-1.5 sm:h-[98px] sm:p-1.5'} ${isOverlay ? 'w-[138px] sm:w-[156px]' : 'w-full'} flex-shrink-0 flex-col gap-1 overflow-hidden rounded-md transition-all ${
         isDragging ? 'z-10 border-dashed opacity-50 scale-95 ring-2 ring-blue-500' : ''
       } ${status === 'locked' && !showSelectionAura && !dependencyKind ? 'opacity-45' : ''} ${isOver ? 'ring-1 ring-indigo-400' : ''} ${selectedRingClass} cursor-pointer`}
       onClick={handleClick}
@@ -180,14 +184,14 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
         </span>
       )}
 
-      <div className={`grid h-full ${compactMode ? 'grid-rows-[auto_auto]' : 'grid-rows-[auto_minmax(0,1fr)_auto_auto]'} gap-0.5 text-[10px] leading-[1.1] sm:text-[10.5px]`} style={{ color: colors.text }}>
-        <p className="text-[10px] font-bold leading-tight sm:text-[10.5px] truncate" style={{ color: colors.text }}>
+      <div className={`grid h-full ${compactMode ? 'grid-rows-[auto_auto]' : 'grid-rows-[auto_minmax(0,1fr)_auto_auto]'} gap-0.5 text-[11px] leading-[1.1] sm:text-[11px]`} style={{ color: colors.text }}>
+        <p className="text-[11px] font-bold leading-tight sm:text-[11px] truncate" style={{ color: colors.text }}>
           {course.code}
         </p>
-        <p className={`${compactMode ? 'hidden' : 'line-clamp-2'} overflow-hidden text-[10px] font-medium leading-tight sm:text-[10.5px]`} style={{ color: colors.text }}>
+        <p className={`${compactMode ? 'hidden' : 'line-clamp-2'} overflow-hidden text-[11px] font-medium leading-tight sm:text-[11px]`} style={{ color: colors.text }}>
           {course.name}
         </p>
-        <div className="flex items-center justify-between text-[10px] font-semibold sm:text-[10.5px]" style={{ color: colors.text }}>
+        <div className="flex items-center justify-between text-[11px] font-semibold sm:text-[11px]" style={{ color: colors.text }}>
           <span>{specialCount === 'electiva-prof' ? '2' : (creditDisplay ?? `${course.credits}`)}</span>
           {status === 'completed' && (
             <span className="text-sm font-bold" style={{ color: colors.text }}>✓</span>

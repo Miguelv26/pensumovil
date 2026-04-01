@@ -654,24 +654,7 @@
       "semester": 7,
       "description": "No hay informacion disponible."
     },
-    {
-      "code": "ISIS-3007",
-      "name": "Proyecto de Grado",
-      "credits": 3,
-      "prereq": [
-        "ISIS-2611",
-        "ISIS-2213",
-        "ISIS-2011",
-        "FISI-B"
-      ],
-      "coreq": [],
-      "tags": [
-        "Proyectos"
-      ],
-      "semester": 8,
-      "description": "No hay informacion disponible."
-    },
-    {
+        {
       "code": "EP-3",
       "name": "Electiva Profesional",
       "credits": 2,
@@ -695,6 +678,23 @@
       "coreq": [],
       "tags": [
         "Electivas Profesionales"
+      ],
+      "semester": 8,
+      "description": "No hay informacion disponible."
+    },
+    {
+      "code": "ISIS-3007",
+      "name": "Proyecto de Grado",
+      "credits": 3,
+      "prereq": [
+        "ISIS-2611",
+        "ISIS-2213",
+        "ISIS-2011",
+        "FISI-B"
+      ],
+      "coreq": [],
+      "tags": [
+        "Proyectos"
       ],
       "semester": 8,
       "description": "No hay informacion disponible."
