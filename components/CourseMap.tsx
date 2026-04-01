@@ -41,6 +41,7 @@ import ElectivasInfoModal from './ElectivasInfoModal'
 import { useCourseLayout } from '@/lib/useCourseLayout'
 import type { Homologations } from '@/lib/homologations'
 import type { ScienceElectivesDataset } from '@/lib/scienceElectives'
+import type { EngineeringElectivesDataset } from '@/lib/engineeringElectives'
 import {
   canCourseMoveFreely,
   countsTowardConfiguredLoadLimit,
@@ -66,6 +67,9 @@ import { getHelpPanelComponent } from '@/lib/helpPanelRegistry'
 import {
   resolveScienceElectivesSemester,
 } from '@/lib/scienceElectives'
+import {
+  resolveEngineeringElectivesSemester,
+} from '@/lib/engineeringElectives'
 
 type CourseAccent = {
   border: string
@@ -102,6 +106,7 @@ export type CourseMapProps = {
   isOldCurriculum?: boolean
   courses: Course[]
   scienceElectivesData?: ScienceElectivesDataset | null
+  engineeringElectivesData?: EngineeringElectivesDataset | null
   homologationsData?: Homologations
   referenceNewCurriculumCourses?: Course[]
   onBack?: () => void
@@ -259,7 +264,7 @@ function SemesterColumn({ semester, credits, totalCredits, courseCodes, hasCours
 
 import { useTheme } from "@/lib/themeContext";
 
-export default function CourseMap({ indexes, storageKey, curriculumConfig, helpPanelId, helpPanelRuleset, isOldCurriculum: isOldCurriculumProp, courses, scienceElectivesData, homologationsData: homologationsDataProp, referenceNewCurriculumCourses, onBack }: Readonly<CourseMapProps>) {
+export default function CourseMap({ indexes, storageKey, curriculumConfig, helpPanelId, helpPanelRuleset, isOldCurriculum: isOldCurriculumProp, courses, scienceElectivesData, engineeringElectivesData, homologationsData: homologationsDataProp, referenceNewCurriculumCourses, onBack }: Readonly<CourseMapProps>) {
   // Fallback temporal de compatibilidad cuando el padre aun no provee datasets.
   const homologationsData: Homologations = homologationsDataProp ?? { newToOld: {}, oldToNew: {} }
   const newCurriculumCourses = referenceNewCurriculumCourses ?? []
@@ -586,6 +591,14 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     return code.startsWith('ELEC-CIEN-')
   }, [])
 
+  const isEngineeringElectiveCode = useCallback((code: string) => {
+    return code === 'ELEC-ING' || code.startsWith('ELEC-ING-')
+  }, [])
+
+  const engineeringElectivesSemester = useMemo(() => {
+    return resolveEngineeringElectivesSemester(curriculumConfig?.ruleset, engineeringElectivesData)
+  }, [curriculumConfig?.ruleset, engineeringElectivesData])
+
   const scienceElectiveNameByCode = useMemo(() => {
     const map = new Map<string, string>()
     if (!scienceElectivesData?.semesters) return map
@@ -600,6 +613,21 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
 
     return map
   }, [scienceElectivesData])
+
+  const engineeringElectiveNameByCode = useMemo(() => {
+    const map = new Map<string, string>()
+    if (!engineeringElectivesData?.semesters) return map
+
+    Object.values(engineeringElectivesData.semesters).forEach(candidates => {
+      candidates.forEach(candidate => {
+        if (!map.has(candidate.code)) {
+          map.set(candidate.code, candidate.name)
+        }
+      })
+    })
+
+    return map
+  }, [engineeringElectivesData])
 
   const handleCourseToggle = useCallback((courseCode: string) => {
     const course = indexes.courseMap.get(courseCode)
@@ -899,6 +927,34 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
       .filter(group => group.candidates.length > 0)
   }, [scienceElectiveSemesters, scienceElectiveSearchQuery])
 
+  const engineeringElectiveSemesters = useMemo(() => {
+    if (!engineeringElectivesData?.semesters) return [] as Array<{ semester: string; candidates: Array<{ code: string; name: string }> }>
+
+    return Object.entries(engineeringElectivesData.semesters)
+      .map(([semester, candidates]) => ({ semester, candidates }))
+      .sort((a, b) => b.semester.localeCompare(a.semester))
+  }, [engineeringElectivesData])
+
+  const filteredEngineeringElectiveSemesters = useMemo(() => {
+    const normalizedQuery = scienceElectiveSearchQuery.trim().toLowerCase()
+    if (!normalizedQuery) return engineeringElectiveSemesters
+
+    return engineeringElectiveSemesters
+      .map(({ semester, candidates }) => {
+        const filteredCandidates = candidates.filter(candidate => {
+          const code = candidate.code.toLowerCase()
+          const name = candidate.name.toLowerCase()
+          return code.includes(normalizedQuery) || name.includes(normalizedQuery)
+        })
+
+        return {
+          semester,
+          candidates: filteredCandidates,
+        }
+      })
+      .filter(group => group.candidates.length > 0)
+  }, [engineeringElectiveSemesters, scienceElectiveSearchQuery])
+
   const selectedCourseHomologationCandidates = useMemo(() => {
     if (!isOldCurriculum || !selectedCourse) return [] as Array<{ code: string; name: string; credits: number }>
 
@@ -988,6 +1044,41 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     saveCompletedCourses(newCompleted, storageKey)
     setCompletedCourses(newCompleted)
   }, [selectedCourse, isScientificElectiveCode, homologations, completedCourses, storageKey, otherVersionKey])
+
+  const handleEngineeringElectiveSelectionToggle = useCallback((sourceCourseCode: string) => {
+    if (!selectedCourse) return
+    if (!isEngineeringElectiveCode(selectedCourse.code)) return
+
+    const currentSource = homologations.get(selectedCourse.code)
+    const newCompleted = new Set(completedCourses)
+
+    if (currentSource === sourceCourseCode) {
+      removeHomologation(selectedCourse.code, storageKey)
+      removeHomologation(selectedCourse.code, otherVersionKey)
+
+      const thisVersionHomologs = getHomologations(storageKey)
+      const otherVersionHomologs = getHomologations(otherVersionKey)
+      const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
+      setHomologations(mergedHomologs)
+
+      newCompleted.delete(selectedCourse.code)
+      saveCompletedCourses(newCompleted, storageKey)
+      setCompletedCourses(newCompleted)
+      return
+    }
+
+    addHomologation(selectedCourse.code, sourceCourseCode, storageKey)
+    addHomologation(selectedCourse.code, sourceCourseCode, otherVersionKey)
+
+    const thisVersionHomologs = getHomologations(storageKey)
+    const otherVersionHomologs = getHomologations(otherVersionKey)
+    const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
+    setHomologations(mergedHomologs)
+
+    newCompleted.add(selectedCourse.code)
+    saveCompletedCourses(newCompleted, storageKey)
+    setCompletedCourses(newCompleted)
+  }, [selectedCourse, isEngineeringElectiveCode, homologations, completedCourses, storageKey, otherVersionKey])
 
   const selectedPrereqSet = useMemo(
     () => (infoPanelCollapsed ? new Set<string>() : new Set(selectedCourse?.prereq ?? [])),
@@ -1217,6 +1308,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                           const dependencyAccent = dependencyKind ? getCourseAccent(course.code).border : undefined
                           let homologatedBy: string | undefined
                           let scienceHomologatedBy: string | undefined
+                          let engineeringHomologatedBy: string | undefined
 
                           if (isOldCurriculum && completedCourses.has(course.code)) {
                             const newCourseCode = inverseHomologations.get(course.code)
@@ -1227,9 +1319,13 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                             const selectedScienceCode = homologations.get(course.code)
                             if (selectedScienceCode) {
                               const scienceName = scienceElectiveNameByCode.get(selectedScienceCode)
-                              scienceHomologatedBy = scienceName
-                                ? `${selectedScienceCode} · ${scienceName}`
-                                : selectedScienceCode
+                              scienceHomologatedBy = scienceName ?? selectedScienceCode
+                            }
+                          } else if (isEngineeringElectiveCode(course.code)) {
+                            const selectedEngineeringCode = homologations.get(course.code)
+                            if (selectedEngineeringCode) {
+                              const engineeringName = engineeringElectiveNameByCode.get(selectedEngineeringCode)
+                              engineeringHomologatedBy = engineeringName ?? selectedEngineeringCode
                             }
                           }
 
@@ -1241,7 +1337,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                               specialCount={specialCount}
                               replacedBy={replacedBy}
                               homologatedBy={homologatedBy}
-                              scienceHomologatedBy={scienceHomologatedBy}
+                              scienceHomologatedBy={scienceHomologatedBy ?? engineeringHomologatedBy}
                               curriculumConfig={curriculumConfig}
                               draggable={isDraggable(course)}
                               isSelected={selectedCourseCode === course.code}
@@ -1275,6 +1371,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                   const replacedBy = resolveCourseDisplayNameByCode(replacedByCode)
                   let homologatedBy: string | undefined
                   let scienceHomologatedBy: string | undefined
+                  let engineeringHomologatedBy: string | undefined
 
                   if (isOldCurriculum && completedCourses.has(activeDragId)) {
                     const newCourseCode = inverseHomologations.get(activeDragId)
@@ -1285,9 +1382,13 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                     const selectedScienceCode = homologations.get(activeDragId)
                     if (selectedScienceCode) {
                       const scienceName = scienceElectiveNameByCode.get(selectedScienceCode)
-                      scienceHomologatedBy = scienceName
-                        ? `${selectedScienceCode} · ${scienceName}`
-                        : selectedScienceCode
+                      scienceHomologatedBy = scienceName ?? selectedScienceCode
+                    }
+                  } else if (isEngineeringElectiveCode(activeDragId)) {
+                    const selectedEngineeringCode = homologations.get(activeDragId)
+                    if (selectedEngineeringCode) {
+                      const engineeringName = engineeringElectiveNameByCode.get(selectedEngineeringCode)
+                      engineeringHomologatedBy = engineeringName ?? selectedEngineeringCode
                     }
                   }
 
@@ -1299,7 +1400,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                         specialCount={specialCount}
                         replacedBy={replacedBy}
                         homologatedBy={homologatedBy}
-                        scienceHomologatedBy={scienceHomologatedBy}
+                        scienceHomologatedBy={scienceHomologatedBy ?? engineeringHomologatedBy}
                         curriculumConfig={curriculumConfig}
                         draggable={false}
                         isOverlay
@@ -1507,6 +1608,92 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                   ) : (
                     <p className={theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}>
                       No hay una lista de materias de ciencias configurada por semestre.
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {selectedCourse && isEngineeringElectiveCode(selectedCourse.code) && (
+                <div>
+                  <p className={`mb-2 text-xs uppercase tracking-wide ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
+                    Homologación de Electiva de Otra Ingeniería
+                  </p>
+                  <div className="mb-2">
+                    <input
+                      type="text"
+                      value={scienceElectiveSearchQuery}
+                      onChange={event => setScienceElectiveSearchQuery(event.target.value)}
+                      placeholder="Buscar por código o nombre..."
+                      className={`w-full rounded-md border px-2.5 py-1.5 text-xs outline-none transition ${theme === 'dark'
+                        ? 'border-slate-700 bg-slate-800 text-slate-100 placeholder:text-slate-400 focus:border-sky-500'
+                        : 'border-slate-300 bg-white text-slate-900 placeholder:text-slate-500 focus:border-sky-500'}`}
+                    />
+                  </div>
+                  {engineeringElectiveSemesters.length > 0 ? (
+                    <div className={`max-h-[300px] space-y-2 overflow-y-auto rounded-lg pr-1 ${theme === 'dark' ? 'scrollbar-thumb-slate-700 scrollbar-track-slate-900/40' : ''}`}>
+                      {filteredEngineeringElectiveSemesters.map(({ semester, candidates }) => (
+                        <details
+                          key={semester}
+                          open={engineeringElectivesSemester === semester || scienceElectiveSearchQuery.trim().length > 0}
+                          className={`rounded-lg border ${theme === 'dark' ? 'border-slate-700 bg-slate-800' : 'border-slate-300 bg-slate-50'}`}
+                        >
+                          <summary className={`cursor-pointer list-none px-3 py-2 text-xs font-semibold uppercase tracking-wide ${theme === 'dark' ? 'text-slate-200' : 'text-slate-700'}`}>
+                            Semestre {semester}
+                          </summary>
+                          <div className="space-y-2 px-2 pb-2">
+                            {candidates.map(candidate => {
+                              const mappedToCurrent = homologations.get(selectedCourse.code)
+                              const mappedByOther = Array.from(homologations.entries()).find(([newCode, sourceCode]) => {
+                                return newCode !== selectedCourse.code && isEngineeringElectiveCode(newCode) && sourceCode === candidate.code
+                              })
+                              const isMappedToSelected = mappedToCurrent === candidate.code
+                              const disabledByOther = Boolean(mappedByOther) && !isMappedToSelected
+
+                              return (
+                                <div
+                                  key={candidate.code}
+                                  className={`rounded-lg border p-2 ${theme === 'dark' ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-white'}`}
+                                >
+                                  <div className="mb-1 flex items-center justify-between gap-2">
+                                    <p className="text-xs font-semibold leading-tight">{candidate.name}</p>
+                                    <div className="flex items-center gap-1.5">
+                                      <span className={`rounded px-1.5 py-0.5 text-[10px] ${theme === 'dark' ? 'bg-slate-700 text-slate-200' : 'bg-slate-200 text-slate-700'}`}>
+                                        {candidate.code}
+                                      </span>
+                                    </div>
+                                  </div>
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span className={`text-[11px] ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
+                                      {disabledByOther ? `Ya usada en ${mappedByOther?.[0]}` : ''}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      disabled={disabledByOther}
+                                      onClick={() => handleEngineeringElectiveSelectionToggle(candidate.code)}
+                                      className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${isMappedToSelected
+                                        ? (theme === 'dark' ? 'bg-indigo-900/40 text-indigo-200 hover:bg-indigo-900/60' : 'bg-indigo-100 text-indigo-700 hover:bg-indigo-200')
+                                        : disabledByOther
+                                          ? (theme === 'dark' ? 'cursor-not-allowed bg-slate-700 text-slate-400' : 'cursor-not-allowed bg-slate-200 text-slate-500')
+                                          : (theme === 'dark' ? 'bg-blue-700 text-white hover:bg-blue-600' : 'bg-blue-600 text-white hover:bg-blue-700')}`}
+                                    >
+                                      {isMappedToSelected ? 'Quitar homologación' : 'Homologar con esta'}
+                                    </button>
+                                  </div>
+                                </div>
+                              )
+                            })}
+                          </div>
+                        </details>
+                      ))}
+                      {filteredEngineeringElectiveSemesters.length === 0 && (
+                        <p className={`rounded-md px-2 py-2 text-xs ${theme === 'dark' ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-600'}`}>
+                          No se encontraron electivas con ese criterio de búsqueda.
+                        </p>
+                      )}
+                    </div>
+                  ) : (
+                    <p className={theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}>
+                      No hay una lista de materias de otra ingeniería configurada por semestre.
                     </p>
                   )}
                 </div>

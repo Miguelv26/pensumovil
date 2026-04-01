@@ -6,6 +6,7 @@ import { getCoursesDataset } from "@/lib/curriculum";
 import { getHomologationsDataset } from "@/lib/homologations";
 import { createCurriculumConfig } from "@/lib/curriculumConfig";
 import { getScienceElectivesDataset } from "@/lib/scienceElectives";
+import { getEngineeringElectivesDataset } from "@/lib/engineeringElectives";
 
 export function generateStaticParams() {
   return getAllViewRoutes();
@@ -76,6 +77,7 @@ export default async function CareerViewPage({
   // coursemap - también cargar homologations data para ReverseHomologationModal
   const dataset = getCoursesDataset(faculty, career, def.file);
   const scienceElectivesData = getScienceElectivesDataset(faculty, career);
+  const engineeringElectivesData = getEngineeringElectivesDataset(faculty, career);
   let referenceNewCurriculumCourses = undefined;
   const relations = resolveCoursemapRelations(faculty, career, view)
   
@@ -99,6 +101,7 @@ export default async function CareerViewPage({
       mode="coursemap"
       dataset={dataset}
       scienceElectivesData={scienceElectivesData}
+      engineeringElectivesData={engineeringElectivesData}
       homologationsData={homologationsData}
       referenceNewCurriculumCourses={referenceNewCurriculumCourses}
       storageKey={storageKey}

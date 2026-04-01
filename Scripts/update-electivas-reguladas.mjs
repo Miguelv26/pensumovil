@@ -2,7 +2,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const SOURCE_URL = 'https://sistemas.uniandes.edu.co/es/isis-activos/electivas/reguladas'
-const OUTPUT_FILE = path.resolve('data/faculties/ingenieria/isis/electives-science-isis.json')
+const SCIENCE_OUTPUT_FILE = path.resolve('data/faculties/ingenieria/isis/electives-science-isis.json')
+const ENGINEERING_OUTPUT_FILE = path.resolve('data/faculties/ingenieria/isis/electives-engineering-isis.json')
 
 function decodeHtmlEntities(text) {
   return text
@@ -120,6 +121,51 @@ function sliceUntilNextTabPane(sectionHtml) {
   return sectionHtml.slice(0, nextTabOffset + 1)
 }
 
+function parseElectiveSection(blockHtml, options) {
+  const {
+    modernAnchor,
+    modernScope = 'until-notes',
+    legacyHeadingAnchor,
+    legacyAnchor,
+  } = options
+
+  const notesAnchor = /<h4[^>]*>\s*Notas\s*<\/h4>/i
+
+  const modernStart = modernAnchor ? blockHtml.search(modernAnchor) : -1
+  const legacyHeadingStart = legacyHeadingAnchor ? blockHtml.search(legacyHeadingAnchor) : -1
+  const legacyStart = legacyHeadingStart >= 0
+    ? legacyHeadingStart
+    : (legacyAnchor ? blockHtml.search(legacyAnchor) : -1)
+
+  const isModernSection = modernStart >= 0
+  const sectionStart = isModernSection ? modernStart : legacyStart
+  if (sectionStart < 0) return []
+
+  const afterStart = blockHtml.slice(sectionStart)
+
+  let sectionScoped = afterStart
+  if (isModernSection && modernScope === 'until-next-tab') {
+    sectionScoped = sliceUntilNextTabPane(afterStart)
+  } else if (!isModernSection) {
+    sectionScoped = sliceUntilNextTabPane(afterStart)
+  }
+
+  const notesStart = sectionScoped.search(notesAnchor)
+  const section = notesStart >= 0 ? sectionScoped.slice(0, notesStart) : sectionScoped
+
+  const extracted = extractRowsFromSection(section)
+  const extractedWithFallback = extracted.length > 0 ? extracted : extractRowsFromLegacyText(section)
+  return uniqByCodeAndName(extractedWithFallback)
+}
+
+function orderSemesterMap(semesters) {
+  const ordered = {}
+  for (const key of sortSemesterKeysDesc(Object.keys(semesters))) {
+    ordered[key] = semesters[key]
+  }
+  return ordered
+}
+
 async function main() {
   const res = await fetch(SOURCE_URL, {
     headers: {
@@ -147,7 +193,8 @@ async function main() {
     })
   }
 
-  const semesters = {}
+  const scienceSemesters = {}
+  const engineeringSemesters = {}
   for (let i = 0; i < matches.length; i += 1) {
     const current = matches[i]
     const next = matches[i + 1]
@@ -157,48 +204,47 @@ async function main() {
     const blockEnd = next ? next.start : html.length
     const blockHtml = html.slice(current.end, blockEnd)
 
-    const sciAnchor = /Cr[eé]ditos de electivas ci[eé]nt[ií]ficas/i
-    const legacyScienceHeadingAnchor = /<h3[^>]*>\s*Electivas en Ciencias(?:\s*\([^<]*\))?/i
-    const legacySciAnchor = /Electivas en Ciencias/i
-    const notesAnchor = /<h4[^>]*>\s*Notas\s*<\/h4>/i
+    const scienceCourses = parseElectiveSection(blockHtml, {
+      modernAnchor: /Cr[eé]ditos de electivas ci[eé]nt[ií]ficas/i,
+      modernScope: 'until-notes',
+      legacyHeadingAnchor: /<h3[^>]*>\s*Electivas en Ciencias(?:\s*\([^<]*\))?/i,
+      legacyAnchor: /Electivas en Ciencias/i,
+    })
 
-    const modernStart = blockHtml.search(sciAnchor)
-    const legacyHeadingStart = blockHtml.search(legacyScienceHeadingAnchor)
-    const legacyStart = legacyHeadingStart >= 0 ? legacyHeadingStart : blockHtml.search(legacySciAnchor)
-    const isModernSection = modernStart >= 0
-    const sectionStart = isModernSection ? modernStart : legacyStart
+    const engineeringCourses = parseElectiveSection(blockHtml, {
+      modernAnchor: /id=["'][^"']*tab-electivas-de-otra-ingenier[^"']*["']/i,
+      modernScope: 'until-notes',
+      legacyHeadingAnchor: /<h3[^>]*>\s*Electivas?(?:\s+Reguladas?)?\s+(?:de|en)\s+Otra\s+Ingenier[ií]a(?:\s*\([^<]*\))?/i,
+      legacyAnchor: /Electivas?\s+(?:de|en)\s+Otra\s+Ingenier[ií]a/i,
+    })
 
-    if (sectionStart < 0) continue
+    if (scienceCourses.length > 0) {
+      scienceSemesters[semesterKey] = scienceCourses
+    }
 
-    const afterSci = blockHtml.slice(sectionStart)
-    const sectionScoped = isModernSection ? afterSci : sliceUntilNextTabPane(afterSci)
-
-    const notesStart = sectionScoped.search(notesAnchor)
-    const sciSection = notesStart >= 0 ? sectionScoped.slice(0, notesStart) : sectionScoped
-
-    const extracted = extractRowsFromSection(sciSection)
-    const extractedWithFallback = extracted.length > 0 ? extracted : extractRowsFromLegacyText(sciSection)
-    const unique = uniqByCodeAndName(extractedWithFallback)
-
-    if (unique.length > 0) {
-      semesters[semesterKey] = unique
+    if (engineeringCourses.length > 0) {
+      engineeringSemesters[semesterKey] = engineeringCourses
     }
   }
 
-  if (!Object.keys(semesters).length) {
+  if (!Object.keys(scienceSemesters).length) {
     throw new Error('No se encontraron electivas cientificas parseables. Revisa cambios en el HTML de origen.')
   }
 
-  const ordered = {}
-  for (const key of sortSemesterKeysDesc(Object.keys(semesters))) {
-    ordered[key] = semesters[key]
+  if (!Object.keys(engineeringSemesters).length) {
+    throw new Error('No se encontraron electivas de otra ingenieria parseables. Revisa cambios en el HTML de origen.')
   }
 
-  const payload = { semesters: ordered }
-  fs.writeFileSync(OUTPUT_FILE, `${JSON.stringify(payload, null, 2)}\n`, 'utf8')
+  const orderedScience = orderSemesterMap(scienceSemesters)
+  const orderedEngineering = orderSemesterMap(engineeringSemesters)
 
-  console.log(`OK: actualizado ${OUTPUT_FILE}`)
-  console.log(`Semestres encontrados: ${Object.keys(ordered).join(', ')}`)
+  fs.writeFileSync(SCIENCE_OUTPUT_FILE, `${JSON.stringify({ semesters: orderedScience }, null, 2)}\n`, 'utf8')
+  fs.writeFileSync(ENGINEERING_OUTPUT_FILE, `${JSON.stringify({ semesters: orderedEngineering }, null, 2)}\n`, 'utf8')
+
+  console.log(`OK: actualizado ${SCIENCE_OUTPUT_FILE}`)
+  console.log(`Semestres de electivas cientificas: ${Object.keys(orderedScience).join(', ')}`)
+  console.log(`OK: actualizado ${ENGINEERING_OUTPUT_FILE}`)
+  console.log(`Semestres de electivas de otra ingenieria: ${Object.keys(orderedEngineering).join(', ')}`)
 }
 
 main().catch(err => {

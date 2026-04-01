@@ -150,24 +150,16 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, s
           className="absolute bottom-1 left-10 z-40 inline-flex min-h-[22px] w-[80px] max-w-[80px] items-center justify-center rounded-sm bg-blue-600 px-1 py-0.5 text-center text-[9px] font-bold leading-[1] text-white shadow-sm whitespace-normal break-words"
           title={`Homologado con ${homologatedBy}`}
         >
-          <span>
-            {homologatedBy}
-            <br />
-            (3/{`${course.credits}`} cr)
-          </span>
+          <span>{homologatedBy}</span>
         </span>
       )}
 
       {!homologatedBy && scienceHomologatedBy && (
         <span
           className="absolute bottom-1 left-10 z-40 inline-flex min-h-[22px] w-[80px] max-w-[80px] items-center justify-center rounded-sm bg-orange-500 px-1 py-0.5 text-center text-[9px] font-bold leading-[1] text-white shadow-sm whitespace-normal break-words"
-          title={`Electiva de ciencias homologada con ${scienceHomologatedBy}`}
+          title={`Electiva homologada con ${scienceHomologatedBy}`}
         >
-          <span>
-            {scienceHomologatedBy}
-            <br />
-            (3/{`${course.credits}`} cr)
-          </span>
+          <span>{scienceHomologatedBy}</span>
         </span>
       )}
 

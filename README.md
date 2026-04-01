@@ -56,7 +56,10 @@ npm run test:run
 npm run update:electivas
 ```
 
-Este comando descarga y procesa la página oficial de electivas reguladas y actualiza `data/faculties/ingenieria/isis/electives-science-isis.json`.
+Este comando descarga y procesa la página oficial de electivas reguladas y actualiza:
+
+- `data/faculties/ingenieria/isis/electives-science-isis.json`
+- `data/faculties/ingenieria/isis/electives-engineering-isis.json`
 
 ### Cómo se implementó
 
@@ -67,7 +70,7 @@ Este comando descarga y procesa la página oficial de electivas reguladas y actu
   - `YYYY-10` -> `YYYY-1`
   - `YYYY-20` -> `YYYY-2`
 5. Extrae cursos de dos maneras:
-  - Formato moderno: tablas bajo `Créditos de electivas científicas`.
+  - Formato moderno: tablas de `Electiva Científica` y `Electivas de Otra Ingeniería`.
   - Formato legado: extracción por patrón de texto cuando no hay tabla estructurada.
 6. Normaliza códigos a `ABCD-1234`, elimina duplicados y guarda JSON ordenado de semestre más reciente a más antiguo.
 

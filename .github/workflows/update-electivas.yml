@@ -33,6 +33,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/faculties/ingenieria/isis/electives-science-isis.json
+          git add data/faculties/ingenieria/isis/electives-engineering-isis.json
           if git diff --cached --quiet; then
             echo "No changes detected"
             exit 0
