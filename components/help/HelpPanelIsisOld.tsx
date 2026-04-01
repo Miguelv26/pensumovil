@@ -16,7 +16,7 @@ export default function HelpPanelIsisOld({ isOpen, onOpenChange, hideFloatingTri
 		return (
 			<>
 				{open && (
-					<div className="fixed inset-0 z-30 transition-opacity duration-300 backdrop-blur-sm bg-black/30" onClick={() => setOpen(false)}></div>
+					<div className="fixed inset-0 z-[110] transition-opacity duration-300 backdrop-blur-sm bg-black/30" onClick={() => setOpen(false)}></div>
 				)}
 				{!open && !hideFloatingTrigger && (
 					<button
@@ -33,7 +33,7 @@ export default function HelpPanelIsisOld({ isOpen, onOpenChange, hideFloatingTri
 				)}
 				{open && (
 					<div
-						className={`fixed inset-0 flex items-center justify-center z-40`}
+						className={`fixed inset-0 flex items-center justify-center z-[120]`}
 						onClick={() => setOpen(false)}
 					>
 						<div
@@ -58,7 +58,7 @@ export default function HelpPanelIsisOld({ isOpen, onOpenChange, hideFloatingTri
 								{/* Step 1 */}
 								<div>
 									<h4 className={`font-semibold mb-1 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>1️⃣ Selecciona tu pensum</h4>
-									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>Elige entre "Pensum Antiguo", "Pensum 2025-2" o "Pensum 2026-2". Se mostrarán todos los cursos ordenados por semestres.</p>
+									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>Puedes cambiar entre "Pensum Antiguo", "Pensum 2025-2" y "Pensum 2026-2". Este panel describe la lógica específica del Pensum Antiguo.</p>
 								</div>
 								{/* Step 2 */}
 								<div>
@@ -93,7 +93,22 @@ export default function HelpPanelIsisOld({ isOpen, onOpenChange, hideFloatingTri
 								{/* Step 7 */}
 								<div>
 									<h4 className={`font-semibold mb-1 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>7️⃣ Consulta dudas sobre electivas</h4>
-									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>El botón <svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> te lleva a información oficial sobre CLES, electivas de ciencias e ingeniería, electivas profesionales e información adicional del pensum (Cursos Tipo E y Tipo Épsilon).</p>
+									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>El botón <svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> abre el modal de Dudas con reglas vigentes de CLE, electivas, homologaciones, transición CBU para cohortes anteriores a 2026-20 y enlace a la reglamentación oficial.</p>
+									<p className={`mt-2 ${theme === 'dark' ? 'text-blue-300' : 'text-blue-900'}`}>
+										<span className="font-semibold">Importante:</span> si al iniciar 2026-20 tenías 100+ créditos aprobados, revisa en Dudas las condiciones de tipo E y Épsilon para transición.
+									</p>
+								</div>
+
+								<div className={`border-t pt-4 mt-4 ${theme === 'dark' ? 'border-gray-700' : ''}`}>
+									<h4 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>¿Qué valida el planificador?</h4>
+									<ul className={`list-disc list-inside ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
+										<li>Orden académico al mover cursos (prerrequisitos/correquisitos).</li>
+										<li>Límite de créditos del Pensum Antiguo: 20 por defecto y hasta 25 bajo condición.</li>
+										<li>Anotaciones visuales del mapa (opcionales, CLE, electivas y badges de homologación/reemplazo).</li>
+									</ul>
+									<p className={`mt-2 text-xs ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+										Validación oficial: CAPP, normativa y revisión académica institucional siempre tienen prioridad.
+									</p>
 								</div>
 								{/* Colors */}
 								<div className={`border-t pt-4 mt-4 ${theme === 'dark' ? 'border-gray-700' : ''}`}>
@@ -158,7 +173,7 @@ export default function HelpPanelIsisOld({ isOpen, onOpenChange, hideFloatingTri
 										<li>Botón <span className="font-semibold">+</span> para agregar semestres manualmente en caso de ser necesario.</li>
 										<li>Elimina semestres personalizados cuando estén vacíos.</li>
 										<li><span className="font-semibold">Intersemestrales:</span> Haz clic en el título del semestre para marcarlo como "Intersemestral". Cambiará a color <span className={`font-semibold ${theme === 'dark' ? 'text-emerald-400' : 'text-emerald-600'}`}>esmeralda</span> y la numeración se ajustará automáticamente (saltando el intersemestral). No afecta la lógica académica.</li>
-										<li>El límite depende del pensum: <span className="font-semibold">21 créditos</span> para pensums reformados (2025-2 y 2026-2) y <span className="font-semibold">25 créditos</span> para el Pensum Antiguo (teniendo en cuenta que ese límite tiene reglas descritas en la sección de dudas). Si te pasas, se bloquea y te indica el semestre.</li>
+										<li>El límite depende del pensum: reformados usan topes por semestre con tope máximo de <span className="font-semibold">21 créditos</span> con aprobación; en Pensum Antiguo se usa <span className="font-semibold">20 por defecto</span> y hasta <span className="font-semibold">25</span> bajo condición. Revisa Dudas para el detalle.</li>
 										<li>Ten cuidado al mover cursos ya que pueden moverse otros cursos automáticamente para mantener el orden de prerrequisitos.</li>
 										<li>Usa <span className="font-semibold">∅</span> para desmarcar cursos completados y <span className="font-semibold">↻</span> para volver al layout original.</li>
 										<li>Semestres personalizados que estén vacíos pueden moverse entre columnas usando los botones <span className="font-semibold">◀</span> y <span className="font-semibold">▶</span> en su encabezado.</li>

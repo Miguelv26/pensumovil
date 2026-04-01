@@ -14,11 +14,15 @@ export default function HelpPanelIsis2025({ ruleset = 'isis-2025', isOpen, onOpe
 	const setOpen = onOpenChange ?? setInternalOpen;
 	const { theme } = useTheme();
 	const planLabel = ruleset === 'isis-2026-2' ? '2026-2' : '2025-2';
+	const is2026Plan = ruleset === 'isis-2026-2';
+	const cbuSummary = is2026Plan
+		? 'CBU 2026-2: mínimo 5 cursos, 12 créditos y 2 áreas. En este plan, Pensamiento Científico y Ciencia, Tecnología y Sociedad cuentan como áreas equivalentes para el conteo por áreas.'
+		: 'Si vienes de cohortes previas a 2026-20, en Dudas verás la transición CBU y el enlace oficial de Registro para validación institucional.';
 
 		return (
 			<>
 				{open && (
-					<div className="fixed inset-0 z-30 transition-opacity duration-300 backdrop-blur-sm bg-black/30" onClick={() => setOpen(false)}></div>
+					<div className="fixed inset-0 z-[110] transition-opacity duration-300 backdrop-blur-sm bg-black/30" onClick={() => setOpen(false)}></div>
 				)}
 				{!open && !hideFloatingTrigger && (
 					<button
@@ -35,7 +39,7 @@ export default function HelpPanelIsis2025({ ruleset = 'isis-2025', isOpen, onOpe
 				)}
 				{open && (
 					<div
-						className={`fixed inset-0 flex items-center justify-center z-40`}
+						className={`fixed inset-0 flex items-center justify-center z-[120]`}
 						onClick={() => setOpen(false)}
 					>
 						<div
@@ -60,7 +64,7 @@ export default function HelpPanelIsis2025({ ruleset = 'isis-2025', isOpen, onOpe
 								{/* Step 1 */}
 								<div>
 									<h4 className={`font-semibold mb-1 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>1️⃣ Selecciona tu pensum</h4>
-									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>Elige entre "Pensum Antiguo", "Pensum 2025-2" o "Pensum 2026-2". Se mostrarán todos los cursos ordenados por semestres.</p>
+									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>Puedes cambiar entre "Pensum Antiguo", "Pensum 2025-2" y "Pensum 2026-2". Este panel corresponde a la vista reformada activa ({planLabel}).</p>
 								</div>
 								{/* Step 2 */}
 								<div>
@@ -95,7 +99,22 @@ export default function HelpPanelIsis2025({ ruleset = 'isis-2025', isOpen, onOpe
 								{/* Step 7 */}
 								<div>
 									<h4 className={`font-semibold mb-1 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>7️⃣ Consulta dudas sobre electivas</h4>
-									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>El botón <svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> te lleva a información oficial sobre CLES, electivas de ciencias e ingeniería, electivas profesionales y reglas del pensum activo.</p>
+									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>El botón <svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> abre el modal de Dudas con CLE, electivas, extracreditación y reglas CBU/comunicación del plan activo. También incluye reglas de transición para cohortes anteriores y enlace oficial cuando aplica.</p>
+									<p className={`mt-2 ${theme === 'dark' ? 'text-blue-300' : 'text-blue-900'}`}>
+										<span className="font-semibold">Resumen CBU:</span> {cbuSummary}
+									</p>
+								</div>
+
+								<div className={`border-t pt-4 mt-4 ${theme === 'dark' ? 'border-gray-700' : ''}`}>
+									<h4 className={`font-semibold mb-2 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>¿Qué valida el planificador?</h4>
+									<ul className={`list-disc list-inside ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
+										<li>Orden de prerrequisitos y correquisitos al mover cursos.</li>
+										<li>Topes de créditos de planes reformados: 16 (1er semestre), 18 (2do), 18 (3ro+), y hasta 21 con aprobación de extracreditación.</li>
+										<li>Conteos de cursos/avance según lo marcado en el mapa y homologaciones activas.</li>
+									</ul>
+									<p className={`mt-2 text-xs ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+										Validación oficial: CAPP, normativa y revisión académica institucional siempre tienen prioridad.
+									</p>
 								</div>
 
 								{/* Semestres y tips */}
@@ -105,7 +124,7 @@ export default function HelpPanelIsis2025({ ruleset = 'isis-2025', isOpen, onOpe
 										<li>Botón <span className="font-semibold">+</span> para agregar semestres manualmente en caso de ser necesario.</li>
 										<li>Elimina semestres personalizados cuando estén vacíos.</li>
 										<li><span className="font-semibold">Intersemestrales:</span> Haz clic en el título del semestre para marcarlo como "Intersemestral". Cambiará a color <span className={`font-semibold ${theme === 'dark' ? 'text-emerald-400' : 'text-emerald-600'}`}>esmeralda</span> y la numeración se ajustará automáticamente (saltando el intersemestral). No afecta la lógica académica.</li>
-										<li>El límite depende del pensum: <span className="font-semibold">21 créditos</span> para pensums reformados (2025-2 y 2026-2) y <span className="font-semibold">25 créditos</span> para el Pensum Antiguo (Teniendo en cuenta que ese límite tiene sus reglas que están específicadas en la sección de dudas). Si te pasas, se bloquea y te indica el semestre.</li>
+										<li>En esta vista reformada, el tope máximo es <span className="font-semibold">21 créditos</span> solo cuando hay aprobación de extracreditación.</li>
 										<li>Ten cuidado al mover cursos ya que pueden moverse otros cursos automáticamente para mantener el orden de prerrequisitos.</li>
 										<li>Usa <span className="font-semibold">∅</span> para desmarcar cursos completados y <span className="font-semibold">↻</span> para volver al layout original.</li>
 										<li>Semestres personalizados que estén vacíos pueden moverse entre columnas usando los botones <span className="font-semibold">◀</span> y <span className="font-semibold">▶</span> en su encabezado.</li>

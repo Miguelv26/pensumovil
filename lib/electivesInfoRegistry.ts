@@ -22,6 +22,7 @@ type CbuCommunicationSection = {
   title: string
   paragraphs: string[]
   note: string
+  link?: LinkContent
 }
 
 type ExtracreditationSection = {
@@ -146,12 +147,20 @@ const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
   'isis-2025': {
     ...baseContent,
     cbuCommunication: {
-      title: 'CBU y requisito de comunicación',
+      title: 'Transición CBU para cohortes anteriores a 2026-20',
       paragraphs: [
-        'Comunicación en 2025-2: se refleja en la ruta de Escritura Universitaria I y II (ESCR-1101/ESCR-1102) dentro del mapa.',
+        'Si iniciaste antes de 2026-20, desde 2026-20 aplica la transición de Educación General para el componente CBU.',
+        'Debes completar: (1) requisito de comunicación (Escritura I y II o curso nuevo de Pensar, Comunicar y Colaborar), (2) curso común de Colombia, y (3) al menos 5 CBU.',
+        'Los CBU deben sumar al menos 12 créditos y cubrir mínimo 2 áreas diferentes, sin contar el curso común de Colombia.',
+        'Si con lo anterior no alcanzas 18 créditos entre comunicación y CBU, debes completar créditos adicionales de CLE para llegar a 18.',
+        'Regla especial de transición: si al iniciar 2026-20 ya tienes al menos 100 créditos aprobados, aplican requisitos tipo E y Épsilon definidos para esa transición.',
       ],
       note:
-        'Nota de transparencia: este modal explica reglas del pensum activo; las validaciones oficiales siempre dependen de la normativa y revisión académica institucional.',
+        'Nota: esta sección es informativa y puede tener excepciones por programa. La verificación oficial se realiza con normativa institucional y revisión académica.',
+      link: {
+        label: 'Ver reglamentación oficial de transición',
+        url: 'https://registro.uniandes.edu.co/index.php/reglamentos-cursos/transicion-de-la-reforma-de-educacion-general',
+      },
     },
   },
   'isis-2026-2': {
@@ -169,6 +178,21 @@ const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
   },
   'isis-old': {
     ...baseContent,
+    cbuCommunication: {
+      title: 'Transición CBU para cohortes anteriores a 2026-20',
+      paragraphs: [
+        'Si iniciaste antes de 2026-20, desde 2026-20 aplica la transición de Educación General para el componente CBU.',
+        'Debes completar: (1) requisito de comunicación (Escritura I y II o curso nuevo de Pensar, Comunicar y Colaborar), (2) curso común de Colombia, y (3) al menos 5 CBU.',
+        'Los CBU deben sumar al menos 12 créditos y cubrir mínimo 2 áreas diferentes, sin contar el curso común de Colombia.',
+        'Si con lo anterior no alcanzas 18 créditos entre comunicación y CBU, debes completar créditos adicionales de CLE para llegar a 18.'
+      ],
+      note:
+        'Nota: esta sección es informativa y puede tener excepciones por programa. La verificación oficial se realiza con normativa institucional y revisión académica.',
+      link: {
+        label: 'Ver reglamentación oficial de transición',
+        url: 'https://registro.uniandes.edu.co/index.php/reglamentos-cursos/transicion-de-la-reforma-de-educacion-general',
+      },
+    },
     tipoEpsilon: {
       ...tipoEpsilonWithoutImportant,
       importantNote:
@@ -177,6 +201,21 @@ const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
   },
   'legacy-default': {
     ...baseContent,
+    cbuCommunication: {
+      title: 'Transición CBU para cohortes anteriores a 2026-20',
+      paragraphs: [
+        'Si iniciaste antes de 2026-20, desde 2026-20 aplica la transición de Educación General para el componente CBU.',
+        'Debes completar: (1) requisito de comunicación (Escritura I y II o curso nuevo de Pensar, Comunicar y Colaborar), (2) curso común de Colombia, y (3) al menos 5 CBU.',
+        'Los CBU deben sumar al menos 12 créditos y cubrir mínimo 2 áreas diferentes, sin contar el curso común de Colombia.',
+        'Si con lo anterior no alcanzas 18 créditos entre comunicación y CBU, debes completar créditos adicionales de CLE para llegar a 18.',
+      ],
+      note:
+        'Nota: esta sección es informativa y puede tener excepciones por programa. La verificación oficial se realiza con normativa institucional y revisión académica.',
+      link: {
+        label: 'Ver reglamentación oficial de transición',
+        url: 'https://registro.uniandes.edu.co/index.php/reglamentos-cursos/transicion-de-la-reforma-de-educacion-general',
+      },
+    },
     tipoEpsilon: tipoEpsilonWithoutImportant,
   },
 }
