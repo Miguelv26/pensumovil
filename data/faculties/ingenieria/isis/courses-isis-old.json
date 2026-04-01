@@ -161,7 +161,7 @@
         "MATE-1203"
       ],
       "semester": 3,
-      "description": "No hay informacion disponible.",
+      "description": "Curso teórico-experimental de Física I. Cubre análisis dimensional; sistemas de coordenadas y vectores; cinemática (velocidad, aceleración, caída libre, movimiento en 2D y circular); velocidad relativa; fuerzas y leyes de Newton; trabajo, energía cinética y potencial, potencia; momento lineal y sistemas de partículas; cinemática rotacional, torque y momento angular; gravitación universal y leyes de Kepler; movimiento armónico simple. En laboratorio enfatiza medición y análisis de errores.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ]
@@ -207,7 +207,7 @@
       ],
       "semester": 3,
       "isHomologable": true,
-      "description": "No hay informacion disponible.",
+      "description": "Introduce los fundamentos de teoría de lenguajes mediante formalismos para describir lenguajes y máquinas para reconocerlos. Extiende su uso a dominios distintos de lenguajes e introduce otras máquinas abstractas para modelado. Al final, el estudiante puede: usar formalismos de definición de lenguajes, modelar problemas con máquinas abstractas, entender sus limitaciones, especificarlas con lenguajes formales y demostrar propiedades sobre ellas.",
       "category": [
         "Programación y Software"
       ]
@@ -247,7 +247,7 @@
       ],
       "coreq": [],
       "semester": 3,
-      "description": "No hay informacion disponible.",
+      "description": "Estudia la arquitectura básica del computador y la interacción de sus componentes. Desarrolla lenguaje técnico, conceptos y herramientas para analizar infraestructura informática en rendimiento y confiabilidad. Caso de estudio principal: arquitectura Intel IA-32 (32 bits).",
       "category": [
         "Infraestructura"
       ]
@@ -262,7 +262,7 @@
       "coreq": [],
       "semester": 4,
       "isHomologable": true,
-      "description": "No hay informacion disponible.",
+      "description": "Curso teórico-experimental de Física II. Incluye temperatura y escalas, expansión térmica, gas ideal y teoría cinética, calor y calor específico, leyes de la termodinámica, procesos adiabáticos, transferencia de calor, reversibilidad, máquina de Carnot, refrigeración y entropía. En electromagnetismo cubre carga y ley de Coulomb, campo y potencial eléctrico, ley de Gauss, capacitancia, corriente y ley de Ohm, campo magnético, leyes de Biot-Savart, Ampère, Faraday y Lenz, ecuaciones de Maxwell, ondas y espectro electromagnético, y circuitos RL/LC/RLC. En laboratorio enfatiza propagación de errores e instrumentación.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ]
@@ -294,7 +294,7 @@
       "coreq": [],
       "semester": 4,
       "isHomologable": true,
-      "description": "No hay informacion disponible.",
+      "description": "Presenta conceptos esenciales de diseño y análisis de algoritmos. Desarrolla técnicas como divide y vencerás, programación dinámica y algoritmos de búsqueda, junto con análisis de complejidad temporal y espacial. También aborda límites computacionales (intratabilidad, reducciones y NP-completitud) y competencias de modelado, especificación, diseño, implementación, documentación, razonamiento formal, verificación y trabajo en equipo.",
       "category": [
         "Programación y Software"
       ]
@@ -309,7 +309,7 @@
       "coreq": [],
       "semester": 4,
       "isHomologable": true,
-      "description": "No hay informacion disponible.",
+      "description": "Estudia persistencia y acceso compartido de grandes volúmenes de datos en sistemas transaccionales. Parte de proyectos definidos en análisis de requerimientos para asegurar alineación con objetivos estratégicos y estándares organizacionales. Enfatiza la dimensión de información en arquitectura empresarial y su soporte tecnológico con bases de datos.",
       "category": [
         "Datos"
       ]
@@ -324,7 +324,7 @@
       "coreq": [],
       "semester": 4,
       "isHomologable": true,
-      "description": "No hay informacion disponible.",
+      "description": "Curso práctico de desarrollo de software en equipos de cinco personas, con proyecto mediano y proceso iterativo por entregas apoyado en herramientas. Busca comprender problemas frecuentes de la industria, aplicar un proceso incremental, definir roles y responsabilidades, ejecutar actividades del ciclo de vida con metodologías y herramientas, coordinar gestión y desarrollo, y usar herramientas de apoyo en construcción de software.",
       "category": [
         "Proyectos",
         "Programación y Software"
@@ -340,7 +340,7 @@
       "coreq": [],
       "semester": 4,
       "isHomologable": true,
-      "description": "No hay informacion disponible.",
+      "description": "Analiza distintos tipos de organizaciones y el rol de TI para articularlas con su entorno y apoyar sus objetivos. Trabaja conceptos de estructura y cultura organizacional, cambio, cadena de valor, procesos de negocio, tecnología e información. Al final, el estudiante comprende la organización en varios niveles de abstracción, identifica elementos relevantes según contexto y reconoce el valor de gestionar información mediante TI.",
       "category": [
         "Negocios Digitales"
       ]
@@ -386,7 +386,7 @@
       "coreq": [],
       "semester": 5,
       "isHomologable": true,
-      "description": "No hay informacion disponible.",
+      "description": "Curso de la línea de proyectos e innovación que fortalece, después de ExpoAndes, la definición y desarrollo de proyectos de innovación con TI con proyección sostenible e internacional. Busca desarrollar conformación y organización de equipos, gestión de proyectos de innovación, comunicación oral y escrita, aprendizaje autónomo y visibilidad nacional e internacional de resultados.",
       "category": [
         "Proyectos"
       ]
@@ -401,7 +401,7 @@
       "coreq": [],
       "semester": 5,
       "isHomologable": true,
-      "description": "No hay informacion disponible.",
+      "description": "Desarrolla habilidades de diseño y arquitectura de software usando estilos arquitectónicos, patrones y modelos empresariales, incluyendo impacto tecnológico en la arquitectura. Forma competencias para definir, justificar, implementar y evaluar arquitecturas en contexto empresarial: atributos de calidad (disponibilidad, desempeño, modificabilidad, seguridad), selección de estilos y patrones según requerimientos, estrategia de desarrollo por componentes, resolución de interacción entre componentes, validación experimental de calidad y uso de tecnologías como XML, SOA, JSF y JEE.",
       "category": [
         "Programación y Software"
       ]
@@ -416,7 +416,7 @@
       "coreq": [],
       "semester": 5,
       "isHomologable": true,
-      "description": "No hay informacion disponible.",
+      "description": "Estudia cómo comprender organizaciones complejas para diseñar una arquitectura TI de alto nivel alineada con objetivos de negocio. Define una hoja de ruta para evolucionar desde el estado actual (as-is) al estado objetivo (to-be), agrupando requisitos en proyectos de transformación.",
       "category": [
         "Negocios Digitales"
       ]
@@ -431,7 +431,7 @@
       ],
       "coreq": [],
       "semester": 5,
-      "description": "No hay informacion disponible.",
+      "description": "Estudia criterios para dimensionar, definir y seleccionar infraestructura computacional que soporte operaciones de proyectos y empresas. Evalúa alternativas considerando: dimensionamiento tecnológico, necesidades de seguridad transaccional, desempeño y experimentación, y diagnóstico/evaluación de seguridad con mitigación de riesgos y amenazas.",
       "category": [
         "Infraestructura"
       ]
@@ -448,7 +448,7 @@
       "coreq": [],
       "semester": 6,
       "isHomologable": true,
-      "description": "No hay informacion disponible.",
+      "description": "Entrega herramientas para construir, definir, validar y mejorar modelos orientados a resolver problemas complejos con TI. Cubre el proceso completo desde la interacción con expertos de dominio hasta la presentación de soluciones comprensibles, evaluables y aplicables.",
       "category": [
         "Datos"
       ]
@@ -467,7 +467,7 @@
       "coreq": [],
       "semester": 6,
       "isHomologable": true,
-      "description": "No hay informacion disponible.",
+      "description": "Estudia escenarios de toma de decisiones organizacionales, análisis e información requeridos, estrategias de integración de datos y arquitecturas de soporte, junto con metodologías y herramientas de inteligencia de negocios. Al final, el estudiante puede alinear iniciativas con objetivos estratégicos, definir indicadores, priorizar proyectos, planear su ejecución, diseñar componentes de arquitectura (ODS, bodegas de datos, tableros), y construir soluciones OLAP, tableros, reportes y repositorios de datos.",
       "category": [
         "Datos",
         "Negocios Digitales"
@@ -487,7 +487,7 @@
       "semester": 6,
       "optionalGroup": "web-empresarial",
       "isOptional": true,
-      "description": "No hay informacion disponible.",
+      "description": "Analiza cómo los sistemas empresariales soportan estrategia y procesos de negocio para generar valor desde TI. Parte del contexto de gobierno corporativo y de la alineación entre decisiones organizacionales y capacidades tecnológicas.",
       "category": [
         "Negocios Digitales"
       ]
@@ -505,7 +505,7 @@
       "optionalGroup": "web-empresarial",
       "isOptional": true,
       "isHomologable": true,
-      "description": "No hay informacion disponible.",
+      "description": "Curso práctico orientado al desarrollo de aplicaciones web. Recorre las principales evoluciones e hitos del desarrollo web, tanto desde la perspectiva tecnológica como desde los nuevos requerimientos de las aplicaciones.",
       "category": [
         "Programación y Software"
       ]
@@ -521,7 +521,7 @@
       ],
       "coreq": [],
       "semester": 6,
-      "description": "No hay informacion disponible.",
+      "description": "Presenta, con enfoque top-down, soluciones para implementar aplicaciones distribuidas en contexto de Internet. Recorre la pila TCP/IP y analiza problemáticas de rendimiento y seguridad. Se desarrolla mediante casos prácticos que incluyen comunicaciones de datos y servicios convergentes.",
       "category": [
         "Infraestructura"
       ]
@@ -584,7 +584,7 @@
       "coreq": [],
       "semester": 7,
       "isHomologable": true,
-      "description": "No hay informacion disponible.",
+      "description": "Desarrolla capacidades para diseñar y construir soluciones informáticas en contextos no convencionales mediante un proceso de desarrollo específico. Aborda restricciones en hardware, tiempo real, almacenamiento, procesamiento, potencia, peso, interfaces, visualización y comunicaciones, además de requerimientos de posición, localización y movilidad.",
       "category": [
         "Programación y Software"
       ]
