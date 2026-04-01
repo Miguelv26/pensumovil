@@ -1209,10 +1209,26 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
 
   const selectedCanToggle = Boolean(selectedCourse && (selectedCourseStatus !== 'locked' || selectedCourse.isHomologable))
 
+  const getCourseAreas = useCallback((course?: Course | null): string[] => {
+    if (!course) return []
+
+    if (Array.isArray(course.category) && course.category.length > 0) {
+      return course.category
+    }
+
+    if (typeof course.category === 'string' && course.category.trim().length > 0) {
+      return [course.category]
+    }
+
+    return []
+  }, [])
+
+  const selectedCourseAreas = useMemo(() => getCourseAreas(selectedCourse), [getCourseAreas, selectedCourse])
+
   const getCourseAccent = useCallback((code: string) => {
     const course = indexes.courseMap.get(code) ?? newCurriculumCourses.find(item => item.code === code)
     const areaCandidates = [
-      ...(course?.tags ?? []),
+      ...getCourseAreas(course),
       course?.category,
       course?.cbuArea,
     ].filter((value): value is string => typeof value === 'string' && value.trim().length > 0)
@@ -1235,7 +1251,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
       bg: `hsl(${hue}, 85%, 90%)`,
       text: `hsl(${hue}, 70%, 30%)`,
     }
-  }, [indexes.courseMap, newCurriculumCourses])
+  }, [getCourseAreas, indexes.courseMap, newCurriculumCourses])
 
   const resolveCourseDisplayNameByCode = useCallback((code?: string) => {
     if (!code) return undefined
@@ -1894,8 +1910,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                 <div className={`rounded-lg border p-2 ${theme === 'dark' ? 'border-slate-700 bg-slate-800' : 'border-slate-300 bg-slate-50'}`}>
                   <p className={`text-[13px] ${theme === 'dark' ? 'text-slate-800' : 'text-slate-500'}`}>Área</p>
                   <p className={theme === 'dark' ? 'text-slate-300' : 'text-slate-700'}>
-                  {selectedCourse?.tags?.length
-                    ? ` ${selectedCourse.tags.join(', ')}.`
+                  {selectedCourseAreas.length
+                    ? ` ${selectedCourseAreas.join(', ')}.`
                     : 'No hay descripción adicional disponible para esta materia.'}
                 </p>
                 </div>
@@ -1907,8 +1923,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                   <p className="text-[13px] leading-relaxed">
                     {selectedCourse?.description?.trim().length
                       ? selectedCourse.description
-                      : selectedCourse?.tags?.length
-                      ? `Áreas relacionadas: ${selectedCourse.tags.join(', ')}.`
+                      : selectedCourseAreas.length
+                      ? `Áreas relacionadas: ${selectedCourseAreas.join(', ')}.`
                       : 'No hay descripción adicional disponible para esta materia.'}
                   </p>
                 </div>

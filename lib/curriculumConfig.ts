@@ -256,8 +256,12 @@ export function countsTowardConfiguredLoadLimit({ course, curriculumConfig }: Re
     return false
   }
 
-  const tags = Array.isArray(course.tags) ? course.tags : []
-  const normalizedTags = tags.map(tag => normalize(tag))
+  const areas = Array.isArray(course.category)
+    ? course.category
+    : typeof course.category === 'string'
+      ? [course.category]
+      : []
+  const normalizedTags = areas.map(tag => normalize(tag))
   if (policy.exclusions.tagIncludes.some(token => normalizedTags.some(tag => tag.includes(normalize(token))))) {
     return false
   }

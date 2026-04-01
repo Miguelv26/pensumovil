@@ -5,7 +5,7 @@ export type Course = {
   credits: number
   prereq: string[]
   coreq: string[]
-  tags: string[]
+  category?: string | string[] // Categoria(s) del curso
   semester?: number | null // Numero de semestre opcional para layout; null significa fuera del pensum principal
   optionalGroup?: string // ID de grupo para cursos mutuamente excluyentes
   isOptional?: boolean // Indica si el curso es opcional
@@ -13,7 +13,6 @@ export type Course = {
   countsTowardLoadLimit?: boolean // Forzado explicito para conteo de tope de carga normativa
   cbuArea?: string // Clasificacion de area CBU (ej: "Pensamiento Científico")
   optionalType?: string // Clasificacion opcional explicita (ej: "cle", "electiva-prof", "electiva-cien")
-  category?: string // Categoria de metadata generica para clasificacion configurable
 }
 
 export type CoursesDataset = {

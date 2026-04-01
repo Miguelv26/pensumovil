@@ -6,11 +6,11 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos"
-      ],
       "semester": 1,
-      "description": "No hay informacion disponible."
+      "description": "No hay informacion disponible.",
+      "category": [
+        "Fundamentos"
+      ]
     },
     {
       "code": "TEST-1002",
@@ -18,11 +18,11 @@
       "credits": 4,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Matemáticas"
-      ],
       "semester": 1,
-      "description": "No hay informacion disponible."
+      "description": "No hay informacion disponible.",
+      "category": [
+        "Matemáticas"
+      ]
     },
     {
       "code": "TEST-2001",
@@ -32,11 +32,11 @@
         "TEST-1001"
       ],
       "coreq": [],
-      "tags": [
-        "Núcleo"
-      ],
       "semester": 2,
-      "description": "No hay informacion disponible."
+      "description": "No hay informacion disponible.",
+      "category": [
+        "Núcleo"
+      ]
     },
     {
       "code": "TEST-2002",
@@ -46,11 +46,11 @@
         "TEST-1002"
       ],
       "coreq": [],
-      "tags": [
-        "Matemáticas"
-      ],
       "semester": 2,
-      "description": "No hay informacion disponible."
+      "description": "No hay informacion disponible.",
+      "category": [
+        "Matemáticas"
+      ]
     },
     {
       "code": "TEST-ELEC-001",
@@ -58,13 +58,12 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Electivas"
-      ],
       "semester": 2,
       "isOptional": true,
-      "description": "No hay informacion disponible."
+      "description": "No hay informacion disponible.",
+      "category": [
+        "Electivas"
+      ]
     }
   ]
 }
-

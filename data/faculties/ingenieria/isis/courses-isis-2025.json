@@ -6,11 +6,11 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Proyectos"
-      ],
       "semester": 1,
-      "description": "Introducir a los estudiantes a la carrera y a la vida universitaria, mostrándoles tanto las oportunidades que ofrece la carrera como las oportunidades que les ofrece la Universidad."
+      "description": "Introducir a los estudiantes a la carrera y a la vida universitaria, mostrándoles tanto las oportunidades que ofrece la carrera como las oportunidades que les ofrece la Universidad.",
+      "category": [
+        "Proyectos"
+      ]
     },
     {
       "code": "ISIS-1221",
@@ -18,11 +18,11 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Programación y Software"
-      ],
       "semester": 1,
-      "description": "No hay informacion disponible."
+      "description": "Introducir a los estudiantes a la programación, partiendo de los conceptos más básicos como variables, condicionales, ciclos y otras estructuras de control para desarrollar habilidades básicas en diseño e implementación de algoritmos.",
+      "category": [
+        "Programación y Software"
+      ]
     },
     {
       "code": "ELEC-CIEN-1",
@@ -30,11 +30,11 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Complemento de Ingeniería"
-      ],
       "semester": 1,
-      "description": "No hay informacion disponible."
+      "description": "Los cursos electivos en este espacio deben buscar el desarrollo de habilidades y competencias relacionadas con las ciencias básicas, naturales y la ingeniería. El curso MATE-1201 Precálculo es válido como electiva científica.",
+      "category": [
+        "Complemento de Ingeniería"
+      ]
     },
     {
       "code": "ESCR-1101",
@@ -42,11 +42,11 @@
       "credits": 2,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 1,
-      "description": "No hay informacion disponible."
+      "description": "Afianzar habilidades para la escritura en español.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "ESCR-1102",
@@ -56,11 +56,11 @@
       "coreq": [
         "ESCR-1101"
       ],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 1,
-      "description": "No hay informacion disponible."
+      "description": "Afianzar habilidades para la escritura en español.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "DERE-1300",
@@ -68,11 +68,11 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 1,
-      "description": "No hay informacion disponible."
+      "description": "Fortalecer en los estudiantes el conocimiento crítico y la capacidad de actuación conforme a valores que como ciudadanos es imprescindible que posean para un ejercicio responsable de sus deberes y derechos.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "ISIS-1107",
@@ -82,11 +82,11 @@
         "ISIS-1221"
       ],
       "coreq": [],
-      "tags": [
-        "Ciencias de la Computación"
-      ],
       "semester": 2,
-      "description": "No hay informacion disponible."
+      "description": "Desarrollar habilidades básicas de especificación y demostración, estudiando elementos de matemáticas estructurales y conceptos de lógica.",
+      "category": [
+        "Ciencias de la Computación"
+      ]
     },
     {
       "code": "ISIS-1225",
@@ -96,11 +96,11 @@
         "ISIS-1221"
       ],
       "coreq": [],
-      "tags": [
-        "Programación y Software"
-      ],
       "semester": 2,
-      "description": "No hay informacion disponible."
+      "description": "Profundizar en el diseño y análisis de algoritmos, incluyendo el análisis de las complejidades espaciales y temporales, y estudiarlo en el contexto del diseño e implementación de estructuras de datos.",
+      "category": [
+        "Programación y Software"
+      ]
     },
     {
       "code": "MATE-1203",
@@ -108,11 +108,11 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 2,
-      "description": "No hay informacion disponible."
+      "description": "Desarrollar las habilidades fundamentales del cálculo, desde las funciones hasta las integrales.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "CLE-1",
@@ -120,11 +120,11 @@
       "credits": 1,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 2,
-      "description": "No hay informacion disponible."
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "CLE-2",
@@ -132,23 +132,23 @@
       "credits": 1,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 2,
-      "description": "No hay informacion disponible."
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
-        {
+    {
       "code": "CLE-3",
       "name": "CURSO DE LIBRE ELECCION 3",
       "credits": 1,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 2,
-      "description": "No hay informacion disponible."
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "CBCC-1177",
@@ -156,12 +156,12 @@
       "credits": 2,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "cbuArea": "Pensamiento Científico",
       "semester": 2,
-      "description": "No hay informacion disponible."
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "CBCO-XXXX",
@@ -169,12 +169,12 @@
       "credits": 2,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "cbuArea": "Pensamiento Científico",
       "semester": 2,
-      "description": "No hay informacion disponible."
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "ISIS-1226",
@@ -184,11 +184,11 @@
         "ISIS-1225"
       ],
       "coreq": [],
-      "tags": [
-        "Programación y Software"
-      ],
       "semester": 3,
-      "description": "No hay informacion disponible."
+      "description": "Desarrollar a través del estudio y la práctica, habilidades de diseño con base en el paradigma orientado a objetos.",
+      "category": [
+        "Programación y Software"
+      ]
     },
     {
       "code": "ISIS-1511",
@@ -199,11 +199,11 @@
         "ESCR-1102"
       ],
       "coreq": [],
-      "tags": [
-        "Datos"
-      ],
       "semester": 3,
-      "description": "No hay informacion disponible."
+      "description": "Introducir los principales conceptos relacionados con el modelo relacional y los sistemas manejadores de bases de datos, para que los estudiantes desarrollen habilidades relacionadas con el diseño de bases de datos relacionales y no relacionales.",
+      "category": [
+        "Datos"
+      ]
     },
     {
       "code": "ISIS-1611",
@@ -216,11 +216,11 @@
       "coreq": [
         "ESCR-1102"
       ],
-      "tags": [
-        "Inteligencia Artificial (IA)"
-      ],
       "semester": 3,
-      "description": "No hay informacion disponible."
+      "description": "Introducir a los estudiantes en el tema de la Inteligencia Artificial, presentando los principales conceptos y técnicas para que en cursos posteriores puedan profundizar en ellos.",
+      "category": [
+        "Inteligencia Artificial (IA)"
+      ]
     },
     {
       "code": "MATE-1214",
@@ -230,11 +230,11 @@
         "MATE-1203"
       ],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 3,
-      "description": "No hay informacion disponible."
+      "description": "Estudiar las técnicas básicas de integración en una variable y sus aplicaciones a problemas geométricos planteados en términos de curvas, e introducir al estudiante al tema de series infinitas y a las técnicas más básicas de solución de ecuaciones diferenciales.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "FISI-A",
@@ -244,11 +244,11 @@
         "MATE-1203"
       ],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 3,
-      "description": "No hay informacion disponible."
+      "description": "Introducir a los estudiantes en el contexto de los fenómenos relacionados con el electromagnetismo y aplicarlo específicamente en el contexto del diseño y construcción de circuitos.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "MATE-1105",
@@ -258,11 +258,11 @@
         "MATE-1203"
       ],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 3,
-      "description": "No hay informacion disponible."
+      "description": "Familiarizar a los estudiantes con las herramientas básicas de la materia (sistemas lineales, matrices, espacios vectoriales, valores y vectores propios, y transformaciones lineales), usadas en todas las ciencias y en las distintas ramas de ingeniería, y presentar estas herramientas de una forma matemáticamente rigurosa.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "RLEC",
@@ -270,11 +270,11 @@
       "credits": 0,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 3,
-      "description": "No hay informacion disponible."
+      "description": "Requisito de Lectura en inglés.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "ISIS-2111",
@@ -285,11 +285,11 @@
         "ISIS-1226"
       ],
       "coreq": [],
-      "tags": [
-        "Ciencias de la Computación"
-      ],
       "semester": 4,
-      "description": "No hay informacion disponible."
+      "description": "En este curso se estudiarán los conceptos fundamentales de lenguajes y gramáticas, así como temas relacionados con la interpretación y compilación de programas. La teoría de lenguajes se aplicará especialmente a lenguajes de programación.",
+      "category": [
+        "Ciencias de la Computación"
+      ]
     },
     {
       "code": "ISIS-2211",
@@ -300,11 +300,11 @@
         "ISIS-1511"
       ],
       "coreq": [],
-      "tags": [
-        "Programación y Software"
-      ],
       "semester": 4,
-      "description": "No hay informacion disponible."
+      "description": "Introducir a los estudiantes en el ámbito de la ingeniería de software (SE), y permitirles que desarrollen habilidades básicas en algunas de las subáreas de la SE a través de un proyecto centrado en la construcción de software.",
+      "category": [
+        "Programación y Software"
+      ]
     },
     {
       "code": "ISIS-1311",
@@ -314,11 +314,11 @@
         "ISIS-1226"
       ],
       "coreq": [],
-      "tags": [
-        "Infraestructura"
-      ],
       "semester": 4,
-      "description": "No hay informacion disponible."
+      "description": "El objetivo principal de este curso es entender los diferentes elementos que componen una plataforma de ejecución, desde los sistemas operativos hasta las técnicas basadas en virtualización, contenedores y cloud-computing.",
+      "category": [
+        "Infraestructura"
+      ]
     },
     {
       "code": "IIND-2401",
@@ -329,11 +329,11 @@
         "ISIS-1001"
       ],
       "coreq": [],
-      "tags": [
-        "Complemento de Ingeniería"
-      ],
       "semester": 4,
-      "description": "No hay informacion disponible."
+      "description": "El curso busca desarrollar las habilidades y competencias necesarias para que el ingeniero aplique sus conocimientos en matemáticas y ciencias en la solución de problemas y contextualice un problema de ingeniería dentro del enfoque económico y/o financiero.",
+      "category": [
+        "Complemento de Ingeniería"
+      ]
     },
     {
       "code": "MATE-1207",
@@ -344,11 +344,11 @@
         "MATE-1105"
       ],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 4,
-      "description": "No hay informacion disponible."
+      "description": "Familiarizar a los estudiantes con los conceptos de campos escalares, campos vectoriales y en general funciones vectoriales, y aplicar los temas principales del cálculo infinitesimal en varias variables y sus teoremas más importantes.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "IIND-2106",
@@ -359,11 +359,11 @@
         "MATE-1105"
       ],
       "coreq": [],
-      "tags": [
-        "Complemento de Ingeniería"
-      ],
       "semester": 4,
-      "description": "No hay informacion disponible."
+      "description": "Formar a los estudiantes en los conceptos básicos de probabilidad, y en el manejo y análisis de datos estadísticos, haciendo especial énfasis en desarrollar una mejor comprensión y utilización de los modelos no determinísticos en la solución de problemas de la vida real que comportan riesgo e incertidumbre.",
+      "category": [
+        "Complemento de Ingeniería"
+      ]
     },
     {
       "code": "ISIS-2212",
@@ -374,11 +374,11 @@
         "ISIS-1511"
       ],
       "coreq": [],
-      "tags": [
-        "Programación y Software"
-      ],
       "semester": 5,
-      "description": "No hay informacion disponible."
+      "description": "En este curso se sigue profundizando en el tema de ingeniería de software, se empieza a hablar de arquitectura de software y se desarrollan proyectos más complejos, con requerimientos funcionales más avanzados y que necesitan de un desarrollo de habilidades más maduro.",
+      "category": [
+        "Programación y Software"
+      ]
     },
     {
       "code": "ISIS-2311",
@@ -389,11 +389,11 @@
         "ISIS-1225"
       ],
       "coreq": [],
-      "tags": [
-        "Infraestructura"
-      ],
       "semester": 5,
-      "description": "No hay informacion disponible."
+      "description": "En este curso se estudiarán los temas relacionados con redes de comunicaciones modernas, presentándolas desde el punto de vista de los servicios de comunicación que ofrecen.",
+      "category": [
+        "Infraestructura"
+      ]
     },
     {
       "code": "ISIS-2411",
@@ -404,11 +404,11 @@
         "IIND-2401"
       ],
       "coreq": [],
-      "tags": [
-        "Negocios Digitales"
-      ],
       "semester": 5,
-      "description": "No hay informacion disponible."
+      "description": "Entender la complejidad organizacional y tecnológica de las empresas, especialmente de aquellas basadas en negocios digitales, y generar habilidades y conocimientos para analizar y diseñar sus principales componentes.",
+      "category": [
+        "Negocios Digitales"
+      ]
     },
     {
       "code": "ISIS-2611",
@@ -421,11 +421,11 @@
       "coreq": [
         "RLEC"
       ],
-      "tags": [
-        "Inteligencia Artificial (IA)"
-      ],
       "semester": 5,
-      "description": "No hay informacion disponible."
+      "description": "Estudiar los principales algoritmos y técnicas para el aprendizaje de máquina, desde las perspectivas de los fundamentos matemáticos, de las técnicas de implementación y de su aplicación a problemas concretos.",
+      "category": [
+        "Inteligencia Artificial (IA)"
+      ]
     },
     {
       "code": "ELEC-ING",
@@ -433,11 +433,11 @@
       "credits": 2,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Complemento de Ingeniería"
-      ],
       "semester": 5,
-      "description": "No hay informacion disponible."
+      "description": "Los cursos electivos en este espacio deben buscar el desarrollo de habilidades y competencias propias de la ingeniería.",
+      "category": [
+        "Complemento de Ingeniería"
+      ]
     },
     {
       "code": "FISI-B",
@@ -448,11 +448,11 @@
         "MATE-1105"
       ],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 5,
-      "description": "No hay informacion disponible."
+      "description": "Darle a los estudiantes una introducción a los principales conceptos físicos subyacentes a la computación cuántica para que cuando estudien ese campo entiendan cómo funcionan los computadores basados en esta tecnología.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "ISIS-2011",
@@ -463,11 +463,11 @@
         "ISIS-2411"
       ],
       "coreq": [],
-      "tags": [
-        "Negocios Digitales"
-      ],
       "semester": 6,
-      "description": "No hay informacion disponible."
+      "description": "En este curso se desarrollan proyectos con un alto componente de innovación, en contextos reales, buscando el desarrollo de habilidades de emprendimiento, innovación y prototipado, entre otros.",
+      "category": [
+        "Negocios Digitales"
+      ]
     },
     {
       "code": "ISIS-2112",
@@ -479,11 +479,11 @@
         "IIND-2106"
       ],
       "coreq": [],
-      "tags": [
-        "Ciencias de la Computación"
-      ],
       "semester": 6,
-      "description": "No hay informacion disponible."
+      "description": "Este es el curso en el que se estudia formalmente y en profundidad el diseño y análisis de algoritmos, incluyendo algoritmos clásicos y algoritmos modernos que incluyen aspectos estocásticos.",
+      "category": [
+        "Ciencias de la Computación"
+      ]
     },
     {
       "code": "ISIS-2213",
@@ -494,11 +494,11 @@
         "ISIS-2311"
       ],
       "coreq": [],
-      "tags": [
-        "Programación y Software"
-      ],
       "semester": 6,
-      "description": "No hay informacion disponible."
+      "description": "En este tercer curso relacionado con la construcción de software se trabaja sobre requerimientos no funcionales mucho más complejos y se introducen problemáticas adicionales (distribución, despliegue, seguridad, entre otros).",
+      "category": [
+        "Programación y Software"
+      ]
     },
     {
       "code": "ISIS-3311",
@@ -512,11 +512,11 @@
         "RLEC"
       ],
       "coreq": [],
-      "tags": [
-        "Infraestructura"
-      ],
       "semester": 6,
-      "description": "No hay informacion disponible."
+      "description": "Introducir a los estudiantes en la problemática de ciberseguridad desde múltiples perspectivas, y presentarle mecanismos, técnicas y prácticas para proteger la información y la infraestructura.",
+      "category": [
+        "Infraestructura"
+      ]
     },
     {
       "code": "CBCA-XXXX",
@@ -524,12 +524,12 @@
       "credits": 2,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "cbuArea": "Pensamiento Científico",
       "semester": 6,
-      "description": "No hay informacion disponible."
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "ELEC-CIEN-2",
@@ -537,11 +537,11 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Complemento de Ingeniería"
-      ],
       "semester": 6,
-      "description": "No hay informacion disponible."
+      "description": "Los cursos electivos en este espacio deben buscar el desarrollo de habilidades y competencias relacionadas con las ciencias básicas, naturales y la ingeniería. El curso MATE-1201 Precálculo es válido como electiva científica.",
+      "category": [
+        "Complemento de Ingeniería"
+      ]
     },
     {
       "code": "ISIS-3211",
@@ -554,11 +554,11 @@
         "RLEC"
       ],
       "coreq": [],
-      "tags": [
-        "Proyectos"
-      ],
       "semester": 7,
-      "description": "No hay informacion disponible."
+      "description": "Este curso tiene el objetivo de integrar el conocimiento desarrollado en todos los cursos anteriores, a través de un proyecto de gran alcance. El curso incluye una parte teórica para seguir profundizando en la ingeniería de software, y todo ese conocimiento se aplica en el proyecto del curso.",
+      "category": [
+        "Proyectos"
+      ]
     },
     {
       "code": "EP-1",
@@ -568,11 +568,11 @@
         "ISIS-2011"
       ],
       "coreq": [],
-      "tags": [
-        "Electivas Profesionales"
-      ],
       "semester": 7,
-      "description": "No hay informacion disponible."
+      "description": "En este espacio los estudiantes deben desarrollar habilidades y competencias en temas y tecnologías avanzadas y/o emergentes permitiéndole profundizar y personalizar su formación de acuerdo con sus intereses.",
+      "category": [
+        "Electivas Profesionales"
+      ]
     },
     {
       "code": "EP-2",
@@ -582,11 +582,11 @@
         "ISIS-2011"
       ],
       "coreq": [],
-      "tags": [
-        "Electivas Profesionales"
-      ],
       "semester": 7,
-      "description": "No hay informacion disponible."
+      "description": "En este espacio los estudiantes deben desarrollar habilidades y competencias en temas y tecnologías avanzadas y/o emergentes permitiéndole profundizar y personalizar su formación de acuerdo con sus intereses.",
+      "category": [
+        "Electivas Profesionales"
+      ]
     },
     {
       "code": "ISIS-3212",
@@ -599,11 +599,11 @@
         "RLEC"
       ],
       "coreq": [],
-      "tags": [
-        "Programación y Software"
-      ],
       "semester": 7,
-      "description": "No hay informacion disponible."
+      "description": "Permitirle a los estudiantes estudiar y utilizar tecnologías modernas y disruptivas, para entender cómo pueden ser utilizadas de forma efectiva dentro del proceso de construcción de software.",
+      "category": [
+        "Programación y Software"
+      ]
     },
     {
       "code": "CBPC-XXXX",
@@ -611,12 +611,12 @@
       "credits": 2,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "cbuArea": "Pensamiento Científico",
       "semester": 7,
-      "description": "No hay informacion disponible."
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "CBU1-XXXX",
@@ -625,11 +625,11 @@
       "cbuArea": "Define el Estudiante",
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 7,
-      "description": "No hay informacion disponible."
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "LENG-3999",
@@ -637,23 +637,23 @@
       "credits": 0,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 8,
-      "description": "No hay informacion disponible."
+      "description": "Requisito de dominio de una lengua extranjera.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
-        {
+    {
       "code": "CLE-4",
       "name": "CURSO DE LIBRE ELECCION 4",
       "credits": 1,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 7,
-      "description": "No hay informacion disponible."
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "CLE-5",
@@ -661,11 +661,11 @@
       "credits": 1,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 7,
-      "description": "No hay informacion disponible."
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "CLE-6",
@@ -673,13 +673,13 @@
       "credits": 1,
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 7,
-      "description": "No hay informacion disponible."
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
-        {
+    {
       "code": "EP-3",
       "name": "Electiva Profesional",
       "credits": 2,
@@ -687,11 +687,11 @@
         "ISIS-2011"
       ],
       "coreq": [],
-      "tags": [
-        "Electivas Profesionales"
-      ],
       "semester": 8,
-      "description": "No hay informacion disponible."
+      "description": "En este espacio los estudiantes deben desarrollar habilidades y competencias en temas y tecnologías avanzadas y/o emergentes permitiéndole profundizar y personalizar su formación de acuerdo con sus intereses.",
+      "category": [
+        "Electivas Profesionales"
+      ]
     },
     {
       "code": "EP-4",
@@ -701,11 +701,11 @@
         "ISIS-2011"
       ],
       "coreq": [],
-      "tags": [
-        "Electivas Profesionales"
-      ],
       "semester": 8,
-      "description": "No hay informacion disponible."
+      "description": "En este espacio los estudiantes deben desarrollar habilidades y competencias en temas y tecnologías avanzadas y/o emergentes permitiéndole profundizar y personalizar su formación de acuerdo con sus intereses.",
+      "category": [
+        "Electivas Profesionales"
+      ]
     },
     {
       "code": "ISIS-3007",
@@ -718,11 +718,11 @@
         "FISI-B"
       ],
       "coreq": [],
-      "tags": [
-        "Proyectos"
-      ],
       "semester": 8,
-      "description": "No hay informacion disponible."
+      "description": "Desarrollar un proyecto donde se aplique un conjunto amplio de habilidades y conocimientos desarrollados durante la carrera, para demostrar no sólo el nivel de desempeño en cada uno, sino también la capacidad para integrarlos.",
+      "category": [
+        "Proyectos"
+      ]
     },
     {
       "code": "EP-5",
@@ -732,11 +732,11 @@
         "ISIS-2011"
       ],
       "coreq": [],
-      "tags": [
-        "Electivas Profesionales"
-      ],
       "semester": 8,
-      "description": "No hay informacion disponible."
+      "description": "En este espacio los estudiantes deben desarrollar habilidades y competencias en temas y tecnologías avanzadas y/o emergentes permitiéndole profundizar y personalizar su formación de acuerdo con sus intereses.",
+      "category": [
+        "Electivas Profesionales"
+      ]
     },
     {
       "code": "EP-6",
@@ -746,11 +746,11 @@
         "ISIS-2011"
       ],
       "coreq": [],
-      "tags": [
-        "Electivas Profesionales"
-      ],
       "semester": 8,
-      "description": "No hay informacion disponible."
+      "description": "En este espacio los estudiantes deben desarrollar habilidades y competencias en temas y tecnologías avanzadas y/o emergentes permitiéndole profundizar y personalizar su formación de acuerdo con sus intereses.",
+      "category": [
+        "Electivas Profesionales"
+      ]
     },
     {
       "code": "CBU2-XXXX",
@@ -759,11 +759,11 @@
       "cbuArea": "Define el Estudiante",
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 8,
-      "description": "No hay informacion disponible."
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     },
     {
       "code": "CBU3-XXXX",
@@ -772,12 +772,11 @@
       "cbuArea": "Define el Estudiante",
       "prereq": [],
       "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
       "semester": 8,
-      "description": "No hay informacion disponible."
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
     }
   ]
 }
-

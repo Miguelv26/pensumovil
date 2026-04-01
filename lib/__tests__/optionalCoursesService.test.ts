@@ -15,7 +15,7 @@ function buildCourse(code: string, metadata?: Partial<Course>): Course {
     credits: 3,
     prereq: [],
     coreq: [],
-    tags: [],
+    category: [],
     ...metadata,
   }
 }

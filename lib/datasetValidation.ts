@@ -19,6 +19,10 @@ function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === "string");
 }
 
+function isStringOrStringArray(value: unknown): value is string | string[] {
+  return typeof value === "string" || isStringArray(value);
+}
+
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
@@ -52,8 +56,8 @@ function validateCourseStrict(course: unknown, datasetKey: string, index: number
     throw new Error(`Dataset inválido (${datasetKey}): courses[${index}].coreq debe ser string[].`);
   }
 
-  if (!isStringArray(course.tags)) {
-    throw new Error(`Dataset inválido (${datasetKey}): courses[${index}].tags debe ser string[].`);
+  if (!isStringOrStringArray(course.category)) {
+    throw new Error(`Dataset inválido (${datasetKey}): courses[${index}].category debe ser string o string[].`);
   }
 }
 
@@ -163,8 +167,8 @@ export function validateCoursesDataset(dataset: CoursesDataset, datasetKey: stri
       warn("courses", datasetKey, `${course.code}: optionalType debería ser string.`);
     }
 
-    if (course.category !== undefined && typeof course.category !== "string") {
-      warn("courses", datasetKey, `${course.code}: category debería ser string.`);
+    if (course.category !== undefined && !isStringOrStringArray(course.category)) {
+      warn("courses", datasetKey, `${course.code}: category debería ser string o string[].`);
     }
 
     if (course.description !== undefined && typeof course.description !== "string") {

@@ -11,7 +11,7 @@ const COURSES: Course[] = [
     credits: 10,
     prereq: [],
     coreq: [],
-    tags: ['Test'],
+    category: ['Test'],
     semester: 1,
   },
   {
@@ -20,7 +20,7 @@ const COURSES: Course[] = [
     credits: 10,
     prereq: [],
     coreq: [],
-    tags: ['Test'],
+    category: ['Test'],
     semester: 2,
   },
 ]
@@ -33,7 +33,7 @@ const COURSES_WITH_THIRD: Course[] = [
     credits: 10,
     prereq: [],
     coreq: [],
-    tags: ['Test'],
+    category: ['Test'],
     semester: 3,
   },
 ]
@@ -45,7 +45,7 @@ const CHAINED_PREREQ_COURSES: Course[] = [
     credits: 3,
     prereq: [],
     coreq: [],
-    tags: ['Test'],
+    category: ['Test'],
     semester: 1,
   },
   {
@@ -54,7 +54,7 @@ const CHAINED_PREREQ_COURSES: Course[] = [
     credits: 3,
     prereq: ['A'],
     coreq: [],
-    tags: ['Test'],
+    category: ['Test'],
     semester: 2,
   },
   {
@@ -63,7 +63,7 @@ const CHAINED_PREREQ_COURSES: Course[] = [
     credits: 3,
     prereq: ['B'],
     coreq: [],
-    tags: ['Test'],
+    category: ['Test'],
     semester: 3,
   },
 ]

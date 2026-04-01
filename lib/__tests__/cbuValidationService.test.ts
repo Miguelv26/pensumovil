@@ -10,7 +10,7 @@ function buildCourse(code: string, overrides?: Partial<Course>): Course {
     credits: 2,
     prereq: [],
     coreq: [],
-    tags: [],
+    category: [],
     ...overrides,
   }
 }

@@ -22,10 +22,18 @@ function normalizeOptionalTag(value: string | undefined): string {
   return (value ?? '').trim().toLowerCase()
 }
 
+function normalizeOptionalTags(value: string | string[] | undefined): string[] {
+  if (Array.isArray(value)) {
+    return value.map(normalizeOptionalTag).filter(Boolean)
+  }
+  const normalized = normalizeOptionalTag(value)
+  return normalized ? [normalized] : []
+}
+
 function resolveOptionalBucketByMetadata(course: Course): OptionalCourseBucket | null {
   const optionalType = normalizeOptionalTag(course.optionalType)
-  const category = normalizeOptionalTag(course.category)
-  const values = [optionalType, category].filter(Boolean)
+  const categoryValues = normalizeOptionalTags(course.category)
+  const values = [optionalType, ...categoryValues].filter(Boolean)
 
   if (values.length === 0) return null
 

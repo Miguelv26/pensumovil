@@ -152,7 +152,7 @@ describe('credit policy configuration', () => {
       credits: 0,
       prereq: [],
       coreq: [],
-      tags: ['Idiomas'],
+      category: ['Idiomas'],
       semester: 8,
     }
 
@@ -162,7 +162,7 @@ describe('credit policy configuration', () => {
       credits: 2,
       prereq: [],
       coreq: [],
-      tags: ['Bienestar'],
+      category: ['Bienestar'],
       semester: 2,
     }
 
@@ -172,7 +172,7 @@ describe('credit policy configuration', () => {
       credits: 3,
       prereq: [],
       coreq: [],
-      tags: ['Programacion y Software'],
+      category: ['Programacion y Software'],
       semester: 1,
     }
 
