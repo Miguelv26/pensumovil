@@ -319,7 +319,7 @@ export default function OptionalCourseModal({ course, otherCourse, availableCLEs
                     <div style={{
                       color: theme === 'dark' ? '#cbd5e1' : '#6b7280',
                     }} className="text-sm mt-1">
-                      Solo 3 de {course.credits} créditos contarán (faltará 1 crédito)
+                      Solo 2 de {course.credits} créditos contarán (faltarán {Math.max(0, course.credits - 2)} créditos)
                     </div>
                   </div>
                 </label>

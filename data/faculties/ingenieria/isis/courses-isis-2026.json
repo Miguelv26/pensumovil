@@ -105,7 +105,31 @@
     {
       "code": "CLE-1",
       "name": "CURSO DE LIBRE ELECCION 1",
-      "credits": 3,
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "tags": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "semester": 2,
+      "description": "No hay informacion disponible."
+    },
+    {
+      "code": "CLE-2",
+      "name": "CURSO DE LIBRE ELECCION 2",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "tags": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "semester": 2,
+      "description": "No hay informacion disponible."
+    },
+        {
+      "code": "CLE-3",
+      "name": "CURSO DE LIBRE ELECCION 3",
+      "credits": 1,
       "prereq": [],
       "coreq": [],
       "tags": [
@@ -527,7 +551,21 @@
     {
       "code": "EP-1",
       "name": "Electiva Profesional",
-      "credits": 4,
+      "credits": 2,
+      "prereq": [
+        "ISIS-2011"
+      ],
+      "coreq": [],
+      "tags": [
+        "Electivas Profesionales"
+      ],
+      "semester": 7,
+      "description": "No hay informacion disponible."
+    },
+    {
+      "code": "EP-2",
+      "name": "Electiva Profesional",
+      "credits": 2,
       "prereq": [
         "ISIS-2011"
       ],
@@ -551,18 +589,6 @@
       "coreq": [],
       "tags": [
         "Programación y Software"
-      ],
-      "semester": 7,
-      "description": "No hay informacion disponible."
-    },
-    {
-      "code": "CLE-2",
-      "name": "CURSO DE LIBRE ELECCION 2",
-      "credits": 3,
-      "prereq": [],
-      "coreq": [],
-      "tags": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "semester": 7,
       "description": "No hay informacion disponible."
@@ -592,6 +618,42 @@
       "semester": 8,
       "description": "No hay informacion disponible."
     },
+        {
+      "code": "CLE-4",
+      "name": "CURSO DE LIBRE ELECCION 4",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "tags": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "semester": 7,
+      "description": "No hay informacion disponible."
+    },
+    {
+      "code": "CLE-5",
+      "name": "CURSO DE LIBRE ELECCION 5",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "tags": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "semester": 7,
+      "description": "No hay informacion disponible."
+    },
+    {
+      "code": "CLE-6",
+      "name": "CURSO DE LIBRE ELECCION 6",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "tags": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "semester": 7,
+      "description": "No hay informacion disponible."
+    },
     {
       "code": "ISIS-3007",
       "name": "Proyecto de Grado",
@@ -610,9 +672,9 @@
       "description": "No hay informacion disponible."
     },
     {
-      "code": "EP-2",
+      "code": "EP-3",
       "name": "Electiva Profesional",
-      "credits": 4,
+      "credits": 2,
       "prereq": [
         "ISIS-2011"
       ],
@@ -624,9 +686,37 @@
       "description": "No hay informacion disponible."
     },
     {
-      "code": "EP-3",
+      "code": "EP-4",
       "name": "Electiva Profesional",
-      "credits": 4,
+      "credits": 2,
+      "prereq": [
+        "ISIS-2011"
+      ],
+      "coreq": [],
+      "tags": [
+        "Electivas Profesionales"
+      ],
+      "semester": 8,
+      "description": "No hay informacion disponible."
+    },
+    {
+      "code": "EP-5",
+      "name": "Electiva Profesional",
+      "credits": 2,
+      "prereq": [
+        "ISIS-2011"
+      ],
+      "coreq": [],
+      "tags": [
+        "Electivas Profesionales"
+      ],
+      "semester": 8,
+      "description": "No hay informacion disponible."
+    },
+    {
+      "code": "EP-6",
+      "name": "Electiva Profesional",
+      "credits": 2,
       "prereq": [
         "ISIS-2011"
       ],

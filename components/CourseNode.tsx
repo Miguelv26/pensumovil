@@ -33,6 +33,8 @@ type CourseNodeProps = {
   course: Course
   status: CourseStatus
   specialCount?: 'electiva-prof' | 'cle' | null
+  creditDisplay?: string
+  compact?: boolean
   replacedBy?: string
   homologatedBy?: string
   scienceHomologatedBy?: string
@@ -48,7 +50,7 @@ type CourseNodeProps = {
   onDetailClick?: () => void
 }
 
-function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, scienceHomologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, dependencyKind = null, dependencyAccent, theme = 'light', onClick, onDetailClick }: Readonly<CourseNodeProps>) {
+function CourseNode({ course, status, specialCount, creditDisplay, compact = false, replacedBy, homologatedBy, scienceHomologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, dependencyKind = null, dependencyAccent, theme = 'light', onClick, onDetailClick }: Readonly<CourseNodeProps>) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging, isOver } = useSortable({
     id: course.code,
     disabled: !draggable,
@@ -71,6 +73,8 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, s
   }
 
   const selectedRingClass = showSelectionAura ? 'ring-0' : ''
+  const compactMode = compact && !isOverlay
+  const replacementCountedCredits = specialCount === 'electiva-prof' ? 2 : course.credits
 
   const handleClick = (e: React.MouseEvent) => {
     // Solo abrir modal si no está dragging
@@ -99,7 +103,7 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, s
     <div
       ref={setNodeRef}
       style={style}
-      className={`course-node relative flex h-[92px] ${isOverlay ? 'w-[138px] sm:w-[156px]' : 'w-full'} flex-shrink-0 flex-col gap-1 overflow-hidden rounded-md p-1.5 transition-all sm:h-[98px] sm:p-1.5 ${
+      className={`course-node relative flex ${compactMode ? 'h-[42px] sm:h-[44px] p-1' : 'h-[92px] p-1.5 sm:h-[98px] sm:p-1.5'} ${isOverlay ? 'w-[138px] sm:w-[156px]' : 'w-full'} flex-shrink-0 flex-col gap-1 overflow-hidden rounded-md transition-all ${
         isDragging ? 'z-10 border-dashed opacity-50 scale-95 ring-2 ring-blue-500' : ''
       } ${status === 'locked' && !showSelectionAura && !dependencyKind ? 'opacity-45' : ''} ${isOver ? 'ring-1 ring-indigo-400' : ''} ${selectedRingClass} cursor-pointer`}
       onClick={handleClick}
@@ -176,20 +180,21 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, s
         </span>
       )}
 
-      <div className="grid h-full grid-rows-[auto_minmax(0,1fr)_auto_auto] gap-0.5 text-[10px] leading-[1.1] sm:text-[10.5px]" style={{ color: colors.text }}>
+      <div className={`grid h-full ${compactMode ? 'grid-rows-[auto_auto]' : 'grid-rows-[auto_minmax(0,1fr)_auto_auto]'} gap-0.5 text-[10px] leading-[1.1] sm:text-[10.5px]`} style={{ color: colors.text }}>
         <p className="text-[10px] font-bold leading-tight sm:text-[10.5px] truncate" style={{ color: colors.text }}>
           {course.code}
         </p>
-        <p className="line-clamp-2 overflow-hidden text-[10px] font-medium leading-tight sm:text-[10.5px]" style={{ color: colors.text }}>
+        <p className={`${compactMode ? 'hidden' : 'line-clamp-2'} overflow-hidden text-[10px] font-medium leading-tight sm:text-[10.5px]`} style={{ color: colors.text }}>
           {course.name}
         </p>
         <div className="flex items-center justify-between text-[10px] font-semibold sm:text-[10.5px]" style={{ color: colors.text }}>
-          <span>{specialCount === 'electiva-prof' ? '3' : `${course.credits}`}</span>
+          <span>{specialCount === 'electiva-prof' ? '2' : (creditDisplay ?? `${course.credits}`)}</span>
           {status === 'completed' && (
             <span className="text-sm font-bold" style={{ color: colors.text }}>✓</span>
           )}
         </div>
 
+        {!compactMode && (
         <div className="mt-0.5 flex items-end gap-1">
           <button
             type="button"
@@ -205,6 +210,7 @@ function CourseNode({ course, status, specialCount, replacedBy, homologatedBy, s
             {detailVisible ? 'Ocultar' : 'Detalle'}
           </button>
         </div>
+        )}
       </div>
     </div>
   )

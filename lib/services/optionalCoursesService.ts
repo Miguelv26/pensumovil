@@ -73,6 +73,11 @@ export function isElectiveLikeCourse(course: Course, curriculumConfig?: Curricul
   )
 }
 
+export function isProfessionalElectiveCourse(course: Course, curriculumConfig?: CurriculumConfig): boolean {
+  const identification = resolveIdentificationConfig(curriculumConfig)
+  return matchesOptionalBucket(course, 'electiva-prof', identification)
+}
+
 export function buildReplacedByMap(optionalChoices: Map<string, OptionalCourseChoice>): Map<string, string> {
   const map = new Map<string, string>()
   Array.from(optionalChoices.values()).forEach(choice => {
@@ -159,7 +164,7 @@ export function calculateSemesterCreditsByRules({
       if (isHomologating || isHomologated || isBeingReplaced) {
         total += 3
       } else if (choice?.countAs === 'electiva-prof') {
-        total += 3
+        total += 2
       } else {
         total += course.credits ?? 0
       }
@@ -211,7 +216,7 @@ export function calculateCompletedCreditsByRules({
     }
 
     if (choice?.countAs === 'electiva-prof') {
-      return total + 3
+      return total + 2
     }
 
     return total + (course.credits || 0)
