@@ -446,7 +446,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     useSensor(PointerSensor, { 
       // Para mouse/touchpad: prioriza evitar arrastres accidentales al hacer clic.
       activationConstraint: { 
-        delay: 90,
+        delay: 150,
         tolerance: 10
       } 
     }),
