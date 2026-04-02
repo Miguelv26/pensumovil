@@ -9,7 +9,6 @@
  * {
  *   ruleset-id: {
  *     creditCapPolicy: {...}
- *     cbuValidationRule?: {...}
  *     helpPanelId: 'panel-id'
  *   }
  * }
@@ -20,7 +19,6 @@
 import type {
   AcademicBehaviorConfig,
   CBUIdentificationConfig,
-  CBUValidationRule,
   CreditCapPolicy,
   OptionalCoursesIdentificationConfig,
   ReverseHomologationBehaviorConfig,
@@ -28,7 +26,6 @@ import type {
 
 export type CareerRulesetConfig = {
   creditCapPolicy: CreditCapPolicy
-  cbuValidationRule?: CBUValidationRule
   cbuIdentification?: CBUIdentificationConfig
   helpPanelId: string | null
   academicBehavior?: AcademicBehaviorConfig
@@ -48,7 +45,6 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
       defaultMaxCreditsPerSemester: 20,
       maxCreditsPerSemesterWithApproval: 25,
     },
-    cbuValidationRule: undefined,
     cbuIdentification: {
       allowLegacyCBUPrefixFallback: true,
     },
@@ -97,11 +93,6 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
         nameIncludes: ['ingles', 'inglés', 'herramientas para la vida universitaria', 'deporte'],
         tagIncludes: ['Idiomas', 'idiomas', 'Deporte', 'deporte', 'Vida universitaria', 'vida universitaria'],
       },
-    },
-    cbuValidationRule: {
-      minCourses: 5,
-      minCredits: 12,
-      minAreas: 2,
     },
     cbuIdentification: {
       codePrefixes: ['CBU', 'CBCC', 'CBCO', 'CBCA', 'CBPC'],
@@ -153,13 +144,6 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
         tagIncludes: ['Idiomas', 'idiomas', 'Deporte', 'deporte', 'Vida universitaria', 'vida universitaria'],
       },
     },
-    cbuValidationRule: {
-      minCourses: 5,
-      minCredits: 12,
-      minAreas: 2,
-      // Pensamiento Científico y CTS cuentan como una sola area
-      equivalentAreas: [['Pensamiento Científico', 'Ciencia, Tecnología y Sociedad']],
-    },
     cbuIdentification: {
       codePrefixes: ['CBU', 'CBCC', 'CBCO', 'CBCA', 'CBPC'],
       allowLegacyCBUPrefixFallback: false,
@@ -197,13 +181,204 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
       defaultMaxCreditsPerSemester: 20,
       maxCreditsPerSemesterWithApproval: 25,
     },
-    cbuValidationRule: undefined,
     cbuIdentification: {
       allowLegacyCBUPrefixFallback: false,
     },
     helpPanelId: null,
     academicBehavior: {
       totalCredits: 134,
+      freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
+      freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
+      semesterCompletionIncludeCodePrefixes: ['ELEC'],
+    },
+    optionalCoursesIdentification: {
+      cleCodePrefixes: ['CLE-'],
+      professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
+      scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
+    },
+    reverseHomologationBehavior: {
+      wildcardRules: {},
+    },
+  },
+
+  // IQUI 2021 (no reformado)
+  'iqui-2021': {
+    creditCapPolicy: {
+      kind: 'none',
+      defaultMaxCreditsPerSemester: 20,
+      maxCreditsPerSemesterWithApproval: 25,
+    },
+    cbuIdentification: {
+      codePrefixes: ['CBU'],
+      allowLegacyCBUPrefixFallback: true,
+    },
+    helpPanelId: null,
+    academicBehavior: {
+      totalCredits: 0,
+      freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
+      freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
+      semesterCompletionIncludeCodePrefixes: ['ELEC'],
+    },
+    optionalCoursesIdentification: {
+      cleCodePrefixes: ['CLE-'],
+      professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
+      scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
+    },
+    reverseHomologationBehavior: {
+      wildcardRules: {},
+    },
+  },
+
+  // IQUI 2025 (reformado, ingreso con precalculo)
+  'iqui-2025-precalculo': {
+    creditCapPolicy: {
+      kind: 'normative',
+      capsByEnrollmentSemester: {
+        first: 16,
+        second: 18,
+        thirdOrMore: 18,
+      },
+      extracreditation: {
+        enabledFromEnrollmentSemester: 3,
+        maxCredits: 21,
+        eligibility: 'unknown',
+      },
+      exclusions: {
+        codePrefixes: ['LENG-', 'RLEC'],
+        nameIncludes: ['ingles', 'inglés', 'herramientas para la vida universitaria', 'deporte'],
+        tagIncludes: ['Idiomas', 'idiomas', 'Deporte', 'deporte', 'Vida universitaria', 'vida universitaria'],
+      },
+    },
+    cbuIdentification: {
+      codePrefixes: ['CBU'],
+      allowLegacyCBUPrefixFallback: true,
+    },
+    helpPanelId: null,
+    academicBehavior: {
+      totalCredits: 0,
+      freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
+      freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
+      semesterCompletionIncludeCodePrefixes: ['ELEC'],
+    },
+    optionalCoursesIdentification: {
+      cleCodePrefixes: ['CLE-'],
+      professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
+      scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
+    },
+    reverseHomologationBehavior: {
+      wildcardRules: {},
+    },
+  },
+
+  // IQUI 2025 (reformado, ingreso con diferencial)
+  'iqui-2025-diferencial': {
+    creditCapPolicy: {
+      kind: 'normative',
+      capsByEnrollmentSemester: {
+        first: 16,
+        second: 18,
+        thirdOrMore: 18,
+      },
+      extracreditation: {
+        enabledFromEnrollmentSemester: 3,
+        maxCredits: 21,
+        eligibility: 'unknown',
+      },
+      exclusions: {
+        codePrefixes: ['LENG-', 'RLEC'],
+        nameIncludes: ['ingles', 'inglés', 'herramientas para la vida universitaria', 'deporte'],
+        tagIncludes: ['Idiomas', 'idiomas', 'Deporte', 'deporte', 'Vida universitaria', 'vida universitaria'],
+      },
+    },
+    cbuIdentification: {
+      codePrefixes: ['CBU'],
+      allowLegacyCBUPrefixFallback: true,
+    },
+    helpPanelId: null,
+    academicBehavior: {
+      totalCredits: 0,
+      freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
+      freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
+      semesterCompletionIncludeCodePrefixes: ['ELEC'],
+    },
+    optionalCoursesIdentification: {
+      cleCodePrefixes: ['CLE-'],
+      professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
+      scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
+    },
+    reverseHomologationBehavior: {
+      wildcardRules: {},
+    },
+  },
+
+  // IQUI 2026 (reformado, ingreso con precalculo)
+  'iqui-2026-precalculo': {
+    creditCapPolicy: {
+      kind: 'normative',
+      capsByEnrollmentSemester: {
+        first: 16,
+        second: 18,
+        thirdOrMore: 18,
+      },
+      extracreditation: {
+        enabledFromEnrollmentSemester: 3,
+        maxCredits: 21,
+        eligibility: 'unknown',
+      },
+      exclusions: {
+        codePrefixes: ['LENG-', 'RLEC'],
+        nameIncludes: ['ingles', 'inglés', 'herramientas para la vida universitaria', 'deporte'],
+        tagIncludes: ['Idiomas', 'idiomas', 'Deporte', 'deporte', 'Vida universitaria', 'vida universitaria'],
+      },
+    },
+    cbuIdentification: {
+      codePrefixes: ['CBU'],
+      allowLegacyCBUPrefixFallback: true,
+    },
+    helpPanelId: null,
+    academicBehavior: {
+      totalCredits: 0,
+      freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
+      freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
+      semesterCompletionIncludeCodePrefixes: ['ELEC'],
+    },
+    optionalCoursesIdentification: {
+      cleCodePrefixes: ['CLE-'],
+      professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
+      scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
+    },
+    reverseHomologationBehavior: {
+      wildcardRules: {},
+    },
+  },
+
+  // IQUI 2026 (reformado, ingreso con diferencial)
+  'iqui-2026-diferencial': {
+    creditCapPolicy: {
+      kind: 'normative',
+      capsByEnrollmentSemester: {
+        first: 16,
+        second: 18,
+        thirdOrMore: 18,
+      },
+      extracreditation: {
+        enabledFromEnrollmentSemester: 3,
+        maxCredits: 21,
+        eligibility: 'unknown',
+      },
+      exclusions: {
+        codePrefixes: ['LENG-', 'RLEC'],
+        nameIncludes: ['ingles', 'inglés', 'herramientas para la vida universitaria', 'deporte'],
+        tagIncludes: ['Idiomas', 'idiomas', 'Deporte', 'deporte', 'Vida universitaria', 'vida universitaria'],
+      },
+    },
+    cbuIdentification: {
+      codePrefixes: ['CBU'],
+      allowLegacyCBUPrefixFallback: true,
+    },
+    helpPanelId: null,
+    academicBehavior: {
+      totalCredits: 0,
       freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
       freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
       semesterCompletionIncludeCodePrefixes: ['ELEC'],

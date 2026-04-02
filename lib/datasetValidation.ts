@@ -1,5 +1,4 @@
 import type { Course, CoursesDataset } from "@/lib/types";
-import { isCBUCourse } from '@/lib/services/cbuValidationService'
 
 type HomologationsDataset = {
   newToOld: Record<string, string[]>;
@@ -61,61 +60,11 @@ function validateCourseStrict(course: unknown, datasetKey: string, index: number
   }
 }
 
-type CBUValidationContext = {
+type DatasetValidationContext = {
   ruleset?: string
 }
 
-function validateCBUConsistency(dataset: CoursesDataset, datasetKey: string, context?: CBUValidationContext): void {
-  const cbuCourses = dataset.courses.filter(
-    c => isCBUCourse(c, { ruleset: context?.ruleset })
-  );
-
-  if (cbuCourses.length === 0) {
-    // No hay cursos CBU, no hay nada que validar
-    return;
-  }
-
-  // Categorizar cursos
-  const cbuWithArea = cbuCourses.filter(c => c.cbuArea !== undefined);
-  const cbuWithoutArea = cbuCourses.filter(c => !c.cbuArea);
-
-  // Contar areas unicas
-  const uniqueAreas = new Set(cbuWithArea.map(c => c.cbuArea));
-
-  // Advertencias de cobertura
-  if (cbuWithoutArea.length > 0 && cbuWithArea.length > 0) {
-    warn(
-      "courses",
-      datasetKey,
-      `${cbuWithoutArea.length} de ${cbuCourses.length} cursos CBU carecen de cbuArea metadata.`
-    );
-  }
-
-  // Advertencia sobre cobertura de areas en datasets con muchos cursos CBU
-  if (cbuCourses.length >= 5 && uniqueAreas.size < 2) {
-    warn(
-      "courses",
-      datasetKey,
-      `Hay ${cbuCourses.length} cursos CBU pero solo ${uniqueAreas.size} área(s) diferente(s): ${Array.from(
-        uniqueAreas
-      ).join(", ")}.`
-    );
-  }
-
-  // Advertencia sobre suma de creditos en datasets con muchos cursos CBU
-  if (cbuCourses.length >= 5) {
-    const totalCredits = cbuCourses.reduce((sum, c) => sum + (c.credits || 0), 0);
-    if (totalCredits < 12) {
-      warn(
-        "courses",
-        datasetKey,
-        `Hay ${cbuCourses.length} cursos CBU pero solo ${totalCredits} créditos (esperado ≥12).`
-      );
-    }
-  }
-}
-
-export function validateCoursesDataset(dataset: CoursesDataset, datasetKey: string, context?: CBUValidationContext): void {
+export function validateCoursesDataset(dataset: CoursesDataset, datasetKey: string, _context?: DatasetValidationContext): void {
   if (validatedCoursesKeys.has(datasetKey)) return;
 
   if (!isPlainObject(dataset)) {
@@ -158,11 +107,6 @@ export function validateCoursesDataset(dataset: CoursesDataset, datasetKey: stri
       warn("courses", datasetKey, `${course.code}: countsTowardLoadLimit debería ser boolean.`);
     }
 
-    // Validar metadata CBU si existe
-    if (course.cbuArea !== undefined && typeof course.cbuArea !== "string") {
-      warn("courses", datasetKey, `${course.code}: cbuArea debería ser string.`);
-    }
-
     if (course.optionalType !== undefined && typeof course.optionalType !== "string") {
       warn("courses", datasetKey, `${course.code}: optionalType debería ser string.`);
     }
@@ -174,16 +118,7 @@ export function validateCoursesDataset(dataset: CoursesDataset, datasetKey: stri
     if (course.description !== undefined && typeof course.description !== "string") {
       warn("courses", datasetKey, `${course.code}: description debe ser un string.`);
     }
-
-    // Detecta cursos identificables como CBU sin metadata explicita de area.
-    const isCBUDetected = isCBUCourse(course, { ruleset: context?.ruleset });
-    if (isCBUDetected && !course.cbuArea) {
-      warn("courses", datasetKey, `${course.code}: identificado como CBU pero falta cbuArea metadata explícita.`);
-    }
   });
-
-  // Validar consistencia de CBU si el dataset contiene cursos CBU
-  validateCBUConsistency(dataset, datasetKey, context);
 
   dataset.courses.forEach((course) => {
     for (const prereqCode of course.prereq) {

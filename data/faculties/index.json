@@ -50,6 +50,58 @@
           ]
         },
         {
+          "id": "iqui",
+          "name": "Ingeniería Química (IQUI)",
+          "views": [
+            {
+              "id": "2026-diferencial",
+              "label": "Pensum 2026 (Ingreso con Diferencial)",
+              "kind": "coursemap",
+              "file": "iqui_2026_diferencial.json",
+              "ruleset": "iqui-2026-diferencial",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026-diferencial"
+            },
+            {
+              "id": "2026-precalculo",
+              "label": "Pensum 2026 (Ingreso con Precálculo)",
+              "kind": "coursemap",
+              "file": "iqui_2026_precalculo.json",
+              "ruleset": "iqui-2026-precalculo",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "2026-diferencial"
+            },
+            {
+              "id": "2025-diferencial",
+              "label": "Pensum 2025 (Ingreso con Diferencial)",
+              "kind": "coursemap",
+              "file": "iqui_2025_diferencial.json",
+              "ruleset": "iqui-2025-diferencial",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "2026-diferencial"
+            },
+            {
+              "id": "2025-precalculo",
+              "label": "Pensum 2025 (Ingreso con Precálculo)",
+              "kind": "coursemap",
+              "file": "iqui_2025_precalculo.json",
+              "ruleset": "iqui-2025-precalculo",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "2026-diferencial"
+            },
+            {
+              "id": "2021",
+              "label": "Pensum 2021",
+              "kind": "coursemap",
+              "file": "iqui_2021.json",
+              "ruleset": "iqui-2021",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "2026-diferencial"
+            }
+          ]
+        },
+        {
           "id": "test-carrera",
           "name": "Carrera de Prueba (TEST)",
           "views": [
@@ -124,6 +176,71 @@
       "id": "test-2024",
       "careerPrefix": "TEST",
       "threeHundredSeriesPattern": "TEST-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "iqui-2021": {
+      "id": "iqui-2021",
+      "careerPrefix": "IQUI",
+      "threeHundredSeriesPattern": "IQUI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "iqui-2025-precalculo": {
+      "id": "iqui-2025-precalculo",
+      "careerPrefix": "IQYA",
+      "threeHundredSeriesPattern": "IQYA-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "iqui-2025-diferencial": {
+      "id": "iqui-2025-diferencial",
+      "careerPrefix": "IQYA",
+      "threeHundredSeriesPattern": "IQYA-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "iqui-2026-precalculo": {
+      "id": "iqui-2026-precalculo",
+      "careerPrefix": "IQYA",
+      "threeHundredSeriesPattern": "IQYA-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "iqui-2026-diferencial": {
+      "id": "iqui-2026-diferencial",
+      "careerPrefix": "IQYA",
+      "threeHundredSeriesPattern": "IQYA-3",
       "homologationRules": {
         "default": {
           "condition": "true",

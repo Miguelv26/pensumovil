@@ -559,6 +559,16 @@
       "category": []
     },
     {
+      "code": "CLE-3",
+      "name": "CURSO DE LIBRE ELECCION 3",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": []
+    },
+    {
       "code": "ELEC-CIEN-2",
       "name": "ELECTIVA CIENTIFICA-2",
       "credits": 3,
@@ -618,16 +628,6 @@
       ]
     },
     {
-      "code": "CLE-3",
-      "name": "CURSO DE LIBRE ELECCION 3",
-      "credits": 1,
-      "prereq": [],
-      "coreq": [],
-      "semester": 6,
-      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
-      "category": []
-    },
-    {
       "code": "CLE-4",
       "name": "CURSO DE LIBRE ELECCION 4",
       "credits": 1,
@@ -666,20 +666,6 @@
       ]
     },
     {
-      "code": "EP-5",
-      "name": "ELECTIVA PROFESIONAL",
-      "credits": 2,
-      "prereq": [
-        "ISIS-2007"
-      ],
-      "coreq": [],
-      "semester": 8,
-      "description": "En este espacio los estudiantes deben desarrollar habilidades y competencias en temas y tecnologías avanzadas y/o emergentes permitiéndole profundizar y personalizar su formación de acuerdo con sus intereses.",
-      "category": [
-        "Electivas Profesionales"
-      ]
-    },
-    {
       "code": "CLE-5",
       "name": "CURSO DE LIBRE ELECCION 5",
       "credits": 1,
@@ -698,6 +684,20 @@
       "semester": 7,
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
       "category": []
+    },
+    {
+      "code": "EP-5",
+      "name": "ELECTIVA PROFESIONAL",
+      "credits": 2,
+      "prereq": [
+        "ISIS-2007"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "En este espacio los estudiantes deben desarrollar habilidades y competencias en temas y tecnologías avanzadas y/o emergentes permitiéndole profundizar y personalizar su formación de acuerdo con sus intereses.",
+      "category": [
+        "Electivas Profesionales"
+      ]
     },
     {
       "code": "EP-6",

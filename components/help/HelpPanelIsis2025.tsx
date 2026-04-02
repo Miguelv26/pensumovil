@@ -14,10 +14,6 @@ export default function HelpPanelIsis2025({ ruleset = 'isis-2025', isOpen, onOpe
 	const setOpen = onOpenChange ?? setInternalOpen;
 	const { theme } = useTheme();
 	const planLabel = ruleset === 'isis-2026-2' ? '2026-2' : '2025-2';
-	const is2026Plan = ruleset === 'isis-2026-2';
-	const cbuSummary = is2026Plan
-		? 'CBU 2026-2: mínimo 5 cursos, 12 créditos y 2 áreas. En este plan, Pensamiento Científico y Ciencia, Tecnología y Sociedad cuentan como áreas equivalentes para el conteo por áreas.'
-		: 'Si vienes de cohortes previas a 2026-20, en Dudas verás la transición CBU y el enlace oficial de Registro para validación institucional.';
 
 		return (
 			<>
@@ -99,10 +95,7 @@ export default function HelpPanelIsis2025({ ruleset = 'isis-2025', isOpen, onOpe
 								{/* Step 7 */}
 								<div>
 									<h4 className={`font-semibold mb-1 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>7️⃣ Consulta dudas sobre electivas</h4>
-									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>El botón <svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> abre el modal de Dudas con CLE, electivas, extracreditación y reglas CBU/comunicación del plan activo. También incluye reglas de transición para cohortes anteriores y enlace oficial cuando aplica.</p>
-									<p className={`mt-2 ${theme === 'dark' ? 'text-blue-300' : 'text-blue-900'}`}>
-										<span className="font-semibold">Resumen CBU:</span> {cbuSummary}
-									</p>
+									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>El botón <svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> abre el modal de Dudas con CLE, electivas, extracreditación y lineamientos institucionales para referencia. También incluye reglas de transición para cohortes anteriores y enlace oficial cuando aplica.</p>
 								</div>
 
 								<div className={`border-t pt-4 mt-4 ${theme === 'dark' ? 'border-gray-700' : ''}`}>

@@ -19,30 +19,11 @@ export type CoursesDataset = {
   courses: Course[]
 }
 
-export type CBUValidationRule = {
-  minCourses: number
-  minCredits: number
-  minAreas: number
-  equivalentAreas?: string[][] // Grupos de areas que cuentan como una sola area
-}
-
 export type CBUIdentificationConfig = {
   codePrefixes?: string[]
   allowLegacyCBUPrefixFallback?: boolean
 }
 
-export type CBUValidationResult = {
-  isValid: boolean
-  coursesCount: number
-  creditsCount: number
-  areasCount: number
-  coursesByArea: Record<string, string[]>
-  violations: {
-    courses?: string
-    credits?: string
-    areas?: string
-  }
-}
 
 export type BuiltInCurriculumRuleset = 'isis-old' | 'isis-2025' | 'isis-2026-2'
 
@@ -128,7 +109,6 @@ export type CurriculumConfig = {
   ruleset: CurriculumRuleset
   reformStatus: CurriculumReformStatus
   creditCapPolicy: CreditCapPolicy
-  cbuValidationRule?: CBUValidationRule
   isNewCurriculum: boolean
   isOldCurriculum: boolean
   maxCreditsPerSemester: number

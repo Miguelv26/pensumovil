@@ -61,12 +61,6 @@ export default async function FacultyPage({
           ))}
         </div>
 
-        <aside className="menu-note rounded-2xl p-4 mt-5">
-          <p className="text-xs sm:text-sm">
-            Puedes seguir creciendo esta vista sin romper el diseño: nuevas carreras se agregan como tarjetas en la
-            misma grilla.
-          </p>
-        </aside>
       </section>
     </main>
   );

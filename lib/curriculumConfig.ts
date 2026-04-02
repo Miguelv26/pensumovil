@@ -6,7 +6,6 @@ import type {
   CurriculumConfig,
   CurriculumReformStatus,
   CurriculumRuleset,
-  CBUValidationRule,
   OptionalCoursesIdentificationConfig,
   ReverseHomologationBehaviorConfig,
 } from '@/lib/types'
@@ -88,33 +87,6 @@ function resolveLegacyCreditCapPolicyFallback(ruleset: CurriculumRuleset): Credi
   }
 }
 
-function resolveLegacyCBUValidationRuleFallback(ruleset: CurriculumRuleset): CBUValidationRule | undefined {
-  if (ruleset === LEGACY_ISIS_OLD_RULESET) {
-    return undefined
-  }
-
-  if (ruleset === LEGACY_ISIS_2025_RULESET) {
-    return {
-      minCourses: 5,
-      minCredits: 12,
-      minAreas: 2,
-    }
-  }
-
-  if (ruleset === LEGACY_ISIS_2026_2_RULESET) {
-    return {
-      minCourses: 5,
-      minCredits: 12,
-      minAreas: 2,
-      equivalentAreas: [
-        ['Pensamiento Científico', 'Ciencia, Tecnología y Sociedad'],
-      ],
-    }
-  }
-
-  return undefined
-}
-
 function resolveLegacyAcademicBehaviorFallback(): AcademicBehaviorConfig {
   return {
     totalCredits: LEGACY_TOTAL_CREDITS,
@@ -163,6 +135,14 @@ export function resolveLegacyMaxCreditsPerSemester(input: string | ResolveLegacy
   }
 
   if (input.ruleset) {
+    const rulesetConfig = tryGetCareerRulesetConfig(input.ruleset)
+    if (rulesetConfig) {
+      if (rulesetConfig.creditCapPolicy.kind === 'none') {
+        return rulesetConfig.creditCapPolicy.defaultMaxCreditsPerSemester
+      }
+      return rulesetConfig.creditCapPolicy.extracreditation.maxCredits
+    }
+
     return input.ruleset === 'isis-old' ? LEGACY_MAX_CREDITS_OLD : LEGACY_MAX_CREDITS_2025
   }
 
@@ -333,18 +313,6 @@ function resolveCounterpartViewIdLegacy(viewId: string, faculty?: string, career
   return undefined
 }
 
-function resolveCBUValidationRule(ruleset: CurriculumRuleset, allowLegacyFallback: boolean): CBUValidationRule | undefined {
-  // Ruta principal por metadata/registro.
-  const config = tryGetCareerRulesetConfig(ruleset)
-  if (config) return config.cbuValidationRule
-
-  if (!allowLegacyFallback) {
-    throw new Error(`Ruleset not registered for CBU validation resolution: ${ruleset}`)
-  }
-
-  return resolveLegacyCBUValidationRuleFallback(ruleset)
-}
-
 function resolveAcademicBehavior(ruleset: CurriculumRuleset, allowLegacyFallback: boolean): AcademicBehaviorConfig {
   const config = tryGetCareerRulesetConfig(ruleset)
   if (config?.academicBehavior) return config.academicBehavior
@@ -440,13 +408,12 @@ export function createCurriculumConfig({ viewId, storageKey, ruleset, helpPanelI
   const resolvedRuleset = resolveRuleset({ viewId, storageKey, ruleset, counterpartViewId, faculty, career })
   const reformStatus = resolveReformStatus(resolvedRuleset, allowLegacyFallback)
   const creditCapPolicy = resolveCreditCapPolicy(resolvedRuleset, allowLegacyFallback)
-  const cbuValidationRule = resolveCBUValidationRule(resolvedRuleset, allowLegacyFallback)
   const academicBehavior = resolveAcademicBehavior(resolvedRuleset, allowLegacyFallback)
   const optionalCoursesIdentification = resolveOptionalCoursesIdentification(resolvedRuleset, allowLegacyFallback)
   const reverseHomologationBehavior = resolveReverseHomologationBehavior(resolvedRuleset, allowLegacyFallback)
-  // Derivado explicitamente desde ruleset resuelto; evita inferencia fragil por strings de vista/storage.
-  const isNewCurriculum = resolvedRuleset !== 'isis-old'
-  const isOldCurriculum = resolvedRuleset === 'isis-old'
+  // Derivado desde reformStatus para soportar cualquier carrera/ruleset sin hardcode ISIS.
+  const isNewCurriculum = reformStatus === 'reformed'
+  const isOldCurriculum = reformStatus === 'non-reformed'
 
   // null explicito significa "sin panel" y no debe caer a defaults del ruleset.
   const resolvedHelpPanel = helpPanelId !== undefined
@@ -459,7 +426,6 @@ export function createCurriculumConfig({ viewId, storageKey, ruleset, helpPanelI
     ruleset: resolvedRuleset,
     reformStatus,
     creditCapPolicy,
-    cbuValidationRule,
     isNewCurriculum,
     isOldCurriculum,
     // Valor de compatibilidad resuelto desde ruleset explicito.

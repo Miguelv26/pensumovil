@@ -24,12 +24,12 @@ Ruta recomendada:
     {
       "code": "CARR-1001",
       "name": "Nombre del curso",
-      "description": "No information available.",
-      "credits": 3,
+      "credits": "#",
       "prereq": [],
       "coreq": [],
-      "tags": ["Fundamentos"],
-      "semester": 1
+      "semester": "#",
+      "description": "Descripción",
+      "category": ["Categorías"],
     }
   ]
 }

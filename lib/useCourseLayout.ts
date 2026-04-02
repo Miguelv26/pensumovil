@@ -182,8 +182,13 @@ function enforcePrereqOrdering(
     codes.forEach(code => currentSemester.set(code, semester))
   })
 
+  // In acyclic graphs, at most N relaxation passes are needed (N = courses).
+  // If there is a prereq cycle in data, this guard prevents an infinite loop.
+  const maxPasses = Math.max(1, currentSemester.size)
+  let pass = 0
   let changed = true
-  while (changed) {
+  while (changed && pass < maxPasses) {
+    pass += 1
     changed = false
 
     for (const [code, semester] of Array.from(currentSemester.entries())) {
@@ -192,6 +197,7 @@ function enforcePrereqOrdering(
 
       let maxPrereqSemester = -Infinity
       for (const prereqCode of course.prereq) {
+        if (prereqCode === code) continue
         const prereqSemester = currentSemester.get(prereqCode)
         if (prereqSemester === undefined) continue
         if (prereqSemester > maxPrereqSemester) {
@@ -216,6 +222,11 @@ function enforcePrereqOrdering(
         changed = true
       }
     }
+  }
+
+  if (changed && process.env.NODE_ENV !== 'production') {
+    // Cyclic prereqs remain unresolved; keep current best-effort layout.
+    console.warn('Detected cyclic prerequisites while enforcing layout ordering. Some courses could not be fully reordered.')
   }
 
   return { orders: next, moves }

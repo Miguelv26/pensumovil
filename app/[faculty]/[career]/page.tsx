@@ -207,13 +207,6 @@ export default async function CareerMenuPage({
             })}
           </div>
         )}
-
-        <aside className="menu-note rounded-2xl p-4 mt-5">
-          <p className="text-xs sm:text-sm">
-            Sugerencia operativa: si cambias de pensum por transferencia o reforma, usa primero el módulo de
-            homologaciones para validar equivalencias antes de planear materias.
-          </p>
-        </aside>
       </section>
     </main>
   );

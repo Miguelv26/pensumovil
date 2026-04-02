@@ -93,7 +93,7 @@ export default function HelpPanelIsisOld({ isOpen, onOpenChange, hideFloatingTri
 								{/* Step 7 */}
 								<div>
 									<h4 className={`font-semibold mb-1 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>7️⃣ Consulta dudas sobre electivas</h4>
-									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>El botón <svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> abre el modal de Dudas con reglas vigentes de CLE, electivas, homologaciones, transición CBU para cohortes anteriores a 2026-20 y enlace a la reglamentación oficial.</p>
+									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>El botón <svg className="inline h-3 w-3 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> abre el modal de Dudas con reglas vigentes de CLE, electivas, homologaciones, transición curricular para cohortes anteriores y enlace a la reglamentación oficial.</p>
 									<p className={`mt-2 ${theme === 'dark' ? 'text-blue-300' : 'text-blue-900'}`}>
 										<span className="font-semibold">Importante:</span> si al iniciar 2026-20 tenías 100+ créditos aprobados, revisa en Dudas las condiciones de tipo E y Épsilon para transición.
 									</p>

@@ -1,0 +1,625 @@
+{
+  "courses": [
+    {
+      "code": "IQYA-1031",
+      "name": "Intro. Diseño Inte. Prod y Proc",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "MATE-1201",
+      "name": "Precálculo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "QUIM-1103",
+      "name": "Química",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "PCC-0001",
+      "name": "Pensar, Comunicar y Colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "ISIS-1221",
+      "name": "Introducción a la Programación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQYA-2010",
+      "name": "Balances de Materia y Energía",
+      "credits": 3,
+      "prereq": [
+        "MATE-1201",
+        "QUIM-1103"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "MATE-1203",
+      "name": "Cálculo Diferencial",
+      "credits": 3,
+      "prereq": [
+        "MATE-1201"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "QUIM-1105",
+      "name": "Aplicaciones de la Química",
+      "credits": 3,
+      "prereq": [
+        "QUIM-1103"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "MBIO-1100",
+      "name": "Biología Celular-Teoría",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "CBCA-XXXX",
+      "name": "CBU Área culturas, artes y humanidades",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ]
+    },
+    {
+      "code": "CBCO-XXXX",
+      "name": "CBU Área Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ]
+    },
+    {
+      "code": "MATE-1214",
+      "name": "Cálculo Integral con Ecuaciones Diferenciales",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "MATE-1105",
+      "name": "Álgebra Lineal 1",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "QUIM-1618",
+      "name": "Fundamentos de Análisis Químico",
+      "credits": 3,
+      "prereq": [
+        "QUIM-1105"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "FISI-1518",
+      "name": "Física I",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQYA-2020",
+      "name": "Termodinámica",
+      "credits": 3,
+      "prereq": [
+        "IQYA-2010",
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "CBPC-XXXX",
+      "name": "CBU Área pensamiento científico",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ]
+    },
+    {
+      "code": "IQYA-2120",
+      "name": "Fundamentos Fenómenos de Transporte",
+      "credits": 3,
+      "prereq": [
+        "IQYA-2020"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "MATE-1207",
+      "name": "Cálculo Vectorial",
+      "credits": 3,
+      "prereq": [
+        "MATE-1214"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "FISI-1528",
+      "name": "Física II",
+      "credits": 3,
+      "prereq": [
+        "FISI-1518"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQYA-2021",
+      "name": "Equilibrio de Fases y Químico",
+      "credits": 3,
+      "prereq": [
+        "IQYA-2020"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IIND-2401",
+      "name": "Análisis de Decisión de Inversión",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "CLE-1",
+      "name": "Curso de Libre Elección (CLE)",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Electivas"
+      ]
+    },
+    {
+      "code": "IQYA-2042",
+      "name": "Herramientas Dis. Exp. Iqui",
+      "credits": 2,
+      "prereq": [
+        "IIND-2106"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQYA-2121",
+      "name": "Aplicaciones Macroscópicas Fenómenos de Transporte",
+      "credits": 3,
+      "prereq": [
+        "IQYA-2120"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IIND-2106",
+      "name": "Probabilidad y Estadística I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQYA-2400",
+      "name": "Modelamiento de Sistemas Químicos",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1221",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQYA-2300",
+      "name": "Ingeniería de Reacciones",
+      "credits": 3,
+      "prereq": [
+        "IQYA-2021",
+        "IQYA-2020"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "CLE-2",
+      "name": "Curso de Libre Elección (CLE)",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Electivas"
+      ]
+    },
+    {
+      "code": "IQYA-2031",
+      "name": "Proyecto de Operaciones Unitarias",
+      "credits": 3,
+      "prereq": [
+        "IQYA-2120",
+        "IQYA-2021"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Proyectos"
+      ]
+    },
+    {
+      "code": "IQYA-3043",
+      "name": "Herramientas Computacionales 1",
+      "credits": 2,
+      "prereq": [
+        "IQYA-2400"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "IQYA-3013",
+      "name": "Proyecto Integrado",
+      "credits": 3,
+      "prereq": [
+        "IQYA-2031"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Proyectos"
+      ]
+    },
+    {
+      "code": "IQYA-2122",
+      "name": "Fundamentos Moleculares de Fenomenos de Transporte",
+      "credits": 3,
+      "prereq": [
+        "IQYA-2121"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQYA-3XXX-1",
+      "name": "Electiva Ing. Química I",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Electivas IQUI"
+      ]
+    },
+    {
+      "code": "IQYA-3XXX-2",
+      "name": "Electiva Ing. Química II",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Electivas IQUI"
+      ]
+    },
+    {
+      "code": "EFI-1",
+      "name": "Electiva Fundamentos de Ingeniería",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Electivas"
+      ]
+    },
+    {
+      "code": "DERE-1300",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "Colombia: Espacio, Tiempo, Diferencia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ]
+    },
+    {
+      "code": "IQYA-3046",
+      "name": "Herramientas Computacionales 2",
+      "credits": 3,
+      "prereq": [
+        "IQYA-3043"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "IQYA-3014",
+      "name": "Diseño de Plantas",
+      "credits": 4,
+      "prereq": [
+        "IQYA-2300"
+      ],
+      "coreq": [
+        "IQYA-3013"
+      ],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Proyectos"
+      ]
+    },
+    {
+      "code": "IQYA-3050",
+      "name": "Seminario de Proyecto",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Proyectos"
+      ]
+    },
+    {
+      "code": "IQYA-3XXX-3",
+      "name": "Electiva Ing. Química III",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Electivas IQUI"
+      ]
+    },
+    {
+      "code": "IQYA-3047",
+      "name": "Métodos de Optimización IQUI",
+      "credits": 3,
+      "prereq": [
+        "IQYA-3046",
+        "IIND-2106"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "IQYA-3051",
+      "name": "Proyecto Desarrollo Profesional IQUI",
+      "credits": 4,
+      "prereq": [
+        "IQYA-3014",
+        "IQYA-3013"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Proyectos"
+      ]
+    },
+    {
+      "code": "IQYA-3XXX-4",
+      "name": "Electiva Ing. Química IV",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Electivas IQUI"
+      ]
+    },
+    {
+      "code": "IQYA-3XXX-5",
+      "name": "Electiva Ing. Química V",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Electivas IQUI"
+      ]
+    },
+    {
+      "code": "CBU-5",
+      "name": "CBU",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ]
+    }
+  ]
+}

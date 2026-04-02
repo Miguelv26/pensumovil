@@ -607,18 +607,6 @@
       ]
     },
     {
-      "code": "LENG-3999",
-      "name": "Requisito de Idiomas",
-      "credits": 0,
-      "prereq": [],
-      "coreq": [],
-      "semester": 8,
-      "description": "Requisito de dominio de una lengua extranjera.",
-      "category": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
-    },
-    {
       "code": "CLE-4",
       "name": "CURSO DE LIBRE ELECCION 4",
       "credits": 1,
@@ -650,6 +638,18 @@
       "coreq": [],
       "semester": 7,
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
+    },
+    {
+      "code": "LENG-3999",
+      "name": "Requisito de Idiomas",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Requisito de dominio de una lengua extranjera.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ]

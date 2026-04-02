@@ -67,13 +67,6 @@ export default function PensuMovilFacultiesPage() {
             </article>
           ))}
         </div>
-
-        <aside className="menu-note rounded-2xl p-4 mt-5 menu-animate menu-animate-delay-3">
-          <p className="text-xs sm:text-sm">
-            Nota: esta vista sigue en evolución. La estructura ya refleja el flujo final, y se irán sumando facultades
-            y carreras a medida que completes la carga de catálogos.
-          </p>
-        </aside>
       </section>
     </main>
   );

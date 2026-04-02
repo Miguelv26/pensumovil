@@ -228,4 +228,20 @@ describe('credit policy configuration', () => {
 
     expect(config.helpPanel).toBeNull()
   })
+
+  it('uses ruleset credit-cap policy when resolving max credits for non-ISIS rulesets', () => {
+    const config = createCurriculumConfig({
+      viewId: '2021',
+      storageKey: 'ingenieria-iqui-2021',
+      ruleset: 'iqui-2021',
+      helpPanelId: null,
+      faculty: 'ingenieria',
+      career: 'iqui',
+    })
+
+    expect(config.reformStatus).toBe('non-reformed')
+    expect(config.maxCreditsPerSemester).toBe(20)
+    expect(config.isOldCurriculum).toBe(true)
+    expect(config.isNewCurriculum).toBe(false)
+  })
 })

@@ -1,0 +1,692 @@
+{
+  "courses": [
+    {
+      "code": "ESCR-1101",
+      "name": "Escritura Universitaria I",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "ESCR-1102",
+      "name": "Escritura Universitaria II",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQUI-1031",
+      "name": "Introducción al Diseño Integrado de Procesos y Productos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Proyectos"
+      ]
+    },
+    {
+      "code": "ISIS-1221",
+      "name": "Introducción a la Programación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "MATE-1203",
+      "name": "Cálculo Diferencial",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "QUIM-1103",
+      "name": "Química",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "CBU-1",
+      "name": "CBU 1",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciclo Básico"
+      ]
+    },
+    {
+      "code": "FISI-1518",
+      "name": "Física I (Reforma I)",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQUI-2011",
+      "name": "Balance de Masa",
+      "credits": 2,
+      "prereq": [
+        "MATE-1203",
+        "QUIM-1103"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQUI-2020",
+      "name": "Termodinámica",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [
+        "IQUI-2011"
+      ],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "MATE-1214",
+      "name": "Cálculo Integral",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "QUIM-1105",
+      "name": "Aplicaciones de Química",
+      "credits": 3,
+      "prereq": [
+        "QUIM-1103"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "CBU-2",
+      "name": "CBU 2",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciclo Básico"
+      ]
+    },
+    {
+      "code": "IQUI-2012",
+      "name": "Balances de Energía",
+      "credits": 2,
+      "prereq": [
+        "IQUI-2011",
+        "MATE-1214"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "MATE-1105",
+      "name": "Álgebra Lineal",
+      "credits": 3,
+      "prereq": [
+        "MATE-1214"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "MBIO-1100",
+      "name": "Biología Celular—Teoría",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "FISI-1528",
+      "name": "Física II (Reforma)",
+      "credits": 3,
+      "prereq": [
+        "FISI-1518"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "QUIM-1618",
+      "name": "Fundamentos Análisis Químico",
+      "credits": 3,
+      "prereq": [
+        "QUIM-1105"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "CBU-3",
+      "name": "CBU 3",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciclo Básico"
+      ]
+    },
+    {
+      "code": "IIND-2106",
+      "name": "Probabilidad y Estadística 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQUI-2021",
+      "name": "Equilibrio de Fases y Químico",
+      "credits": 3,
+      "prereq": [
+        "IQUI-2020"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "MATE-1207",
+      "name": "Cálculo Vectorial",
+      "credits": 3,
+      "prereq": [
+        "MATE-1214"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQUI-2110",
+      "name": "Fenómenos de Transporte Macroscópicos",
+      "credits": 2,
+      "prereq": [
+        "IQUI-2012",
+        "IQUI-2020"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IIND-2401",
+      "name": "Análisis de Decisión e Inversión",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQUI-2042",
+      "name": "Herramientas DOE",
+      "credits": 2,
+      "prereq": [
+        "IIND-2106"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "IQUI-2400",
+      "name": "Modelamiento de Sistemas Químicos",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1221",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "CBU-4",
+      "name": "CBU 4",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Ciclo Básico"
+      ]
+    },
+    {
+      "code": "DERE-1300",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQUI-2032",
+      "name": "Proyecto Integrado 2",
+      "credits": 3,
+      "prereq": [
+        "IQUI-2012"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Proyectos"
+      ]
+    },
+    {
+      "code": "IQUI-2111",
+      "name": "Fenómenos de Transporte Microscópicos",
+      "credits": 2,
+      "prereq": [
+        "IQUI-2110"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQUI-2300",
+      "name": "Ingeniería de Reacciones",
+      "credits": 3,
+      "prereq": [
+        "IQUI-2021",
+        "IQUI-2012"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQUI-3043",
+      "name": "Herramientas Computacionales 1",
+      "credits": 2,
+      "prereq": [
+        "IQUI-2400"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "IQUI-3033",
+      "name": "Proyecto Integrado 3",
+      "credits": 2,
+      "prereq": [
+        "IQUI-2032"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Proyectos"
+      ]
+    },
+    {
+      "code": "E-IQUI-1",
+      "name": "E. IQUI 1",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "E-IQUI-2",
+      "name": "E. IQUI 2",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "CBU-5",
+      "name": "CBU 5",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Ciclo Básico"
+      ]
+    },
+    {
+      "code": "CBU-6",
+      "name": "CBU 6",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Ciclo Básico"
+      ]
+    },
+    {
+      "code": "ELEC-CIEN-1",
+      "name": "Electiva en Ciencias",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQUI-2112",
+      "name": "Fenómenos de Transporte Moleculares",
+      "credits": 2,
+      "prereq": [
+        "IQUI-2110"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQUI-3044",
+      "name": "Herramientas Computacionales 2",
+      "credits": 2,
+      "prereq": [
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "IQUI-3034",
+      "name": "Proyecto Integrado 4",
+      "credits": 4,
+      "prereq": [
+        "IQUI-3033"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Proyectos"
+      ]
+    },
+    {
+      "code": "E-IQUI-3",
+      "name": "E. IQUI 3",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "E-IQUI-4",
+      "name": "E. IQUI 4",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQUI-3094",
+      "name": "Seminario de Proyecto",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Proyectos"
+      ]
+    },
+        {
+      "code": "ING-XXXX",
+      "name": "Electiva Fundamentos de Ingeniería ",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "LIBRE-1",
+      "name": "Curso de Libre Elección 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQUI-3045",
+      "name": "Métodos de Optimización IQUI",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "CBU-7",
+      "name": "CBU 7",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Ciclo Básico"
+      ]
+    },
+    {
+      "code": "E-IQUI-5",
+      "name": "E. IQUI 5",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "E-IQUI-6",
+      "name": "E. IQUI 6",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "IQUI-3095",
+      "name": "Proyecto Desarrollo Profesional",
+      "credits": 4,
+      "prereq": [
+        "IQUI-3034"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Proyectos"
+      ]
+    },
+    {
+      "code": "E-NO-IQUI-1",
+      "name": "Electiva No IQUI",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    },
+    {
+      "code": "LIBRE-2",
+      "name": "Curso de Libre Elección 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Cursos"
+      ]
+    }
+  ]
+}
