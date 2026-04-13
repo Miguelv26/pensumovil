@@ -21,8 +21,12 @@ Aplicación web para planear pensums con prerrequisitos, créditos, homologacion
   - `2026`
   - `antiguo`
   - `homologaciones`
-- `ingenieria/test-carrera`
-  - `2024`
+- `ingenieria/iqui`
+  - `2026-diferencial`
+  - `2026-precalculo`
+  - `2025-diferencial`
+  - `2025-precalculo`
+  - `2021`
 
 Fuente de verdad: `data/faculties/index.json`.
 

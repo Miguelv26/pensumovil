@@ -207,13 +207,13 @@ describe('credit policy configuration', () => {
 
   it('resolves counterpart storage key for non-ISIS view ids without hardcoded names', () => {
     const config = createCurriculumConfig({
-      viewId: '2024',
-      storageKey: 'ingenieria-test-carrera-2024',
-      ruleset: 'test-2024',
-      counterpartViewId: '2026',
+      viewId: '2021',
+      storageKey: 'ingenieria-iqui-2021',
+      ruleset: 'iqui-2021',
+      counterpartViewId: '2026-diferencial',
     })
 
-    expect(getCounterpartStorageKey('ingenieria-test-carrera-2024', config)).toBe('ingenieria-test-carrera-2026')
+    expect(getCounterpartStorageKey('ingenieria-iqui-2021', config)).toBe('ingenieria-iqui-2026-diferencial')
   })
 
   it('does not inherit ruleset help panel when catalog explicitly sets helpPanelId to null', () => {

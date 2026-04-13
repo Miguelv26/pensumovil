@@ -174,33 +174,6 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
     },
   },
 
-  // Curriculo generico de prueba (flujo smoke guiado por catalogo)
-  'test-2024': {
-    creditCapPolicy: {
-      kind: 'none',
-      defaultMaxCreditsPerSemester: 20,
-      maxCreditsPerSemesterWithApproval: 25,
-    },
-    cbuIdentification: {
-      allowLegacyCBUPrefixFallback: false,
-    },
-    helpPanelId: null,
-    academicBehavior: {
-      totalCredits: 134,
-      freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
-      freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
-      semesterCompletionIncludeCodePrefixes: ['ELEC'],
-    },
-    optionalCoursesIdentification: {
-      cleCodePrefixes: ['CLE-'],
-      professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
-      scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
-    },
-    reverseHomologationBehavior: {
-      wildcardRules: {},
-    },
-  },
-
   // IQUI 2021 (no reformado)
   'iqui-2021': {
     creditCapPolicy: {

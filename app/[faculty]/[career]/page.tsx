@@ -200,7 +200,7 @@ export default async function CareerMenuPage({
                   )}
 
                   <div className="mt-auto pt-2 text-sm font-semibold menu-link group-hover:opacity-80">
-                    {isHomologations ? "Open Calculator →" : "Explorar versión →"}
+                    {isHomologations ? "Explorar Homologaciones →" : "Explorar versión →"}
                   </div>
                 </Link>
               );

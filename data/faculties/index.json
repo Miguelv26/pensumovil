@@ -51,7 +51,7 @@
         },
         {
           "id": "iqui",
-          "name": "Ingeniería Química (IQUI)",
+          "name": "Ingeniería Química (IQUI) (Alpha)",
           "views": [
             {
               "id": "2026-diferencial",
@@ -98,22 +98,6 @@
               "ruleset": "iqui-2021",
               "helpPanelId": null,
               "referenceCurriculumViewId": "2026-diferencial"
-            }
-          ]
-        },
-        {
-          "id": "test-carrera",
-          "name": "Carrera de Prueba (TEST)",
-          "views": [
-            {
-              "id": "2024",
-              "label": "Pensum de Prueba 2024",
-              "kind": "coursemap",
-              "file": "courses-test-2024.json",
-              "ruleset": "test-2024",
-              "helpPanelId": null,
-              "isReferenceCurriculum": true,
-              "referenceCurriculumViewId": "2024"
             }
           ]
         }
@@ -163,19 +147,6 @@
       "id": "isis-old",
       "careerPrefix": "ISIS",
       "threeHundredSeriesPattern": "ISIS-3",
-      "homologationRules": {
-        "default": {
-          "condition": "true",
-          "newCredits": 3,
-          "warning": null,
-          "isPartialHomologation": false
-        }
-      }
-    },
-    "test-2024": {
-      "id": "test-2024",
-      "careerPrefix": "TEST",
-      "threeHundredSeriesPattern": "TEST-3",
       "homologationRules": {
         "default": {
           "condition": "true",

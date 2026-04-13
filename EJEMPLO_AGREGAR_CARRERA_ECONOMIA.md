@@ -45,4 +45,4 @@ Probar rutas:
 
 ## Nota
 
-Este mismo patrón es el que usa actualmente `ingenieria/test-carrera/2024` en el repositorio.
+Este mismo patrón es compatible con las rutas canónicas del repositorio como `ingenieria/isis/2025` e `ingenieria/iqui/2026-diferencial`.

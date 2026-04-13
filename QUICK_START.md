@@ -20,7 +20,7 @@ Abrir: `http://localhost:3000`
 - `http://localhost:3000/ingenieria/isis/2026`
 - `http://localhost:3000/ingenieria/isis/antiguo`
 - `http://localhost:3000/ingenieria/isis/homologaciones`
-- `http://localhost:3000/ingenieria/test-carrera/2024`
+- `http://localhost:3000/ingenieria/iqui/2026-diferencial`
 
 ## 4. Validar build de producción
 
