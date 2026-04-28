@@ -4,6 +4,7 @@ import {
   countsTowardConfiguredLoadLimit,
   createCurriculumConfig,
   getCounterpartStorageKey,
+  getCurriculumTotalCredits,
   resolveConfiguredCreditCap,
 } from '@/lib/curriculumConfig'
 import type { Course } from '@/lib/types'
@@ -243,5 +244,50 @@ describe('credit policy configuration', () => {
     expect(config.maxCreditsPerSemester).toBe(20)
     expect(config.isOldCurriculum).toBe(true)
     expect(config.isNewCurriculum).toBe(false)
+  })
+
+  it('returns configured total credits (134) for isis-old even if raw dataset sum is 137', () => {
+    const config = createCurriculumConfig({
+      viewId: 'antiguo',
+      storageKey: 'ingenieria-isis-antiguo',
+      ruleset: 'isis-old',
+      helpPanelId: 'isis-old',
+      faculty: 'ingenieria',
+      career: 'isis',
+    })
+
+    const sampleCourses: Course[] = [
+      {
+        code: 'BASE-001',
+        name: 'Base grande',
+        credits: 131,
+        prereq: [],
+        coreq: [],
+      },
+      {
+        code: 'ISIS-3425',
+        name: 'Sistemas Empresariales',
+        credits: 3,
+        prereq: [],
+        coreq: [],
+        optionalGroup: 'web-empresarial',
+        isOptional: true,
+      },
+      {
+        code: 'ISIS-3710',
+        name: 'Programación con tecnologías web',
+        credits: 3,
+        prereq: [],
+        coreq: [],
+        optionalGroup: 'web-empresarial',
+        isOptional: true,
+      },
+    ]
+
+    const rawSum = sampleCourses.reduce((sum, c) => sum + c.credits, 0)
+    expect(rawSum).toBe(137)
+
+    const effectiveTotal = getCurriculumTotalCredits(sampleCourses, config)
+    expect(effectiveTotal).toBe(134)
   })
 })

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCareer, getAllCareerRoutes } from "@/lib/catalog";
 import { getCoursesDataset } from "@/lib/curriculum";
+import { createCurriculumConfig, getCurriculumTotalCredits } from "@/lib/curriculumConfig";
 
 export function generateStaticParams() {
   return getAllCareerRoutes();
@@ -47,7 +48,25 @@ export default async function CareerMenuPage({
     ? getCoursesDataset(faculty, careerId, primaryView.file).courses
     : [];
 
-  const primaryTotalCredits = primaryCourses.reduce((sum, course) => sum + (course.credits ?? 0), 0);
+  const resolveViewTotalCredits = (view: (typeof career.views)[number], viewCourses: typeof primaryCourses) => {
+    if (view.kind !== "coursemap") return 0;
+
+    const curriculumConfig = createCurriculumConfig({
+      viewId: view.id,
+      storageKey: `${faculty}-${careerId}-${view.id}`,
+      ruleset: (view as any).ruleset,
+      helpPanelId: (view as any).helpPanelId,
+      counterpartViewId: (view as any).counterpartViewId,
+      faculty,
+      career: careerId,
+    });
+
+    return getCurriculumTotalCredits(viewCourses, curriculumConfig);
+  };
+
+  const primaryTotalCredits = primaryView
+    ? resolveViewTotalCredits(primaryView, primaryCourses)
+    : 0;
   const primaryTotalSemesters = primaryCourses.reduce((maxSemester, course) => {
     const semester = typeof course.semester === "number" ? course.semester : 0;
     return semester > maxSemester ? semester : maxSemester;
@@ -74,7 +93,7 @@ export default async function CareerMenuPage({
     }
 
     const viewCourses = getCoursesDataset(faculty, careerId, view.file).courses;
-    const totalCredits = viewCourses.reduce((sum, course) => sum + (course.credits ?? 0), 0);
+    const totalCredits = resolveViewTotalCredits(view, viewCourses);
     const totalSemesters = viewCourses.reduce((maxSemester, course) => {
       const semester = typeof course.semester === "number" ? course.semester : 0;
       return semester > maxSemester ? semester : maxSemester;

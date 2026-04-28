@@ -169,7 +169,8 @@ type EnforcedOrders = {
 
 function enforcePrereqOrdering(
   orders: Map<number, string[]>,
-  courseByCode: Map<string, Course>
+  courseByCode: Map<string, Course>,
+  shouldIgnorePrereqOrdering?: (course: Course) => boolean
 ): EnforcedOrders {
   const next = new Map<number, string[]>(
     Array.from(orders.entries()).map(([semester, codes]) => [semester, [...codes]])
@@ -194,6 +195,7 @@ function enforcePrereqOrdering(
     for (const [code, semester] of Array.from(currentSemester.entries())) {
       const course = courseByCode.get(code)
       if (!course || !course.prereq?.length) continue
+      if (shouldIgnorePrereqOrdering?.(course)) continue
 
       let maxPrereqSemester = -Infinity
       for (const prereqCode of course.prereq) {
@@ -242,12 +244,14 @@ const DEFAULT_MAX_CREDITS_PER_SEMESTER = 25
 
 type CreditCapInput = number | ResolveCreditCapByContext
 type ShouldCountCourseTowardCap = (course: Course) => boolean
+type ShouldIgnorePrereqOrdering = (course: Course) => boolean
 
 export function useCourseLayout(
   courses: Course[],
   layoutKey: string,
   creditCapInput?: CreditCapInput,
-  shouldCountCourseTowardCap?: ShouldCountCourseTowardCap
+  shouldCountCourseTowardCap?: ShouldCountCourseTowardCap,
+  shouldIgnorePrereqOrdering?: ShouldIgnorePrereqOrdering
 ) {
   const defaults = useMemo(() => buildDefaultIndex(courses), [courses])
   const allowedCodes = useMemo(() => new Set(defaults.semesterByCourse.keys()), [defaults])
@@ -278,7 +282,7 @@ export function useCourseLayout(
 
   const laidOutCoursesBySemester = useMemo(() => {
     const courseByCode = new Map(courses.map(course => [course.code, course]))
-    const enforcedOrders = enforcePrereqOrdering(deriveOrders(courses, layout, defaults), courseByCode).orders
+    const enforcedOrders = enforcePrereqOrdering(deriveOrders(courses, layout, defaults), courseByCode, shouldIgnorePrereqOrdering).orders
     const record: Record<number, Course[]> = {}
     enforcedOrders.forEach((codes, semester) => {
       record[semester] = codes
@@ -292,7 +296,7 @@ export function useCourseLayout(
       }
     })
     return record
-  }, [courses, layout, defaults, customSemesters])
+  }, [courses, layout, defaults, customSemesters, shouldIgnorePrereqOrdering])
 
   const moveCourse = useCallback(
     (courseCode: string, targetSemester: number, targetIndex: number) => {
@@ -333,7 +337,7 @@ export function useCourseLayout(
         orders.set(targetSemester, insertion)
       }
 
-      const enforcedResult = enforcePrereqOrdering(orders, courseByCode)
+      const enforcedResult = enforcePrereqOrdering(orders, courseByCode, shouldIgnorePrereqOrdering)
 
       // Aplicar movimientos dependientes automaticamente para preservar el orden de prerrequisitos.
       // Evitar confirmaciones modales aqui porque pueden interrumpir el flujo de arrastre en algunos entornos.
@@ -386,7 +390,7 @@ export function useCourseLayout(
 
       setLayout(rebuildLayout(enforcedResult.orders, defaults))
     },
-    [layout, allowedCodes, courses, defaults, creditCapInput, intersemestrals, shouldCountCourseTowardCap]
+    [layout, allowedCodes, courses, defaults, creditCapInput, intersemestrals, shouldCountCourseTowardCap, shouldIgnorePrereqOrdering]
   )
 
   const addCustomSemester = useCallback((semester: number) => {

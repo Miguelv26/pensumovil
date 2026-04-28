@@ -336,6 +336,10 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     return buildInverseHomologationMap(homologations, isOldCurriculum)
   }, [homologations, isOldCurriculum])
 
+  const replacedByMap = useMemo(() => {
+    return buildReplacedByMap(optionalChoices)
+  }, [optionalChoices])
+
   const courseStatuses = useMemo(() => calculateCourseStatuses(completedCourses, indexes), [completedCourses, indexes])
 
   const maxCreditsPerSemester = resolveCurriculumMaxCreditsPerSemester(storageKey, curriculumConfig)
@@ -383,11 +387,21 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     })
   }, [curriculumConfig])
 
+  const canIgnorePrerequisitesForMovement = useCallback((course: Course) => {
+    if (!isOldCurriculum) return false
+
+    const isHomologatedInOldCurriculum = completedCourses.has(course.code) && inverseHomologations.has(course.code)
+    const isReplacedInOldCurriculum = completedCourses.has(course.code) && replacedByMap.has(course.code)
+
+    return isHomologatedInOldCurriculum || isReplacedInOldCurriculum
+  }, [isOldCurriculum, completedCourses, inverseHomologations, replacedByMap])
+
   const { laidOutCoursesBySemester, moveCourse, resetLayout, addNextCustomSemester, customSemesters, removeCustomSemester, intersemestrals, toggleIntersemestral, renameCustomSemester } = useCourseLayout(
     courses,
     storageKey,
     curriculumConfig ? resolveCreditCapByContext : maxCreditsPerSemester,
-    curriculumConfig ? shouldCountCourseTowardCap : undefined
+    curriculumConfig ? shouldCountCourseTowardCap : undefined,
+    canIgnorePrerequisitesForMovement
   )
 
   const baseSemesters = useMemo(() => {
@@ -512,7 +526,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   }
 
   const canMoveCourse = useCallback((course: Course, targetSemester: number): MoveValidationResult => {
-    if (canCourseMoveFreely(course, curriculumConfig)) {
+    if (canCourseMoveFreely(course, curriculumConfig) || canIgnorePrerequisitesForMovement(course)) {
       return { allowed: true, prereqBlockers: [], coreqBlockers: [] }
     }
 
@@ -537,13 +551,9 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     const allowed = prereqBlockers.length === 0 && coreqBlockers.length === 0
 
     return { allowed, prereqBlockers, coreqBlockers }
-  }, [getSemester, curriculumConfig])
+  }, [getSemester, curriculumConfig, canIgnorePrerequisitesForMovement])
 
   const coursesFromIndex = useMemo(() => Array.from(indexes.courseMap.values()), [indexes])
-
-  const replacedByMap = useMemo(() => {
-    return buildReplacedByMap(optionalChoices)
-  }, [optionalChoices])
 
   const semesterCredits = useMemo(() => {
     return calculateSemesterCreditsByRules({
