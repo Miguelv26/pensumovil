@@ -6,6 +6,9 @@ import ThemeToggle from '@/components/ThemeToggle'
 export const metadata: Metadata = {
   title: 'PensuMovil',
   description: 'Visualiza prerrequisitos y dependencias de cursos',
+  icons: {
+    icon: '/favicon.ico.png',
+  },
 }
 
 import { ThemeProvider } from "@/lib/themeContext";
