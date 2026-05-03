@@ -80,7 +80,6 @@ type CourseAccent = {
 
 const AREA_ACCENTS: Record<string, CourseAccent> = {
   'programacion y software': { border: '#3b82f6', bg: '#dbeafe', text: '#1e3a8a' },
-  'inteligencia artificial': { border: '#6d28d9', bg: '#ede9fe', text: '#4c1d95' },
   'inteligencia artificial (ia)': { border: '#6d28d9', bg: '#ede9fe', text: '#4c1d95' },
   'infraestructura': { border: '#6b2e53', bg: '#f3e8ef', text: '#4a1235' },
   'ciencias de la computacion': { border: '#0f9f74', bg: '#d1fae5', text: '#065f46' },
@@ -97,6 +96,25 @@ const normalizeAreaKey = (value: string) => value
   .replace(/\p{Diacritic}/gu, '')
   .toLowerCase()
   .trim()
+
+// Alias para normalizar variantes a una clave canonical
+const AREA_ALIASES: Record<string, string> = {
+  [normalizeAreaKey('inteligencia artificial')]: normalizeAreaKey('inteligencia artificial (ia)'),
+}
+
+const resolveAreaAccentKey = (area: string) => {
+  const nk = normalizeAreaKey(area)
+  return AREA_ALIASES[nk] ?? nk
+}
+
+const hexToRgba = (hex: string, alpha: number) => {
+  const cleaned = hex.replace('#', '')
+  const bigint = parseInt(cleaned.length === 3 ? cleaned.split('').map(c => c + c).join('') : cleaned, 16)
+  const r = (bigint >> 16) & 255
+  const g = (bigint >> 8) & 255
+  const b = bigint & 255
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`
+}
 
 export type CourseMapProps = {
   indexes: Indexes
@@ -284,12 +302,47 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const [showElectivasInfo, setShowElectivasInfo] = useState(false)
   const [showHistoryPanel, setShowHistoryPanel] = useState(false)
   const [isDragEnabled, setIsDragEnabled] = useState(false)
+  const [showAreasPanel, setShowAreasPanel] = useState(true)
   const [selectedCourseCode, setSelectedCourseCode] = useState<string | null>(null)
   const [activeDragId, setActiveDragId] = useState<string | null>(null)
   const [extraCreditApproved, setExtraCreditApproved] = useState(false)
   const [nonReformedHighLoadApproved, setNonReformedHighLoadApproved] = useState(false)
   const [showHelpPanel, setShowHelpPanel] = useState(false)
   const [scienceElectiveSearchQuery, setScienceElectiveSearchQuery] = useState('')
+
+  // Áreas: solo aplican a ciertos pensums (2025 / 2026) — gate the UI and filtering
+  const isAreaApplicable = useMemo(() => {
+    const rs = String(curriculumConfig?.ruleset ?? '').toLowerCase()
+    // Aplica solo a los rulesets de ISIS 2025/2026 (Sistemas)
+    const isYear = rs.includes('2025') || rs.includes('2026')
+    const isSistemas = rs.includes('isis')
+    return isYear && isSistemas
+  }, [curriculumConfig?.ruleset])
+  // Áreas visibles: fuente configurable por pensum (`curriculumConfig.areas`) o fallback a `AREA_ACCENTS`.
+  const areaSource = useMemo(() => {
+    // `curriculumConfig.areas` is optional and can be a mapping similar to `AREA_ACCENTS`.
+    // Use it when present; otherwise, if applicable, use the global `AREA_ACCENTS`.
+    const cfgAny: any = curriculumConfig as any
+    if (cfgAny?.areas && typeof cfgAny.areas === 'object' && Object.keys(cfgAny.areas).length > 0) return cfgAny.areas
+    return isAreaApplicable ? AREA_ACCENTS : {}
+  }, [curriculumConfig, isAreaApplicable])
+
+  const areaKeys = useMemo(() => Object.keys(areaSource), [areaSource])
+  const allAreasNormalized = useMemo(() => new Set(areaKeys.map(k => resolveAreaAccentKey(k))), [areaKeys])
+  const [selectedAreas, setSelectedAreas] = useState<Set<string>>(() => new Set(allAreasNormalized))
+
+  const toggleArea = useCallback((area: string) => {
+    const key = resolveAreaAccentKey(area)
+    setSelectedAreas(prev => {
+      const next = new Set(prev)
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      return next
+    })
+  }, [])
+
+  const selectAllAreas = useCallback(() => setSelectedAreas(new Set(allAreasNormalized)), [allAreasNormalized])
+  const clearAllAreas = useCallback(() => setSelectedAreas(new Set()), [])
 
   const HelpPanelComponent = useMemo(
     () => getHelpPanelComponent(helpPanelId ?? curriculumConfig?.helpPanel ?? null),
@@ -1253,7 +1306,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     ].filter((value): value is string => typeof value === 'string' && value.trim().length > 0)
 
     for (const area of areaCandidates) {
-      const areaAccent = AREA_ACCENTS[normalizeAreaKey(area)]
+      const k = resolveAreaAccentKey(area)
+      const areaAccent = (areaSource as any)[k] ?? AREA_ACCENTS[k as keyof typeof AREA_ACCENTS]
       if (areaAccent) {
         return areaAccent
       }
@@ -1368,6 +1422,15 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                   >
                     ☰ Historial
                   </button>
+                  {isAreaApplicable && (
+                    <button
+                      onClick={() => setShowAreasPanel(prev => !prev)}
+                      className={`rounded-lg px-3 py-1.5 text-sm transition ${showAreasPanel ? (theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') : 'opacity-80'}`}
+                      title={showAreasPanel ? 'Ocultar panel de Áreas' : 'Mostrar panel de Áreas'}
+                    >
+                      ⚑ Áreas
+                    </button>
+                  )}
                   {(
                     curriculumConfig?.creditCapPolicy.kind === 'normative' ||
                     curriculumConfig?.creditCapPolicy.kind === 'none'
@@ -1421,6 +1484,49 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                     ∅ Limpiar todos
                   </button>
                 </div>
+                {/* Áreas: filtros rápidos */}
+                {showAreasPanel && (
+                  <div className="mt-2 rounded-md border p-2">
+                  <div className="flex items-center justify-between mb-1">
+                    <strong className={`text-sm ${theme === 'dark' ? 'text-slate-200' : 'text-slate-700'}`}>Áreas</strong>
+                    <div className="flex items-center gap-2">
+                      <button onClick={selectAllAreas} className="text-xs text-sky-600">Todo</button>
+                      <button onClick={clearAllAreas} className="text-xs text-rose-600">Ninguno</button>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {areaKeys.map(a => {
+                      const key = resolveAreaAccentKey(a)
+                      const active = selectedAreas.has(key)
+                      const areaAccentObj = (areaSource as any)[key] as CourseAccent | undefined ?? AREA_ACCENTS[key as keyof typeof AREA_ACCENTS]
+                      const borderColor = areaAccentObj?.border ?? '#94a3b8'
+                      // En modo claro usamos el bg definido; en modo oscuro generamos una versión semitransparente del border para mejor contraste
+                      const bgColor = theme === 'dark'
+                        ? hexToRgba(borderColor, 0.10)
+                        : (areaAccentObj?.bg ?? 'rgba(0,0,0,0.03)')
+                      // Texto: preferir el text del acento si existe, sino usar tonos adecuados por tema
+                      const accentText = areaAccentObj?.text
+                      const lightText = '#e6edf3'
+                      const inactiveDarkText = 'rgba(230,237,243,0.75)'
+                      const effectiveTextColor = active
+                        ? (theme === 'dark' ? lightText : (accentText ?? '#0f1724'))
+                        : (theme === 'dark' ? inactiveDarkText : undefined)
+
+                      return (
+                        <button
+                          key={a}
+                          onClick={() => toggleArea(a)}
+                          className={`text-xs px-2 py-1 rounded-full border ${active ? 'font-semibold' : 'opacity-70'}`}
+                          style={{ borderColor: active ? borderColor : undefined, background: active ? bgColor : undefined, color: effectiveTextColor }}
+                        >
+                          <span className="inline-block w-2 h-2 mr-2 rounded-full" style={{ background: borderColor }} />
+                          {a}
+                        </button>
+                      )
+                    })}
+                  </div>
+                  </div>
+                )}
                 {showHistoryPanel && (
                   <div className={`mt-2 rounded-md border p-3 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
                     <div className="flex items-center justify-between mb-2">
@@ -1477,7 +1583,13 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
             >
               <div className="flex min-w-max snap-x snap-mandatory touch-pan-x items-start gap-2.5 px-1 pb-2 sm:gap-3">
                 {semesterOrder.map(semester => {
-                  const semesterCourses = laidOutCoursesBySemester[semester] ?? []
+                  const semesterCoursesAll = laidOutCoursesBySemester[semester] ?? []
+                  const semesterCourses = semesterCoursesAll.filter(c => {
+                    if (!isAreaApplicable) return true
+                    const areas = getCourseAreas(c).map(a => resolveAreaAccentKey(a))
+                    if (!areas || areas.length === 0) return true
+                    return areas.some(k => selectedAreas.has(k))
+                  })
                   const courseCodes = semesterCourses.map(course => course.code)
                   const isComplete = semesterCourses.every(course => completedCourses.has(course.code))
                   const isCustom = !baseSemesters.includes(semester) && customSemesters.includes(semester)
@@ -1525,6 +1637,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                               ? 'prereq'
                               : (selectedCoreqSet.has(course.code) ? 'coreq' : null)
                             const dependencyAccent = dependencyKind ? getCourseAccent(course.code).border : undefined
+                            const hasArea = getCourseAreas(course).length > 0
+                            const areaAccent = hasArea ? getCourseAccent(course.code).border : undefined
                             const creditDisplay = isPairableProfessionalElective(course) ? '2' : undefined
                             let homologatedBy: string | undefined
                             let scienceHomologatedBy: string | undefined
@@ -1609,9 +1723,11 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                                 curriculumConfig={curriculumConfig}
                                 draggable={isDragEnabled && isDraggable(course)}
                                 isSelected={isPairSelected}
-                                detailVisible={isPairDetailVisible}
+                                  detailVisible={isPairDetailVisible}
+                                  infoPanelOpen={!infoPanelCollapsed}
                                 dependencyKind={dependencyKind}
                                 dependencyAccent={dependencyAccent}
+                                areaAccent={areaAccent}
                                 theme={theme}
                                 onClick={() => {
                                   if (hasUnifiedGroup) {
@@ -1821,6 +1937,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                         draggable={false}
                         isOverlay
                         theme={theme}
+                        areaAccent={getCourseAreas(course).length > 0 ? getCourseAccent(course.code).border : undefined}
+                        infoPanelOpen={!infoPanelCollapsed}
                         onClick={() => {}}
                         onDetailClick={() => {}}
                       />

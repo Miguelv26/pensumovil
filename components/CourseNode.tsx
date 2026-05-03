@@ -44,14 +44,16 @@ type CourseNodeProps = {
   isOverlay?: boolean
   isSelected?: boolean
   detailVisible?: boolean
+  infoPanelOpen?: boolean
   dependencyKind?: 'prereq' | 'coreq' | null
   dependencyAccent?: string
+  areaAccent?: string
   theme?: 'light' | 'dark'
   onClick: () => void
   onDetailClick?: () => void
 }
 
-function CourseNode({ course, status, specialCount, creditDisplay, compact = false, compactVariant = 'default', replacedBy, homologatedBy, scienceHomologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, dependencyKind = null, dependencyAccent, theme = 'light', onClick, onDetailClick }: Readonly<CourseNodeProps>) {
+function CourseNode({ course, status, specialCount, creditDisplay, compact = false, compactVariant = 'default', replacedBy, homologatedBy, scienceHomologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, infoPanelOpen = false, dependencyKind = null, dependencyAccent, areaAccent, theme = 'light', onClick, onDetailClick }: Readonly<CourseNodeProps>) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging, isOver } = useSortable({
     id: course.code,
     disabled: !draggable,
@@ -135,13 +137,18 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
         </span>
       )}
 
-      {dependencyKind && dependencyAccent && (
-        <span
-          className="absolute left-0 top-0 z-20 h-full w-1 rounded-l-md"
-          style={{ backgroundColor: dependencyAccent }}
-          aria-hidden="true"
-        />
-      )}
+      {(() => {
+        const hasDependencyAccent = Boolean(dependencyKind && dependencyAccent)
+        const hasAreaAccent = Boolean(areaAccent)
+        const showStripe = hasDependencyAccent || (hasAreaAccent && (!infoPanelOpen || Boolean(dependencyKind)))
+        return showStripe ? (
+          <span
+            className="absolute left-0 top-0 z-20 h-full w-1 rounded-l-md"
+            style={{ backgroundColor: hasDependencyAccent ? dependencyAccent : areaAccent }}
+            aria-hidden="true"
+          />
+        ) : null
+      })()}
 
       {dependencyKind && dependencyAccent && (
         <span
@@ -184,7 +191,7 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
         </span>
       )}
 
-      <div className={`grid h-full ${compactMode ? 'grid-rows-[auto_auto]' : 'grid-rows-[auto_minmax(0,1fr)_auto_auto]'} gap-0.5 text-[11px] leading-[1.1] sm:text-[11px]`} style={{ color: colors.text }}>
+      <div className={`grid h-full pl-1 ${compactMode ? 'grid-rows-[auto_auto]' : 'grid-rows-[auto_minmax(0,1fr)_auto_auto]'} gap-0.5 text-[11px] leading-[1.1] sm:text-[11px]`} style={{ color: colors.text }}>
         <p className="text-[11px] font-bold leading-tight sm:text-[11px] truncate" style={{ color: colors.text }}>
           {course.code}
         </p>
