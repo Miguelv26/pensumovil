@@ -282,6 +282,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const [showReverseHomologationModal, setShowReverseHomologationModal] = useState(false)
   const [reverseHomologationCourse, setReverseHomologationCourse] = useState<Course | null>(null)
   const [showElectivasInfo, setShowElectivasInfo] = useState(false)
+  const [showHistoryPanel, setShowHistoryPanel] = useState(false)
+  const [isDragEnabled, setIsDragEnabled] = useState(false)
   const [selectedCourseCode, setSelectedCourseCode] = useState<string | null>(null)
   const [activeDragId, setActiveDragId] = useState<string | null>(null)
   const [extraCreditApproved, setExtraCreditApproved] = useState(false)
@@ -396,7 +398,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     return isHomologatedInOldCurriculum || isReplacedInOldCurriculum
   }, [isOldCurriculum, completedCourses, inverseHomologations, replacedByMap])
 
-  const { laidOutCoursesBySemester, moveCourse, resetLayout, addNextCustomSemester, customSemesters, removeCustomSemester, intersemestrals, toggleIntersemestral, renameCustomSemester } = useCourseLayout(
+  const { laidOutCoursesBySemester, moveCourse, resetLayout, addNextCustomSemester, customSemesters, removeCustomSemester, intersemestrals, toggleIntersemestral, renameCustomSemester, undoLastMove, canUndo, historyActions, clearHistory } = useCourseLayout(
     courses,
     storageKey,
     curriculumConfig ? resolveCreditCapByContext : maxCreditsPerSemester,
@@ -458,17 +460,23 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   // Si en touchpad se mueve por error, sube delay y/o tolerance en PointerSensor.
   const sensors = useSensors(
     useSensor(PointerSensor, { 
-      // Para mouse/touchpad: prioriza evitar arrastres accidentales al hacer clic.
-      activationConstraint: { 
-        delay: 150,
-        tolerance: 10
+      // Para mouse/touchpad: sensibilidad reducida para activar arrastres más fácilmente.
+      activationConstraint: isDragEnabled ? { 
+        delay: 80,
+        tolerance: 5
+      } : { 
+        delay: 500,
+        tolerance: 50
       } 
     }),
     useSensor(TouchSensor, { 
-      // Para pantallas tactiles: normalmente requiere un poco mas de margen.
-      activationConstraint: { 
-        delay: 260,
-        tolerance: 12
+      // Para pantallas tactiles: sensibilidad reducida cuando está habilitado.
+      activationConstraint: isDragEnabled ? { 
+        delay: 150,
+        tolerance: 8
+      } : { 
+        delay: 500,
+        tolerance: 50
       } 
     }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
@@ -916,8 +924,9 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   }, [storageKey])
 
   const handleDragStart = useCallback((event: DragStartEvent) => {
+    if (!isDragEnabled) return
     setActiveDragId(String(event.active.id))
-  }, [])
+  }, [isDragEnabled])
 
   const handleDragEnd = useCallback((event: DragEndEvent) => {
     const { active, over } = event
@@ -925,7 +934,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     // Limpiar estados visuales
     setActiveDragId(null)
     
-    if (!over) return
+    if (!isDragEnabled || !over) return
 
     const activeId = String(active.id)
     const overId = String(over.id)
@@ -978,7 +987,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     }
 
     moveCourse(activeId, targetSemester, targetIndex)
-  }, [laidOutCoursesBySemester, moveCourse, semesterByCourse, indexes.courseMap, canMoveCourse])
+  }, [isDragEnabled, laidOutCoursesBySemester, moveCourse, semesterByCourse, indexes.courseMap, canMoveCourse])
 
   const isDraggable = useCallback((course: Course) => {
     if (!course.code) return false
@@ -1337,6 +1346,28 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                   >
                     ↻ Restablecer orden
                   </button>
+                  <button
+                    onClick={() => setIsDragEnabled(prev => !prev)}
+                    title={isDragEnabled ? "Desactivar movimiento de materias" : "Activar movimiento de materias"}
+                    className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition ${isDragEnabled ? (theme === 'dark' ? 'bg-emerald-950/50 text-emerald-100 border border-emerald-700/60' : 'bg-emerald-100 text-emerald-900 border border-emerald-300') : (theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')}`}
+                  >
+                    {isDragEnabled ? 'Movimientos activos' : 'Movimientos inactivos'}
+                  </button>
+                  <button
+                    onClick={undoLastMove}
+                    disabled={!canUndo}
+                    title="Deshacer último movimiento"
+                    className={`rounded-lg px-3 py-1.5 text-sm transition ${canUndo ? (theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') : (theme === 'dark' ? 'bg-slate-800/40 text-slate-500 cursor-not-allowed' : 'bg-slate-50 text-slate-300 cursor-not-allowed')}`}
+                  >
+                    ↶ Deshacer
+                  </button>
+                  <button
+                    onClick={() => setShowHistoryPanel(prev => !prev)}
+                    className={`rounded-lg px-3 py-1.5 text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+                    title="Mostrar historial de cambios"
+                  >
+                    ☰ Historial
+                  </button>
                   {(
                     curriculumConfig?.creditCapPolicy.kind === 'normative' ||
                     curriculumConfig?.creditCapPolicy.kind === 'none'
@@ -1390,6 +1421,36 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                     ∅ Limpiar todos
                   </button>
                 </div>
+                {showHistoryPanel && (
+                  <div className={`mt-2 rounded-md border p-3 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+                    <div className="flex items-center justify-between mb-2">
+                      <strong className={`text-sm ${theme === 'dark' ? 'text-slate-200' : 'text-slate-700'}`}>Historial de cambios</strong>
+                      <div className="flex items-center gap-2">
+                        <button onClick={() => { clearHistory(); setShowHistoryPanel(false) }} className="text-xs text-rose-600">Limpiar historial</button>
+                        <button onClick={() => setShowHistoryPanel(false)} className="text-xs text-slate-500">Cerrar</button>
+                      </div>
+                    </div>
+                    <div className="max-h-48 overflow-auto text-xs space-y-2">
+                      {historyActions && historyActions.length > 0 ? (
+                        [...historyActions].reverse().map((rec, idx) => (
+                          <div key={rec.timestamp + '-' + idx} className="rounded p-2" style={{ background: theme === 'dark' ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)' }}>
+                            <div className="text-[11px] font-semibold">{new Date(rec.timestamp).toLocaleString()}</div>
+                            <div className="text-[12px] mt-1">
+                              {rec.moves.map(m => {
+                                const name = resolveCourseDisplayNameByCode(m.code) ?? m.code
+                                const fromLabel = displayLabelBySemester.get(m.from) ?? `Sem ${m.from}`
+                                const toLabel = displayLabelBySemester.get(m.to) ?? `Sem ${m.to}`
+                                return `${m.code} — ${name}: ${fromLabel} → ${toLabel}`
+                              }).join(' · ')}
+                            </div>
+                          </div>
+                        ))
+                      ) : (
+                        <div className="text-slate-500">Sin cambios recientes</div>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className={`w-full rounded-xl border px-3 py-2.5 ${theme === 'dark' ? 'border-slate-800 bg-slate-950/60' : 'border-slate-200 bg-slate-50'}`}>
@@ -1546,7 +1607,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                                 homologatedBy={hideInlineMetaBadges ? undefined : unifiedHomologatedBy}
                                 scienceHomologatedBy={hideInlineMetaBadges ? undefined : unifiedScienceHomologatedBy}
                                 curriculumConfig={curriculumConfig}
-                                draggable={isDraggable(course)}
+                                draggable={isDragEnabled && isDraggable(course)}
                                 isSelected={isPairSelected}
                                 detailVisible={isPairDetailVisible}
                                 dependencyKind={dependencyKind}

@@ -113,7 +113,7 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       data-dnd-draggable={draggable ? 'true' : 'false'}
-      title={isDragging ? 'Arrastrando... suelta para soltar' : detailVisible ? 'Ocultar detalle de materia' : 'Mantén presionado para arrastrar, o haz clic marcar como completado'}
+      title={isDragging ? 'Arrastrando... suelta para soltar' : draggable ? 'Haz clic para marcar/desmarcar, o arrastra para mover' : 'Haz clic para marcar/desmarcar como completada'}
       role="button"
       tabIndex={0}
       {...dragHandleProps}

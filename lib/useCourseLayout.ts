@@ -167,6 +167,23 @@ type EnforcedOrders = {
   moves: Array<{ code: string; from: number; to: number }>
 }
 
+type ChangeRecord = {
+  timestamp: number
+  moves: Array<{ code: string; from: number; to: number }>
+}
+
+type LayoutSnapshot = {
+  layout: LayoutState
+  customSemesters: number[]
+  hiddenSemesters: number[]
+  intersemestrals: number[]
+}
+
+type HistoryEntry = {
+  snapshot: LayoutSnapshot
+  action?: ChangeRecord | null
+}
+
 function enforcePrereqOrdering(
   orders: Map<number, string[]>,
   courseByCode: Map<string, Course>,
@@ -257,6 +274,7 @@ export function useCourseLayout(
   const allowedCodes = useMemo(() => new Set(defaults.semesterByCourse.keys()), [defaults])
 
   const [layout, setLayout] = useState<LayoutState>(() => ({}))
+  const [historyEntries, setHistoryEntries] = useState<HistoryEntry[]>([])
   const [customSemesters, setCustomSemesters] = useState<number[]>([])
   const [hiddenSemesters, setHiddenSemesters] = useState<number[]>([])
   const [intersemestrals, setIntersemestrals] = useState<number[]>([])
@@ -265,12 +283,14 @@ export function useCourseLayout(
     const stored = readLayout(layoutKey)
     if (!stored) {
       setLayout({})
+      setHistoryEntries([])
       setCustomSemesters([])
       setHiddenSemesters([])
       setIntersemestrals([])
       return
     }
     setLayout(cleanLayout(stored.byCourse, allowedCodes))
+    setHistoryEntries([])
     setCustomSemesters(Array.from(new Set((stored.extraSemesters ?? []).filter(n => typeof n === 'number'))))
     setHiddenSemesters(Array.from(new Set((stored.hiddenSemesters ?? []).filter(n => typeof n === 'number'))))
     setIntersemestrals(Array.from(new Set((stored.intersemestrals ?? []).filter(n => typeof n === 'number'))))
@@ -388,6 +408,34 @@ export function useCourseLayout(
         return
       }
 
+      // Crear registro de acciones (movimientos realizados)
+      let createdRecord: ChangeRecord | null = null
+      try {
+        const primary = { code: courseCode, from: currentSemester!, to: targetSemester }
+        const dependent = enforcedResult.moves ? enforcedResult.moves.filter(m => !(m.code === primary.code && m.from === primary.from && m.to === primary.to)) : []
+        const record: ChangeRecord = {
+          timestamp: Date.now(),
+          moves: [primary, ...dependent],
+        }
+        createdRecord = record
+      } catch {
+        createdRecord = null
+      }
+
+      // Guardar snapshot anterior y su action en una sola entrada para mantener sincronía
+      setHistoryEntries(prev => {
+        const prevSanitized = cleanLayout(layout, allowedCodes)
+        const snapshot: LayoutSnapshot = {
+          layout: prevSanitized,
+          customSemesters: [...customSemesters],
+          hiddenSemesters: [...hiddenSemesters],
+          intersemestrals: [...intersemestrals],
+        }
+        const entry: HistoryEntry = { snapshot, action: createdRecord }
+        const next = [...prev.slice(-49), entry]
+        return next
+      })
+
       setLayout(rebuildLayout(enforcedResult.orders, defaults))
     },
     [layout, allowedCodes, courses, defaults, creditCapInput, intersemestrals, shouldCountCourseTowardCap, shouldIgnorePrereqOrdering]
@@ -479,7 +527,32 @@ export function useCourseLayout(
       localStorage.removeItem(`${STORAGE_PREFIX}${layoutKey}`)
     }
     setLayout({})
+    setHistoryEntries([])
+    setCustomSemesters([])
+    setHiddenSemesters([])
+    setIntersemestrals([])
   }, [layoutKey])
+
+  const canUndo = useMemo(() => historyEntries.length > 0, [historyEntries])
+
+  const undoLastMove = useCallback(() => {
+    setHistoryEntries(prev => {
+      if (prev.length === 0) return prev
+      const last = prev[prev.length - 1]
+      // Aplicar el snapshot anterior completo
+      setLayout(last.snapshot.layout)
+      setCustomSemesters(last.snapshot.customSemesters)
+      setHiddenSemesters(last.snapshot.hiddenSemesters)
+      setIntersemestrals(last.snapshot.intersemestrals)
+      return prev.slice(0, prev.length - 1)
+    })
+  }, [])
+
+  const clearHistory = useCallback(() => {
+    setHistoryEntries([])
+  }, [])
+
+  const historyActions = useMemo(() => historyEntries.map(e => e.action).filter(Boolean) as ChangeRecord[], [historyEntries])
 
   return {
     laidOutCoursesBySemester,
@@ -495,5 +568,9 @@ export function useCourseLayout(
     intersemestrals,
     toggleIntersemestral,
     resetLayout,
+    undoLastMove,
+    canUndo,
+    historyActions,
+    clearHistory,
   }
 }
