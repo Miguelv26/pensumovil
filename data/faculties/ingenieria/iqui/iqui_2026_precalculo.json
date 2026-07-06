@@ -116,8 +116,8 @@
       ]
     },
     {
-      "code": "CBCA-XXXX",
-      "name": "CBU Área culturas, artes y humanidades",
+      "code": "CBUH-XXXX",
+      "name": "CBU Área Cultura, Artes y Humanidades",
       "credits": 3,
       "prereq": [],
       "coreq": [],
@@ -125,11 +125,12 @@
       "description": "",
       "category": [
         "Ciclo Básico Uniandino"
-      ]
+      ],
+      "cbuArea": "Cultura, Artes y Humanidades"
     },
     {
-      "code": "CBCO-XXXX",
-      "name": "CBU Área Colombia",
+      "code": "CBUT-XXXX",
+      "name": "CBU Área Ciencia, Tecnología y Sociedad",
       "credits": 3,
       "prereq": [],
       "coreq": [],
@@ -137,7 +138,8 @@
       "description": "",
       "category": [
         "Ciclo Básico Uniandino"
-      ]
+      ],
+      "cbuArea": "Ciencia, Tecnología y Sociedad"
     },
     {
       "code": "MATE-1214",
@@ -490,7 +492,7 @@
       ]
     },
     {
-      "code": "CBCC-1177",
+      "code": "CBUC-1101",
       "name": "Colombia: Espacio, Tiempo, Diferencia",
       "credits": 3,
       "prereq": [],
@@ -499,7 +501,8 @@
       "description": "",
       "category": [
         "Ciclo Básico Uniandino"
-      ]
+      ],
+      "cbuArea": "Colombia"
     },
     {
       "code": "IQYA-3046",
@@ -615,6 +618,44 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "cbuArea": "Define el Estudiante"
+    },
+    {
+      "code": "RLEC",
+      "name": "Requisito Lectura Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Requisito de Lectura en inglés (debe cumplirse antes de completar 80 créditos aprobados).",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
+    },
+    {
+      "code": "LENG-3999",
+      "name": "Requisito de Idiomas",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Requisito de dominio de una lengua extranjera.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
+    },
+    {
+      "code": "CBU-6",
+      "name": "CBU (libre elección)",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "cbuArea": "Define el Estudiante",
       "semester": 8,
       "description": "",
       "category": [

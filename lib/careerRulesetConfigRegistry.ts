@@ -144,8 +144,11 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
         tagIncludes: ['Idiomas', 'idiomas', 'Deporte', 'deporte', 'Vida universitaria', 'vida universitaria'],
       },
     },
+    // Nomenclatura oficial vigente desde 2026-20: CBUC (Colombia), CBUH (Cultura, Artes y
+    // Humanidades), CBUT (Ciencia, Tecnología y Sociedad). Se mantiene 'CBU' para los 2
+    // cursos de libre elección de área (CBU1-XXXX / CBU2-XXXX).
     cbuIdentification: {
-      codePrefixes: ['CBU', 'CBCC', 'CBCO', 'CBCA', 'CBPC'],
+      codePrefixes: ['CBU', 'CBUC', 'CBUH', 'CBUT'],
       allowLegacyCBUPrefixFallback: false,
     },
     helpPanelId: 'isis-2025-reformed',

@@ -16,8 +16,7 @@
       "code": "MATE-1203",
       "name": "Cálculo Diferencial",
       "credits": 3,
-      "prereq": [
-      ],
+      "prereq": [],
       "coreq": [],
       "semester": 1,
       "description": "",
@@ -652,6 +651,30 @@
       "description": "",
       "category": [
         "Ciclo Básico Uniandino"
+      ]
+    },
+    {
+      "code": "RLEC",
+      "name": "Requisito Lectura Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Requisito de Lectura en inglés (debe cumplirse antes de completar 80 créditos aprobados).",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
+    },
+    {
+      "code": "LENG-3999",
+      "name": "Requisito de Idiomas",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Requisito de dominio de una lengua extranjera.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
       ]
     }
   ]

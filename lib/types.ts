@@ -11,9 +11,32 @@ export type Course = {
   isOptional?: boolean // Indica si el curso es opcional
   isHomologable?: boolean // Indica si el curso puede homologarse (marcado completado sin prerrequisitos)
   countsTowardLoadLimit?: boolean // Forzado explicito para conteo de tope de carga normativa
-  cbuArea?: string // Clasificacion de area CBU (ej: "Pensamiento Científico")
+  cbuArea?: string // Clasificacion de area CBU para color/UI (ej: "Colombia"). Ver tambien generalEducationTag.
   optionalType?: string // Clasificacion opcional explicita (ej: "cle", "electiva-prof", "electiva-cien")
+  // Etiqueta canonica, independiente de la carrera/facultad, que identifica que este curso
+  // cumple uno de los 7 requisitos de grado transversales (ver lib/generalEducationRequirements.ts).
+  // Es la fuente de verdad para la auditoria automatica; cbuArea/category son solo para UI.
+  generalEducationTag?: GeneralEducationTag
 }
+
+// Vocabulario canonico de los 7 requisitos de grado que aplican a TODO estudiante de
+// pregrado en Uniandes (https://registroapps.uniandes.edu.co/RequisitosPregrado/Inicio.php),
+// sin importar facultad o carrera. Cualquier dataset de curso que quiera marcar un curso propio
+// como cumplimiento de un requisito transversal debe usar una de estas etiquetas.
+export type GeneralEducationTag =
+  | 'cbu-colombia' // Curso comun obligatorio de Colombia (CBUC en nomenclatura 2026-2, tambien existia antes con el mismo nombre)
+  | 'cbu-cultura-artes-humanidades' // CBUH (tambien existia antes con el mismo nombre)
+  | 'cbu-ciencia-tecnologia-sociedad' // CBUT: nombre del area vigente DESDE 2026-20
+  | 'cbu-pensamiento-cientifico' // Nombre del area que CBUT reemplazo, vigente para pensums ANTES de 2026-20
+  | 'cbu-libre' // CBU de libre eleccion (cualquier area)
+  | 'espanol-escritura' // Escritura Universitaria I/II o su equivalente Pensar/Comunicar/Colaborar
+  | 'espanol-tipo-e' // Curso Tipo E (transicion, >=100 creditos aprobados al iniciar 2026-20)
+  | 'constitucion-democracia' // Curso obligatorio de Constitucion y Democracia (exento solo en Derecho)
+  | 'idioma-lectura-ingles' // Requisito de lectura en ingles (debe cumplirse antes de 80 creditos)
+  | 'idioma-dominio' // Requisito de dominio de una lengua extranjera
+  | 'formacion-etica' // 2 creditos tipo Epsilon
+  | 'prueba-logro-espanol' // Prueba de logro de espanol (debe presentarse antes de 85 creditos)
+  | 'cle' // Curso de libre eleccion (minimo 6 creditos en total)
 
 export type CoursesDataset = {
   courses: Course[]

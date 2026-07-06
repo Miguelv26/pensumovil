@@ -42,12 +42,12 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "cbuArea": "Pensamiento Científico",
       "semester": 1,
-      "description": "Pensar, Comunicar y Colaborar.",
+      "description": "Requisito de Español/Comunicación (reemplaza a Escritura Universitaria I y II desde 2026-20). No es un curso del CBU.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "espanol-escritura"
     },
     {
       "code": "DERE-1300",
@@ -55,12 +55,12 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "cbuArea": "Ciencia, Tecnología y Sociedad",
       "semester": 1,
-      "description": "Fortalecer en los estudiantes el conocimiento crítico y la capacidad de actuación conforme a valores que como ciudadanos es imprescindible que posean para un ejercicio responsable de sus deberes y derechos.",
+      "description": "Requisito de grado obligatorio para todo estudiante de pregrado, excepto Derecho. No es un curso del CBU.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "constitucion-democracia"
     },
     {
       "code": "ISIS-1107",
@@ -112,7 +112,8 @@
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cle"
     },
     {
       "code": "CLE-2",
@@ -124,7 +125,8 @@
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cle"
     },
     {
       "code": "CLE-3",
@@ -136,33 +138,36 @@
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cle"
     },
     {
-      "code": "CBCC-1177",
+      "code": "CBUC-1101",
       "name": "COL: Espacio, Tiempo, Diferencia",
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "cbuArea": "Pensamiento Científico",
+      "cbuArea": "Colombia",
       "semester": 2,
-      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "description": "Curso común obligatorio del área Colombia (CBUC) dentro del CBU nuevo (5 cursos, 15 créditos): Colombia, Cultura-Artes-Humanidades, Ciencia-Tecnología-Sociedad y dos de libre elección.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cbu-colombia"
     },
     {
-      "code": "CBCO-XXXX",
-      "name": "ELECTIVA CBU",
+      "code": "CBU1-XXXX",
+      "name": "ELECTIVA CBU (libre elección)",
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "cbuArea": "Ciencia, Tecnología y Sociedad",
+      "cbuArea": "Define el Estudiante",
       "semester": 2,
-      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "description": "Uno de los dos cursos CBU de libre elección (cualquier área: Colombia, Cultura-Artes-Humanidades o Ciencia-Tecnología-Sociedad) del CBU nuevo (5 cursos, 15 créditos).",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cbu-libre"
     },
     {
       "code": "ISIS-1226",
@@ -262,7 +267,8 @@
       "description": "Requisito de Lectura en inglés.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
     },
     {
       "code": "ISIS-2111",
@@ -507,17 +513,18 @@
       ]
     },
     {
-      "code": "CBCA-XXXX",
-      "name": "ELECTIVA CBU",
+      "code": "CBUH-XXXX",
+      "name": "ELECTIVA CBU - Cultura, Artes y Humanidades",
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "cbuArea": "Pensamiento Científico",
+      "cbuArea": "Cultura, Artes y Humanidades",
       "semester": 6,
-      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "description": "Curso del área Cultura, Artes y Humanidades (CBUH) del CBU nuevo (5 cursos, 15 créditos): Colombia, Cultura-Artes-Humanidades, Ciencia-Tecnología-Sociedad y dos de libre elección.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
     },
     {
       "code": "ELEC-CIEN-2",
@@ -594,17 +601,18 @@
       ]
     },
     {
-      "code": "CBPC-XXXX",
-      "name": "ELECTIVA CBU",
+      "code": "CBUT-XXXX",
+      "name": "ELECTIVA CBU - Ciencia, Tecnología y Sociedad",
       "credits": 3,
       "prereq": [],
       "coreq": [],
       "cbuArea": "Ciencia, Tecnología y Sociedad",
       "semester": 7,
-      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "description": "Curso del área Ciencia, Tecnología y Sociedad (CBUT) del CBU nuevo (5 cursos, 15 créditos): Colombia, Cultura-Artes-Humanidades, Ciencia-Tecnología-Sociedad y dos de libre elección.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
     },
     {
       "code": "CLE-4",
@@ -616,7 +624,8 @@
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cle"
     },
     {
       "code": "CLE-5",
@@ -628,7 +637,8 @@
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cle"
     },
     {
       "code": "CLE-6",
@@ -640,7 +650,8 @@
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cle"
     },
     {
       "code": "LENG-3999",
@@ -652,7 +663,8 @@
       "description": "Requisito de dominio de una lengua extranjera.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "idioma-dominio"
     },
     {
       "code": "EP-3",
@@ -729,16 +741,67 @@
     },
     {
       "code": "CBU2-XXXX",
-      "name": "ELECTIVA CBU",
+      "name": "ELECTIVA CBU (libre elección)",
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "cbuArea": "Pensamiento Científico",
+      "cbuArea": "Define el Estudiante",
       "semester": 8,
-      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "description": "Uno de los dos cursos CBU de libre elección (cualquier área: Colombia, Cultura-Artes-Humanidades o Ciencia-Tecnología-Sociedad) del CBU nuevo (5 cursos, 15 créditos).",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "REQ-ETICA",
+      "name": "Requisito de Formación Ética (Tipo Épsilon)",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Se cumple con 2 créditos de cualquier curso de la oferta semestral marcado \"Épsilon\" (incluye cursos del CBU con esa marcación). Aplica a todos los estudiantes que ingresaron desde 2018-20; en la transición a 2026-20 aplica a quienes tengan al menos 100 créditos aprobados al iniciar ese semestre.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ]
+    },
+    {
+      "code": "REQ-LOGRO-ESPANOL",
+      "name": "Prueba de Logro de Español",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Examen diagnóstico de salida de español que debe presentarse antes de completar 85 créditos aprobados.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
+    },
+    {
+      "code": "ETICA-9999",
+      "name": "Formación Ética (Épsilon)",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "generalEducationTag": "formacion-etica",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "description": "Marcador administrativo: 2 créditos tipo Épsilon, de la oferta semestral de la Universidad."
+    },
+    {
+      "code": "LOGRO-ESP-9999",
+      "name": "Prueba de Logro de Español",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "generalEducationTag": "prueba-logro-espanol",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "description": "Marcador administrativo: debe presentarse antes de completar 85 créditos aprobados."
     }
   ]
 }
