@@ -1,5 +1,281 @@
 {
   "semesters": {
+    "2026-2": [
+      {
+        "code": "IBIO-2099",
+        "name": "FISIOL. CUANTIT. ING. BIOMEDI1"
+      },
+      {
+        "code": "IBIO-2340",
+        "name": "FUNDAM. DEL MACHINE LEARNING"
+      },
+      {
+        "code": "ICYA-1025",
+        "name": "TOMA DE DECISIONES EN SIG"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "QUÍMICA AMBIENTAL"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "MODELACIÓN Y ANÁLISIS NUMÉRICO"
+      },
+      {
+        "code": "ICYA-2002",
+        "name": "CAMBIO CLIMÁTICO"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "MECÁNICA DE FLUIDOS"
+      },
+      {
+        "code": "ICYA-3003",
+        "name": "GERENCIA DE PROYECTOS"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "FUNDAMENTOS DE CIRCUITOS"
+      },
+      {
+        "code": "IELE-1081",
+        "name": "TALLER IEE 1"
+      },
+      {
+        "code": "IELE-1200",
+        "name": "FUNDAMENTOS SISTEMAS DIGITALES"
+      },
+      {
+        "code": "IELE-2009",
+        "name": "COMPUTACION CIENTÍFICA EN IEE"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "MATERIALES PARA IEE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "ANÁLISIS DE SISTEMS DE CONTROL"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "SEÑALES"
+      },
+      {
+        "code": "IIND-2111",
+        "name": "FUNDAM. DE ANALÍTICA DE DATOS"
+      },
+      {
+        "code": "IIND-2304",
+        "name": "MODELADO Y SIMUL. SISTÉMICA"
+      },
+      {
+        "code": "IIND-2501",
+        "name": "MODELADO EN OPTIMIZACIÓN"
+      },
+      {
+        "code": "IIND-3312",
+        "name": "INNOVAC.EMPREND. EN INGE"
+      },
+      {
+        "code": "IIND-3315",
+        "name": "HERRAM.COMUNIC. Y TRAB.EQUIPO"
+      },
+      {
+        "code": "IING-1201",
+        "name": "RESOLVIENDO RETOS STEM"
+      },
+      {
+        "code": "IMEC-1201",
+        "name": "TERMOFLUIDOS I"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "CIENCIA DE MATERIALES"
+      },
+      {
+        "code": "IMEC-1505",
+        "name": "DISEÑO GRÁFICO EN INGENIERÍA"
+      },
+      {
+        "code": "IMEC-2009",
+        "name": "TALLER DE MÉTODOS NUMÉRICOS"
+      },
+      {
+        "code": "IMEC-2010",
+        "name": "TALLER DE ANÁLISIS NUMÉRICO"
+      },
+      {
+        "code": "IMEC-2423",
+        "name": "INGENIERÍA DE EMPAQUE"
+      },
+      {
+        "code": "IMEC-3370",
+        "name": "HIDROGENO EN LA INDUSTRIA AUTOMOTRIZ"
+      },
+      {
+        "code": "IQYA-2010",
+        "name": "BALANCES DE MATERIA Y ENERGÍA"
+      },
+      {
+        "code": "IQYA-2020",
+        "name": "TERMODINÁMICA"
+      },
+      {
+        "code": "IQYA-2024",
+        "name": "NUTRICIÓN"
+      },
+      {
+        "code": "IQYA-2042",
+        "name": "HERRAMIENTAS DIS. EXP. IQUI"
+      }
+    ],
+    "2026-1": [
+      {
+        "code": "IBIO-2099",
+        "name": "FISIOL. CUANTIT. ING. BIOMEDI1"
+      },
+      {
+        "code": "IBIO-2340",
+        "name": "FUNDAM. DEL MACHINE LEARNING"
+      },
+      {
+        "code": "ICYA-1025",
+        "name": "TOMA DE DECISIONES EN SIG"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "QUÍMICA AMBIENTAL"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "MODELACIÓN Y ANÁLISIS NUMÉRICO"
+      },
+      {
+        "code": "ICYA-2002",
+        "name": "CAMBIO CLIMÁTICO"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "MECÁNICA DE FLUIDOS"
+      },
+      {
+        "code": "ICYA-3203",
+        "name": "GERENCIA PROY CONSTRUCCION"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "FUNDAMENTOS DE CIRCUITOS"
+      },
+      {
+        "code": "IELE-1081",
+        "name": "TALLER IEE 1"
+      },
+      {
+        "code": "IELE-1200",
+        "name": "FUNDAMENTOS SISTEMAS DIGITALES"
+      },
+      {
+        "code": "IELE-2009",
+        "name": "COMPUTACION CIENTÍFICA EN IEE"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "MATERIALES PARA IEE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "ANÁLISIS DE SISTEMS DE CONTROL"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "SEÑALES"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "MODELOS PROBABILÍSTICOS"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "PROBABILIDAD Y ESTADÍSTICA II"
+      },
+      {
+        "code": "IIND-2111",
+        "name": "FUNDAM. DE ANALÍTICA DE DATOS"
+      },
+      {
+        "code": "IIND-2304",
+        "name": "MODELADO Y SIMUL. SISTÉMICA"
+      },
+      {
+        "code": "IIND-2501",
+        "name": "MODELADO EN OPTIMIZACIÓN"
+      },
+      {
+        "code": "IIND-3312",
+        "name": "INNOVAC.EMPREND. EN INGE"
+      },
+      {
+        "code": "IIND-3315",
+        "name": "HERRAM.COMUNIC. Y TRAB.EQUIPO"
+      },
+      {
+        "code": "IING-1201",
+        "name": "RESOLVIENDO RETOS STEM"
+      },
+      {
+        "code": "IMEC-1201",
+        "name": "TERMOFLUIDOS I"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "CIENCIA DE MATERIALES"
+      },
+      {
+        "code": "IMEC-1505",
+        "name": "DISEÑO GRÁFICO EN INGENIERÍA"
+      },
+      {
+        "code": "IMEC-1543",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "IMEC-2001",
+        "name": "HERRAMIENTAS COMPUTACIONALES"
+      },
+      {
+        "code": "IMEC-2423",
+        "name": "INGENIERÍA DE EMPAQUE"
+      },
+      {
+        "code": "IMEC-3370",
+        "name": "HIDROGENO EN LA INDUSTRIA AUTOMOTRIZ"
+      },
+      {
+        "code": "IQYA-2010",
+        "name": "BALANCES DE MATERIA Y ENERGÍA"
+      },
+      {
+        "code": "IQYA-2020",
+        "name": "TERMODINÁMICA"
+      },
+      {
+        "code": "IQYA-2024",
+        "name": "NUTRICIÓN"
+      },
+      {
+        "code": "IQYA-2042",
+        "name": "HERRAMIENTAS DIS. EXP. IQUI"
+      }
+    ],
     "2025-2": [
       {
         "code": "IBIO-2099",
