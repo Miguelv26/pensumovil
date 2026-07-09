@@ -51,6 +51,7 @@ import {
   buildInverseHomologationMap,
 } from '@/lib/services/homologationService'
 import { useHomologationSync } from '@/lib/hooks/useHomologationSync'
+import ElectiveSelectorPanel from './course-map/ElectiveSelectorPanel'
 import {
   buildReplacedByMap,
   filterAvailableCLEs,
@@ -309,7 +310,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const [extraCreditApproved, setExtraCreditApproved] = useState(false)
   const [nonReformedHighLoadApproved, setNonReformedHighLoadApproved] = useState(false)
   const [showHelpPanel, setShowHelpPanel] = useState(false)
-  const [scienceElectiveSearchQuery, setScienceElectiveSearchQuery] = useState('')
+
 
   // Áreas: solo aplican a ciertos pensums (2025 / 2026) — gate the UI and filtering
   const isAreaApplicable = useMemo(() => {
@@ -1047,59 +1048,17 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
 
   const scienceElectiveSemesters = useMemo(() => {
     if (!scienceElectivesData?.semesters) return [] as Array<{ semester: string; candidates: Array<{ code: string; name: string }> }>
-
     return Object.entries(scienceElectivesData.semesters)
       .map(([semester, candidates]) => ({ semester, candidates }))
       .sort((a, b) => b.semester.localeCompare(a.semester))
   }, [scienceElectivesData])
 
-  const filteredScienceElectiveSemesters = useMemo(() => {
-    const normalizedQuery = scienceElectiveSearchQuery.trim().toLowerCase()
-    if (!normalizedQuery) return scienceElectiveSemesters
-
-    return scienceElectiveSemesters
-      .map(({ semester, candidates }) => {
-        const filteredCandidates = candidates.filter(candidate => {
-          const code = candidate.code.toLowerCase()
-          const name = candidate.name.toLowerCase()
-          return code.includes(normalizedQuery) || name.includes(normalizedQuery)
-        })
-
-        return {
-          semester,
-          candidates: filteredCandidates,
-        }
-      })
-      .filter(group => group.candidates.length > 0)
-  }, [scienceElectiveSemesters, scienceElectiveSearchQuery])
-
   const engineeringElectiveSemesters = useMemo(() => {
     if (!engineeringElectivesData?.semesters) return [] as Array<{ semester: string; candidates: Array<{ code: string; name: string }> }>
-
     return Object.entries(engineeringElectivesData.semesters)
       .map(([semester, candidates]) => ({ semester, candidates }))
       .sort((a, b) => b.semester.localeCompare(a.semester))
   }, [engineeringElectivesData])
-
-  const filteredEngineeringElectiveSemesters = useMemo(() => {
-    const normalizedQuery = scienceElectiveSearchQuery.trim().toLowerCase()
-    if (!normalizedQuery) return engineeringElectiveSemesters
-
-    return engineeringElectiveSemesters
-      .map(({ semester, candidates }) => {
-        const filteredCandidates = candidates.filter(candidate => {
-          const code = candidate.code.toLowerCase()
-          const name = candidate.name.toLowerCase()
-          return code.includes(normalizedQuery) || name.includes(normalizedQuery)
-        })
-
-        return {
-          semester,
-          candidates: filteredCandidates,
-        }
-      })
-      .filter(group => group.candidates.length > 0)
-  }, [engineeringElectiveSemesters, scienceElectiveSearchQuery])
 
   const selectedCourseHomologationCandidates = useMemo(() => {
     if (!isOldCurriculum || !selectedCourse) return [] as Array<{ code: string; name: string; credits: number }>
@@ -2024,178 +1983,32 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               </div>
 
               {selectedCourse && isScientificElectiveCode(selectedCourse.code) && (
-                <div>
-                  <p className={`mb-2 text-xs uppercase tracking-wide ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
-                    Homologación de Electiva en Ciencias
-                  </p>
-                  <div className="mb-2">
-                    <input
-                      type="text"
-                      value={scienceElectiveSearchQuery}
-                      onChange={event => setScienceElectiveSearchQuery(event.target.value)}
-                      placeholder="Buscar por código o nombre..."
-                      className={`w-full rounded-md border px-2.5 py-1.5 text-xs outline-none transition ${theme === 'dark'
-                        ? 'border-slate-700 bg-slate-800 text-slate-100 placeholder:text-slate-400 focus:border-sky-500'
-                        : 'border-slate-300 bg-white text-slate-900 placeholder:text-slate-500 focus:border-sky-500'}`}
-                    />
-                  </div>
-                  {scienceElectiveSemesters.length > 0 ? (
-                    <div className={`max-h-[300px] space-y-2 overflow-y-auto rounded-lg pr-1 ${theme === 'dark' ? 'scrollbar-thumb-slate-700 scrollbar-track-slate-900/40' : ''}`}>
-                      {filteredScienceElectiveSemesters.map(({ semester, candidates }) => (
-                        <details
-                          key={semester}
-                          open={scienceElectivesSemester === semester || scienceElectiveSearchQuery.trim().length > 0}
-                          className={`rounded-lg border ${theme === 'dark' ? 'border-slate-700 bg-slate-800' : 'border-slate-300 bg-slate-50'}`}
-                        >
-                          <summary className={`cursor-pointer list-none px-3 py-2 text-xs font-semibold uppercase tracking-wide ${theme === 'dark' ? 'text-slate-200' : 'text-slate-700'}`}>
-                            Semestre {semester}
-                          </summary>
-                          <div className="space-y-2 px-2 pb-2">
-                            {candidates.map(candidate => {
-                              const mappedToCurrent = homologations.get(selectedCourse.code)
-                              const mappedByOther = Array.from(homologations.entries()).find(([newCode, sourceCode]) => {
-                                return newCode !== selectedCourse.code && isScientificElectiveCode(newCode) && sourceCode === candidate.code
-                              })
-                              const isMappedToSelected = mappedToCurrent === candidate.code
-                              const disabledByOther = Boolean(mappedByOther) && !isMappedToSelected
-
-                              return (
-                                <div
-                                  key={candidate.code}
-                                  className={`rounded-lg border p-2 ${theme === 'dark' ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-white'}`}
-                                >
-                                  <div className="mb-1 flex items-center justify-between gap-2">
-                                    <p className="text-xs font-semibold leading-tight">{candidate.name}</p>
-                                    <div className="flex items-center gap-1.5">
-                                      <span className={`rounded px-1.5 py-0.5 text-[10px] ${theme === 'dark' ? 'bg-slate-700 text-slate-200' : 'bg-slate-200 text-slate-700'}`}>
-                                        {candidate.code}
-                                      </span>
-                                    </div>
-                                  </div>
-                                  <div className="flex items-center justify-between gap-2">
-                                    <span className={`text-[11px] ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
-                                      {disabledByOther ? `Ya usada en ${mappedByOther?.[0]}` : ''}
-                                    </span>
-                                    <button
-                                      type="button"
-                                      disabled={disabledByOther}
-                                      onClick={() => handleScienceElectiveSelectionToggle(candidate.code)}
-                                      className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${isMappedToSelected
-                                        ? (theme === 'dark' ? 'bg-indigo-900/40 text-indigo-200 hover:bg-indigo-900/60' : 'bg-indigo-100 text-indigo-700 hover:bg-indigo-200')
-                                        : disabledByOther
-                                          ? (theme === 'dark' ? 'cursor-not-allowed bg-slate-700 text-slate-400' : 'cursor-not-allowed bg-slate-200 text-slate-500')
-                                          : (theme === 'dark' ? 'bg-blue-700 text-white hover:bg-blue-600' : 'bg-blue-600 text-white hover:bg-blue-700')}`}
-                                    >
-                                      {isMappedToSelected ? 'Quitar homologación' : 'Homologar con esta'}
-                                    </button>
-                                  </div>
-                                </div>
-                              )
-                            })}
-                          </div>
-                        </details>
-                      ))}
-                      {filteredScienceElectiveSemesters.length === 0 && (
-                        <p className={`rounded-md px-2 py-2 text-xs ${theme === 'dark' ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-600'}`}>
-                          No se encontraron electivas con ese criterio de búsqueda.
-                        </p>
-                      )}
-                    </div>
-                  ) : (
-                    <p className={theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}>
-                      No hay una lista de materias de ciencias configurada por semestre.
-                    </p>
-                  )}
-                </div>
+                <ElectiveSelectorPanel
+                  kind="science"
+                  semesters={scienceElectiveSemesters}
+                  defaultOpenSemester={scienceElectivesSemester}
+                  homologations={homologations}
+                  selectedCourseCode={selectedCourse.code}
+                  isElectiveCode={isScientificElectiveCode}
+                  onToggle={handleScienceElectiveSelectionToggle}
+                  theme={theme}
+                />
               )}
 
               {selectedCourse && isEngineeringElectiveCode(selectedCourse.code) && (
-                <div>
-                  <p className={`mb-2 text-xs uppercase tracking-wide ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
-                    Homologación de Electiva de Otra Ingeniería
-                  </p>
-                  <div className="mb-2">
-                    <input
-                      type="text"
-                      value={scienceElectiveSearchQuery}
-                      onChange={event => setScienceElectiveSearchQuery(event.target.value)}
-                      placeholder="Buscar por código o nombre..."
-                      className={`w-full rounded-md border px-2.5 py-1.5 text-xs outline-none transition ${theme === 'dark'
-                        ? 'border-slate-700 bg-slate-800 text-slate-100 placeholder:text-slate-400 focus:border-sky-500'
-                        : 'border-slate-300 bg-white text-slate-900 placeholder:text-slate-500 focus:border-sky-500'}`}
-                    />
-                  </div>
-                  {engineeringElectiveSemesters.length > 0 ? (
-                    <div className={`max-h-[300px] space-y-2 overflow-y-auto rounded-lg pr-1 ${theme === 'dark' ? 'scrollbar-thumb-slate-700 scrollbar-track-slate-900/40' : ''}`}>
-                      {filteredEngineeringElectiveSemesters.map(({ semester, candidates }) => (
-                        <details
-                          key={semester}
-                          open={engineeringElectivesSemester === semester || scienceElectiveSearchQuery.trim().length > 0}
-                          className={`rounded-lg border ${theme === 'dark' ? 'border-slate-700 bg-slate-800' : 'border-slate-300 bg-slate-50'}`}
-                        >
-                          <summary className={`cursor-pointer list-none px-3 py-2 text-xs font-semibold uppercase tracking-wide ${theme === 'dark' ? 'text-slate-200' : 'text-slate-700'}`}>
-                            Semestre {semester}
-                          </summary>
-                          <div className="space-y-2 px-2 pb-2">
-                            {candidates.map(candidate => {
-                              const mappedToCurrent = homologations.get(selectedCourse.code)
-                              const mappedByOther = Array.from(homologations.entries()).find(([newCode, sourceCode]) => {
-                                return newCode !== selectedCourse.code && isEngineeringElectiveCode(newCode) && sourceCode === candidate.code
-                              })
-                              const isMappedToSelected = mappedToCurrent === candidate.code
-                              const disabledByOther = Boolean(mappedByOther) && !isMappedToSelected
-
-                              return (
-                                <div
-                                  key={candidate.code}
-                                  className={`rounded-lg border p-2 ${theme === 'dark' ? 'border-slate-700 bg-slate-900/40' : 'border-slate-200 bg-white'}`}
-                                >
-                                  <div className="mb-1 flex items-center justify-between gap-2">
-                                    <p className="text-xs font-semibold leading-tight">{candidate.name}</p>
-                                    <div className="flex items-center gap-1.5">
-                                      <span className={`rounded px-1.5 py-0.5 text-[10px] ${theme === 'dark' ? 'bg-slate-700 text-slate-200' : 'bg-slate-200 text-slate-700'}`}>
-                                        {candidate.code}
-                                      </span>
-                                    </div>
-                                  </div>
-                                  <div className="flex items-center justify-between gap-2">
-                                    <span className={`text-[11px] ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
-                                      {disabledByOther ? `Ya usada en ${mappedByOther?.[0]}` : ''}
-                                    </span>
-                                    <button
-                                      type="button"
-                                      disabled={disabledByOther}
-                                      onClick={() => handleEngineeringElectiveSelectionToggle(candidate.code)}
-                                      className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${isMappedToSelected
-                                        ? (theme === 'dark' ? 'bg-indigo-900/40 text-indigo-200 hover:bg-indigo-900/60' : 'bg-indigo-100 text-indigo-700 hover:bg-indigo-200')
-                                        : disabledByOther
-                                          ? (theme === 'dark' ? 'cursor-not-allowed bg-slate-700 text-slate-400' : 'cursor-not-allowed bg-slate-200 text-slate-500')
-                                          : (theme === 'dark' ? 'bg-blue-700 text-white hover:bg-blue-600' : 'bg-blue-600 text-white hover:bg-blue-700')}`}
-                                    >
-                                      {isMappedToSelected ? 'Quitar homologación' : 'Homologar con esta'}
-                                    </button>
-                                  </div>
-                                </div>
-                              )
-                            })}
-                          </div>
-                        </details>
-                      ))}
-                      {filteredEngineeringElectiveSemesters.length === 0 && (
-                        <p className={`rounded-md px-2 py-2 text-xs ${theme === 'dark' ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-600'}`}>
-                          No se encontraron electivas con ese criterio de búsqueda.
-                        </p>
-                      )}
-                    </div>
-                  ) : (
-                    <p className={theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}>
-                      No hay una lista de materias de otra ingeniería configurada por semestre.
-                    </p>
-                  )}
-                </div>
+                <ElectiveSelectorPanel
+                  kind="engineering"
+                  semesters={engineeringElectiveSemesters}
+                  defaultOpenSemester={engineeringElectivesSemester}
+                  homologations={homologations}
+                  selectedCourseCode={selectedCourse.code}
+                  isElectiveCode={isEngineeringElectiveCode}
+                  onToggle={handleEngineeringElectiveSelectionToggle}
+                  theme={theme}
+                />
               )}
 
-              {isOldCurriculum && selectedCourse && selectedCourseHomologationCandidates.length > 0 && (
+                            {isOldCurriculum && selectedCourse && selectedCourseHomologationCandidates.length > 0 && (
                 <div>
                   <p className={`mb-2 text-xs uppercase tracking-wide ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
                     Homologación desde plan nuevo
