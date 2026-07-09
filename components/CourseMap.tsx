@@ -24,10 +24,6 @@ import {
   getOptionalChoices,
   saveOptionalChoices,
   OptionalCourseChoice,
-  getHomologations,
-  addHomologation,
-  removeHomologation,
-  saveHomologations,
   getExtraCreditApproval,
   getNonReformedHighLoadApproval,
   saveExtraCreditApproval,
@@ -52,9 +48,9 @@ import {
   resolveCurriculumMaxCreditsPerSemester,
 } from '@/lib/curriculumConfig'
 import {
-  mergeHomologationMappings,
   buildInverseHomologationMap,
 } from '@/lib/services/homologationService'
+import { useHomologationSync } from '@/lib/hooks/useHomologationSync'
 import {
   buildReplacedByMap,
   filterAvailableCLEs,
@@ -296,7 +292,12 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const [infoPanelCollapsed, setInfoPanelCollapsed] = useState(false)
   const [showHomologationModal, setShowHomologationModal] = useState(false)
   const [homologationCourse, setHomologationCourse] = useState<Course | null>(null)
-  const [homologations, setHomologations] = useState<Map<string, string>>(new Map())
+  const isOldCurriculum = isOldCurriculumProp ?? curriculumConfig?.isOldCurriculum ?? false
+  const otherVersionKey = useMemo(
+    () => getCounterpartStorageKey(storageKey, curriculumConfig),
+    [storageKey, curriculumConfig]
+  )
+  const {homologations, loadHomologations, applyHomologation, removeHomologationSync, clearHomologations } = useHomologationSync({ storageKey, otherVersionKey })
   const [showReverseHomologationModal, setShowReverseHomologationModal] = useState(false)
   const [reverseHomologationCourse, setReverseHomologationCourse] = useState<Course | null>(null)
   const [showElectivasInfo, setShowElectivasInfo] = useState(false)
@@ -349,13 +350,6 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     [helpPanelId, curriculumConfig?.helpPanel]
   )
 
-  const isOldCurriculum = isOldCurriculumProp ?? curriculumConfig?.isOldCurriculum ?? false
-
-  const otherVersionKey = useMemo(
-    () => getCounterpartStorageKey(storageKey, curriculumConfig),
-    [storageKey, curriculumConfig]
-  )
-
   useEffect(() => {
     setMounted(true)
     
@@ -368,17 +362,12 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     // Combinar: cursos que estén completados en cualquier pensum
     const mergedCompleted = new Set([...thisVersionCompleted, ...otherVersionCompleted])
     
-    // Cargar homologaciones de AMBOS pensums
-    const thisVersionHomologs = getHomologations(storageKey)
-    const otherVersionHomologs = getHomologations(otherVersionKey)
-    const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
-    
     setCompletedCourses(mergedCompleted)
     setOptionalChoices(getOptionalChoices(storageKey))
-    setHomologations(mergedHomologs)
+    loadHomologations()
     setExtraCreditApproved(getExtraCreditApproval(storageKey))
     setNonReformedHighLoadApproved(getNonReformedHighLoadApproval(storageKey))
-  }, [storageKey, otherVersionKey])
+  }, [storageKey, otherVersionKey, loadHomologations])
 
   useEffect(() => {
     if (selectedCourseCode && !indexes.courseMap.has(selectedCourseCode)) {
@@ -898,52 +887,21 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
 
   const handleHomologationConfirm = useCallback((selectedOldCode: string) => {
     if (!homologationCourse) return
-    const newCompleted = new Set(completedCourses)
-    resolveUnifiedCompletionCodes(homologationCourse.code).forEach(code => newCompleted.add(code))
-    saveCompletedCourses(newCompleted, storageKey)
+    const extraCodes = resolveUnifiedCompletionCodes(homologationCourse.code)
+    const { newCompleted } = applyHomologation(homologationCourse.code, selectedOldCode, completedCourses, extraCodes)
     setCompletedCourses(newCompleted)
-
-    // Guardar la homologación en AMBOS pensums para sincronización bidireccional
-    addHomologation(homologationCourse.code, selectedOldCode, storageKey)
-    
-    // También guardar en el otro pensum
-    addHomologation(homologationCourse.code, selectedOldCode, otherVersionKey)
-
-    // Recargar con merge de ambos
-    const thisVersionHomologs = getHomologations(storageKey)
-    const otherVersionHomologs = getHomologations(otherVersionKey)
-    const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
-    setHomologations(mergedHomologs)
-
     setShowHomologationModal(false)
     setHomologationCourse(null)
-  }, [homologationCourse, completedCourses, storageKey, otherVersionKey, resolveUnifiedCompletionCodes])
+  }, [homologationCourse, completedCourses, applyHomologation, resolveUnifiedCompletionCodes])
 
   const handleReverseHomologationConfirm = useCallback((selectedOldCode: string) => {
     if (!reverseHomologationCourse) return
-
-    const newCompleted = new Set(completedCourses)
-    resolveUnifiedCompletionCodes(reverseHomologationCourse.code).forEach(code => newCompleted.add(code))
-    newCompleted.add(selectedOldCode)
-
-    saveCompletedCourses(newCompleted, storageKey)
+    const extraCodes = [...resolveUnifiedCompletionCodes(reverseHomologationCourse.code), selectedOldCode]
+    const { newCompleted } = applyHomologation(reverseHomologationCourse.code, selectedOldCode, completedCourses, extraCodes)
     setCompletedCourses(newCompleted)
-
-    // Guardar la homologación en AMBOS pensums para sincronización bidireccional
-    addHomologation(reverseHomologationCourse.code, selectedOldCode, storageKey)
-    
-    // También guardar en el otro pensum
-    addHomologation(reverseHomologationCourse.code, selectedOldCode, otherVersionKey)
-    
-    // Recargar con merge de ambos
-    const thisVersionHomologs = getHomologations(storageKey)
-    const otherVersionHomologs = getHomologations(otherVersionKey)
-    const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
-    setHomologations(mergedHomologs)
-
     setShowReverseHomologationModal(false)
     setReverseHomologationCourse(null)
-  }, [reverseHomologationCourse, completedCourses, storageKey, otherVersionKey, resolveUnifiedCompletionCodes])
+  }, [reverseHomologationCourse, completedCourses, applyHomologation, resolveUnifiedCompletionCodes])
 
   const closeHomologationModal = useCallback(() => {
     setShowHomologationModal(false)
@@ -965,9 +923,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     saveOptionalChoices(emptyChoices, storageKey)
     setOptionalChoices(emptyChoices)
 
-    const emptyHomologations = new Map<string, string>()
-    saveHomologations(emptyHomologations, storageKey)
-    setHomologations(emptyHomologations)
+    clearHomologations()
   }, [resetLayout, storageKey])
 
   const handleClearAll = useCallback(() => {
@@ -1163,112 +1119,60 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     if (!isOldCurriculum || !selectedCourse) return
 
     const currentlyMappedOld = homologations.get(newCourseCode)
-    const newCompleted = new Set(completedCourses)
 
     if (currentlyMappedOld === selectedCourse.code) {
-      resolveUnifiedCompletionCodes(newCourseCode).forEach(code => newCompleted.delete(code))
-
-      removeHomologation(newCourseCode, storageKey)
-      removeHomologation(newCourseCode, otherVersionKey)
-
-      const thisVersionHomologs = getHomologations(storageKey)
-      const otherVersionHomologs = getHomologations(otherVersionKey)
-      const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
-      setHomologations(mergedHomologs)
-
-      const isOldStillLinked = Array.from(mergedHomologs.values()).includes(selectedCourse.code)
-      if (!isOldStillLinked) {
-        newCompleted.delete(selectedCourse.code)
-      }
-
-      saveCompletedCourses(newCompleted, storageKey)
+      const codesToRemove = resolveUnifiedCompletionCodes(newCourseCode)
+      const { newCompleted } = removeHomologationSync(
+        newCourseCode,
+        codesToRemove,
+        completedCourses,
+        selectedCourse.code
+      )
       setCompletedCourses(newCompleted)
       return
     }
 
-    resolveUnifiedCompletionCodes(newCourseCode).forEach(code => newCompleted.add(code))
-    resolveUnifiedCompletionCodes(selectedCourse.code).forEach(code => newCompleted.add(code))
-    saveCompletedCourses(newCompleted, storageKey)
+    const extraCodes = [
+      ...resolveUnifiedCompletionCodes(newCourseCode),
+      ...resolveUnifiedCompletionCodes(selectedCourse.code),
+    ]
+    const { newCompleted } = applyHomologation(newCourseCode, selectedCourse.code, completedCourses, extraCodes)
     setCompletedCourses(newCompleted)
-
-    addHomologation(newCourseCode, selectedCourse.code, storageKey)
-    addHomologation(newCourseCode, selectedCourse.code, otherVersionKey)
-
-    const thisVersionHomologs = getHomologations(storageKey)
-    const otherVersionHomologs = getHomologations(otherVersionKey)
-    const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
-    setHomologations(mergedHomologs)
-  }, [isOldCurriculum, selectedCourse, homologations, completedCourses, storageKey, otherVersionKey, resolveUnifiedCompletionCodes])
+  }, [isOldCurriculum, selectedCourse, homologations, completedCourses, applyHomologation, removeHomologationSync, resolveUnifiedCompletionCodes])
 
   const handleScienceElectiveSelectionToggle = useCallback((sourceCourseCode: string) => {
     if (!selectedCourse) return
     if (!isScientificElectiveCode(selectedCourse.code)) return
 
     const currentSource = homologations.get(selectedCourse.code)
-    const newCompleted = new Set(completedCourses)
+    const unifiedCodes = resolveUnifiedCompletionCodes(selectedCourse.code)
 
     if (currentSource === sourceCourseCode) {
-      removeHomologation(selectedCourse.code, storageKey)
-      removeHomologation(selectedCourse.code, otherVersionKey)
-
-      const thisVersionHomologs = getHomologations(storageKey)
-      const otherVersionHomologs = getHomologations(otherVersionKey)
-      const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
-      setHomologations(mergedHomologs)
-
-      resolveUnifiedCompletionCodes(selectedCourse.code).forEach(code => newCompleted.delete(code))
-      saveCompletedCourses(newCompleted, storageKey)
+      const { newCompleted } = removeHomologationSync(selectedCourse.code, unifiedCodes, completedCourses)
       setCompletedCourses(newCompleted)
       return
     }
 
-    addHomologation(selectedCourse.code, sourceCourseCode, storageKey)
-    addHomologation(selectedCourse.code, sourceCourseCode, otherVersionKey)
-
-    const thisVersionHomologs = getHomologations(storageKey)
-    const otherVersionHomologs = getHomologations(otherVersionKey)
-    const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
-    setHomologations(mergedHomologs)
-
-    resolveUnifiedCompletionCodes(selectedCourse.code).forEach(code => newCompleted.add(code))
-    saveCompletedCourses(newCompleted, storageKey)
+    const { newCompleted } = applyHomologation(selectedCourse.code, sourceCourseCode, completedCourses, unifiedCodes)
     setCompletedCourses(newCompleted)
-  }, [selectedCourse, isScientificElectiveCode, homologations, completedCourses, storageKey, otherVersionKey, resolveUnifiedCompletionCodes])
+  }, [selectedCourse, isScientificElectiveCode, homologations, completedCourses, applyHomologation, removeHomologationSync, resolveUnifiedCompletionCodes])
 
   const handleEngineeringElectiveSelectionToggle = useCallback((sourceCourseCode: string) => {
     if (!selectedCourse) return
     if (!isEngineeringElectiveCode(selectedCourse.code)) return
 
     const currentSource = homologations.get(selectedCourse.code)
-    const newCompleted = new Set(completedCourses)
+    const unifiedCodes = resolveUnifiedCompletionCodes(selectedCourse.code)
 
     if (currentSource === sourceCourseCode) {
-      removeHomologation(selectedCourse.code, storageKey)
-      removeHomologation(selectedCourse.code, otherVersionKey)
-
-      const thisVersionHomologs = getHomologations(storageKey)
-      const otherVersionHomologs = getHomologations(otherVersionKey)
-      const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
-      setHomologations(mergedHomologs)
-
-      resolveUnifiedCompletionCodes(selectedCourse.code).forEach(code => newCompleted.delete(code))
-      saveCompletedCourses(newCompleted, storageKey)
+      const { newCompleted } = removeHomologationSync(selectedCourse.code, unifiedCodes, completedCourses)
       setCompletedCourses(newCompleted)
       return
     }
 
-    addHomologation(selectedCourse.code, sourceCourseCode, storageKey)
-    addHomologation(selectedCourse.code, sourceCourseCode, otherVersionKey)
-
-    const thisVersionHomologs = getHomologations(storageKey)
-    const otherVersionHomologs = getHomologations(otherVersionKey)
-    const mergedHomologs = mergeHomologationMappings(thisVersionHomologs, otherVersionHomologs)
-    setHomologations(mergedHomologs)
-
-    resolveUnifiedCompletionCodes(selectedCourse.code).forEach(code => newCompleted.add(code))
-    saveCompletedCourses(newCompleted, storageKey)
+    const { newCompleted } = applyHomologation(selectedCourse.code, sourceCourseCode, completedCourses, unifiedCodes)
     setCompletedCourses(newCompleted)
-  }, [selectedCourse, isEngineeringElectiveCode, homologations, completedCourses, storageKey, otherVersionKey, resolveUnifiedCompletionCodes])
+  }, [selectedCourse, isEngineeringElectiveCode, homologations, completedCourses, applyHomologation, removeHomologationSync, resolveUnifiedCompletionCodes])
 
   const selectedPrereqSet = useMemo(
     () => (infoPanelCollapsed ? new Set<string>() : new Set(selectedCourse?.prereq ?? [])),
@@ -2401,5 +2305,3 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     </div>
   )
 }
-
-
