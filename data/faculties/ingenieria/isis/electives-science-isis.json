@@ -1,5 +1,521 @@
 {
   "semesters": {
+    "2026-2": [
+      {
+        "code": "BIOL-1300",
+        "name": "BIOLOGÍA DE ORGANISMOS"
+      },
+      {
+        "code": "BIOL-2205",
+        "name": "INFERENCIA E INFORMÁTICA"
+      },
+      {
+        "code": "FCIE-1010",
+        "name": "INTRODUCCIÓN A LAS CIENCIAS"
+      },
+      {
+        "code": "FCIE-1200",
+        "name": "TALLER DE NARRATIVA CIÉNTIFICA"
+      },
+      {
+        "code": "FISI-1039",
+        "name": "LABORATORIO DE ONDAS Y FLUIDOS"
+      },
+      {
+        "code": "FISI-1080",
+        "name": "INTRODUCCIÓN A LA NANOCIENCIA"
+      },
+      {
+        "code": "FISI-1090",
+        "name": "INTRODUCCIÓN A LA ASTRONOMÍA GENERAL"
+      },
+      {
+        "code": "FISI-1100",
+        "name": "FUNDAMENTOS DE FÍSICA"
+      },
+      {
+        "code": "FISI-1502",
+        "name": "INTRODUCCIÓN A FÍSICA"
+      },
+      {
+        "code": "FISI-1538",
+        "name": "ONDAS Y FLUIDOS"
+      },
+      {
+        "code": "FISI-1548",
+        "name": "FISICA MODERNA"
+      },
+      {
+        "code": "FISI-1549",
+        "name": "LABORATORIO FÍSICA MODERNA"
+      },
+      {
+        "code": "FISI-2526",
+        "name": "MÉTODOS COMPUTACIONALES 1"
+      },
+      {
+        "code": "FISI-2540",
+        "name": "TERMODINÁMICA"
+      },
+      {
+        "code": "FISI-2632",
+        "name": "ELECTROMAGNETISMO 1"
+      },
+      {
+        "code": "FISI-2940",
+        "name": "ASTROFÍSICA EXTRAGALÁCTICA"
+      },
+      {
+        "code": "FISI-3903",
+        "name": "CURSO DIRIGIDO DE ASTRONOMÍA"
+      },
+      {
+        "code": "GEOC-1002",
+        "name": "CIENCIAS DE LA TIERRA"
+      },
+      {
+        "code": "GEOC-1006",
+        "name": "PROCESOS EXÓGENOS"
+      },
+      {
+        "code": "IBIO-2099",
+        "name": "FISIOL. CUANTIT. ING. BIOMEDI1"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "QUÍMICA AMBIENTAL"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "MODELACIÓN Y ANÁLISIS NUMÉRICO"
+      },
+      {
+        "code": "ICYA-2101",
+        "name": "TERMOQUIMICA AMBIENTAL"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "FUNDAMENTOS DE CIRCUITOS"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "FUNDAMENTOS DE CIRCUITOS"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "SISTEMAS DINÁMICOS"
+      },
+      {
+        "code": "IELE-2002",
+        "name": "TEORÍA ELECTROMAGNÉTICA"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "MATERIALES PARA IEE"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "SEÑALES"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "MODELOS PROBABILÍSTICOS"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "PROBABILIDAD Y ESTADÍSTICA II"
+      },
+      {
+        "code": "IMEC-1543",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "IQYA-2011",
+        "name": "BALANCES DE MATERIA"
+      },
+      {
+        "code": "IQYA-2020",
+        "name": "TERMODINÁMICA"
+      },
+      {
+        "code": "IQYA-2042",
+        "name": "HERRAMIENTAS DIS. EXP. IQUI"
+      },
+      {
+        "code": "MATE-1064",
+        "name": "PENSAMIENTO A TRAVES DE LOS NÚMEROS"
+      },
+      {
+        "code": "MATE-1107",
+        "name": "ALGEBRA LINEAL 2"
+      },
+      {
+        "code": "MATE-1110",
+        "name": "GEOMETRÍA EUCLIDIANA"
+      },
+      {
+        "code": "MATE-1506",
+        "name": "PROB.Y ESTADÍSTICA 2"
+      },
+      {
+        "code": "MATE-1741",
+        "name": "BIOESTADÍSTICA"
+      },
+      {
+        "code": "MATE-2101",
+        "name": "ALGEBRA ABSTRACTA 1"
+      },
+      {
+        "code": "MATE-2105",
+        "name": "CIENCIA DE DATOS APLICADA"
+      },
+      {
+        "code": "MATE-2201",
+        "name": "ANÁLISIS 1"
+      },
+      {
+        "code": "MATE-2210",
+        "name": "CALC VARIABLE COMPL (INGENIER)"
+      },
+      {
+        "code": "MATE-2211",
+        "name": "CÁLCULO VARIABLE COMPLEJA"
+      },
+      {
+        "code": "MATE-2301",
+        "name": "ECUACIONES DIFERENCIALES"
+      },
+      {
+        "code": "MATE-2303",
+        "name": "ECUAC.DIFERENCIAL.(INGENIERÍA)"
+      },
+      {
+        "code": "MATE-2711",
+        "name": "MÉTODOS MATEM. PARA ECONO."
+      },
+      {
+        "code": "MATE-3220",
+        "name": "MEDIDA E INTEGRACIÓN"
+      },
+      {
+        "code": "MATE-3712",
+        "name": "TEORÍA DE JUEGOS"
+      },
+      {
+        "code": "MBIO-1100",
+        "name": "BIOLOGÍA CELULAR-TEO"
+      },
+      {
+        "code": "MBIO-1102",
+        "name": "BIOLOGÍA DE MICROORGANISMOS"
+      },
+      {
+        "code": "MBIO-1103",
+        "name": "PRÁCTICAS LAB. MICROBIO Y BIOL"
+      },
+      {
+        "code": "MBIO-2102",
+        "name": "BIOLOGÍA MOLECULAR-TEO"
+      },
+      {
+        "code": "MBIO-2103",
+        "name": "BIOLOGÍA MOLECULAR-LAB"
+      },
+      {
+        "code": "MBIO-2104",
+        "name": "FUND.BIOL.CELULAR Y MOLECULAR"
+      },
+      {
+        "code": "QUIM-1103",
+        "name": "QUÍMICA"
+      },
+      {
+        "code": "QUIM-1105",
+        "name": "APLICACIONES DE QUÍMICA"
+      },
+      {
+        "code": "QUIM-1110",
+        "name": "INTROD TEOR DE ÁTOMOS Y MOLEC"
+      },
+      {
+        "code": "QUIM-1112",
+        "name": "LAB. QUÍMICA FUNDAMENTAL"
+      },
+      {
+        "code": "QUIM-1301",
+        "name": "QUÍMICA ORGÁNICA"
+      },
+      {
+        "code": "QUIM-1302",
+        "name": "LAB DE QUÍMICA ORGÁNICA"
+      },
+      {
+        "code": "QUIM-1303",
+        "name": "FUNDAMENTOS QUÍMICA ORGÁNICA"
+      },
+      {
+        "code": "QUIM-2620",
+        "name": "QUIMICA ANALITICA I"
+      }
+    ],
+    "2026-1": [
+      {
+        "code": "BIOL-1300",
+        "name": "BIOLOGÍA DE ORGANISMOS"
+      },
+      {
+        "code": "BIOL-1501",
+        "name": "SIST. T.: SOST., REST. Y CONS."
+      },
+      {
+        "code": "BIOL-2205",
+        "name": "INFERENCIA E INFORMÁTICA"
+      },
+      {
+        "code": "FCIE-1010",
+        "name": "INTRODUCCIÓN A LAS CIENCIAS"
+      },
+      {
+        "code": "FCIE-1200",
+        "name": "TALLER DE NARRATIVA CIÉNTIFICA"
+      },
+      {
+        "code": "FISI-1039",
+        "name": "LABORATORIO DE ONDAS Y FLUIDOS"
+      },
+      {
+        "code": "FISI-1080",
+        "name": "INTRODUCCIÓN A LA NANOCIENCIA"
+      },
+      {
+        "code": "FISI-1090",
+        "name": "INTRODUCCIÓN A LA ASTRONOMÍA GENERAL"
+      },
+      {
+        "code": "FISI-1100",
+        "name": "FUNDAMENTOS DE FÍSICA"
+      },
+      {
+        "code": "FISI-1502",
+        "name": "INTRODUCCIÓN A FÍSICA"
+      },
+      {
+        "code": "FISI-1538",
+        "name": "ONDAS Y FLUIDOS"
+      },
+      {
+        "code": "FISI-1548",
+        "name": "FISICA MODERNA"
+      },
+      {
+        "code": "FISI-1549",
+        "name": "LABORATORIO FÍSICA MODERNA"
+      },
+      {
+        "code": "FISI-2526",
+        "name": "MÉTODOS COMPUTACIONALES 1"
+      },
+      {
+        "code": "FISI-2540",
+        "name": "TERMODINÁMICA"
+      },
+      {
+        "code": "FISI-3027",
+        "name": "INTR A LA COMPUTACIÓN CUÁNTICA"
+      },
+      {
+        "code": "GEOC-1002",
+        "name": "GEOCIENCIAS"
+      },
+      {
+        "code": "GEOC-1006",
+        "name": "PROCESOS EXÓGENOS"
+      },
+      {
+        "code": "IBIO-2099",
+        "name": "FISIOL. CUANTIT. ING. BIOMEDI1"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "QUÍMICA AMBIENTAL"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "MODELACIÓN Y ANÁLISIS NUMÉRICO"
+      },
+      {
+        "code": "ICYA-2101",
+        "name": "TERMOQUIMICA AMBIENTAL"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "FUNDAMENTOS DE CIRCUITOS"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "FUNDAMENTOS DE CIRCUITOS"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "SISTEMAS DINÁMICOS"
+      },
+      {
+        "code": "IELE-2002",
+        "name": "TEORÍA ELECTROMAGNÉTICA"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "MATERIALES PARA IEE"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "SEÑALES"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "MODELOS PROBABILÍSTICOS"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "PROBABILIDAD Y ESTADÍSTICA II"
+      },
+      {
+        "code": "IMEC-1543",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "IQYA-2011",
+        "name": "BALANCES DE MATERIA"
+      },
+      {
+        "code": "IQYA-2020",
+        "name": "TERMODINÁMICA"
+      },
+      {
+        "code": "IQYA-2042",
+        "name": "HERRAMIENTAS DIS. EXP. IQUI"
+      },
+      {
+        "code": "MATE-1064",
+        "name": "PENSAMIENTO A TRAVES DE LOS NÚMEROS"
+      },
+      {
+        "code": "MATE-1107",
+        "name": "ALGEBRA LINEAL 2"
+      },
+      {
+        "code": "MATE-1110",
+        "name": "GEOMETRÍA EUCLIDIANA"
+      },
+      {
+        "code": "MATE-1201",
+        "name": "PRECÁLCULO"
+      },
+      {
+        "code": "MATE-1216",
+        "name": "ENTREN.OLIMPIADAS MATEMÁTICAS"
+      },
+      {
+        "code": "MATE-1741",
+        "name": "BIOESTADÍSTICA"
+      },
+      {
+        "code": "MATE-2201",
+        "name": "ANÁLISIS"
+      },
+      {
+        "code": "MATE-2210",
+        "name": "CALC VARIABLE COMPL (INGENIER)"
+      },
+      {
+        "code": "MATE-2211",
+        "name": "CÁLCULO VARIABLE COMPLEJA"
+      },
+      {
+        "code": "MATE-2301",
+        "name": "ECUACIONES DIFERENCIALES"
+      },
+      {
+        "code": "MATE-2303",
+        "name": "ECUAC.DIFERENCIAL.(INGENIERÍA)"
+      },
+      {
+        "code": "MATE-2711",
+        "name": "MÉTODOS MATEM. PARA ECONO."
+      },
+      {
+        "code": "MATE-2716",
+        "name": "INTROD.CÁLC.VARIAC.CONTROL OPT"
+      },
+      {
+        "code": "MATE-3217",
+        "name": "INTRO MATEMÁTICA A LA CIENCIA"
+      },
+      {
+        "code": "MATE-3220",
+        "name": "MEDIDA E INTEGRACIÓN"
+      },
+      {
+        "code": "MBIO-1100",
+        "name": "BIOLOGÍA CELULAR-TEO"
+      },
+      {
+        "code": "MBIO-1102",
+        "name": "BIOLOGÍA DE MICROORGANISMOS"
+      },
+      {
+        "code": "MBIO-1103",
+        "name": "PRÁCTICAS LAB. MICROBIO Y BIOL"
+      },
+      {
+        "code": "MBIO-2102",
+        "name": "BIOLOGÍA MOLECULAR-TEO"
+      },
+      {
+        "code": "MBIO-2103",
+        "name": "BIOLOGÍA MOLECULAR-LAB"
+      },
+      {
+        "code": "QUIM-1103",
+        "name": "QUÍMICA"
+      },
+      {
+        "code": "QUIM-1105",
+        "name": "APLICACIONES DE QUÍMICA"
+      },
+      {
+        "code": "QUIM-1110",
+        "name": "INTROD TEOR DE ÁTOMOS Y MOLEC"
+      },
+      {
+        "code": "QUIM-1112",
+        "name": "LAB. QUÍMICA FUNDAMENTAL"
+      },
+      {
+        "code": "QUIM-1301",
+        "name": "QUÍMICA ORGÁNICA"
+      },
+      {
+        "code": "QUIM-1302",
+        "name": "LAB DE QUÍMICA ORGÁNICA"
+      },
+      {
+        "code": "QUIM-1303",
+        "name": "FUNDAMENTOS QUÍMICA ORGÁNICA"
+      },
+      {
+        "code": "QUIM-2620",
+        "name": "QUIMICA ANALITICA I"
+      }
+    ],
     "2025-2": [
       {
         "code": "BIOL-1300",
