@@ -51,6 +51,7 @@ import {
 } from '@/lib/services/homologationService'
 import { useHomologationSync } from '@/lib/hooks/useHomologationSync'
 import { CourseDetailMobilePanel, CourseDetailDesktopPanel, type CourseDetailPanelProps } from './course-map/CourseDetailPanel'
+import CourseMapToolbar, { ProgressBar, type CourseMapToolbarProps } from './course-map/CourseMapToolbar'
 import {
   buildReplacedByMap,
   filterAvailableCLEs,
@@ -1023,6 +1024,47 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     ? 'lg:grid-cols-[minmax(0,1fr)]'
     : 'lg:grid-cols-[minmax(0,1fr)_400px]'
 
+  const toolbarProps: CourseMapToolbarProps = {
+    curriculumConfig,
+    reformStatusLabel,
+    onBack,
+    onAddSemester: handleAddSemester,
+    onFormat: handleFormat,
+    onResetLayout: resetLayout,
+    isDragEnabled,
+    onToggleDrag: () => setIsDragEnabled(prev => !prev),
+    canUndo,
+    onUndoLastMove: undoLastMove,
+    showHistoryPanel,
+    onToggleHistoryPanel: () => setShowHistoryPanel(prev => !prev),
+    historyActions: historyActions ?? [],
+    onClearHistory: clearHistory,
+    displayLabelBySemester,
+    resolveCourseDisplayNameByCode,
+    isAreaApplicable,
+    showAreasPanel,
+    onToggleAreasPanel: () => setShowAreasPanel(prev => !prev),
+    areaKeys,
+    areaSource,
+    selectedAreas,
+    onToggleArea: toggleArea,
+    onSelectAllAreas: selectAllAreas,
+    onClearAllAreas: clearAllAreas,
+    extraCreditApproved,
+    nonReformedHighLoadApproved,
+    onToggleExtraCreditApproval: handleToggleExtraCreditApproval,
+    onToggleNonReformedHighLoadApproval: handleToggleNonReformedHighLoadApproval,
+    hasHelpPanel: Boolean(HelpPanelComponent),
+    onOpenHelp: () => setShowHelpPanel(true),
+    onOpenElectivasInfo: () => setShowElectivasInfo(true),
+    onClearAll: handleClearAll,
+    progressPercent,
+    completedCredits,
+    totalCredits,
+    progressCareerLabel,
+    theme,
+  }
+
   const detailPanelProps: CourseDetailPanelProps = {
     selectedCourse,
     selectedCourseStatus,
@@ -1069,209 +1111,18 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
             </div>
 
             <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
-              <div className={`rounded-xl border p-3 ${theme === 'dark' ? 'border-slate-800 bg-slate-950/55' : 'border-slate-200 bg-slate-50/90'}`}>
-                <div className="mb-2 flex items-end justify-between gap-3">
-                  <div>
-                    <p className={`text-[11px] uppercase tracking-wider ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Planificador de pensum</p>
-                    <h2 className="text-base font-bold">Gestión Académica</h2>
-                    <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Vista {curriculumConfig?.viewId ?? 'principal'}</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    onClick={handleAddSemester}
-                    className={`rounded-lg border px-3 py-1.5 text-sm font-semibold ${theme === 'dark' ? 'border-emerald-700 bg-emerald-950/30 text-emerald-200 hover:bg-emerald-900/30' : 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'}`}
-                  >
-                    + Añadir semestre
-                  </button>
-                  <button
-                    onClick={handleFormat}
-                    className={`rounded-lg px-3 py-1.5 text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
-                  >
-                    Formatear
-                  </button>
-                  <button
-                    onClick={resetLayout}
-                    className={`rounded-lg px-3 py-1.5 text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
-                  >
-                    ↻ Restablecer orden
-                  </button>
-                  <button
-                    onClick={() => setIsDragEnabled(prev => !prev)}
-                    title={isDragEnabled ? "Desactivar movimiento de materias" : "Activar movimiento de materias"}
-                    className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition ${isDragEnabled ? (theme === 'dark' ? 'bg-emerald-950/50 text-emerald-100 border border-emerald-700/60' : 'bg-emerald-100 text-emerald-900 border border-emerald-300') : (theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')}`}
-                  >
-                    {isDragEnabled ? 'Movimientos activos' : 'Movimientos inactivos'}
-                  </button>
-                  <button
-                    onClick={undoLastMove}
-                    disabled={!canUndo}
-                    title="Deshacer último movimiento"
-                    className={`rounded-lg px-3 py-1.5 text-sm transition ${canUndo ? (theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') : (theme === 'dark' ? 'bg-slate-800/40 text-slate-500 cursor-not-allowed' : 'bg-slate-50 text-slate-300 cursor-not-allowed')}`}
-                  >
-                    ↶ Deshacer
-                  </button>
-                  <button
-                    onClick={() => setShowHistoryPanel(prev => !prev)}
-                    className={`rounded-lg px-3 py-1.5 text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
-                    title="Mostrar historial de cambios"
-                  >
-                    ☰ Historial
-                  </button>
-                  {isAreaApplicable && (
-                    <button
-                      onClick={() => setShowAreasPanel(prev => !prev)}
-                      className={`rounded-lg px-3 py-1.5 text-sm transition ${showAreasPanel ? (theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') : 'opacity-80'}`}
-                      title={showAreasPanel ? 'Ocultar panel de Áreas' : 'Mostrar panel de Áreas'}
-                    >
-                      ⚑ Áreas
-                    </button>
-                  )}
-                  {(
-                    curriculumConfig?.creditCapPolicy.kind === 'normative' ||
-                    curriculumConfig?.creditCapPolicy.kind === 'none'
-                  ) && (
-                    <button
-                      onClick={
-                        curriculumConfig?.creditCapPolicy.kind === 'normative'
-                          ? handleToggleExtraCreditApproval
-                          : handleToggleNonReformedHighLoadApproval
-                      }
-                      className={`rounded-lg border px-3 py-1.5 text-sm font-semibold transition ${theme === 'dark'
-                        ? (
-                          (curriculumConfig?.creditCapPolicy.kind === 'normative' ? extraCreditApproved : nonReformedHighLoadApproved)
-                            ? 'border-amber-700/70 bg-amber-950/40 text-amber-200 hover:bg-amber-900/45'
-                            : 'border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800'
-                        )
-                        : (
-                          (curriculumConfig?.creditCapPolicy.kind === 'normative' ? extraCreditApproved : nonReformedHighLoadApproved)
-                            ? 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100'
-                            : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
-                        )}`}
-                      title={
-                        curriculumConfig?.creditCapPolicy.kind === 'normative'
-                          ? 'Extracreditación manual (semestres 3+): este toggle no calcula promedio automáticamente'
-                          : 'Extracreditado: habilitar manualmente condición para subir tope de 20 a 25 (promedio no se valida automáticamente)'
-                      }
-                    >
-                      {curriculumConfig?.creditCapPolicy.kind === 'normative'
-                        ? (extraCreditApproved ? 'Extracreditado: 21' : 'No extracreditado: 18')
-                        : (nonReformedHighLoadApproved ? 'Extracreditado: 25' : 'No extracreditado: 20')}
-                    </button>
-                  )}
-                  {HelpPanelComponent && (
-                    <button
-                      onClick={() => setShowHelpPanel(true)}
-                      className={`rounded-lg px-3 py-1.5 text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
-                    >
-                      Ayuda
-                    </button>
-                  )}
-                  <button
-                    onClick={() => setShowElectivasInfo(true)}
-                    className={`rounded-lg px-3 py-1.5 text-sm transition ${theme === 'dark' ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
-                  >
-                    Dudas
-                  </button>
-                  <button
-                    onClick={handleClearAll}
-                    className="danger-soft rounded-lg px-3 py-1.5 text-sm font-semibold transition"
-                  >
-                    ∅ Limpiar todos
-                  </button>
-                </div>
-                {/* Áreas: filtros rápidos */}
-                {showAreasPanel && (
-                  <div className="mt-2 rounded-md border p-2">
-                  <div className="flex items-center justify-between mb-1">
-                    <strong className={`text-sm ${theme === 'dark' ? 'text-slate-200' : 'text-slate-700'}`}>Áreas</strong>
-                    <div className="flex items-center gap-2">
-                      <button onClick={selectAllAreas} className="text-xs text-sky-600">Todo</button>
-                      <button onClick={clearAllAreas} className="text-xs text-rose-600">Ninguno</button>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {areaKeys.map(a => {
-                      const key = resolveAreaAccentKey(a)
-                      const active = selectedAreas.has(key)
-                      const areaAccentObj = (areaSource as any)[key] as CourseAccent | undefined ?? AREA_ACCENTS[key as keyof typeof AREA_ACCENTS]
-                      const borderColor = areaAccentObj?.border ?? '#94a3b8'
-                      // En modo claro usamos el bg definido; en modo oscuro generamos una versión semitransparente del border para mejor contraste
-                      const bgColor = theme === 'dark'
-                        ? hexToRgba(borderColor, 0.10)
-                        : (areaAccentObj?.bg ?? 'rgba(0,0,0,0.03)')
-                      // Texto: preferir el text del acento si existe, sino usar tonos adecuados por tema
-                      const accentText = areaAccentObj?.text
-                      const lightText = '#e6edf3'
-                      const inactiveDarkText = 'rgba(230,237,243,0.75)'
-                      const effectiveTextColor = active
-                        ? (theme === 'dark' ? lightText : (accentText ?? '#0f1724'))
-                        : (theme === 'dark' ? inactiveDarkText : undefined)
-
-                      return (
-                        <button
-                          key={a}
-                          onClick={() => toggleArea(a)}
-                          className={`text-xs px-2 py-1 rounded-full border ${active ? 'font-semibold' : 'opacity-70'}`}
-                          style={{ borderColor: active ? borderColor : undefined, background: active ? bgColor : undefined, color: effectiveTextColor }}
-                        >
-                          <span className="inline-block w-2 h-2 mr-2 rounded-full" style={{ background: borderColor }} />
-                          {a}
-                        </button>
-                      )
-                    })}
-                  </div>
-                  </div>
-                )}
-                {showHistoryPanel && (
-                  <div className={`mt-2 rounded-md border p-3 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
-                    <div className="flex items-center justify-between mb-2">
-                      <strong className={`text-sm ${theme === 'dark' ? 'text-slate-200' : 'text-slate-700'}`}>Historial de cambios</strong>
-                      <div className="flex items-center gap-2">
-                        <button onClick={() => { clearHistory(); setShowHistoryPanel(false) }} className="text-xs text-rose-600">Limpiar historial</button>
-                        <button onClick={() => setShowHistoryPanel(false)} className="text-xs text-slate-500">Cerrar</button>
-                      </div>
-                    </div>
-                    <div className="max-h-48 overflow-auto text-xs space-y-2">
-                      {historyActions && historyActions.length > 0 ? (
-                        [...historyActions].reverse().map((rec, idx) => (
-                          <div key={rec.timestamp + '-' + idx} className="rounded p-2" style={{ background: theme === 'dark' ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)' }}>
-                            <div className="text-[11px] font-semibold">{new Date(rec.timestamp).toLocaleString()}</div>
-                            <div className="text-[12px] mt-1">
-                              {rec.moves.map(m => {
-                                const name = resolveCourseDisplayNameByCode(m.code) ?? m.code
-                                const fromLabel = displayLabelBySemester.get(m.from) ?? `Sem ${m.from}`
-                                const toLabel = displayLabelBySemester.get(m.to) ?? `Sem ${m.to}`
-                                return `${m.code} — ${name}: ${fromLabel} → ${toLabel}`
-                              }).join(' · ')}
-                            </div>
-                          </div>
-                        ))
-                      ) : (
-                        <div className="text-slate-500">Sin cambios recientes</div>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className={`w-full rounded-xl border px-3 py-2.5 ${theme === 'dark' ? 'border-slate-800 bg-slate-950/60' : 'border-slate-200 bg-slate-50'}`}>
-                <div className="mb-2 flex items-end justify-between">
-                  <p className="text-2xl font-extrabold leading-none text-amber-500">{progressPercent}%</p>
-                  <div className="text-right">
-                    <p className={`text-xs font-semibold ${theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}`}>{completedCredits} de {totalCredits} créditos</p>
-                    <p className={`text-[11px] ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>De {progressCareerLabel}</p>
-                  </div>
-                </div>
-                <div className={`h-2 rounded-full ${theme === 'dark' ? 'bg-slate-800' : 'bg-slate-200'}`}>
-                  <div className="h-2 rounded-full bg-amber-400 transition-all" style={{ width: `${progressPercent}%` }} />
-                </div>
-              </div>
+              <CourseMapToolbar {...toolbarProps} />
+              <ProgressBar
+                progressPercent={progressPercent}
+                completedCredits={completedCredits}
+                totalCredits={totalCredits}
+                progressCareerLabel={progressCareerLabel}
+                theme={theme}
+              />
             </div>
           </div>
 
-          <main className="flex-1 min-h-0 overflow-auto">
+                    <main className="flex-1 min-h-0 overflow-auto">
             <DndContext
               sensors={sensors}
               collisionDetection={closestCenter}
