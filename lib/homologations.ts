@@ -1,5 +1,4 @@
-import { loadHomologationsDatasetDynamic, resolveCatalogViewByFile, resolveHomologationRules } from "@/lib/careerCatalogResolver";
-import { homologationsFiles } from "@/lib/dataRegistry";
+import { loadHomologationsDatasetDynamic, resolveHomologationRules } from "@/lib/careerCatalogResolver";
 import { validateHomologationsDataset } from "@/lib/datasetValidation";
 
 export type Homologations = {
@@ -11,22 +10,10 @@ export type Homologations = {
 
 export function getHomologationsDataset(faculty: string, career: string, file: string): Homologations {
   const key = `${faculty}/${career}/${file}`;
-  
-  // PASO 5A: intentar carga dinamica desde metadata del catalogo PRIMERO
-  const view = resolveCatalogViewByFile(faculty, career, file);
-  if (view) {
-    const dynamicData = loadHomologationsDatasetDynamic(faculty, career, file);
-    if (dynamicData) {
-      validateHomologationsDataset(dynamicData, key);
-      return dynamicData;
-    }
-  }
-  
-  // FALLBACK LEGACY: si falla la carga dinamica, intentar registro estatico
-  const ds = homologationsFiles[key];
-  if (!ds) throw new Error(`Homologaciones no registradas: ${key}`);
-  validateHomologationsDataset(ds, key);
-  return ds;
+  const data = loadHomologationsDatasetDynamic(faculty, career, file);
+  if (!data) throw new Error(`No se pudo cargar homologaciones: ${key}`);
+  validateHomologationsDataset(data, key);
+  return data as Homologations;
 }
 
 export function getOldEquivalents(data: Homologations, newCode: string): string[] {

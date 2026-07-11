@@ -378,6 +378,62 @@ export function loadHomologationsDatasetDynamic(
 }
 
 /**
+ * Carga dataset de electivas dinamicamente usando require.
+ * Mismo patron que loadCoursesDatasetDynamic.
+ */
+export function loadElectivesDatasetDynamic(
+  faculty: string,
+  career: string,
+  filename: string
+) {
+  try {
+    const modulePath = `../data/faculties/${faculty}/${career}/${filename}`
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const dataset = require(modulePath)
+    return dataset && typeof dataset === 'object' ? dataset : null
+  } catch (error) {
+    console.warn(`Failed to load electives dataset: ${faculty}/${career}/${filename}`, error)
+    return null
+  }
+}
+
+/**
+ * Devuelve los nombres de archivos de electivas declarados en index.json para una carrera.
+ * Devuelve null si la carrera no tiene electivas declaradas.
+ */
+export function resolveElectivesFiles(
+  faculty: string,
+  career: string
+): { science: string; engineering: string } | null {
+  ensureCatalogValidated()
+  const careerDef = (catalogData as any).faculties
+    ?.find((f: any) => f.id === faculty)
+    ?.careers?.find((c: any) => c.id === career)
+  return careerDef?.electivesFiles ?? null
+}
+
+/**
+ * Devuelve todos los datasets de courses conocidos por el catalogo usando carga dinamica.
+ * Reemplaza Object.keys(coursesFiles) en tests y otros iteradores del registro estatico.
+ * key = "faculty/career/filename"
+ */
+export function loadAllCoursesFromCatalog(): Record<string, unknown> {
+  ensureCatalogValidated()
+  const result: Record<string, unknown> = {}
+  for (const faculty of (catalogData as any).faculties ?? []) {
+    for (const career of faculty.careers ?? []) {
+      for (const view of career.views ?? []) {
+        if (view.kind !== 'coursemap') continue
+        const key = `${faculty.id}/${career.id}/${view.file}`
+        const data = loadCoursesDatasetDynamic(faculty.id, career.id, view.file)
+        if (data) result[key] = data
+      }
+    }
+  }
+  return result
+}
+
+/**
  * PASO 5B: Resuelve reglas de homologacion para un ruleset dado.
  *
  * Reemplaza validaciones hardcodeadas de patron ISIS-3XXX por reglas declarativas del catalogo.

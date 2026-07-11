@@ -1,61 +1,83 @@
-# Cómo Agregar Una Carrera O Un Nuevo Pensum
+# Cómo agregar una carrera o un nuevo pensum
 
-Guía actualizada al estado real del repositorio.
+Guía actualizada al estado actual del repositorio.
 
-## Resumen corto
+> **Nota de arquitectura:** desde la migración de `dataRegistry`, agregar una carrera nueva
+> requiere solo editar archivos de datos y configuración — no hay que tocar ningún archivo
+> de infraestructura TypeScript como imports o registros estáticos.
 
-Para agregar una carrera/pensum debes cambiar 4 bloques:
+---
 
-1. **Requisitos de Educación General obligatorios** (ver Paso 0 — no es opcional)
-2. Catálogo: `data/faculties/index.json`
-3. Datasets: `data/faculties/{faculty}/{career}/*.json`
-4. Registro de imports: `lib/dataRegistry.ts`
+## Resumen: qué hay que tocar
 
-## Paso 0: Requisitos de Educación General obligatorios (TODA carrera los necesita)
+| Paso | Archivo | Obligatorio |
+|---|---|---|
+| 0 | `lib/generaleducationrequirements.ts` + dataset | ✓ siempre |
+| 1 | `data/faculties/{faculty}/{career}/*.json` | ✓ siempre |
+| 2 | `data/faculties/index.json` | ✓ siempre |
+| 3 | `lib/careerRulesetConfigRegistry.ts` | ✓ siempre |
+| 4 | `lib/__tests__/Generaleducationcompliance.test.ts` | ✓ siempre |
+| — | `lib/dataRegistry.ts` | ✗ ya no hace falta |
 
-Uniandes exige 7 requisitos de grado a **cualquier** estudiante de pregrado, sin importar
-la carrera (fuente: https://registroapps.uniandes.edu.co/RequisitosPregrado/Inicio.php):
-CBU, Español, Constitución y Democracia (exento solo Derecho), Formación Ética, Lectura en
-Inglés, Dominio de idioma extranjero, Prueba de Logro de Español, y CLE (mínimo 6 créditos).
+---
 
-**Esto ya no se resuelve copiando cursos "a ojo".** Existe una plantilla y un validador
-automático en `lib/generalEducationRequirements.ts`:
+## Paso 0: Requisitos de educación general (obligatorio)
 
-1. Copia el bloque que corresponda de `NEW_CAREER_GENERAL_EDUCATION_TEMPLATE`:
-   - `'new-2026-2'` si la carrera arranca en 2026-20 o después (CBU de 5 cursos / 15 créditos).
-   - `'legacy-pre-2026-2'` si es un pensum anterior (CBU de 7 cursos / 14 créditos).
-2. Pega esos cursos dentro del arreglo `courses` de tu dataset nuevo. Cada uno ya trae su
-   `generalEducationTag` correcto — **no lo borres**, es lo que usa el validador.
-3. Asegúrate de que tus propios cursos de libre elección (CLE) tengan
-   `"generalEducationTag": "cle"` y sumen al menos 6 créditos.
-4. Si tu carrera es Derecho (exenta de Constitución y Democracia), no incluyas el curso
-   `DERE-1300` y marca `constitucionExempt: true` en el paso 3 de abajo.
+Uniandes exige 7 requisitos de grado a **toda** carrera de pregrado:
 
-Luego registra tu ruleset en **dos** archivos (el test falla si falta alguno):
+1. CBU (Ciclo Básico Uniandino)
+2. Español
+3. Constitución y Democracia *(exento solo Derecho)*
+4. Formación Ética
+5. Lectura en inglés
+6. Dominio de idioma extranjero
+7. Prueba de Logro de Español
+8. CLE (mínimo 6 créditos de Cursos Libres de Electiva)
 
-- `lib/generalEducationRequirements.ts` → agrega tu ruleset a `CAREER_GENERAL_EDUCATION_COMPLIANCE`:
-  ```ts
-  'mi-carrera-2026': { cbuModel: 'new-2026-2' }, // o { cbuModel: '...', constitucionExempt: true }
-  ```
-- `lib/__tests__/generalEducationCompliance.test.ts` → agrega tu archivo a `DATASET_TO_RULESET`:
-  ```ts
-  'facultad/mi-carrera/courses-mi-carrera-2026.json': 'mi-carrera-2026',
-  ```
+**El test `Generaleducationcompliance.test.ts` falla si tu carrera no cumple estos requisitos.
+No puedes ignorarlo.**
 
-Corre `npm run test:run`: si falta cualquiera de los 7 requisitos, el test
-`generalEducationCompliance.test.ts` te dirá exactamente cuál y por qué, con mensajes como
-`CBU: falta un curso etiquetado 'cbu-colombia'`. El build **no debe pasar** con esos errores
-pendientes salvo que documentes la excepción explícitamente en `KNOWN_PENDING_MIGRATION`
-dentro de ese mismo archivo (solo para deuda técnica ya existente, no para carreras nuevas).
+### Cómo cumplirlos
 
-## Paso 1: Crear datasets JSON
+En `lib/generaleducationrequirements.ts` hay una constante `NEW_CAREER_GENERAL_EDUCATION_TEMPLATE`
+con los cursos base listos. Escoge la plantilla según el año de inicio del pensum:
 
+- `'new-2026-2'` — para pensums 2026-20 en adelante (CBU de 5 cursos / 15 créditos, códigos `CBUC`/`CBUH`/`CBUT`)
+- `'legacy-pre-2026-2'` — para pensums anteriores (CBU de 7 cursos / 14 créditos, códigos `CBCO`/`CBCA`/`CBPC`)
 
-Ruta recomendada:
+Copia esos cursos en el array `courses` de tu dataset. Cada uno ya trae su `generalEducationTag`
+correcto — no lo elimines.
 
-`data/faculties/{faculty}/{career}/`
+Asegúrate de que tus cursos de libre elección tengan `"generalEducationTag": "cle"` y sumen
+al menos 6 créditos.
 
-### Formato de cursos
+Registra tu ruleset en `lib/generaleducationrequirements.ts`:
+
+```ts
+// En CAREER_GENERAL_EDUCATION_COMPLIANCE:
+'mi-carrera-2026': { cbuModel: 'new-2026-2' }
+
+// Si la carrera es Derecho (exenta de Constitución):
+'derecho-2026': { cbuModel: 'new-2026-2', constitucionExempt: true }
+```
+
+Y en `lib/__tests__/Generaleducationcompliance.test.ts`, añade tu dataset a `DATASET_TO_RULESET`:
+
+```ts
+'ingenieria/mi-carrera/courses-mi-carrera-2026.json': 'mi-carrera-2026',
+```
+
+---
+
+## Paso 1: Crear los archivos JSON
+
+Ruta de los datos:
+
+```
+data/faculties/{faculty}/{career}/
+```
+
+### Formato mínimo de un dataset de cursos
 
 ```json
 {
@@ -63,20 +85,26 @@ Ruta recomendada:
     {
       "code": "CARR-1001",
       "name": "Nombre del curso",
-      "credits": "#",
+      "credits": 3,
       "prereq": [],
       "coreq": [],
-      "semester": "#",
-      "description": "Descripción",
-      "category": ["Categorías"],
+      "semester": 1,
+      "description": "Descripción breve",
+      "category": ["Área del curso"],
+      "generalEducationTag": null
     }
   ]
 }
 ```
 
-Campos mínimos por curso: `code`, `name`, `credits`, `prereq`, `coreq`, `tags`.
+Campos mínimos obligatorios: `code`, `name`, `credits`, `prereq`, `coreq`, `semester`.
+
+Los cursos de educación general deben tener el campo `generalEducationTag` con el valor
+correcto según la plantilla del Paso 0 (por ejemplo `"cbu-español"`, `"cle"`, `"etica"`, etc.).
 
 ### Formato de homologaciones (opcional)
+
+Solo si la carrera tiene vistas contraparte que se homologan entre sí:
 
 ```json
 {
@@ -89,38 +117,169 @@ Campos mínimos por curso: `code`, `name`, `credits`, `prereq`, `coreq`, `tags`.
 }
 ```
 
-## Paso 2: Registrar carrera y vistas en index.json
+### Formato de electivas reguladas (opcional)
 
-Agrega la carrera dentro de `faculties[].careers[]` y define sus `views`.
-
-Ejemplo mínimo de vista coursemap:
+Solo si la carrera tiene electivas científicas o de otra ingeniería como ISIS:
 
 ```json
 {
-  "id": "2024",
-  "label": "Pensum 2024",
-  "kind": "coursemap",
-  "file": "courses-carrera-2024.json",
-  "ruleset": "carrera-2024",
-  "helpPanelId": null,
-  "isReferenceCurriculum": true,
-  "referenceCurriculumViewId": "2024"
+  "semesters": {
+    "2025-2": [
+      { "code": "ABCD-1234", "name": "Nombre electiva" }
+    ]
+  }
 }
 ```
 
-Si usas homologaciones, agrega una vista `kind: "homologations"` apuntando al JSON correspondiente.
+---
 
-## Paso 3: Registrar imports en dataRegistry.ts
+## Paso 2: Registrar en `data/faculties/index.json`
 
-Agrega:
+Este es el único archivo que define qué carreras, vistas y archivos existen.
+**La carga de todos los JSON es automática desde aquí — no hay que registrar imports.**
 
-1. Import del nuevo JSON.
-2. Entrada en `coursesFiles`.
-3. Si aplica, entrada en `homologationsFiles`.
+### Ejemplo mínimo (carrera sin electivas ni homologaciones)
 
-El key debe tener este patrón:
+```json
+{
+  "id": "mi-carrera",
+  "name": "Mi Carrera (CARR)",
+  "views": [
+    {
+      "id": "2026",
+      "label": "Pensum 2026",
+      "kind": "coursemap",
+      "file": "courses-carr-2026.json",
+      "ruleset": "carr-2026",
+      "helpPanelId": null,
+      "isReferenceCurriculum": true,
+      "referenceCurriculumViewId": "2026"
+    }
+  ]
+}
+```
 
-`{faculty}/{career}/{file}.json`
+### Con homologaciones entre dos vistas
+
+```json
+{
+  "id": "mi-carrera",
+  "name": "Mi Carrera (CARR)",
+  "views": [
+    {
+      "id": "nuevo",
+      "label": "Pensum nuevo (2026+)",
+      "kind": "coursemap",
+      "file": "courses-carr-nuevo.json",
+      "ruleset": "carr-nuevo",
+      "helpPanelId": null,
+      "isReferenceCurriculum": true,
+      "referenceCurriculumViewId": "nuevo",
+      "counterpartViewId": "antiguo",
+      "homologationsViewId": "homologaciones"
+    },
+    {
+      "id": "antiguo",
+      "label": "Pensum antiguo",
+      "kind": "coursemap",
+      "file": "courses-carr-antiguo.json",
+      "ruleset": "carr-antiguo",
+      "helpPanelId": null,
+      "counterpartViewId": "nuevo",
+      "referenceCurriculumViewId": "nuevo"
+    },
+    {
+      "id": "homologaciones",
+      "label": "Homologaciones",
+      "kind": "homologations",
+      "file": "homologations-carr.json",
+      "ruleset": "carr-nuevo",
+      "referenceCurriculumViewId": "nuevo"
+    }
+  ]
+}
+```
+
+### Con electivas reguladas
+
+Si la carrera tiene electivas científicas o de otra ingeniería, añade `electivesFiles` al nivel de la carrera (no de la vista):
+
+```json
+{
+  "id": "mi-carrera",
+  "name": "Mi Carrera (CARR)",
+  "electivesFiles": {
+    "science": "electives-science-carr.json",
+    "engineering": "electives-engineering-carr.json"
+  },
+  "views": [ ... ]
+}
+```
+
+Si la carrera no tiene electivas reguladas, simplemente omite `electivesFiles` y el panel no aparecerá.
+
+### Campos de una vista `coursemap`
+
+| Campo | Obligatorio | Descripción |
+|---|---|---|
+| `id` | ✓ | Identificador único (forma la URL) |
+| `kind` | ✓ | `"coursemap"` |
+| `file` | ✓ | Nombre del JSON de cursos en la carpeta de la carrera |
+| `ruleset` | ✓ | ID del ruleset (debe existir también en `rulesets` del mismo JSON) |
+| `label` | ✓ | Texto que aparece en la UI |
+| `helpPanelId` | — | ID del panel de ayuda, o `null` |
+| `isReferenceCurriculum` | — | `true` si es la vista de referencia principal |
+| `referenceCurriculumViewId` | — | ID de la vista de referencia curricular |
+| `counterpartViewId` | — | Vista contraparte para homologación |
+| `homologationsViewId` | — | Vista de homologaciones asociada |
+
+### Ruleset en `index.json`
+
+Añade también la definición del ruleset bajo `rulesets`:
+
+```json
+"carr-2026": {
+  "id": "carr-2026",
+  "careerPrefix": "CARR",
+  "threeHundredSeriesPattern": "CARR-3",
+  "homologationRules": {
+    "default": {
+      "condition": "true",
+      "newCredits": 3,
+      "warning": null,
+      "isPartialHomologation": false
+    }
+  }
+}
+```
+
+---
+
+## Paso 3: Registrar el ruleset en `lib/careerRulesetConfigRegistry.ts`
+
+Este archivo define las políticas curriculares de cada ruleset: tope de créditos,
+identificación de CBUs, comportamiento de homologaciones.
+
+```ts
+'carr-2026': {
+  creditCapPolicy: {
+    kind: 'normative',
+    maxCreditsBase: 18,
+    maxCreditsExtraCredit: 21,
+  },
+  helpPanelId: null,
+  cbuIdentification: {
+    // Ajustar según los prefijos de CBU que use esta carrera
+    cbuCodePrefixes: ['CBU', 'CBUC', 'CBUH', 'CBUT'],
+  },
+},
+```
+
+Si el ruleset tiene configuraciones especiales (como extracreditación diferente, o
+identificación de cursos optativos), consulta los rulesets existentes de ISIS o IQUI como
+referencia.
+
+---
 
 ## Paso 4: Validar
 
@@ -129,15 +288,27 @@ npm run build
 npm run test:run
 ```
 
-Prueba la ruta nueva:
+Prueba las rutas nuevas en el navegador:
 
-`/{faculty}/{career}/{view}`
+```
+http://localhost:3000/{faculty}/{mi-carrera}/{view-id}
+```
+
+El test de compliance fallará con mensajes claros si falta algún requisito de educación general.
+El build fallará si algún import o referencia al JSON está mal formado.
+
+---
 
 ## Notas importantes
 
-- El catálogo (`index.json`) define vistas y rulesets.
-- `dataRegistry.ts` sigue siendo necesario para registrar datasets del build.
-- Mantén `description` en cada curso para consistencia de UI.
-- **El Paso 0 (requisitos de Educación General) es obligatorio, no opcional.** El test
-  `lib/__tests__/generalEducationCompliance.test.ts` corre en cada `npm run test:run` y
-  falla si una carrera nueva no trae los 7 requisitos con su `generalEducationTag`.
+**Lo que ya NO hay que hacer:**
+
+- ~~Editar `lib/dataRegistry.ts`~~ — ya no existe como registro activo. La carga es completamente dinámica.
+- ~~Registrar imports manuales~~ — `index.json` es suficiente.
+
+**Lo que sí hay que cuidar:**
+
+- El `generalEducationTag` de los cursos base es lo que usa el validador automático. No lo elimines ni cambies sin entender el impacto.
+- El campo `referenceCurriculumViewId` debe apuntar a una vista que exista en `views`. Si apunta a una vista inexistente, el build puede fallar silenciosamente en runtime.
+- El `ruleset` de cada vista debe existir tanto en `index.json["rulesets"]` como en `careerRulesetConfigRegistry`. Si falta en uno de los dos, habrá errores en runtime.
+- `description` en cada curso es opcional pero mejora la UI del panel de detalle.

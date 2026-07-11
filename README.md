@@ -36,7 +36,6 @@ Fuente de verdad: `data/faculties/index.json`.
 - Catálogo y resolución de vistas: `lib/careerCatalogResolver.ts`, `lib/viewRegistry.ts`
 - Carga de cursos: `lib/curriculum.ts`
 - Carga de homologaciones: `lib/homologations.ts`
-- Registro de datasets importados: `lib/dataRegistry.ts`
 - Configuración curricular: `lib/curriculumConfig.ts`
 - UI principal: `components/PensumShell.tsx`, `components/CourseMap.tsx`
 
@@ -107,5 +106,4 @@ El workflow quedó configurado para:
 ## Documentos útiles
 
 - Inicio rápido: `QUICK_START.md`
-- Mapa técnico: `MAPA_RAPIDO.md`
-- Checklist de trabajo pendiente: `CHECKLIST_PROXIMOS_PASOS.md`
+- Estructura actual: `Estructura_11_07_2026.md`

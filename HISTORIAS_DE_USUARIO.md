@@ -13,7 +13,6 @@
 ## Pendiente / mejoras
 
 1. Exportar o compartir el plan.
-2. Historial de cambios y reversión.
-3. Búsqueda y filtros de cursos.
-4. Reglas de grado más completas.
-5. Mejoras de UX para administración de pensum.
+2. Búsqueda y filtros de cursos.
+3. Reglas de grado más completas.
+4. Mejoras de UX para administración de pensum.

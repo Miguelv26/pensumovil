@@ -7,6 +7,10 @@
         {
           "id": "isis",
           "name": "Ingeniería de Sistemas (ISIS)",
+          "electivesFiles": {
+            "science": "electives-science-isis.json",
+            "engineering": "electives-engineering-isis.json"
+          },
           "views": [
             {
               "id": "2025",

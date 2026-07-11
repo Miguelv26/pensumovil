@@ -1,4 +1,4 @@
-import { engineeringElectivesFiles } from '@/lib/dataRegistry'
+import { loadElectivesDatasetDynamic, resolveElectivesFiles } from '@/lib/careerCatalogResolver'
 
 export type EngineeringElectiveCourseOption = {
   code: string
@@ -17,11 +17,11 @@ const DEFAULT_SEMESTER_BY_RULESET: Record<string, string> = {
 
 export function getEngineeringElectivesDataset(
   faculty: string,
-  career: string,
-  file = 'electives-engineering-isis.json'
+  career: string
 ): EngineeringElectivesDataset | null {
-  const key = `${faculty}/${career}/${file}`
-  return (engineeringElectivesFiles[key] as EngineeringElectivesDataset | undefined) ?? null
+  const files = resolveElectivesFiles(faculty, career)
+  if (!files?.engineering) return null
+  return loadElectivesDatasetDynamic(faculty, career, files.engineering) as EngineeringElectivesDataset | null
 }
 
 export function resolveEngineeringElectivesSemester(

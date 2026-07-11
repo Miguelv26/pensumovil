@@ -40,12 +40,7 @@ El script actualiza estos dos archivos:
 - data/faculties/ingenieria/isis/electives-science-isis.json
 - data/faculties/ingenieria/isis/electives-engineering-isis.json
 
-### 3) Registro de datasets en la app
-Para que Next/TS pueda cargarlos, se registraron en:
-
-- lib/dataRegistry.ts
-
-### 4) Helper para electivas de otra ingenieria
+### 3) Helper para electivas de otra ingenieria
 Se creo helper equivalente al de ciencias:
 
 - lib/engineeringElectives.ts
@@ -56,7 +51,7 @@ Funciones principales:
 - resolveEngineeringElectivesSemester
 - getEngineeringElectiveOptionsBySemester
 
-### 5) Integracion en UI (ELEC-ING)
+### 4) Integracion en UI (ELEC-ING)
 Se conecto el dataset de otra ingenieria al flujo del CourseMap para que ELEC-ING use selector por semestre con busqueda, igual que ELEC-CIEN.
 
 Archivos integrados:
@@ -137,3 +132,5 @@ Revisar el output completo del script. El script lanza error explicito si no log
 
 ## Nota de mantenimiento
 Cuando Uniandes cambie labels o estructura del HTML, ajustar primero Scripts/update-electivas-reguladas.mjs y luego volver a correr npm run update:electivas.
+
+Los archivos generados se cargan automáticamente; no hay que editar ningún archivo de infraestructura.

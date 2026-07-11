@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { coursesFiles } from '@/lib/dataRegistry'
+import { loadAllCoursesFromCatalog } from '@/lib/careerCatalogResolver'
 import {
   auditGeneralEducationRequirements,
   CAREER_GENERAL_EDUCATION_COMPLIANCE,
 } from '@/lib/generaleducationrequirements'
+
+const coursesFiles = loadAllCoursesFromCatalog()
 
 // Mapa de archivo -> ruleset, tal como esta registrado en data/faculties/index.json.
 // Si agregas una carrera nueva, agrega su entrada aqui Y en CAREER_GENERAL_EDUCATION_COMPLIANCE
