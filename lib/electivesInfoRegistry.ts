@@ -238,6 +238,50 @@ const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
     },
     tipoEpsilon: tipoEpsilonWithoutImportant,
   },
+  // IQUI legacy (pre-2026-2): mismo tratamiento que isis-2025 -- aplica sin condicion, porque
+  // todo estudiante de estos rulesets ingreso antes de 2026-20.
+  'iqui-2021': {
+    ...baseContent,
+    tipoEpsilon: {
+      ...tipoEpsilonWithoutImportant,
+      importantNote:
+        'Aplica sin condición: ingresaste antes de 2026-20, así que este requisito te aplica completo (2 cursos tipo E y 2 créditos tipo Épsilon).',
+    },
+  },
+  'iqui-2025-diferencial': {
+    ...baseContent,
+    tipoEpsilon: {
+      ...tipoEpsilonWithoutImportant,
+      importantNote:
+        'Aplica sin condición: ingresaste antes de 2026-20, así que este requisito te aplica completo (2 cursos tipo E y 2 créditos tipo Épsilon).',
+    },
+  },
+  'iqui-2025-precalculo': {
+    ...baseContent,
+    tipoEpsilon: {
+      ...tipoEpsilonWithoutImportant,
+      importantNote:
+        'Aplica sin condición: ingresaste antes de 2026-20, así que este requisito te aplica completo (2 cursos tipo E y 2 créditos tipo Épsilon).',
+    },
+  },
+  // IQUI nuevo (2026-2 en adelante): mismo tratamiento que isis-2026-2 -- no aplica a quien
+  // ingresa directo en 2026-20, solo a transicion con >=100 creditos aprobados.
+  'iqui-2026-diferencial': {
+    ...baseContent,
+    tipoEpsilon: {
+      ...tipoEpsilonWithoutImportant,
+      importantNote:
+        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
+    },
+  },
+  'iqui-2026-precalculo': {
+    ...baseContent,
+    tipoEpsilon: {
+      ...tipoEpsilonWithoutImportant,
+      importantNote:
+        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
+    },
+  },
 }
 
 export function getElectivesInfoContent(ruleset: CurriculumRuleset | undefined): ElectivesInfoContent {

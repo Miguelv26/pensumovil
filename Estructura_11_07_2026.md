@@ -294,7 +294,8 @@ Registro declarativo de políticas por ruleset. Agregar un nuevo ruleset aquí (
 
 ### 6.3 `generaleducationrequirements.ts`
 
-Define y valida los 7 requisitos de educación general:
+Define y valida los 6 requisitos de educación general verificables contra el pensum (Formación
+Ética y Prueba de Logro de Español son informativos, viven en `electivesInfoRegistry.ts`):
 
 1. CBU (Ciclo Básico Uniandino)
 2. Español
@@ -376,7 +377,7 @@ Los tests viven en `lib/__tests__/` y corren con Vitest.
 | Archivo | Qué cubre |
 |---|---|
 | `catalogValidation.test.ts` | Valida estructura de todos los JSON de datasets |
-| `Generaleducationcompliance.test.ts` | Los 7 requisitos de grado en todos los datasets activos |
+| `Generaleducationcompliance.test.ts` | Los 6 requisitos de grado verificables contra el pensum, en todos los datasets activos |
 | `curriculumConfig.test.ts` | Lógica de `createCurriculumConfig` |
 | `optionalCoursesService.test.ts` | Servicio de cursos optativos |
 | `storage.test.ts` | Persistencia en localStorage |

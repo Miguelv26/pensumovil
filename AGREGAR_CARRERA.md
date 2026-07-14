@@ -23,24 +23,30 @@ Guía actualizada al estado actual del repositorio.
 
 ## Paso 0: Requisitos de educación general (obligatorio)
 
-Uniandes exige 7 requisitos de grado a **toda** carrera de pregrado:
+Uniandes exige requisitos de grado a **toda** carrera de pregrado. De estos, 6 son verificables
+automáticamente contra el pensum (el test los audita) y 2 son puramente informativos (no son
+cursos de malla, se cumplen con la oferta semestral o son un trámite):
 
+**Verificables contra el pensum (van en `courses[]` con `generalEducationTag`):**
 1. CBU (Ciclo Básico Uniandino)
 2. Español
 3. Constitución y Democracia *(exento solo Derecho)*
-4. Formación Ética
-5. Lectura en inglés
-6. Dominio de idioma extranjero
-7. Prueba de Logro de Español
-8. CLE (mínimo 6 créditos de Cursos Libres de Electiva)
+4. Lectura en inglés
+5. Dominio de idioma extranjero
+6. CLE (mínimo 6 créditos de Cursos Libres de Electiva)
 
-**El test `Generaleducationcompliance.test.ts` falla si tu carrera no cumple estos requisitos.
-No puedes ignorarlo.**
+**Informativos (NO van como curso — ver "Cómo cumplirlos" abajo):**
+- Formación Ética (tipo Épsilon)
+- Prueba de Logro de Español
+
+**El test `Generaleducationcompliance.test.ts` falla si tu carrera no cumple los 6 requisitos
+verificables. No puedes ignorarlo.**
 
 ### Cómo cumplirlos
 
 En `lib/generaleducationrequirements.ts` hay una constante `NEW_CAREER_GENERAL_EDUCATION_TEMPLATE`
-con los cursos base listos. Escoge la plantilla según el año de inicio del pensum:
+con los cursos base listos para los 6 requisitos verificables. Escoge la plantilla según el año
+de inicio del pensum:
 
 - `'new-2026-2'` — para pensums 2026-20 en adelante (CBU de 5 cursos / 15 créditos, códigos `CBUC`/`CBUH`/`CBUT`)
 - `'legacy-pre-2026-2'` — para pensums anteriores (CBU de 7 cursos / 14 créditos, códigos `CBCO`/`CBCA`/`CBPC`)
@@ -50,6 +56,19 @@ correcto — no lo elimines.
 
 Asegúrate de que tus cursos de libre elección tengan `"generalEducationTag": "cle"` y sumen
 al menos 6 créditos.
+
+**Formación Ética y Prueba de Logro de Español NO van en `courses[]`.** No crees cursos tipo
+`ETICA-9999` o `LOGRO-ESP-9999` — ese patrón se eliminó explícitamente porque generaba cajas
+duplicadas/falsas en el mapa. En vez de eso, agrega (o confirma) la entrada de tu ruleset en
+`lib/electivesInfoRegistry.ts`:
+
+- `pruebaLogroEspanol` ya es universal (vive en `baseContent`), no necesitas tocarlo salvo que
+  tu carrera tenga una regla distinta.
+- `tipoEpsilon` es opcional por ruleset. Si no registras uno propio, tu carrera cae a
+  `'legacy-default'` (genérico, sin aclarar si aplica sin condición o solo en transición). Si tu
+  carrera tiene una regla de transición 2026-20 como ISIS, registra tu propio `tipoEpsilon` con
+  el `importantNote` correspondiente (mirá `isis-2025` vs `isis-2026-2` como ejemplo de los dos
+  casos: aplica sin condición vs. solo aplica en transición con ≥100 créditos).
 
 Registra tu ruleset en `lib/generaleducationrequirements.ts`:
 
@@ -100,7 +119,9 @@ data/faculties/{faculty}/{career}/
 Campos mínimos obligatorios: `code`, `name`, `credits`, `prereq`, `coreq`, `semester`.
 
 Los cursos de educación general deben tener el campo `generalEducationTag` con el valor
-correcto según la plantilla del Paso 0 (por ejemplo `"cbu-español"`, `"cle"`, `"etica"`, etc.).
+correcto según la plantilla del Paso 0 (por ejemplo `"cbu-colombia"`, `"cle"`,
+`"espanol-escritura"`, etc. — ver el tipo `GeneralEducationTag` en `lib/types.ts` para la lista
+completa. Formación Ética y Prueba de Logro NO son valores válidos: no son cursos).
 
 ### Formato de homologaciones (opcional)
 
