@@ -10,7 +10,8 @@
       "description": "",
       "category": [
         "Cursos"
-      ]
+      ],
+      "generalEducationTag": "espanol-escritura"
     },
     {
       "code": "ESCR-1102",
@@ -22,7 +23,8 @@
       "description": "",
       "category": [
         "Cursos"
-      ]
+      ],
+      "generalEducationTag": "espanol-escritura"
     },
     {
       "code": "IQUI-1031",
@@ -82,7 +84,8 @@
       "description": "",
       "category": [
         "Ciclo Básico"
-      ]
+      ],
+      "generalEducationTag": "cbu-colombia"
     },
     {
       "code": "FISI-1518",
@@ -167,7 +170,8 @@
       "description": "",
       "category": [
         "Ciclo Básico"
-      ]
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
     },
     {
       "code": "IQUI-2012",
@@ -248,7 +252,8 @@
       "description": "",
       "category": [
         "Ciclo Básico"
-      ]
+      ],
+      "generalEducationTag": "cbu-pensamiento-cientifico"
     },
     {
       "code": "IIND-2106",
@@ -356,7 +361,8 @@
       "description": "",
       "category": [
         "Ciclo Básico"
-      ]
+      ],
+      "generalEducationTag": "cbu-libre"
     },
     {
       "code": "DERE-1300",
@@ -368,7 +374,8 @@
       "description": "",
       "category": [
         "Cursos"
-      ]
+      ],
+      "generalEducationTag": "constitucion-democracia"
     },
     {
       "code": "IQUI-2032",
@@ -475,7 +482,8 @@
       "description": "",
       "category": [
         "Ciclo Básico"
-      ]
+      ],
+      "generalEducationTag": "cbu-libre"
     },
     {
       "code": "CBU-6",
@@ -487,7 +495,8 @@
       "description": "",
       "category": [
         "Ciclo Básico"
-      ]
+      ],
+      "generalEducationTag": "cbu-libre"
     },
     {
       "code": "ELEC-CIEN-1",
@@ -599,7 +608,8 @@
       "description": "",
       "category": [
         "Cursos"
-      ]
+      ],
+      "generalEducationTag": "cle"
     },
     {
       "code": "IQUI-3045",
@@ -623,7 +633,8 @@
       "description": "",
       "category": [
         "Ciclo Básico"
-      ]
+      ],
+      "generalEducationTag": "cbu-libre"
     },
     {
       "code": "E-IQUI-5",
@@ -685,7 +696,8 @@
       "description": "",
       "category": [
         "Cursos"
-      ]
+      ],
+      "generalEducationTag": "cle"
     },
     {
       "code": "RLEC",
@@ -697,7 +709,8 @@
       "description": "Requisito de Lectura en inglés (debe cumplirse antes de completar 80 créditos aprobados).",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
     },
     {
       "code": "LENG-3999",
@@ -709,7 +722,8 @@
       "description": "Requisito de dominio de una lengua extranjera.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "idioma-dominio"
     }
   ]
 }

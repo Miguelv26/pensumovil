@@ -30,13 +30,16 @@ export type GeneralEducationTag =
   | 'cbu-pensamiento-cientifico' // Nombre del area que CBUT reemplazo, vigente para pensums ANTES de 2026-20
   | 'cbu-libre' // CBU de libre eleccion (cualquier area)
   | 'espanol-escritura' // Escritura Universitaria I/II o su equivalente Pensar/Comunicar/Colaborar
-  | 'espanol-tipo-e' // Curso Tipo E (transicion, >=100 creditos aprobados al iniciar 2026-20)
   | 'constitucion-democracia' // Curso obligatorio de Constitucion y Democracia (exento solo en Derecho)
   | 'idioma-lectura-ingles' // Requisito de lectura en ingles (debe cumplirse antes de 80 creditos)
   | 'idioma-dominio' // Requisito de dominio de una lengua extranjera
-  | 'formacion-etica' // 2 creditos tipo Epsilon
-  | 'prueba-logro-espanol' // Prueba de logro de espanol (debe presentarse antes de 85 creditos)
   | 'cle' // Curso de libre eleccion (minimo 6 creditos en total)
+// NOTA: Formacion Etica (tipo Epsilon), Tipo E, y Prueba de Logro de Espanol NO son cursos de
+// malla -- se cumplen con cualquier curso de la oferta semestral marcado como tal, o son un
+// tramite administrativo. Por eso NO tienen generalEducationTag ni aparecen como Course en los
+// datasets: su contenido informativo vive en lib/electivesInfoRegistry.ts (ver tipoEpsilon /
+// pruebaLogroEspanol), y no forman parte de la auditoria automatica en
+// lib/generaleducationrequirements.ts (ese modulo audita solo lo verificable desde el pensum).
 
 export type CoursesDataset = {
   courses: Course[]

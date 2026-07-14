@@ -22,25 +22,24 @@ const DATASET_TO_RULESET: Record<string, string> = {
 }
 
 /**
- * Datasets que TODAVIA NO estan migrados a generalEducationTag (deuda tecnica conocida,
- * documentada en la revision de arquitectura). Mientras se migran, se les permite tener
- * incumplimientos SOLO de tipo 'error' listados aqui explicitamente, para que el test siga
- * fallando si aparece un incumplimiento nuevo/distinto al esperado.
+ * Datasets con incumplimientos 'error' CONOCIDOS y ya diagnosticados (no son falta de
+ * generalEducationTag genérica; cada uno tiene una causa raíz documentada abajo). Mientras
+ * se resuelven, se les permite tener incumplimientos SOLO de tipo 'error' para que el test
+ * siga fallando si aparece un incumplimiento nuevo/distinto al esperado.
  *
  * OJO: esta lista es solo para datasets EXISTENTES en deuda tecnica. Una carrera nueva
  * agregada de aqui en adelante NO deberia entrar aqui: debe venir ya cumpliendo los 7
  * requisitos usando la plantilla de NEW_CAREER_GENERAL_EDUCATION_TEMPLATE.
  */
 const KNOWN_PENDING_MIGRATION = new Set([
-  'ingenieria/isis/courses-isis-old.json',
-  'ingenieria/iqui/iqui_2021.json',
-  'ingenieria/iqui/iqui_2025_diferencial.json',
+  // Al dataset le faltan 3 créditos de CLE: solo tiene CLE-1 (3 créditos), y el mínimo son 6.
+  // La versión "diferencial" del mismo pénsum SÍ tiene CLE-1 + CLE-2. Posible curso faltante
+  // en la captura de datos de esta variante "precalculo" — verificar contra el pénsum oficial
+  // antes de agregar un CLE-2 a ciegas.
   'ingenieria/iqui/iqui_2025_precalculo.json',
-  'ingenieria/iqui/iqui_2026_precalculo.json',
-  'ingenieria/iqui/iqui_2026_diferencial.json',
 ])
 
-describe('Cumplimiento de requisitos de grado transversales (CBU, Español, Constitución, Idiomas, Formación Ética, Prueba de Logro, CLE)', () => {
+describe('Cumplimiento de requisitos de grado transversales (CBU, Español, Constitución, Idiomas, CLE)', () => {
   const datasetKeys = Object.keys(coursesFiles)
 
   it('todo dataset de curso activo debe estar registrado en DATASET_TO_RULESET y CAREER_GENERAL_EDUCATION_COMPLIANCE', () => {
@@ -64,7 +63,7 @@ describe('Cumplimiento de requisitos de grado transversales (CBU, Español, Cons
     if (!ruleset) continue // ya se reporta arriba
 
     const label = KNOWN_PENDING_MIGRATION.has(datasetKey)
-      ? `${datasetKey} (deuda técnica conocida, pendiente de migrar a generalEducationTag)`
+      ? `${datasetKey} (deuda técnica conocida, ver comentario de KNOWN_PENDING_MIGRATION)`
       : datasetKey
 
     it(`${label} cumple (o tiene solo pendientes documentados de) los requisitos transversales`, () => {

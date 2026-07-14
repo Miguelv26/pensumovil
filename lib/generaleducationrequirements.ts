@@ -1,15 +1,19 @@
 /**
- * Fuente unica de verdad de los 7 requisitos de grado transversales que aplican a
- * TODO estudiante de pregrado de Uniandes, sin importar facultad o carrera:
+ * Fuente unica de verdad de los requisitos de grado transversales de Uniandes que se pueden
+ * verificar automaticamente contra los datos de un pensum (courses[]):
  *
  *   1. CBU (Ciclo Basico Uniandino)
- *   2. Español (Escritura / Pensar-Comunicar-Colaborar + Tipo E en transicion)
+ *   2. Español (Escritura / Pensar-Comunicar-Colaborar)
  *   3. Constitucion y Democracia (exento solo para Derecho)
- *   4. Formacion Etica (2 creditos tipo Epsilon)
- *   5. Idioma extranjero: Lectura en Ingles (antes de 80 creditos)
- *   6. Idioma extranjero: Dominio de una lengua extranjera
- *   7. Prueba de Logro de Español (antes de 85 creditos)
- *   8. CLE (Cursos de Libre Eleccion), minimo 6 creditos
+ *   4. Idioma extranjero: Lectura en Ingles (antes de 80 creditos)
+ *   5. Idioma extranjero: Dominio de una lengua extranjera
+ *   6. CLE (Cursos de Libre Eleccion), minimo 6 creditos
+ *
+ * Formacion Etica (tipo Epsilon), Tipo E, y Prueba de Logro de Español NO estan aqui: no son
+ * cursos de malla, se cumplen con cualquier curso de la oferta semestral marcado como tal (o
+ * son un tramite), y por lo tanto no son verificables contra el pensum estatico. Su contenido
+ * informativo vive en lib/electivesInfoRegistry.ts (ver tipoEpsilon / pruebaLogroEspanol),
+ * mostrado en el modal de ayuda de la UI, sin auditoria automatica.
  *
  * Fuente: https://registroapps.uniandes.edu.co/RequisitosPregrado/Inicio.php
  * (consultar tambien https://educaciongeneral.uniandes.edu.co para el detalle del CBU).
@@ -40,10 +44,8 @@ export type GeneralEducationIssue = {
     | 'cbu'
     | 'espanol'
     | 'constitucion'
-    | 'formacion-etica'
     | 'idioma-lectura'
     | 'idioma-dominio'
-    | 'prueba-logro'
     | 'cle'
   severity: GeneralEducationIssueSeverity
   message: string
@@ -124,17 +126,7 @@ export function auditGeneralEducationRequirements(
     })
   }
 
-  // 4. Formacion Etica (2 creditos tipo Epsilon). Es un requisito administrativo/de oferta
-  //    semestral, no un curso fijo de malla: se modela como marcador (0 creditos permitido).
-  if (!hasTag(courses, 'formacion-etica')) {
-    issues.push({
-      requirement: 'formacion-etica',
-      severity: 'warning',
-      message: "Formación Ética: falta un marcador etiquetado 'formacion-etica' (2 créditos tipo Épsilon).",
-    })
-  }
-
-  // 5. Idioma: lectura en ingles.
+  // 4. Idioma: lectura en ingles.
   if (!hasTag(courses, 'idioma-lectura-ingles')) {
     issues.push({
       requirement: 'idioma-lectura',
@@ -143,7 +135,7 @@ export function auditGeneralEducationRequirements(
     })
   }
 
-  // 6. Idioma: dominio de lengua extranjera.
+  // 5. Idioma: dominio de lengua extranjera.
   if (!hasTag(courses, 'idioma-dominio')) {
     issues.push({
       requirement: 'idioma-dominio',
@@ -152,16 +144,7 @@ export function auditGeneralEducationRequirements(
     })
   }
 
-  // 7. Prueba de Logro de Español. Igual que Formacion Etica: es un tramite, no un curso.
-  if (!hasTag(courses, 'prueba-logro-espanol')) {
-    issues.push({
-      requirement: 'prueba-logro',
-      severity: 'warning',
-      message: "Prueba de Logro de Español: falta un marcador etiquetado 'prueba-logro-espanol'.",
-    })
-  }
-
-  // 8. CLE: minimo 6 creditos.
+  // 6. CLE: minimo 6 creditos.
   const cleCredits = creditsByTag(courses, 'cle')
   if (cleCredits < CLE_MIN_CREDITS) {
     issues.push({
@@ -191,11 +174,16 @@ export const CAREER_GENERAL_EDUCATION_COMPLIANCE: Record<string, GeneralEducatio
 }
 
 /**
- * Plantilla lista para copiar/pegar al agregar una carrera nueva. Incluye los 8 elementos
- * (CBU x5, Español, Constitución, Idioma x2, Formación Ética, Prueba de Logro, CLE) con la
- * etiqueta generalEducationTag correcta. Los codigos de curso (CBUC-1101, DERE-1300, etc.)
- * son los oficiales de Uniandes y NO deberian cambiarse; los codigos "-XXXX" son electivas
- * de oferta variable y si pueden ajustarse si la carrera reusa un codigo propio.
+ * Plantilla lista para copiar/pegar al agregar una carrera nueva. Incluye los 6 elementos
+ * verificables contra el pensum (CBU x5, Español, Constitución, Idioma x2) con la etiqueta
+ * generalEducationTag correcta. Los codigos de curso (CBUC-1101, DERE-1300, etc.) son los
+ * oficiales de Uniandes y NO deberian cambiarse; los codigos "-XXXX" son electivas de oferta
+ * variable y si pueden ajustarse si la carrera reusa un codigo propio.
+ *
+ * Formacion Etica y Prueba de Logro de Español NO van aqui (no son cursos de malla, ver nota
+ * en GeneralEducationTag). Si la carrera nueva necesita texto informativo para esos dos temas
+ * o para Tipo E, agregalo/confirmalo en lib/electivesInfoRegistry.ts (tipoEpsilon /
+ * pruebaLogroEspanol), que es lo que renderiza el modal de ayuda de la UI.
  *
  * IMPORTANTE: copiar solo el bloque que corresponda (nuevo 2026-2 o legacy pre-2026-2), no
  * ambos, y ajustar 'semester' a donde tenga sentido en el pensum de la carrera. El CLE
@@ -302,28 +290,6 @@ export const NEW_CAREER_GENERAL_EDUCATION_TEMPLATE: Record<CbuModel, Course[]> =
       generalEducationTag: 'idioma-dominio',
       category: ['Educación General'],
       description: 'Marcador administrativo del requisito de dominio de una lengua extranjera.',
-    },
-    {
-      code: 'ETICA-9999',
-      name: 'Formación Ética (Épsilon)',
-      credits: 0,
-      prereq: [],
-      coreq: [],
-      semester: null,
-      generalEducationTag: 'formacion-etica',
-      category: ['Educación General'],
-      description: 'Marcador administrativo: 2 créditos tipo Épsilon, de la oferta semestral de la Universidad.',
-    },
-    {
-      code: 'LOGRO-ESP-9999',
-      name: 'Prueba de Logro de Español',
-      credits: 0,
-      prereq: [],
-      coreq: [],
-      semester: null,
-      generalEducationTag: 'prueba-logro-espanol',
-      category: ['Educación General'],
-      description: 'Marcador administrativo: debe presentarse antes de completar 85 créditos aprobados.',
     },
   ],
   'legacy-pre-2026-2': [
@@ -458,28 +424,6 @@ export const NEW_CAREER_GENERAL_EDUCATION_TEMPLATE: Record<CbuModel, Course[]> =
       generalEducationTag: 'idioma-dominio',
       category: ['Educación General'],
       description: 'Marcador administrativo del requisito de dominio de una lengua extranjera.',
-    },
-    {
-      code: 'ETICA-9999',
-      name: 'Formación Ética (Épsilon)',
-      credits: 0,
-      prereq: [],
-      coreq: [],
-      semester: null,
-      generalEducationTag: 'formacion-etica',
-      category: ['Educación General'],
-      description: 'Marcador administrativo: 2 créditos tipo Épsilon, de la oferta semestral de la Universidad.',
-    },
-    {
-      code: 'LOGRO-ESP-9999',
-      name: 'Prueba de Logro de Español',
-      credits: 0,
-      prereq: [],
-      coreq: [],
-      semester: null,
-      generalEducationTag: 'prueba-logro-espanol',
-      category: ['Educación General'],
-      description: 'Marcador administrativo: debe presentarse antes de completar 85 créditos aprobados.',
     },
   ],
 }

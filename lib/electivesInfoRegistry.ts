@@ -61,6 +61,7 @@ export type ElectivesInfoContent = {
   extracreditation: ExtracreditationSection
   intersemestral: IntersemestralSection
   tipoEpsilon?: TipoEpsilonSection
+  pruebaLogroEspanol: SimpleSection
 }
 
 const baseContent = {
@@ -119,6 +120,15 @@ const baseContent = {
       url: 'https://sistemas.uniandes.edu.co/es/isis-activos/oferta-cursos',
     },
   },
+  pruebaLogroEspanol: {
+    title: 'Prueba de Logro de Español',
+    description:
+      'Examen diagnóstico de salida de español que debes presentar antes de completar 85 créditos aprobados. No es un curso de malla: es un trámite que se gestiona directamente con el registro, independiente del pénsum.',
+    link: {
+      label: 'Ver requisitos de pregrado en el registro',
+      url: 'https://registroapps.uniandes.edu.co/RequisitosPregrado/Inicio.php',
+    },
+  },
 }
 
 const tipoEpsilonWithoutImportant: TipoEpsilonSection = {
@@ -162,6 +172,11 @@ const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
         url: 'https://registro.uniandes.edu.co/index.php/reglamentos-cursos/transicion-de-la-reforma-de-educacion-general',
       },
     },
+    tipoEpsilon: {
+      ...tipoEpsilonWithoutImportant,
+      importantNote:
+        'Aplica sin condición: ingresaste antes de 2026-20, así que este requisito te aplica completo (2 cursos tipo E y 2 créditos tipo Épsilon).',
+    },
   },
   'isis-2026-2': {
     ...baseContent,
@@ -174,6 +189,11 @@ const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
       ],
       note:
         'Nota de transparencia: este modal explica reglas del pensum activo; las validaciones oficiales siempre dependen de la normativa y revisión académica institucional.',
+    },
+    tipoEpsilon: {
+      ...tipoEpsilonWithoutImportant,
+      importantNote:
+        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
     },
   },
   'isis-old': {

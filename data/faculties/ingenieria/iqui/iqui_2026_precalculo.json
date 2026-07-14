@@ -46,7 +46,8 @@
       "description": "",
       "category": [
         "Cursos"
-      ]
+      ],
+      "generalEducationTag": "espanol-escritura"
     },
     {
       "code": "ISIS-1221",
@@ -126,7 +127,8 @@
       "category": [
         "Ciclo Básico Uniandino"
       ],
-      "cbuArea": "Cultura, Artes y Humanidades"
+      "cbuArea": "Cultura, Artes y Humanidades",
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
     },
     {
       "code": "CBUT-XXXX",
@@ -139,7 +141,8 @@
       "category": [
         "Ciclo Básico Uniandino"
       ],
-      "cbuArea": "Ciencia, Tecnología y Sociedad"
+      "cbuArea": "Ciencia, Tecnología y Sociedad",
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
     },
     {
       "code": "MATE-1214",
@@ -302,7 +305,8 @@
       "description": "",
       "category": [
         "Electivas"
-      ]
+      ],
+      "generalEducationTag": "cle"
     },
     {
       "code": "IQYA-2042",
@@ -384,7 +388,8 @@
       "description": "",
       "category": [
         "Electivas"
-      ]
+      ],
+      "generalEducationTag": "cle"
     },
     {
       "code": "IQYA-2031",
@@ -489,7 +494,8 @@
       "description": "",
       "category": [
         "Cursos"
-      ]
+      ],
+      "generalEducationTag": "constitucion-democracia"
     },
     {
       "code": "CBUC-1101",
@@ -502,7 +508,8 @@
       "category": [
         "Ciclo Básico Uniandino"
       ],
-      "cbuArea": "Colombia"
+      "cbuArea": "Colombia",
+      "generalEducationTag": "cbu-colombia"
     },
     {
       "code": "IQYA-3046",
@@ -623,7 +630,8 @@
       "category": [
         "Ciclo Básico Uniandino"
       ],
-      "cbuArea": "Define el Estudiante"
+      "cbuArea": "Define el Estudiante",
+      "generalEducationTag": "cbu-libre"
     },
     {
       "code": "RLEC",
@@ -635,7 +643,8 @@
       "description": "Requisito de Lectura en inglés (debe cumplirse antes de completar 80 créditos aprobados).",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
     },
     {
       "code": "LENG-3999",
@@ -647,7 +656,8 @@
       "description": "Requisito de dominio de una lengua extranjera.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "idioma-dominio"
     },
     {
       "code": "CBU-6",
@@ -660,7 +670,8 @@
       "description": "",
       "category": [
         "Ciclo Básico Uniandino"
-      ]
+      ],
+      "generalEducationTag": "cbu-libre"
     }
   ]
 }

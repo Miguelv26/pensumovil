@@ -48,7 +48,8 @@
       "description": "Afianzar habilidades para la escritura en español.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "espanol-escritura"
     },
     {
       "code": "ESCR-1102",
@@ -62,7 +63,8 @@
       "description": "Afianzar habilidades para la escritura en español.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "espanol-escritura"
     },
     {
       "code": "DERE-1300",
@@ -74,7 +76,8 @@
       "description": "Fortalecer en los estudiantes el conocimiento crítico y la capacidad de actuación conforme a valores que como ciudadanos es imprescindible que posean para un ejercicio responsable de sus deberes y derechos.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "constitucion-democracia"
     },
     {
       "code": "CBCA-XXXX",
@@ -86,7 +89,8 @@
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
     },
     {
       "code": "MATE-1203",
@@ -138,7 +142,8 @@
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cbu-colombia"
     },
     {
       "code": "CBCO-XXXX",
@@ -150,7 +155,8 @@
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cbu-colombia"
     },
     {
       "code": "FISI-1518",
@@ -236,7 +242,8 @@
       "description": "Requisito de Lectura en inglés.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
     },
     {
       "code": "ISIS-1304",
@@ -536,7 +543,8 @@
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cbu-pensamiento-cientifico"
     },
     {
       "code": "CLE-1",
@@ -546,7 +554,8 @@
       "coreq": [],
       "semester": 6,
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
-      "category": []
+      "category": [],
+      "generalEducationTag": "cle"
     },
     {
       "code": "CLE-2",
@@ -556,7 +565,8 @@
       "coreq": [],
       "semester": 6,
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
-      "category": []
+      "category": [],
+      "generalEducationTag": "cle"
     },
     {
       "code": "CLE-3",
@@ -566,7 +576,8 @@
       "coreq": [],
       "semester": 6,
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
-      "category": []
+      "category": [],
+      "generalEducationTag": "cle"
     },
     {
       "code": "ELEC-CIEN-2",
@@ -635,7 +646,8 @@
       "coreq": [],
       "semester": 7,
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
-      "category": []
+      "category": [],
+      "generalEducationTag": "cle"
     },
     {
       "code": "EP-3",
@@ -673,7 +685,8 @@
       "coreq": [],
       "semester": 7,
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
-      "category": []
+      "category": [],
+      "generalEducationTag": "cle"
     },
     {
       "code": "CLE-6",
@@ -683,7 +696,8 @@
       "coreq": [],
       "semester": 7,
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
-      "category": []
+      "category": [],
+      "generalEducationTag": "cle"
     },
     {
       "code": "EP-5",
@@ -738,7 +752,8 @@
       "description": "Requisito de dominio de una lengua extranjera.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "idioma-dominio"
     },
     {
       "code": "ELEC-ING",
@@ -763,7 +778,8 @@
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cbu-libre"
     },
     {
       "code": "CBU2-XXXX",
@@ -776,7 +792,8 @@
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cbu-libre"
     },
     {
       "code": "CBU3-XXXX",
@@ -789,7 +806,8 @@
       "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "cbu-libre"
     }
   ]
 }

@@ -46,7 +46,8 @@
       "description": "",
       "category": [
         "Cursos"
-      ]
+      ],
+      "generalEducationTag": "espanol-escritura"
     },
     {
       "code": "ESCR-1102",
@@ -58,7 +59,8 @@
       "description": "",
       "category": [
         "Cursos"
-      ]
+      ],
+      "generalEducationTag": "espanol-escritura"
     },
     {
       "code": "ISIS-1221",
@@ -124,7 +126,8 @@
       "description": "",
       "category": [
         "Cursos"
-      ]
+      ],
+      "generalEducationTag": "constitucion-democracia"
     },
     {
       "code": "MBIO-1100",
@@ -205,7 +208,8 @@
       "description": "",
       "category": [
         "Ciclo Básico Uniandino"
-      ]
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
     },
     {
       "code": "CLE-1",
@@ -217,7 +221,8 @@
       "description": "",
       "category": [
         "Cursos"
-      ]
+      ],
+      "generalEducationTag": "cle"
     },
     {
       "code": "IQYA-2120",
@@ -297,7 +302,8 @@
       "description": "",
       "category": [
         "Ciclo Básico Uniandino"
-      ]
+      ],
+      "generalEducationTag": "cbu-colombia"
     },
     {
       "code": "IQYA-2042",
@@ -460,7 +466,8 @@
       "description": "",
       "category": [
         "Ciclo Básico Uniandino"
-      ]
+      ],
+      "generalEducationTag": "cbu-pensamiento-cientifico"
     },
     {
       "code": "CBCC-1177",
@@ -472,7 +479,8 @@
       "description": "",
       "category": [
         "Ciclo Básico Uniandino"
-      ]
+      ],
+      "generalEducationTag": "cbu-colombia"
     },
     {
       "code": "IQYA-3046",
@@ -561,7 +569,8 @@
       "description": "",
       "category": [
         "Ciclo Básico Uniandino"
-      ]
+      ],
+      "generalEducationTag": "cbu-libre"
     },
     {
       "code": "IQYA-3047",
@@ -627,7 +636,8 @@
       "description": "",
       "category": [
         "Electivas"
-      ]
+      ],
+      "generalEducationTag": "cle"
     },
     {
       "code": "CBU-XXXX-2",
@@ -639,7 +649,8 @@
       "description": "",
       "category": [
         "Ciclo Básico Uniandino"
-      ]
+      ],
+      "generalEducationTag": "cbu-libre"
     },
     {
       "code": "CBU-XXXX-3",
@@ -651,7 +662,8 @@
       "description": "",
       "category": [
         "Ciclo Básico Uniandino"
-      ]
+      ],
+      "generalEducationTag": "cbu-libre"
     },
     {
       "code": "RLEC",
@@ -663,7 +675,8 @@
       "description": "Requisito de Lectura en inglés (debe cumplirse antes de completar 80 créditos aprobados).",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
     },
     {
       "code": "LENG-3999",
@@ -675,7 +688,8 @@
       "description": "Requisito de dominio de una lengua extranjera.",
       "category": [
         "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
+      ],
+      "generalEducationTag": "idioma-dominio"
     }
   ]
 }

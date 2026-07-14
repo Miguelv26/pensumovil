@@ -795,56 +795,6 @@
         "Fundamentos de Ingeniería y Ciencias - Educación General"
       ],
       "generalEducationTag": "cbu-libre"
-    },
-    {
-      "code": "REQ-ETICA",
-      "name": "Requisito de Formación Ética (Tipo Épsilon)",
-      "credits": 0,
-      "prereq": [],
-      "coreq": [],
-      "semester": 8,
-      "description": "Se cumple con 2 créditos de cualquier curso de la oferta semestral marcado \"Épsilon\" (incluye cursos del CBU con esa marcación). Aplica a todos los estudiantes que ingresaron desde 2018-20; en la transición a 2026-20 aplica a quienes tengan al menos 100 créditos aprobados al iniciar ese semestre.",
-      "category": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
-    },
-    {
-      "code": "REQ-LOGRO-ESPANOL",
-      "name": "Prueba de Logro de Español",
-      "credits": 0,
-      "prereq": [],
-      "coreq": [],
-      "semester": 6,
-      "description": "Examen diagnóstico de salida de español que debe presentarse antes de completar 85 créditos aprobados.",
-      "category": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ]
-    },
-    {
-      "code": "ETICA-9999",
-      "name": "Formación Ética (Épsilon)",
-      "credits": 0,
-      "prereq": [],
-      "coreq": [],
-      "semester": 6,
-      "generalEducationTag": "formacion-etica",
-      "category": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
-      "description": "Marcador administrativo: 2 créditos tipo Épsilon, de la oferta semestral de la Universidad."
-    },
-    {
-      "code": "LOGRO-ESP-9999",
-      "name": "Prueba de Logro de Español",
-      "credits": 0,
-      "prereq": [],
-      "coreq": [],
-      "semester": 5,
-      "generalEducationTag": "prueba-logro-espanol",
-      "category": [
-        "Fundamentos de Ingeniería y Ciencias - Educación General"
-      ],
-      "description": "Marcador administrativo: debe presentarse antes de completar 85 créditos aprobados."
     }
   ]
 }
