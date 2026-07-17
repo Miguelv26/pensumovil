@@ -276,29 +276,69 @@ Añade también la definición del ruleset bajo `rulesets`:
 
 ---
 
-## Paso 3: Registrar el ruleset en `lib/careerRulesetConfigRegistry.ts`
+## Paso 3: Registrar el ruleset en `lib/careerRulesetConfigRegistry.ts` (obligatorio)
 
-Este archivo define las políticas curriculares de cada ruleset: tope de créditos,
-identificación de CBUs, comportamiento de homologaciones.
+**Este paso es fácil de saltarse porque el test de compliance NO lo detecta** — solo lo
+detecta `npm run build`, con un error en tiempo de ejecución tipo `Ruleset not registered for
+reform status resolution: mi-ruleset`. Si tu build falla con un mensaje así, es este paso.
+
+Este archivo define las políticas curriculares de cada ruleset: tope de créditos por semestre,
+identificación de CBUs, créditos totales, comportamiento de homologaciones. `creditCapPolicy` y
+`helpPanelId` son obligatorios; el resto es opcional pero conviene copiarlo tal cual si tu
+carrera es un pensum 2026-2 "normal" (mismo tope de créditos que ISIS/IQUI/Civil):
 
 ```ts
-'carr-2026': {
+// Carrera nueva, pensum 2026-2 en adelante — copiar y ajustar totalCredits
+'mi-carrera-2026': {
   creditCapPolicy: {
     kind: 'normative',
-    maxCreditsBase: 18,
-    maxCreditsExtraCredit: 21,
+    capsByEnrollmentSemester: {
+      first: 16,
+      second: 18,
+      thirdOrMore: 18,
+    },
+    extracreditation: {
+      enabledFromEnrollmentSemester: 3,
+      maxCredits: 21,
+      eligibility: 'unknown',
+    },
+    exclusions: {
+      codePrefixes: ['LENG-', 'RLEC'],
+      nameIncludes: ['ingles', 'inglés', 'herramientas para la vida universitaria', 'deporte'],
+      tagIncludes: ['Idiomas', 'idiomas', 'Deporte', 'deporte', 'Vida universitaria', 'vida universitaria'],
+    },
+  },
+  cbuIdentification: {
+    codePrefixes: ['CBU'],
+    allowLegacyCBUPrefixFallback: true,
   },
   helpPanelId: null,
-  cbuIdentification: {
-    // Ajustar según los prefijos de CBU que use esta carrera
-    cbuCodePrefixes: ['CBU', 'CBUC', 'CBUH', 'CBUT'],
+  academicBehavior: {
+    totalCredits: 134, // AJUSTAR: total real de créditos del pensum de tu carrera
+    freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
+    freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
+    semesterCompletionIncludeCodePrefixes: ['ELEC'],
+  },
+  optionalCoursesIdentification: {
+    cleCodePrefixes: ['CLE-'],
+    professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
+    scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
+  },
+  reverseHomologationBehavior: {
+    wildcardRules: {},
   },
 },
 ```
 
-Si el ruleset tiene configuraciones especiales (como extracreditación diferente, o
-identificación de cursos optativos), consulta los rulesets existentes de ISIS o IQUI como
-referencia.
+Para un pensum **legacy pre-2026-2** (tope de créditos no normativo, como `isis-old`), usa
+`creditCapPolicy: { kind: 'none', defaultMaxCreditsPerSemester: 20, maxCreditsPerSemesterWithApproval: 25 }`
+en su lugar — mirá `isis-old` en este mismo archivo como referencia exacta.
+
+Si tu carrera comparte departamento con otra ya existente (por ejemplo, Ambiental comparte el
+departamento ICYA con Civil), el `careerPrefix`/`threeHundredSeriesPattern` en `index.json`
+puede repetirse entre ambas — son el prefijo real de curso de Uniandes, no el `id` de la carrera.
+El `id` de la carrera (y su carpeta en `data/faculties/{facultad}/`) sigue siendo propio y plano
+por carrera, no anidado por departamento — ver la nota en "Lo que sí hay que cuidar" abajo.
 
 ---
 
@@ -332,4 +372,5 @@ El build fallará si algún import o referencia al JSON está mal formado.
 - El `generalEducationTag` de los cursos base es lo que usa el validador automático. No lo elimines ni cambies sin entender el impacto.
 - El campo `referenceCurriculumViewId` debe apuntar a una vista que exista en `views`. Si apunta a una vista inexistente, el build puede fallar silenciosamente en runtime.
 - El `ruleset` de cada vista debe existir tanto en `index.json["rulesets"]` como en `careerRulesetConfigRegistry`. Si falta en uno de los dos, habrá errores en runtime.
+- La carpeta del dataset (`data/faculties/{facultad}/{career.id}/`) es siempre **plana**, un nivel por carrera — el resolver arma la ruta como `data/faculties/${faculty}/${career}/${archivo}` y ese `${career}` es exactamente `career.id`, usado también en la URL y en las storage keys del navegador. No se puede anidar por departamento (ej. `icya/civil`) sin un refactor de rutas de Next.js; si dos carreras comparten departamento (Civil y Ambiental comparten ICYA), lo que se comparte es el `careerPrefix` en `rulesets` y el prefijo de los códigos de curso — no la carpeta.
 - `description` en cada curso es opcional pero mejora la UI del panel de detalle.

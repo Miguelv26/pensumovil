@@ -19,6 +19,7 @@ const DATASET_TO_RULESET: Record<string, string> = {
   'ingenieria/iqui/iqui_2025_precalculo.json': 'iqui-2025-precalculo',
   'ingenieria/iqui/iqui_2026_precalculo.json': 'iqui-2026-precalculo',
   'ingenieria/iqui/iqui_2026_diferencial.json': 'iqui-2026-diferencial',
+  'ingenieria/civil/courses-civil-2026.json': 'civil-2026',
 }
 
 /**

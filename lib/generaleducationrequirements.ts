@@ -171,6 +171,7 @@ export const CAREER_GENERAL_EDUCATION_COMPLIANCE: Record<string, GeneralEducatio
   'iqui-2025-precalculo': { cbuModel: 'legacy-pre-2026-2' },
   'iqui-2026-diferencial': { cbuModel: 'new-2026-2' },
   'iqui-2026-precalculo': { cbuModel: 'new-2026-2' },
+  'civil-2026': { cbuModel: 'new-2026-2' },
 }
 
 /**

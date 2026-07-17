@@ -104,6 +104,22 @@
               "referenceCurriculumViewId": "2026-diferencial"
             }
           ]
+        },
+        {
+          "id": "civil",
+          "name": "Ingeniería Civil (ICYA) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Pensum 2026-2 en adelante",
+              "kind": "coursemap",
+              "file": "courses-civil-2026.json",
+              "ruleset": "civil-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
         }
       ]
     }
@@ -216,6 +232,19 @@
       "id": "iqui-2026-diferencial",
       "careerPrefix": "IQYA",
       "threeHundredSeriesPattern": "IQYA-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "civil-2026": {
+      "id": "civil-2026",
+      "careerPrefix": "ICYA",
+      "threeHundredSeriesPattern": "ICYA-3",
       "homologationRules": {
         "default": {
           "condition": "true",

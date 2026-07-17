@@ -1,0 +1,594 @@
+{
+  "courses": [
+    {
+      "code": "ICYA-1001",
+      "name": "Introducción a Ingeniería Civil y Ambiental",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Fundamentos de Ingeniería"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "Cultura, Arte y Humanidades",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, Comunicar y Colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "MATE-1201",
+      "name": "Precálculo (CLE)",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Válido como Créditos de Libre Elección (CLE) según el currículo sugerido del departamento.",
+      "category": [
+        "Ciencias y Matemáticas"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "QUIM-1103",
+      "name": "Química",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Ciencias y Matemáticas"
+      ]
+    },
+    {
+      "code": "CBUC-XXXX",
+      "name": "Común Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "CLE-1",
+      "name": "CLE's",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "MATE-1203",
+      "name": "Cálculo Diferencial",
+      "credits": 3,
+      "prereq": [
+        "MATE-1201"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciencias y Matemáticas"
+      ]
+    },
+    {
+      "code": "GEOC-1002",
+      "name": "Ciencias de la Tierra",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciencias y Matemáticas"
+      ]
+    },
+    {
+      "code": "ISIS-1221",
+      "name": "Introducción a la Programación (IP)",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Fundamentos de Ingeniería"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "Ciencia, Tecnología y Sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "CBU-1",
+      "name": "CBU (libre elección)",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "FISI-1518",
+      "name": "Física I",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciencias y Matemáticas"
+      ]
+    },
+    {
+      "code": "MATE-1105",
+      "name": "Álgebra Lineal 1",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciencias y Matemáticas"
+      ]
+    },
+    {
+      "code": "MATE-1214",
+      "name": "Cálculo Integral con Ecuaciones Diferenciales",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciencias y Matemáticas"
+      ]
+    },
+    {
+      "code": "XFGI-3XXX",
+      "name": "Electiva Fundamentos Generales en Ingeniería (FGI)",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Fundamentos de Ingeniería"
+      ]
+    },
+    {
+      "code": "MATE-1207",
+      "name": "Cálculo Vectorial",
+      "credits": 3,
+      "prereq": [
+        "MATE-1214",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciencias y Matemáticas"
+      ]
+    },
+    {
+      "code": "FISI-1528",
+      "name": "Física II",
+      "credits": 3,
+      "prereq": [
+        "FISI-1518"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciencias y Matemáticas"
+      ]
+    },
+    {
+      "code": "ICYA-1025",
+      "name": "Toma de Decisiones Basadas en SIG",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Fundamentos de Ingeniería"
+      ]
+    },
+    {
+      "code": "ICYA-2401",
+      "name": "Mecánica de Fluidos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Específicas Ingeniería Civil"
+      ]
+    },
+    {
+      "code": "IIND-2106",
+      "name": "Probabilidad y Estadística I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Fundamentos de Ingeniería"
+      ]
+    },
+    {
+      "code": "ICYA-1116",
+      "name": "Estática",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Fundamentos de Ingeniería"
+      ]
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "ICYA-2001",
+      "name": "Modelación y Análisis Numérico",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Fundamentos de Ingeniería"
+      ]
+    },
+    {
+      "code": "IIND-2401",
+      "name": "Análisis de Decisión e Inversión",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Fundamentos de Ingeniería"
+      ]
+    },
+    {
+      "code": "ICYA-2002",
+      "name": "Cambio Climático: Fundamentos y Retos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Específicas Ingeniería Civil"
+      ]
+    },
+    {
+      "code": "ICYA-1017",
+      "name": "Resistencia de Materiales",
+      "credits": 3,
+      "prereq": [
+        "ICYA-1116"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Fundamentos de Ingeniería"
+      ]
+    },
+    {
+      "code": "ICYA-1122",
+      "name": "Materiales en Ingeniería Civil",
+      "credits": 3,
+      "prereq": [
+        "FISI-1518",
+        "ICYA-1116"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Específicas Ingeniería Civil"
+      ]
+    },
+    {
+      "code": "ICYA-2402",
+      "name": "Hidráulica",
+      "credits": 3,
+      "prereq": [
+        "ICYA-2401"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Específicas Ingeniería Civil"
+      ]
+    },
+    {
+      "code": "ICYA-3004",
+      "name": "Herramientas de Inteligencia Artificial",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1221",
+        "IIND-2106"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Fundamentos de Ingeniería"
+      ]
+    },
+    {
+      "code": "ICYA-3003",
+      "name": "Gerencia de Proyectos",
+      "credits": 3,
+      "prereq": [
+        "IIND-2401"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Específicas Ingeniería Civil"
+      ]
+    },
+    {
+      "code": "ICYA-2304",
+      "name": "Fundamentos de Geotecnia",
+      "credits": 3,
+      "prereq": [
+        "ICYA-1017"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Específicas Ingeniería Civil"
+      ]
+    },
+    {
+      "code": "ICYA-2203",
+      "name": "Análisis de Sistemas Estructurales",
+      "credits": 3,
+      "prereq": [
+        "ICYA-1017"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Específicas Ingeniería Civil"
+      ]
+    },
+    {
+      "code": "ICYA-3016",
+      "name": "Fundamentos de Transporte",
+      "credits": 3,
+      "prereq": [
+        "IIND-2106"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Específicas Ingeniería Civil"
+      ]
+    },
+    {
+      "code": "CBU-2",
+      "name": "CBU (libre elección)",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "ICYA-3305",
+      "name": "Estructuras Geotécnicas",
+      "credits": 3,
+      "prereq": [
+        "ICYA-2304",
+        "ICYA-2203"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Alternativa a ICYA-3202 (Diseño Estructural): el estudiante cursa una de las dos. Prerrequisito real es ICYA-2304 O ICYA-2203 según cuál se elija; se listan ambos porque el esquema de datos no modela prerrequisitos alternativos (OR).",
+      "category": [
+        "Específicas Ingeniería Civil"
+      ]
+    },
+    {
+      "code": "ICYA-3XXX-ENF-OBL",
+      "name": "Énfasis: curso obligatorio",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Curso obligatorio del énfasis certificable elegido por el estudiante (Proyectos de infraestructura / Gestión integral del ambiente / Comunidades y ciudades sostenibles).",
+      "category": [
+        "Ruta Formativa"
+      ]
+    },
+    {
+      "code": "ICYA-3XXX-ENF-E1",
+      "name": "Énfasis: curso electivo 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Electiva de la lista corta del énfasis certificable elegido.",
+      "category": [
+        "Ruta Formativa"
+      ]
+    },
+    {
+      "code": "ICYA-4XXX-ELEC-1",
+      "name": "Electiva Ingeniería Civil",
+      "credits": 6,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Parte de los 12 créditos electivos en Ingeniería Civil (materia de maestría, proyecto de grado, práctica profesional o materia de otro énfasis).",
+      "category": [
+        "Electivas de Profundización"
+      ]
+    },
+    {
+      "code": "ICYA-3078",
+      "name": "Proyecto Final Diseño Civil",
+      "credits": 3,
+      "prereq": [
+        "ICYA-2402",
+        "ICYA-3003"
+      ],
+      "coreq": [
+        "ICYA-3305"
+      ],
+      "semester": 8,
+      "description": "Correquisito real: ICYA-3202 (Diseño Estructural) O ICYA-3305 (Estructuras Geotécnicas), según cuál haya cursado el estudiante. El esquema de datos no modela correquisitos alternativos (OR); ICYA-3202 no existe como curso propio en este dataset porque se modeló como alternativa textual de ICYA-3305 (ver ese curso).",
+      "category": [
+        "Específicas Ingeniería Civil"
+      ]
+    },
+    {
+      "code": "ICYA-4XXX-ELEC-2",
+      "name": "Electiva Ingeniería Civil",
+      "credits": 6,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Parte de los 12 créditos electivos en Ingeniería Civil (materia de maestría, proyecto de grado, práctica profesional o materia de otro énfasis).",
+      "category": [
+        "Electivas de Profundización"
+      ]
+    },
+    {
+      "code": "ICYA-3XXX-ENF-E2",
+      "name": "Énfasis: curso electivo 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Electiva de la lista corta del énfasis certificable elegido.",
+      "category": [
+        "Ruta Formativa"
+      ]
+    },
+    {
+      "code": "ICYA-3XXX-ENF-E3",
+      "name": "Énfasis: curso electivo 3",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Electiva de la lista corta del énfasis certificable elegido.",
+      "category": [
+        "Ruta Formativa"
+      ]
+    },
+    {
+      "code": "RLEC",
+      "name": "Requisito de Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Marcador administrativo. Debe aprobarse antes de cursar las materias de quinto semestre.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "LENG-3999",
+      "name": "Requisito de Idiomas",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Marcador administrativo del requisito de dominio de una lengua extranjera.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

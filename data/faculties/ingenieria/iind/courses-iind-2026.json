@@ -1,0 +1,323 @@
+{
+  "courses": [
+    {
+      "code": "IIND-1000",
+      "name": "Introducción a la Ingeniería Industrial",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "MATE-1203",
+      "name": "Cálculo Diferencial",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "ISIS-1221",
+      "name": "Introducción a la Programación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CBU-1",
+      "name": "CBU 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "MATE-1214",
+      "name": "Cálculo Integral y Ecuaciones diferenciales",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "FISI-1518",
+      "name": "Física 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "MATE-1105",
+      "name": "Álgebra Lineal",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CBU-2",
+      "name": "CBU 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2106",
+      "name": "Probabilidad y Estadística 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "ECON-2108",
+      "name": "Fundamentos de Economía",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2112",
+      "name": "Fundamentos de Modelado Estadístico",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CBU-3",
+      "name": "CBU 3",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "MATE-1207",
+      "name": "Cálculo Vectorial",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "FISI-1528",
+      "name": "Física 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2111",
+      "name": "Fundamentos de Analítica de Datos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2501",
+      "name": "Modelado en Optimización",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CBU-4",
+      "name": "CBU 4",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2205",
+      "name": "Ingeniería de Producción",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2304",
+      "name": "Modelado y Simulación Sistémica",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2401",
+      "name": "Análisis de Decisión de Inversión",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2502",
+      "name": "Modelado de Sistemas Bajo Incertidumbre",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "DERE-1300",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2206",
+      "name": "Ingeniería de la Cadena de Suministro",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2305",
+      "name": "Práctica Sistémica",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2405",
+      "name": "Fundamentos de Analítica Financiera",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2001",
+      "name": "Diseño en Ingeniería Industrial",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CBU-5",
+      "name": "CBU 5",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-3010",
+      "name": "Proyectos de Diseño en IIND",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-3011",
+      "name": "Capstone Project",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [],
+      "generalEducationTag": null
+    }
+  ]
+}
