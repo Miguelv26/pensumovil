@@ -22,7 +22,8 @@
       "description": "",
       "category": [
         "Cursos"
-      ]
+      ],
+      "generalEducationTag": "cle"
     },
     {
       "code": "QUIM-1103",

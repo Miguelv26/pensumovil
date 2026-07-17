@@ -22,6 +22,11 @@ const DATASET_TO_RULESET: Record<string, string> = {
   'ingenieria/civil/courses-civil-2026.json': 'civil-2026',
   'ingenieria/ambiental/courses-ambiental-2026.json': 'ambiental-2026',
   'ingenieria/iind/courses-iind-2026.json': 'iind-2026',
+  'ingenieria/ibio/courses-ibio-2026.json': 'ibio-2026',
+  'ingenieria/ielc/courses-ielc-2026.json': 'ielc-2026',
+  'ingenieria/iele/courses-iele-2026.json': 'iele-2026',
+  'ingenieria/imec/courses-imec-2026.json': 'imec-2026',
+  'ingenieria/imec/courses-imec-2026-precalculo.json': 'imec-2026-precalculo',
 }
 
 /**

@@ -306,6 +306,46 @@ const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
         'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
     },
   },
+  'ibio-2026': {
+    ...baseContent,
+    tipoEpsilon: {
+      ...tipoEpsilonWithoutImportant,
+      importantNote:
+        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
+    },
+  },  
+    'iele-2026': {
+    ...baseContent,
+    tipoEpsilon: {
+      ...tipoEpsilonWithoutImportant,
+      importantNote:
+        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
+    },
+  },
+    'ielc-2026': {
+    ...baseContent,
+    tipoEpsilon: {
+      ...tipoEpsilonWithoutImportant,
+      importantNote:
+        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
+    },
+  },
+    'imec-2026': {
+    ...baseContent,
+    tipoEpsilon: {
+      ...tipoEpsilonWithoutImportant,
+      importantNote:
+        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
+    },
+  },
+    'imec-2026-precalculo': {
+    ...baseContent,
+    tipoEpsilon: {
+      ...tipoEpsilonWithoutImportant,
+      importantNote:
+        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
+    },
+  },
 }
 
 export function getElectivesInfoContent(ruleset: CurriculumRuleset | undefined): ElectivesInfoContent {

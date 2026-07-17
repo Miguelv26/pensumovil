@@ -152,6 +152,79 @@
               "referenceCurriculumViewId": "2026"
             }
           ]
+        },
+        {
+          "id": "ibio",
+          "name": "Ingeniería Biomédica (IBIO) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Pensum 2026-2 en adelante",
+              "kind": "coursemap",
+              "file": "courses-ibio-2026.json",
+              "ruleset": "ibio-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "ielc",
+          "name": "Ingeniería Electrónica (IELC) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Pensum 2026-2 en adelante",
+              "kind": "coursemap",
+              "file": "courses-ielc-2026.json",
+              "ruleset": "ielc-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "iele",
+          "name": "Ingeniería Eléctrica (IELE) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Pensum 2026-2 en adelante",
+              "kind": "coursemap",
+              "file": "courses-iele-2026.json",
+              "ruleset": "iele-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "imec",
+          "name": "Ingeniería Mecánica (IMEC) (Alpha)",
+          "views": [
+            {
+              "id": "2026-precalculo",
+              "label": "Pensum 2026-2 en adelante (Ingreso con Precálculo)",
+              "kind": "coursemap",
+              "file": "courses-imec-2026-precalculo.json",
+              "ruleset": "imec-2026-precalculo",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026-precalculo"
+            },
+            {
+              "id": "2026-diferencial",
+              "label": "Pensum 2026-2 en adelante (Ingreso con Diferencial)",
+              "kind": "coursemap",
+              "file": "courses-imec-2026.json",
+              "ruleset": "imec-2026",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "2026-diferencial"
+            }
+          ]
         }
       ]
     }
@@ -303,6 +376,71 @@
       "id": "iind-2026",
       "careerPrefix": "IIND",
       "threeHundredSeriesPattern": "IIND-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "ibio-2026": {
+      "id": "ibio-2026",
+      "careerPrefix": "IBIO",
+      "threeHundredSeriesPattern": "IBIO-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "ielc-2026": {
+      "id": "ielc-2026",
+      "careerPrefix": "IELC",
+      "threeHundredSeriesPattern": "IELC-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "iele-2026": {
+      "id": "iele-2026",
+      "careerPrefix": "IELE",
+      "threeHundredSeriesPattern": "IELE-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "imec-2026": {
+      "id": "imec-2026",
+      "careerPrefix": "IMEC",
+      "threeHundredSeriesPattern": "IMEC-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "imec-2026-precalculo": {
+      "id": "imec-2026-precalculo",
+      "careerPrefix": "IMEC",
+      "threeHundredSeriesPattern": "IMEC-3",
       "homologationRules": {
         "default": {
           "condition": "true",

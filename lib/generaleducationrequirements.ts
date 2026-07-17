@@ -174,6 +174,11 @@ export const CAREER_GENERAL_EDUCATION_COMPLIANCE: Record<string, GeneralEducatio
   'civil-2026': { cbuModel: 'new-2026-2' },
   'ambiental-2026': { cbuModel: 'new-2026-2' },
   'iind-2026': { cbuModel: 'new-2026-2' },
+  'ibio-2026': { cbuModel: 'new-2026-2' },
+  'ielc-2026': { cbuModel: 'new-2026-2' },
+  'iele-2026': { cbuModel: 'new-2026-2' },
+  'imec-2026': { cbuModel: 'new-2026-2' },
+  'imec-2026-precalculo': { cbuModel: 'new-2026-2' },
 }
 
 /**

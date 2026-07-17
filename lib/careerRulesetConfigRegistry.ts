@@ -491,6 +491,212 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
       wildcardRules: {},
     },
   },
+
+  // ibio 2026 (reformado, Ingenieria Biomedica)
+  'ibio-2026': {
+    creditCapPolicy: {
+      kind: 'normative',
+      capsByEnrollmentSemester: {
+        first: 16,
+        second: 18,
+        thirdOrMore: 18,
+      },
+      extracreditation: {
+        enabledFromEnrollmentSemester: 3,
+        maxCredits: 21,
+        eligibility: 'unknown',
+      },
+      exclusions: {
+        codePrefixes: ['LENG-', 'RLEC'],
+        nameIncludes: ['ingles', 'inglés', 'herramientas para la vida universitaria', 'deporte'],
+        tagIncludes: ['Idiomas', 'idiomas', 'Deporte', 'deporte', 'Vida universitaria', 'vida universitaria'],
+      },
+    },
+    cbuIdentification: {
+      codePrefixes: ['CBU'],
+      allowLegacyCBUPrefixFallback: true,
+    },
+    helpPanelId: null,
+    academicBehavior: {
+      totalCredits: 134,
+      freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
+      freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
+      semesterCompletionIncludeCodePrefixes: ['ELEC'],
+    },
+    optionalCoursesIdentification: {
+      cleCodePrefixes: ['CLE-'],
+      professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
+      scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
+    },
+    reverseHomologationBehavior: {
+      wildcardRules: {},
+    },
+  },
+
+  // iele 2026 (reformado, Ingenieria Electrica)
+  'iele-2026': {
+    creditCapPolicy: {
+      kind: 'normative',
+      capsByEnrollmentSemester: {
+        first: 16,
+        second: 18,
+        thirdOrMore: 18,
+      },
+      extracreditation: {
+        enabledFromEnrollmentSemester: 3,
+        maxCredits: 21,
+        eligibility: 'unknown',
+      },
+      exclusions: {
+        codePrefixes: ['LENG-', 'RLEC'],
+        nameIncludes: ['ingles', 'inglés', 'herramientas para la vida universitaria', 'deporte'],
+        tagIncludes: ['Idiomas', 'idiomas', 'Deporte', 'deporte', 'Vida universitaria', 'vida universitaria'],
+      },
+    },
+    cbuIdentification: {
+      codePrefixes: ['CBU'],
+      allowLegacyCBUPrefixFallback: true,
+    },
+    helpPanelId: null,
+    academicBehavior: {
+      totalCredits: 134,
+      freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
+      freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
+      semesterCompletionIncludeCodePrefixes: ['ELEC'],
+    },
+    optionalCoursesIdentification: {
+      cleCodePrefixes: ['CLE-'],
+      professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
+      scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
+    },
+    reverseHomologationBehavior: {
+      wildcardRules: {},
+    },
+  },
+
+  // ielc 2026 (reformado, Ingenieria Electronica)
+  'ielc-2026': {
+    creditCapPolicy: {
+      kind: 'normative',
+      capsByEnrollmentSemester: {
+        first: 16,
+        second: 18,
+        thirdOrMore: 18,
+      },
+      extracreditation: {
+        enabledFromEnrollmentSemester: 3,
+        maxCredits: 21,
+        eligibility: 'unknown',
+      },
+      exclusions: {
+        codePrefixes: ['LENG-', 'RLEC'],
+        nameIncludes: ['ingles', 'inglés', 'herramientas para la vida universitaria', 'deporte'],
+        tagIncludes: ['Idiomas', 'idiomas', 'Deporte', 'deporte', 'Vida universitaria', 'vida universitaria'],
+      },
+    },
+    cbuIdentification: {
+      codePrefixes: ['CBU'],
+      allowLegacyCBUPrefixFallback: true,
+    },
+    helpPanelId: null,
+    academicBehavior: {
+      totalCredits: 134,
+      freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
+      freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
+      semesterCompletionIncludeCodePrefixes: ['ELEC'],
+    },
+    optionalCoursesIdentification: {
+      cleCodePrefixes: ['CLE-'],
+      professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
+      scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
+    },
+    reverseHomologationBehavior: {
+      wildcardRules: {},
+    },
+  },
+
+
+  // imec 2026 (reformado, Ingenieria Mecanica)
+  'imec-2026': {
+    creditCapPolicy: {
+      kind: 'normative',
+      capsByEnrollmentSemester: {
+        first: 16,
+        second: 18,
+        thirdOrMore: 18,
+      },
+      extracreditation: {
+        enabledFromEnrollmentSemester: 3,
+        maxCredits: 21,
+        eligibility: 'unknown',
+      },
+      exclusions: {
+        codePrefixes: ['LENG-', 'RLEC'],
+        nameIncludes: ['ingles', 'inglés', 'herramientas para la vida universitaria', 'deporte'],
+        tagIncludes: ['Idiomas', 'idiomas', 'Deporte', 'deporte', 'Vida universitaria', 'vida universitaria'],
+      },
+    },
+    cbuIdentification: {
+      codePrefixes: ['CBU'],
+      allowLegacyCBUPrefixFallback: true,
+    },
+    helpPanelId: null,
+    academicBehavior: {
+      totalCredits: 134,
+      freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
+      freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
+      semesterCompletionIncludeCodePrefixes: ['ELEC'],
+    },
+    optionalCoursesIdentification: {
+      cleCodePrefixes: ['CLE-'],
+      professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
+      scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
+    },
+    reverseHomologationBehavior: {
+      wildcardRules: {},
+    },
+  },
+
+  // imec 2026-precalculo (reformado, Ingenieria Mecanica, ingreso con precalculo)
+  'imec-2026-precalculo': {
+    creditCapPolicy: {
+      kind: 'normative',
+      capsByEnrollmentSemester: {
+        first: 16,
+        second: 18,
+        thirdOrMore: 18,
+      },
+      extracreditation: {
+        enabledFromEnrollmentSemester: 3,
+        maxCredits: 21,
+        eligibility: 'unknown',
+      },
+      exclusions: {
+        codePrefixes: ['LENG-', 'RLEC'],
+        nameIncludes: ['ingles', 'inglés', 'herramientas para la vida universitaria', 'deporte'],
+        tagIncludes: ['Idiomas', 'idiomas', 'Deporte', 'deporte', 'Vida universitaria', 'vida universitaria'],
+      },
+    },
+    cbuIdentification: {
+      codePrefixes: ['CBU'],
+      allowLegacyCBUPrefixFallback: true,
+    },
+    helpPanelId: null,
+    academicBehavior: {
+      totalCredits: 134,
+      freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
+      freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
+      semesterCompletionIncludeCodePrefixes: ['ELEC'],
+    },
+    optionalCoursesIdentification: {
+      cleCodePrefixes: ['CLE-'],
+      professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
+      scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
+    },
+    reverseHomologationBehavior: {
+      wildcardRules: {},
+    },
+  },
 }
 
 /**
