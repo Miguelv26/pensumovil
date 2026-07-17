@@ -120,6 +120,22 @@
               "referenceCurriculumViewId": "2026"
             }
           ]
+        },
+        {
+          "id": "ambiental",
+          "name": "Ingeniería Ambiental (ICYA) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Pensum 2026-2 en adelante",
+              "kind": "coursemap",
+              "file": "courses-ambiental-2026.json",
+              "ruleset": "ambiental-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
         }
       ]
     }
@@ -243,6 +259,19 @@
     },
     "civil-2026": {
       "id": "civil-2026",
+      "careerPrefix": "ICYA",
+      "threeHundredSeriesPattern": "ICYA-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "ambiental-2026": {
+      "id": "ambiental-2026",
       "careerPrefix": "ICYA",
       "threeHundredSeriesPattern": "ICYA-3",
       "homologationRules": {
