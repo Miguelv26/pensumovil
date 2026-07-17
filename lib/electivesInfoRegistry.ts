@@ -298,6 +298,14 @@ const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
         'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
     },
   },
+  'iind-2026': {
+    ...baseContent,
+    tipoEpsilon: {
+      ...tipoEpsilonWithoutImportant,
+      importantNote:
+        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
+    },
+  },
 }
 
 export function getElectivesInfoContent(ruleset: CurriculumRuleset | undefined): ElectivesInfoContent {

@@ -136,6 +136,22 @@
               "referenceCurriculumViewId": "2026"
             }
           ]
+        },
+        {
+          "id": "iind",
+          "name": "Ingeniería Industrial (IIND) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Pensum 2026-2 en adelante",
+              "kind": "coursemap",
+              "file": "courses-iind-2026.json",
+              "ruleset": "iind-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
         }
       ]
     }
@@ -274,6 +290,19 @@
       "id": "ambiental-2026",
       "careerPrefix": "ICYA",
       "threeHundredSeriesPattern": "ICYA-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "iind-2026": {
+      "id": "iind-2026",
+      "careerPrefix": "IIND",
+      "threeHundredSeriesPattern": "IIND-3",
       "homologationRules": {
         "default": {
           "condition": "true",
