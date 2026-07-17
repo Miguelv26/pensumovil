@@ -31,6 +31,10 @@ export type CareerRulesetConfig = {
   academicBehavior?: AcademicBehaviorConfig
   optionalCoursesIdentification?: OptionalCoursesIdentificationConfig
   reverseHomologationBehavior?: ReverseHomologationBehaviorConfig
+  // Mapa opcional de área (Course.category) -> colores de acento para el panel de "Áreas" del
+  // mapa de cursos. La clave se compara normalizada (sin tildes, minúsculas — ver
+  // lib/courseAccents.ts resolveAreaAccentKey) contra el/los category del curso.
+  areaAccents?: Record<string, { border: string; bg: string; text: string }>
 }
 
 /**
@@ -408,6 +412,14 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
     reverseHomologationBehavior: {
       wildcardRules: {},
     },
+    areaAccents: {
+      'educacion general': { border: '#16a34a', bg: '#dcfce7', text: '#14532d' },
+      'ciencias y matematicas': { border: '#2563eb', bg: '#dbeafe', text: '#1e3a8a' },
+      'fundamentos de ingenieria': { border: '#8b5cf6', bg: '#ede9fe', text: '#5b21b6' },
+      'especificas ingenieria civil': { border: '#f97316', bg: '#ffedd5', text: '#9a3412' },
+      'electivas de profundizacion': { border: '#7e22ce', bg: '#f3e8ff', text: '#581c87' },
+      'ruta formativa': { border: '#dc2626', bg: '#fee2e2', text: '#991b1b' },
+    },
   },
 
   // ICYA 2026 (reformado, Ingenieria Ambiental)
@@ -448,6 +460,14 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
     },
     reverseHomologationBehavior: {
       wildcardRules: {},
+    },
+    areaAccents: {
+      'educacion general': { border: '#16a34a', bg: '#dcfce7', text: '#14532d' },
+      'ciencias y matematicas': { border: '#2563eb', bg: '#dbeafe', text: '#1e3a8a' },
+      'fundamentos de ingenieria': { border: '#8b5cf6', bg: '#ede9fe', text: '#5b21b6' },
+      'especificas ingenieria ambiental': { border: '#f97316', bg: '#ffedd5', text: '#9a3412' },
+      'electivas de profundizacion': { border: '#7e22ce', bg: '#f3e8ff', text: '#581c87' },
+      'ruta formativa': { border: '#dc2626', bg: '#fee2e2', text: '#991b1b' },
     },
   },
 
@@ -490,6 +510,15 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
     reverseHomologationBehavior: {
       wildcardRules: {},
     },
+    areaAccents: {
+      'ciclo de proyectos': { border: '#2563eb', bg: '#dbeafe', text: '#1e3a8a' },
+      'ciencias basicas': { border: '#16a34a', bg: '#dcfce7', text: '#14532d' },
+      'electivas': { border: '#8b5cf6', bg: '#ede9fe', text: '#5b21b6' },
+      'formacion integral': { border: '#f97316', bg: '#ffedd5', text: '#9a3412' },
+      'fundamentos de ingenieria e ingenieria industrial': { border: '#dc2626', bg: '#fee2e2', text: '#991b1b' },
+      'nucleo de ingenieria industrial': { border: '#0d9488', bg: '#ccfbf1', text: '#115e59' },
+      'requisitos': { border: '#db2777', bg: '#fce7f3', text: '#9d174d' },
+    },
   },
 
   // ibio 2026 (reformado, Ingenieria Biomedica)
@@ -530,6 +559,14 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
     },
     reverseHomologationBehavior: {
       wildcardRules: {},
+    },
+    areaAccents: {
+      'core en ingenieria biomedica': { border: '#2563eb', bg: '#dbeafe', text: '#1e3a8a' },
+      'ciencias basicas': { border: '#16a34a', bg: '#dcfce7', text: '#14532d' },
+      'formacion integral': { border: '#8b5cf6', bg: '#ede9fe', text: '#5b21b6' },
+      'fundamentos de ingenieria': { border: '#f97316', bg: '#ffedd5', text: '#9a3412' },
+      'profundizacion en ingenieria biomedica': { border: '#dc2626', bg: '#fee2e2', text: '#991b1b' },
+      'proyectos': { border: '#0d9488', bg: '#ccfbf1', text: '#115e59' },
     },
   },
 
@@ -572,6 +609,15 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
     reverseHomologationBehavior: {
       wildcardRules: {},
     },
+    areaAccents: {
+      'ciclo terminal': { border: '#2563eb', bg: '#dbeafe', text: '#1e3a8a' },
+      'ciclo de ciencias y matematicas': { border: '#16a34a', bg: '#dcfce7', text: '#14532d' },
+      'educacion general': { border: '#8b5cf6', bg: '#ede9fe', text: '#5b21b6' },
+      'fundamentos especificos': { border: '#f97316', bg: '#ffedd5', text: '#9a3412' },
+      'fundamentos transversales iee': { border: '#dc2626', bg: '#fee2e2', text: '#991b1b' },
+      'fundamentos de ingenieria': { border: '#0d9488', bg: '#ccfbf1', text: '#115e59' },
+      'proyectos': { border: '#db2777', bg: '#fce7f3', text: '#9d174d' },
+    },
   },
 
   // ielc 2026 (reformado, Ingenieria Electronica)
@@ -612,6 +658,15 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
     },
     reverseHomologationBehavior: {
       wildcardRules: {},
+    },
+    areaAccents: {
+      'ciclo terminal': { border: '#2563eb', bg: '#dbeafe', text: '#1e3a8a' },
+      'ciclo de ciencias y matematicas': { border: '#16a34a', bg: '#dcfce7', text: '#14532d' },
+      'educacion general': { border: '#8b5cf6', bg: '#ede9fe', text: '#5b21b6' },
+      'fundamentos especificos': { border: '#f97316', bg: '#ffedd5', text: '#9a3412' },
+      'fundamentos transversales iee': { border: '#dc2626', bg: '#fee2e2', text: '#991b1b' },
+      'fundamentos de ingenieria': { border: '#0d9488', bg: '#ccfbf1', text: '#115e59' },
+      'proyectos': { border: '#db2777', bg: '#fce7f3', text: '#9d174d' },
     },
   },
 
@@ -655,6 +710,16 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
     reverseHomologationBehavior: {
       wildcardRules: {},
     },
+    areaAccents: {
+      'ciclo profesional electivo': { border: '#2563eb', bg: '#dbeafe', text: '#1e3a8a' },
+      'ciclo de proyectos': { border: '#16a34a', bg: '#dcfce7', text: '#14532d' },
+      'ciclo profesional': { border: '#8b5cf6', bg: '#ede9fe', text: '#5b21b6' },
+      'ciencias basicas y matematicas': { border: '#f97316', bg: '#ffedd5', text: '#9a3412' },
+      'cursos taller': { border: '#dc2626', bg: '#fee2e2', text: '#991b1b' },
+      'educacion general': { border: '#0d9488', bg: '#ccfbf1', text: '#115e59' },
+      'fundamentos de ingenieria': { border: '#db2777', bg: '#fce7f3', text: '#9d174d' },
+      'fundamentos de ingenieria mecanica': { border: '#7e22ce', bg: '#f3e8ff', text: '#581c87' },
+    },
   },
 
   // imec 2026-precalculo (reformado, Ingenieria Mecanica, ingreso con precalculo)
@@ -695,6 +760,16 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
     },
     reverseHomologationBehavior: {
       wildcardRules: {},
+    },
+    areaAccents: {
+      'ciclo profesional electivo': { border: '#2563eb', bg: '#dbeafe', text: '#1e3a8a' },
+      'ciclo de proyectos': { border: '#16a34a', bg: '#dcfce7', text: '#14532d' },
+      'ciclo profesional': { border: '#8b5cf6', bg: '#ede9fe', text: '#5b21b6' },
+      'ciencias basicas y matematicas': { border: '#f97316', bg: '#ffedd5', text: '#9a3412' },
+      'cursos taller': { border: '#dc2626', bg: '#fee2e2', text: '#991b1b' },
+      'educacion general': { border: '#0d9488', bg: '#ccfbf1', text: '#115e59' },
+      'fundamentos de ingenieria': { border: '#db2777', bg: '#fce7f3', text: '#9d174d' },
+      'fundamentos de ingenieria mecanica': { border: '#7e22ce', bg: '#f3e8ff', text: '#581c87' },
     },
   },
 }

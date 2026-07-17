@@ -350,6 +350,13 @@ function resolveReverseHomologationBehavior(ruleset: CurriculumRuleset, allowLeg
   return resolveLegacyReverseHomologationBehaviorFallback()
 }
 
+// Sin fallback legacy: si el ruleset no define areaAccents, simplemente no hay panel de áreas
+// configurado (CourseMap.tsx conserva un fallback global solo para ISIS 2025/2026 por
+// compatibilidad con datos existentes).
+function resolveAreaAccents(ruleset: CurriculumRuleset): CurriculumConfig['areas'] {
+  return tryGetCareerRulesetConfig(ruleset)?.areaAccents
+}
+
 export function resolveConfiguredTotalCredits(courses: Course[], curriculumConfig?: CurriculumConfig): number {
   if (curriculumConfig?.academicBehavior?.totalCredits) {
     return curriculumConfig.academicBehavior.totalCredits
@@ -435,6 +442,7 @@ export function createCurriculumConfig({ viewId, storageKey, ruleset, helpPanelI
     reverseHomologationBehavior,
     helpPanel: resolvedHelpPanel,
     counterpartViewId: counterpartViewId ?? resolveCounterpartViewIdLegacy(viewId, faculty, career),
+    areas: resolveAreaAccents(resolvedRuleset),
   }
 }
 

@@ -122,24 +122,28 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const [showHelpPanel, setShowHelpPanel] = useState(false)
 
 
-  // Áreas: solo aplican a ciertos pensums (2025 / 2026) — gate the UI and filtering
-  const isAreaApplicable = useMemo(() => {
+  // Áreas visibles: fuente configurable por pensum (`curriculumConfig.areas`, definido por
+  // ruleset en careerRulesetConfigRegistry.ts). ISIS 2025/2026 conserva un fallback global
+  // (`AREA_ACCENTS`) por compatibilidad con datos existentes de antes de que este campo existiera.
+  const isIsisLegacyAreaFallback = useMemo(() => {
     const rs = String(curriculumConfig?.ruleset ?? '').toLowerCase()
-    // Aplica solo a los rulesets de ISIS 2025/2026 (Sistemas)
     const isYear = rs.includes('2025') || rs.includes('2026')
     const isSistemas = rs.includes('isis')
     return isYear && isSistemas
   }, [curriculumConfig?.ruleset])
-  // Áreas visibles: fuente configurable por pensum (`curriculumConfig.areas`) o fallback a `AREA_ACCENTS`.
+
   const areaSource = useMemo(() => {
-    // `curriculumConfig.areas` is optional and can be a mapping similar to `AREA_ACCENTS`.
-    // Use it when present; otherwise, if applicable, use the global `AREA_ACCENTS`.
-    const cfgAny: any = curriculumConfig as any
-    if (cfgAny?.areas && typeof cfgAny.areas === 'object' && Object.keys(cfgAny.areas).length > 0) return cfgAny.areas
-    return isAreaApplicable ? AREA_ACCENTS : {}
-  }, [curriculumConfig, isAreaApplicable])
+    if (curriculumConfig?.areas && Object.keys(curriculumConfig.areas).length > 0) {
+      return curriculumConfig.areas
+    }
+    return isIsisLegacyAreaFallback ? AREA_ACCENTS : {}
+  }, [curriculumConfig, isIsisLegacyAreaFallback])
 
   const areaKeys = useMemo(() => Object.keys(areaSource), [areaSource])
+  // El panel de "Áreas" aplica siempre que haya al menos un área configurada para este pensum
+  // (por curriculumConfig.areas o por el fallback de ISIS), sin importar la carrera.
+  const isAreaApplicable = areaKeys.length > 0
+
   const allAreasNormalized = useMemo(() => new Set(areaKeys.map(k => resolveAreaAccentKey(k))), [areaKeys])
   const [selectedAreas, setSelectedAreas] = useState<Set<string>>(() => new Set(allAreasNormalized))
 
@@ -980,7 +984,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
 
     for (const area of areaCandidates) {
       const k = resolveAreaAccentKey(area)
-      const areaAccent = (areaSource as any)[k] ?? AREA_ACCENTS[k as keyof typeof AREA_ACCENTS]
+      const areaAccent = areaSource[k] ?? AREA_ACCENTS[k as keyof typeof AREA_ACCENTS]
       if (areaAccent) {
         return areaAccent
       }

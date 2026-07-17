@@ -143,6 +143,11 @@ export type CurriculumConfig = {
   reverseHomologationBehavior: ReverseHomologationBehaviorConfig
   helpPanel: string | null
   counterpartViewId?: string
+  // Mapa opcional de área (Course.category) -> colores de acento, para el panel de "Áreas" del
+  // mapa de cursos. Se define por ruleset en careerRulesetConfigRegistry.ts (campo
+  // areaAccents). Si no se define, el ruleset no muestra panel de áreas (salvo ISIS 2025/2026,
+  // que conserva el fallback global AREA_ACCENTS por compatibilidad con datos existentes).
+  areas?: Record<string, { border: string; bg: string; text: string }>
 }
 
 export type ViewMode = 'Prereqs' | 'Dependents' | 'Both'
