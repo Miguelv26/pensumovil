@@ -185,7 +185,7 @@
       ]
     },
     {
-      "code": "ICYA-1119",
+      "code": "ICYA-1110",
       "name": "Química Ambiental",
       "credits": 3,
       "prereq": [
@@ -243,7 +243,9 @@
       "code": "ICYA-1025",
       "name": "Toma de Decisiones Basadas en SIG",
       "credits": 3,
-      "prereq": [],
+      "prereq": [
+        "MATE-1203"
+      ],
       "coreq": [],
       "semester": 4,
       "description": "",
@@ -271,7 +273,7 @@
       "name": "Balance de Masa y Energía",
       "credits": 3,
       "prereq": [
-        "ICYA-1119",
+        "ICYA-1110",
         "FISI-1518"
       ],
       "coreq": [],
@@ -425,11 +427,11 @@
       ]
     },
     {
-      "code": "ICYA-3101",
+      "code": "ICYA-3601",
       "name": "Evaluación y Auditoría Ambiental",
       "credits": 3,
       "prereq": [
-        "ICYA-1119",
+        "ICYA-1110",
         "FISI-1528"
       ],
       "coreq": [],
@@ -440,7 +442,7 @@
       ]
     },
     {
-      "code": "ICYA-2426",
+      "code": "ICYA-3406",
       "name": "Modelación Ambiental",
       "credits": 3,
       "prereq": [
@@ -537,12 +539,11 @@
       "credits": 3,
       "prereq": [
         "ICYA-3401",
-        "ICYA-2426",
         "ICYA-3003"
       ],
       "coreq": [],
       "semester": 8,
-      "description": "",
+      "description": "Correquisito real adicional: uno de ICYA-1025, ICYA-3406 o ICYA-2027 (el estudiante ya debe haber cursado al menos uno). El esquema de datos no modela prerrequisitos alternativos (OR).",
       "category": [
         "Específicas Ingeniería Ambiental"
       ]

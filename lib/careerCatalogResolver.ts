@@ -13,6 +13,7 @@
 
 import catalogData from '@/data/faculties/index.json'
 import { validateCatalogDataStrict } from '@/lib/datasetValidation'
+import type { CoursesDataset } from '@/lib/types'
 
 let isCatalogValidated = false
 
@@ -20,6 +21,95 @@ function ensureCatalogValidated(): void {
   if (isCatalogValidated) return
   validateCatalogDataStrict(catalogData, 'data/faculties/index.json')
   isCatalogValidated = true
+}
+
+/**
+ * Forma cruda de una vista tal como aparece en data/faculties/index.json.
+ * Los campos opcionales no estan presentes en todas las vistas del JSON (por eso el
+ * import tipado de resolveJsonModule infiere un tipo mas angosto que este); este tipo
+ * describe el esquema completo que soporta el catalogo, y se usa como unico punto de
+ * "as" del archivo en vez de castear (view as any) en cada funcion.
+ */
+interface RawCatalogView {
+  id: string
+  label?: string
+  kind?: 'coursemap' | 'homologations'
+  file?: string
+  ruleset?: string
+  helpPanelId?: string | null
+  counterpartViewId?: string
+  homologationsViewId?: string
+  isReferenceCurriculum?: boolean
+  referenceCurriculumViewId?: string
+}
+
+interface RawCatalogCareer {
+  id: string
+  name?: string
+  views: RawCatalogView[]
+  electivesFiles?: { science: string; engineering: string }
+}
+
+interface RawCatalogFaculty {
+  id: string
+  careers: RawCatalogCareer[]
+}
+
+interface RawHomologationRules {
+  threeHundredSeriesPattern?: string | null
+  homologationRules?: Record<string, unknown>
+  careerPrefix?: string | null
+}
+
+interface RawCatalogData {
+  faculties: RawCatalogFaculty[]
+  rulesets?: Record<string, RawHomologationRules>
+}
+
+// Unico punto de cast del archivo: el JSON tiene forma heterogenea entre vistas
+// (no todas declaran los mismos campos opcionales), asi que el tipo inferido por
+// resolveJsonModule es mas angosto que el esquema real que soporta el catalogo.
+const catalog = catalogData as unknown as RawCatalogData
+
+function findCatalogCareer(faculty: string, career: string): RawCatalogCareer | null {
+  const catalogFaculty = catalog.faculties.find(f => f.id === faculty)
+  if (!catalogFaculty) return null
+
+  return catalogFaculty.careers.find(c => c.id === career) ?? null
+}
+
+/**
+ * Type guard runtime para un dataset de cursos cargado dinamicamente via require().
+ * Valida solo la forma minima esperada (courses: array); la validacion de contenido de
+ * cada curso ya la hace lib/datasetValidation.ts en otro punto del pipeline.
+ */
+function isCoursesDataset(value: unknown): value is CoursesDataset {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    Array.isArray((value as { courses?: unknown }).courses)
+  )
+}
+
+/**
+ * Normaliza una vista cruda del catalogo a ViewDefinition, aplicando los defaults
+ * compartidos (kind, helpPanelId, etc). Unica fuente de esta logica de normalizacion
+ * — antes estaba duplicada en resolveCatalogView, resolveCatalogViewByFile y
+ * resolveCareersCareer.
+ */
+function normalizeViewDefinition(view: RawCatalogView): ViewDefinition {
+  return {
+    viewId: view.id,
+    label: view.label || view.id,
+    kind: view.kind || 'coursemap',
+    file: view.file || '',
+    ruleset: view.ruleset || undefined,
+    helpPanelId: view.helpPanelId ?? null,
+    counterpartViewId: view.counterpartViewId || undefined,
+    homologationsViewId: view.homologationsViewId || undefined,
+    isReferenceCurriculum: view.isReferenceCurriculum || false,
+    referenceCurriculumViewId: view.referenceCurriculumViewId || undefined,
+  }
 }
 
 export interface ViewDefinition {
@@ -55,29 +145,13 @@ export function resolveCatalogView(
 ): ViewDefinition | null {
   ensureCatalogValidated()
 
-  const catalogFaculty = catalogData.faculties.find(f => f.id === faculty)
-  if (!catalogFaculty) return null
-
-  const catalogCareer = catalogFaculty.careers.find(c => c.id === career)
+  const catalogCareer = findCatalogCareer(faculty, career)
   if (!catalogCareer) return null
 
   const view = catalogCareer.views.find(v => v.id === viewId)
   if (!view) return null
 
-  // Normaliza a ViewDefinition (alinea la forma esperada)
-  const kind = (view as any).kind as 'coursemap' | 'homologations'
-  return {
-    viewId: view.id,
-    label: view.label || viewId,
-    kind: kind || 'coursemap',
-    file: view.file || '',
-    ruleset: (view as any).ruleset || undefined,
-    helpPanelId: (view as any).helpPanelId || null,
-    counterpartViewId: (view as any).counterpartViewId || undefined,
-    homologationsViewId: (view as any).homologationsViewId || undefined,
-    isReferenceCurriculum: (view as any).isReferenceCurriculum || false,
-    referenceCurriculumViewId: (view as any).referenceCurriculumViewId || undefined,
-  }
+  return normalizeViewDefinition(view)
 }
 
 /**
@@ -91,28 +165,13 @@ export function resolveCatalogViewByFile(
 ): ViewDefinition | null {
   ensureCatalogValidated()
 
-  const catalogFaculty = catalogData.faculties.find(f => f.id === faculty)
-  if (!catalogFaculty) return null
-
-  const catalogCareer = catalogFaculty.careers.find(c => c.id === career)
+  const catalogCareer = findCatalogCareer(faculty, career)
   if (!catalogCareer) return null
 
   const view = catalogCareer.views.find(v => v.file === filename)
   if (!view) return null
 
-  const kind = (view as any).kind as 'coursemap' | 'homologations'
-  return {
-    viewId: view.id,
-    label: view.label || view.id,
-    kind: kind || 'coursemap',
-    file: view.file || '',
-    ruleset: (view as any).ruleset || undefined,
-    helpPanelId: (view as any).helpPanelId || null,
-    counterpartViewId: (view as any).counterpartViewId || undefined,
-    homologationsViewId: (view as any).homologationsViewId || undefined,
-    isReferenceCurriculum: (view as any).isReferenceCurriculum || false,
-    referenceCurriculumViewId: (view as any).referenceCurriculumViewId || undefined,
-  }
+  return normalizeViewDefinition(view)
 }
 
 /**
@@ -125,31 +184,14 @@ export function resolveCareersCareer(
 ): CareerDefinition | null {
   ensureCatalogValidated()
 
-  const catalogFaculty = catalogData.faculties.find(f => f.id === faculty)
-  if (!catalogFaculty) return null
-
-  const catalogCareer = catalogFaculty.careers.find(c => c.id === career)
+  const catalogCareer = findCatalogCareer(faculty, career)
   if (!catalogCareer) return null
 
   return {
     facultyId: faculty,
     careerId: career,
     name: catalogCareer.name || career,
-    views: catalogCareer.views.map(v => {
-      const kind = (v as any).kind as 'coursemap' | 'homologations'
-      return {
-        viewId: v.id,
-        label: v.label || v.id,
-        kind: kind || 'coursemap',
-        file: v.file || '',
-        ruleset: (v as any).ruleset || undefined,
-        helpPanelId: (v as any).helpPanelId || null,
-        counterpartViewId: (v as any).counterpartViewId || undefined,
-        homologationsViewId: (v as any).homologationsViewId || undefined,
-        isReferenceCurriculum: (v as any).isReferenceCurriculum || false,
-        referenceCurriculumViewId: (v as any).referenceCurriculumViewId || undefined,
-      }
-    }),
+    views: catalogCareer.views.map(normalizeViewDefinition),
   }
 }
 
@@ -331,7 +373,7 @@ export function loadCoursesDatasetDynamic(
   faculty: string,
   career: string,
   filename: string
-) {
+): CoursesDataset | null {
   try {
     // Construye ruta: data/faculties/faculty/career/filename.json
     const modulePath = `../data/faculties/${faculty}/${career}/${filename}`
@@ -339,9 +381,9 @@ export function loadCoursesDatasetDynamic(
     // Usa require para cargar en build time
     // Next.js maneja correctamente este flujo durante el build
     // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const dataset = require(modulePath)
+    const dataset: unknown = require(modulePath)
     
-    return dataset && typeof dataset === 'object' ? dataset : null
+    return isCoursesDataset(dataset) ? dataset : null
   } catch (error) {
     console.warn(
       `Failed to load courses dataset: ${faculty}/${career}/${filename}`,
@@ -406,10 +448,7 @@ export function resolveElectivesFiles(
   career: string
 ): { science: string; engineering: string } | null {
   ensureCatalogValidated()
-  const careerDef = (catalogData as any).faculties
-    ?.find((f: any) => f.id === faculty)
-    ?.careers?.find((c: any) => c.id === career)
-  return careerDef?.electivesFiles ?? null
+  return findCatalogCareer(faculty, career)?.electivesFiles ?? null
 }
 
 /**
@@ -417,13 +456,13 @@ export function resolveElectivesFiles(
  * Reemplaza Object.keys(coursesFiles) en tests y otros iteradores del registro estatico.
  * key = "faculty/career/filename"
  */
-export function loadAllCoursesFromCatalog(): Record<string, unknown> {
+export function loadAllCoursesFromCatalog(): Record<string, CoursesDataset> {
   ensureCatalogValidated()
-  const result: Record<string, unknown> = {}
-  for (const faculty of (catalogData as any).faculties ?? []) {
-    for (const career of faculty.careers ?? []) {
-      for (const view of career.views ?? []) {
-        if (view.kind !== 'coursemap') continue
+  const result: Record<string, CoursesDataset> = {}
+  for (const faculty of catalog.faculties) {
+    for (const career of faculty.careers) {
+      for (const view of career.views) {
+        if (view.kind !== 'coursemap' || !view.file) continue
         const key = `${faculty.id}/${career.id}/${view.file}`
         const data = loadCoursesDatasetDynamic(faculty.id, career.id, view.file)
         if (data) result[key] = data
@@ -451,11 +490,11 @@ export function resolveHomologationRules(rulesetId: string | undefined) {
   ensureCatalogValidated()
 
   if (!rulesetId) return null
-  
-  const rules = (catalogData as any).rulesets?.[rulesetId]
-  
+
+  const rules = catalog.rulesets?.[rulesetId]
+
   if (!rules) return null
-  
+
   return {
     threeHundredSeriesPattern: rules.threeHundredSeriesPattern || null,
     homologationRules: rules.homologationRules || {},
