@@ -8,7 +8,9 @@
       "coreq": [],
       "semester": 1,
       "description": "",
-      "category": ["Cursos Taller"],
+      "category": [
+        "Cursos Taller"
+      ],
       "generalEducationTag": null
     },
     {
@@ -19,7 +21,9 @@
       "coreq": [],
       "semester": 1,
       "description": "",
-      "category": ["Fundamentos de Ingeniería Mecánica"],
+      "category": [
+        "Fundamentos de Ingeniería Mecánica"
+      ],
       "generalEducationTag": null
     },
     {
@@ -30,7 +34,9 @@
       "coreq": [],
       "semester": 1,
       "description": "",
-      "category": ["Ciencias Básicas y Matemáticas"],
+      "category": [
+        "Ciencias Básicas y Matemáticas"
+      ],
       "generalEducationTag": null
     },
     {
@@ -41,7 +47,9 @@
       "coreq": [],
       "semester": 1,
       "description": "",
-      "category": ["Educación general"],
+      "category": [
+        "Educación general"
+      ],
       "generalEducationTag": "espanol-escritura"
     },
     {
@@ -52,18 +60,24 @@
       "coreq": [],
       "semester": 1,
       "description": "",
-      "category": ["Educación general"],
+      "category": [
+        "Educación general"
+      ],
       "generalEducationTag": "cbu-colombia"
     },
     {
       "code": "IMEC-1543",
       "name": "Estática",
       "credits": 3,
-      "prereq": ["MATE-1203"],
+      "prereq": [
+        "MATE-1203"
+      ],
       "coreq": [],
       "semester": 2,
       "description": "",
-      "category": ["Fundamentos de Ingeniería Mecánica"],
+      "category": [
+        "Fundamentos de Ingeniería Mecánica"
+      ],
       "generalEducationTag": null
     },
     {
@@ -74,29 +88,39 @@
       "coreq": [],
       "semester": 2,
       "description": "",
-      "category": ["Fundamentos de Ingeniería"],
+      "category": [
+        "Fundamentos de Ingeniería"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "MATE-1214",
       "name": "Cálculo integral",
       "credits": 3,
-      "prereq": ["MATE-1203"],
+      "prereq": [
+        "MATE-1203"
+      ],
       "coreq": [],
       "semester": 2,
       "description": "",
-      "category": ["Ciencias Básicas y Matemáticas"],
+      "category": [
+        "Ciencias Básicas y Matemáticas"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "FISI-1518",
       "name": "Física I",
       "credits": 3,
-      "prereq": ["MATE-1203"],
+      "prereq": [
+        "MATE-1203"
+      ],
       "coreq": [],
       "semester": 2,
       "description": "",
-      "category": ["Ciencias Básicas y Matemáticas"],
+      "category": [
+        "Ciencias Básicas y Matemáticas"
+      ],
       "generalEducationTag": null
     },
     {
@@ -107,7 +131,9 @@
       "coreq": [],
       "semester": 2,
       "description": "",
-      "category": ["Educación general"],
+      "category": [
+        "Educación general"
+      ],
       "generalEducationTag": "cbu-cultura-artes-humanidades"
     },
     {
@@ -118,51 +144,73 @@
       "coreq": [],
       "semester": 3,
       "description": "",
-      "category": ["Cursos Taller"],
+      "category": [
+        "Cursos Taller"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "IMEC-2522",
       "name": "Mecánica de materiales",
       "credits": 3,
-      "prereq": ["MATE-1203", "IMEC-1543"],
-      "coreq": ["MATE-1214"],
+      "prereq": [
+        "MATE-1203",
+        "IMEC-1543"
+      ],
+      "coreq": [
+        "MATE-1214"
+      ],
       "semester": 3,
       "description": "",
-      "category": ["Fundamentos de Ingeniería Mecánica"],
+      "category": [
+        "Fundamentos de Ingeniería Mecánica"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "IMEC-1201",
       "name": "Termofluidos I",
       "credits": 3,
-      "prereq": ["IMEC-1000", "MATE-1203"],
+      "prereq": [
+        "IMEC-1000",
+        "MATE-1203"
+      ],
       "coreq": [],
       "semester": 3,
       "description": "",
-      "category": ["Fundamentos de Ingeniería Mecánica"],
+      "category": [
+        "Fundamentos de Ingeniería Mecánica"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "MATE-1105",
       "name": "Álgebra Lineal I",
       "credits": 3,
-      "prereq": ["MATE-1203"],
+      "prereq": [
+        "MATE-1203"
+      ],
       "coreq": [],
       "semester": 3,
       "description": "",
-      "category": ["Ciencias Básicas y Matemáticas"],
+      "category": [
+        "Ciencias Básicas y Matemáticas"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "FISI-1528",
       "name": "Física II",
       "credits": 3,
-      "prereq": ["FISI-1518"],
+      "prereq": [
+        "FISI-1518"
+      ],
       "coreq": [],
       "semester": 3,
       "description": "",
-      "category": ["Ciencias Básicas y Matemáticas"],
+      "category": [
+        "Ciencias Básicas y Matemáticas"
+      ],
       "generalEducationTag": null
     },
     {
@@ -173,18 +221,27 @@
       "coreq": [],
       "semester": 3,
       "description": "",
-      "category": ["Educación general"],
+      "category": [
+        "Educación general"
+      ],
       "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
     },
     {
       "code": "IMEC-2700",
       "name": "P2 Proyecto Intermedio",
       "credits": 3,
-      "prereq": ["IMEC-1000", "CCOM-1100", "IMEC-1543", "FISI-1518"],
+      "prereq": [
+        "IMEC-1000",
+        "CCOM-1100",
+        "IMEC-1543",
+        "FISI-1518"
+      ],
       "coreq": [],
       "semester": 4,
       "description": "",
-      "category": ["Ciclo de proyectos"],
+      "category": [
+        "Ciclo de proyectos"
+      ],
       "generalEducationTag": null
     },
     {
@@ -195,18 +252,25 @@
       "coreq": [],
       "semester": 4,
       "description": "",
-      "category": ["Fundamentos de Ingeniería Mecánica"],
+      "category": [
+        "Fundamentos de Ingeniería Mecánica"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "MATE-1207",
       "name": "Cálculo Vectorial",
       "credits": 3,
-      "prereq": ["MATE-1214", "MATE-1105"],
+      "prereq": [
+        "MATE-1214",
+        "MATE-1105"
+      ],
       "coreq": [],
       "semester": 4,
       "description": "",
-      "category": ["Ciencias Básicas y Matemáticas"],
+      "category": [
+        "Ciencias Básicas y Matemáticas"
+      ],
       "generalEducationTag": null
     },
     {
@@ -214,10 +278,14 @@
       "name": "Química",
       "credits": 3,
       "prereq": [],
-      "coreq": ["QUIM-1104"],
+      "coreq": [
+        "QUIM-1104"
+      ],
       "semester": 4,
       "description": "",
-      "category": ["Ciencias Básicas y Matemáticas"],
+      "category": [
+        "Ciencias Básicas y Matemáticas"
+      ],
       "generalEducationTag": null
     },
     {
@@ -225,10 +293,14 @@
       "name": "Laboratorio de Química",
       "credits": 0,
       "prereq": [],
-      "coreq": ["QUIM-1103"],
+      "coreq": [
+        "QUIM-1103"
+      ],
       "semester": 4,
       "description": "",
-      "category": ["Ciencias Básicas y Matemáticas"],
+      "category": [
+        "Ciencias Básicas y Matemáticas"
+      ],
       "generalEducationTag": null
     },
     {
@@ -239,7 +311,9 @@
       "coreq": [],
       "semester": 4,
       "description": "",
-      "category": ["Educación general"],
+      "category": [
+        "Educación general"
+      ],
       "generalEducationTag": "cle"
     },
     {
@@ -250,51 +324,73 @@
       "coreq": [],
       "semester": 4,
       "description": "",
-      "category": ["Educación general"],
+      "category": [
+        "Educación general"
+      ],
       "generalEducationTag": "cbu-libre"
     },
     {
       "code": "IELE-1002",
       "name": "Fundamentos de Circuitos",
       "credits": 3,
-      "prereq": ["MATE-1203"],
+      "prereq": [
+        "MATE-1203"
+      ],
       "coreq": [],
       "semester": 5,
       "description": "",
-      "category": ["Fundamentos de Ingeniería"],
+      "category": [
+        "Fundamentos de Ingeniería"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "IMEC-2202",
       "name": "Termofluidos II",
       "credits": 3,
-      "prereq": ["MATE-1214", "FISI-1518", "IMEC-1201"],
+      "prereq": [
+        "MATE-1214",
+        "FISI-1518",
+        "IMEC-1201"
+      ],
       "coreq": [],
       "semester": 5,
       "description": "",
-      "category": ["Fundamentos de Ingeniería Mecánica"],
+      "category": [
+        "Fundamentos de Ingeniería Mecánica"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "IMEC-2540",
       "name": "Dinámica de Sistemas Mecánicos",
       "credits": 3,
-      "prereq": ["MATE-1214", "IMEC-1543", "FISI-1518"],
+      "prereq": [
+        "MATE-1214",
+        "IMEC-1543",
+        "FISI-1518"
+      ],
       "coreq": [],
       "semester": 5,
       "description": "",
-      "category": ["Fundamentos de Ingeniería Mecánica"],
+      "category": [
+        "Fundamentos de Ingeniería Mecánica"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "MATE-2301",
       "name": "Ecuaciones Diferenciales",
       "credits": 3,
-      "prereq": ["MATE-1207"],
+      "prereq": [
+        "MATE-1207"
+      ],
       "coreq": [],
       "semester": 5,
       "description": "",
-      "category": ["Ciencias Básicas y Matemáticas"],
+      "category": [
+        "Ciencias Básicas y Matemáticas"
+      ],
       "generalEducationTag": null
     },
     {
@@ -303,9 +399,11 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "semester": 5,
+      "semester": 6,
       "description": "",
-      "category": ["Educación general"],
+      "category": [
+        "Educación general"
+      ],
       "generalEducationTag": "constitucion-democracia"
     },
     {
@@ -314,64 +412,99 @@
       "credits": 2,
       "prereq": [],
       "coreq": [],
-      "semester": 6,
+      "semester": 5,
       "description": "",
-      "category": ["Cursos Taller"],
+      "category": [
+        "Cursos Taller"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "IMEC-3709",
       "name": "P2 Proyecto 3",
       "credits": 3,
-      "prereq": ["IMEC-2700", "REQ-INGLES", "IMEC-1410", "IMEC-1201", "IMEC-1505"],
-      "coreq": ["IMEC-2540", "IMEC-2522"],
+      "prereq": [
+        "IMEC-2700",
+        "REQ-INGLES",
+        "IMEC-1410",
+        "IMEC-1201",
+        "IMEC-1505"
+      ],
+      "coreq": [
+        "IMEC-2540",
+        "IMEC-2522"
+      ],
       "semester": 6,
       "description": "",
-      "category": ["Ciclo de proyectos"],
+      "category": [
+        "Ciclo de proyectos"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "IELE-2300",
       "name": "Análisis de Sistemas de Control",
       "credits": 3,
-      "prereq": ["FISI-1528", "MATE-1207"],
+      "prereq": [
+        "FISI-1528",
+        "MATE-1207"
+      ],
       "coreq": [],
       "semester": 6,
       "description": "",
-      "category": ["Fundamentos de Ingeniería"],
+      "category": [
+        "Fundamentos de Ingeniería"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "IIND-2106",
       "name": "Probabilidad y Estadística 1",
       "credits": 3,
-      "prereq": ["MATE-1214", "MATE-1105"],
+      "prereq": [
+        "MATE-1214",
+        "MATE-1105"
+      ],
       "coreq": [],
       "semester": 6,
       "description": "",
-      "category": ["Fundamentos de Ingeniería"],
+      "category": [
+        "Fundamentos de Ingeniería"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "IIND-2401",
       "name": "Análisis de Decisión de Inversión",
       "credits": 3,
-      "prereq": ["MATE-1203", "IMEC-1000"],
+      "prereq": [
+        "MATE-1203",
+        "IMEC-1000"
+      ],
       "coreq": [],
       "semester": 6,
       "description": "",
-      "category": ["Fundamentos de Ingeniería"],
+      "category": [
+        "Fundamentos de Ingeniería"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "IMEC-CPO-1",
       "name": "Materia Obligatoria CPO (1er Semestre)",
       "credits": 3,
-      "prereq": ["IMEC-2700", "IMEC-2202", "IMEC-2540", "IMEC-1410"],
+      "prereq": [
+        "IMEC-2700",
+        "IMEC-2202",
+        "IMEC-2540",
+        "IMEC-1410"
+      ],
       "coreq": [],
       "semester": 6,
       "description": "Ofrecidos el 1er semestre del año (IMEC-2203 o IMEC-2543 o IMEC-2411).",
-      "category": ["Ciclo profesional"],
+      "category": [
+        "Ciclo profesional"
+      ],
       "generalEducationTag": null
     },
     {
@@ -379,10 +512,14 @@
       "name": "Seminario de Grado",
       "credits": 1,
       "prereq": [],
-      "coreq": ["IMEC-3709"],
+      "coreq": [
+        "IMEC-3709"
+      ],
       "semester": 7,
       "description": "",
-      "category": ["Ciclo de proyectos"],
+      "category": [
+        "Ciclo de proyectos"
+      ],
       "generalEducationTag": null
     },
     {
@@ -393,7 +530,9 @@
       "coreq": [],
       "semester": 7,
       "description": "",
-      "category": ["Fundamentos de Ingeniería"],
+      "category": [
+        "Fundamentos de Ingeniería"
+      ],
       "generalEducationTag": null
     },
     {
@@ -404,7 +543,9 @@
       "coreq": [],
       "semester": 7,
       "description": "",
-      "category": ["Ciclo Profesional electivo"],
+      "category": [
+        "Ciclo Profesional electivo"
+      ],
       "generalEducationTag": null
     },
     {
@@ -415,40 +556,79 @@
       "coreq": [],
       "semester": 7,
       "description": "",
-      "category": ["Ciclo Profesional electivo"],
+      "category": [
+        "Ciclo Profesional electivo"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "IMEC-CPO-2",
       "name": "Materia Obligatoria CPO (2do Semestre)",
       "credits": 3,
-      "prereq": ["IMEC-2700", "IMEC-1410", "IMEC-1201", "IMEC-1543", "IMEC-1505"],
-      "coreq": ["IMEC-2202", "IMEC-2522"],
+      "prereq": [
+        "IMEC-2700",
+        "IMEC-1410",
+        "IMEC-1201",
+        "IMEC-1543",
+        "IMEC-1505"
+      ],
+      "coreq": [
+        "IMEC-2202",
+        "IMEC-2522"
+      ],
       "semester": 7,
       "description": "Ofrecidos el 2do semestre del año (IMEC-3345 o IMEC-3532 o IMEC-3461).",
-      "category": ["Ciclo profesional"],
+      "category": [
+        "Ciclo profesional"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "IMEC-3714",
       "name": "Proyecto de desarrollo profesional IMEC",
       "credits": 3,
-      "prereq": ["IMEC-2202", "IMEC-2700", "IMEC-2522", "IMEC-2540", "IMEC-1410", "IIND-2106", "IIND-2401", "IELE-2300", "MATE-2301", "IMEC-1505"],
+      "prereq": [
+        "IMEC-2202",
+        "IMEC-2700",
+        "IMEC-2522",
+        "IMEC-2540",
+        "IMEC-1410",
+        "IIND-2106",
+        "IIND-2401",
+        "IELE-2300",
+        "MATE-2301",
+        "IMEC-1505"
+      ],
       "coreq": [],
       "semester": 8,
       "description": "1 curso del grupo CPO1 y CPO2.",
-      "category": ["Ciclo de proyectos"],
+      "category": [
+        "Ciclo de proyectos"
+      ],
       "generalEducationTag": null
     },
     {
       "code": "IMEC-3710",
       "name": "P4 Proyecto 4",
       "credits": 3,
-      "prereq": ["IMEC-2202", "IMEC-2700", "IMEC-2522", "IMEC-1505", "IMEC-2540", "IMEC-1410", "IIND-2106", "IIND-2401", "IELE-2300", "MATE-2301"],
+      "prereq": [
+        "IMEC-2202",
+        "IMEC-2700",
+        "IMEC-2522",
+        "IMEC-1505",
+        "IMEC-2540",
+        "IMEC-1410",
+        "IIND-2106",
+        "IIND-2401",
+        "IELE-2300",
+        "MATE-2301"
+      ],
       "coreq": [],
       "semester": 8,
       "description": "2 cursos del grupo CPO1 y CPO2.",
-      "category": ["Ciclo de proyectos"],
+      "category": [
+        "Ciclo de proyectos"
+      ],
       "generalEducationTag": null
     },
     {
@@ -459,7 +639,9 @@
       "coreq": [],
       "semester": 8,
       "description": "",
-      "category": ["Ciclo Profesional electivo"],
+      "category": [
+        "Ciclo Profesional electivo"
+      ],
       "generalEducationTag": null
     },
     {
@@ -470,7 +652,9 @@
       "coreq": [],
       "semester": 8,
       "description": "",
-      "category": ["Ciclo Profesional electivo"],
+      "category": [
+        "Ciclo Profesional electivo"
+      ],
       "generalEducationTag": null
     },
     {
@@ -481,7 +665,9 @@
       "coreq": [],
       "semester": 8,
       "description": "",
-      "category": ["Educación general"],
+      "category": [
+        "Educación general"
+      ],
       "generalEducationTag": "cle"
     },
     {
@@ -490,9 +676,11 @@
       "credits": 3,
       "prereq": [],
       "coreq": [],
-      "semester": 8,
+      "semester": 5,
       "description": "",
-      "category": ["Educación general"],
+      "category": [
+        "Educación general"
+      ],
       "generalEducationTag": "cbu-libre"
     },
     {
@@ -503,7 +691,9 @@
       "coreq": [],
       "semester": 4,
       "description": "Debe cumplirse antes de aprobar 80 créditos académicos.",
-      "category": ["Educación General"],
+      "category": [
+        "Educación General"
+      ],
       "generalEducationTag": "idioma-lectura-ingles"
     },
     {
@@ -514,8 +704,36 @@
       "coreq": [],
       "semester": null,
       "description": "Ver reglamento de la universidad.",
-      "category": ["Educación General"],
+      "category": [
+        "Educación General"
+      ],
       "generalEducationTag": "idioma-dominio"
+    },
+    {
+      "code": "ELEC-IMEC-3",
+      "name": "Electiva en Ingeniería Mecánica 3",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Ciclo Profesional electivo"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "ELEC-IMEC-4",
+      "name": "Electiva en Ingeniería Mecánica 4",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Ciclo Profesional electivo"
+      ],
+      "generalEducationTag": null
     }
   ]
 }
