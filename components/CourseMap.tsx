@@ -45,6 +45,7 @@ import {
 import { useHomologationSync } from '@/lib/hooks/useHomologationSync'
 import { useCourseMapModals } from '@/lib/hooks/useCourseMapModals'
 import { useCourseDragAndDrop } from '@/lib/hooks/useCourseDragAndDrop'
+import { useAreaFilter } from '@/lib/hooks/useAreaFilter'
 import { CourseDetailMobilePanel, CourseDetailDesktopPanel, type CourseDetailPanelProps } from './course-map/CourseDetailPanel'
 import CourseMapToolbar, { ProgressBar, type CourseMapToolbarProps } from './course-map/CourseMapToolbar'
 import {
@@ -65,7 +66,7 @@ import {
 } from '@/lib/engineeringElectives'
 
 import type { CourseAccent } from '@/lib/courseAccents'
-import { AREA_ACCENTS, normalizeAreaKey, AREA_ALIASES, resolveAreaAccentKey, hexToRgba } from '@/lib/courseAccents'
+import { AREA_ACCENTS, resolveAreaAccentKey } from '@/lib/courseAccents'
 import SemesterColumn from './SemesterColumn'
 import SemesterColumnsGrid from './course-map/SemesterColumnsGrid'
 import { useCourseNodeRenderer } from '@/lib/hooks/useCourseNodeRenderer'
@@ -104,50 +105,23 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const { homologations, loadHomologations, applyHomologation, removeHomologationSync, clearHomologations } = useHomologationSync({ storageKey, otherVersionKey })
   const [showHistoryPanel, setShowHistoryPanel] = useState(false)
   const [isDragEnabled, setIsDragEnabled] = useState(false)
-  const [showAreasPanel, setShowAreasPanel] = useState(true)
   const [selectedCourseCode, setSelectedCourseCode] = useState<string | null>(null)
   const [extraCreditApproved, setExtraCreditApproved] = useState(false)
   const [nonReformedHighLoadApproved, setNonReformedHighLoadApproved] = useState(false)
   const [showHelpPanel, setShowHelpPanel] = useState(false)
 
-
-  // Áreas visibles: fuente configurable por pensum (`curriculumConfig.areas`, definido por
-  // ruleset en careerRulesetConfigRegistry.ts). ISIS 2025/2026 conserva un fallback global
-  // (`AREA_ACCENTS`) por compatibilidad con datos existentes de antes de que este campo existiera.
-  const isIsisLegacyAreaFallback = useMemo(() => {
-    const rs = String(curriculumConfig?.ruleset ?? '').toLowerCase()
-    const isYear = rs.includes('2025') || rs.includes('2026')
-    const isSistemas = rs.includes('isis')
-    return isYear && isSistemas
-  }, [curriculumConfig?.ruleset])
-
-  const areaSource = useMemo(() => {
-    if (curriculumConfig?.areas && Object.keys(curriculumConfig.areas).length > 0) {
-      return curriculumConfig.areas
-    }
-    return isIsisLegacyAreaFallback ? AREA_ACCENTS : {}
-  }, [curriculumConfig, isIsisLegacyAreaFallback])
-
-  const areaKeys = useMemo(() => Object.keys(areaSource), [areaSource])
-  // El panel de "Áreas" aplica siempre que haya al menos un área configurada para este pensum
-  // (por curriculumConfig.areas o por el fallback de ISIS), sin importar la carrera.
-  const isAreaApplicable = areaKeys.length > 0
-
-  const allAreasNormalized = useMemo(() => new Set(areaKeys.map(k => resolveAreaAccentKey(k))), [areaKeys])
-  const [selectedAreas, setSelectedAreas] = useState<Set<string>>(() => new Set(allAreasNormalized))
-
-  const toggleArea = useCallback((area: string) => {
-    const key = resolveAreaAccentKey(area)
-    setSelectedAreas(prev => {
-      const next = new Set(prev)
-      if (next.has(key)) next.delete(key)
-      else next.add(key)
-      return next
-    })
-  }, [])
-
-  const selectAllAreas = useCallback(() => setSelectedAreas(new Set(allAreasNormalized)), [allAreasNormalized])
-  const clearAllAreas = useCallback(() => setSelectedAreas(new Set()), [])
+  const {
+    showAreasPanel,
+    setShowAreasPanel,
+    isAreaApplicable,
+    areaSource,
+    areaKeys,
+    selectedAreas,
+    toggleArea,
+    selectAllAreas,
+    clearAllAreas,
+    getCourseAreas,
+  } = useAreaFilter(curriculumConfig)
 
   const HelpPanelComponent = useMemo(
     () => getHelpPanelComponent(helpPanelId ?? curriculumConfig?.helpPanel ?? null),
@@ -843,20 +817,6 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   )
 
   const selectedCanToggle = Boolean(selectedCourse && (selectedCourseStatus !== 'locked' || selectedCourse.isHomologable))
-
-  const getCourseAreas = useCallback((course?: Course | null): string[] => {
-    if (!course) return []
-
-    if (Array.isArray(course.category) && course.category.length > 0) {
-      return course.category
-    }
-
-    if (typeof course.category === 'string' && course.category.trim().length > 0) {
-      return [course.category]
-    }
-
-    return []
-  }, [])
 
   const selectedCourseAreas = useMemo(() => getCourseAreas(selectedCourse), [getCourseAreas, selectedCourse])
 
