@@ -1,0 +1,511 @@
+{
+  "courses": [
+    {
+      "code": "DATA-1001",
+      "name": "Introducción a la Ciencia de Datos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "ISIS-1221",
+      "name": "Introducción a la Programación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "MATE-1201",
+      "name": "Precálculo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CON-DATA-1",
+      "name": "Contexto y Ciencia de Datos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, comunicar y colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": ["Educación General"],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "DATA-1002",
+      "name": "Aplicaciones en Ciencia de Datos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "ISIS-1225",
+      "name": "Estructura de Datos y Algoritmos",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1221"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "MATE-1203",
+      "name": "Cálculo Diferencial",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CON-DATA-2",
+      "name": "Contexto y Ciencia de Datos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CBU-1",
+      "name": "CBU",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": ["Educación General"],
+      "generalEducationTag": "cbu"
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": ["Educación General"],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "ISIS-1511",
+      "name": "Fundamentos de Bases de Datos",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1225",
+        "PCC-XXXX"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "MATE-1105",
+      "name": "Álgebra Lineal I",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "MATE-1214",
+      "name": "Cálculo Integral",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Nota: Podrás optar por cursar la materia MATE-1214 Cálculo Integral y Ecuaciones diferenciales o MATE-1252 Cálculo Integral - Probabilidad, dependiendo de la ruta.",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2106",
+      "name": "Probabilidad y Estadística",
+      "credits": 3,
+      "prereq": [
+        "MATE-1214",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CLE-1",
+      "name": "CLE",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": ["Educación General"],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "DATA-2001",
+      "name": "Plataformas para Ciencia de Datos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "MATE-0000",
+      "name": "Matemáticas para Ciencia de Datos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "DATA-OPT",
+      "name": "Optimización",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "DATA-REG",
+      "name": "Análisis de Regresión",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CLE-2",
+      "name": "CLE",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": ["Educación General"],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "DATA-2011",
+      "name": "Gestión y Gobernanza de Datos I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "DATA-PROJ",
+      "name": "Gestión de Proyectos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "DATA-ML-INTRO",
+      "name": "Introducción al Machine Learning",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CPI-1",
+      "name": "Curso CPI",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Cursos enfocados en la aplicación de la ciencia de datos en un dominio específico.",
+      "category": ["Ciclo de Profundización Interdisciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CBU-2",
+      "name": "CBU",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": ["Educación General"],
+      "generalEducationTag": "cbu"
+    },
+    {
+      "code": "DATA-SUP",
+      "name": "Aprendizaje Supervisado",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "DATA-IA",
+      "name": "Inteligencia Artificial",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CPI-2",
+      "name": "Curso CPI",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Cursos enfocados en la aplicación de la ciencia de datos en un dominio específico.",
+      "category": ["Ciclo de Profundización Interdisciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CPI-3",
+      "name": "Curso CPI",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Cursos enfocados en la aplicación de la ciencia de datos en un dominio específico.",
+      "category": ["Ciclo de Profundización Interdisciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CBU-3",
+      "name": "CBU",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": ["Educación General"],
+      "generalEducationTag": "cbu"
+    },
+    {
+      "code": "DATA-UNSUP",
+      "name": "Aprendizaje no Supervisado",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": ["Ciclo de Fundamentación Disciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CPI-4",
+      "name": "Curso CPI",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Cursos enfocados en la aplicación de la ciencia de datos en un dominio específico.",
+      "category": ["Ciclo de Profundización Interdisciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CPI-5",
+      "name": "Curso CPI",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Cursos enfocados en la aplicación de la ciencia de datos en un dominio específico.",
+      "category": ["Ciclo de Profundización Interdisciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CPI-6",
+      "name": "Curso CPI",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Cursos enfocados en la aplicación de la ciencia de datos en un dominio específico.",
+      "category": ["Ciclo de Profundización Interdisciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "ELEC-DATA-3",
+      "name": "Electiva Ciencia de Datos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": ["Electivas"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "ELEC-DATA-1",
+      "name": "Electiva Ciencia de Datos",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": ["Electivas"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "GRAD-OPT",
+      "name": "Opción de Grado",
+      "credits": 6,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": ["Ciclo de Profundización Interdisciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CPI-7",
+      "name": "Curso CPI",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Cursos enfocados en la aplicación de la ciencia de datos en un dominio específico.",
+      "category": ["Ciclo de Profundización Interdisciplinar"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CBU-4",
+      "name": "CBU",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": ["Educación General"],
+      "generalEducationTag": "cbu"
+    },
+    {
+      "code": "CBU-5",
+      "name": "CBU",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": ["Educación General"],
+      "generalEducationTag": "cbu"
+    },
+    {
+      "code": "REQ-PORTFOLIO-1",
+      "name": "Portafolio",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Seguimiento y registro de competencias.",
+      "category": ["Requisitos"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "RLEC",
+      "name": "Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de lectura en inglés.",
+      "category": ["Requisitos"],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "REQ-SABERPRO",
+      "name": "Saber PRO",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Examen de Estado de Calidad de la Educación Superior.",
+      "category": ["Requisitos"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Dominio de Segunda Lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "",
+      "category": ["Requisitos"],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}
