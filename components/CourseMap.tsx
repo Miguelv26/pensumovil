@@ -96,7 +96,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const [completedCourses, setCompletedCourses] = useState<Set<string>>(new Set())
   const [mounted, setMounted] = useState(false)
   const [optionalChoices, setOptionalChoices] = useState<Map<string, OptionalCourseChoice>>(new Map())
-  const [infoPanelCollapsed, setInfoPanelCollapsed] = useState(false)
+  const [infoPanelCollapsed, setInfoPanelCollapsed] = useState(true)
   const isOldCurriculum = isOldCurriculumProp ?? curriculumConfig?.isOldCurriculum ?? false
   const otherVersionKey = useMemo(
     () => getCounterpartStorageKey(storageKey, curriculumConfig),
