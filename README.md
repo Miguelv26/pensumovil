@@ -5,7 +5,7 @@ Aplicación web para planear pensums con prerrequisitos, créditos, homologacion
 ## Estado actual
 
 - Framework: Next.js 16 + React 19 + TypeScript.
-- Build validado: `npm run build` genera 23 rutas estáticas.
+- Build validado: `npm run build` genera 60 rutas estáticas.
 - Rutas canónicas activas:
   - `/`
   - `/{faculty}`
@@ -16,19 +16,17 @@ Aplicación web para planear pensums con prerrequisitos, créditos, homologacion
 
 ## Carreras y vistas registradas hoy
 
-- `ingenieria/isis`
-  - `2025`
-  - `2026`
-  - `antiguo`
-  - `homologaciones`
-- `ingenieria/iqui`
-  - `2026-diferencial`
-  - `2026-precalculo`
-  - `2025-diferencial`
-  - `2025-precalculo`
-  - `2021`
+- `ingenieria/isis`: `2025`, `2026`, `antiguo`, `homologaciones`
+- `ingenieria/iqui`: `2026-diferencial`, `2026-precalculo`, `2025-diferencial`, `2025-precalculo`, `2021`
+- `ingenieria/civil`: `2026`
+- `ingenieria/ambiental`: `2026`
+- `ingenieria/iind`: `2026`
+- `ingenieria/ibio`: `2026`
+- `ingenieria/ielc`: `2026`
+- `ingenieria/iele`: `2026`
+- `ingenieria/imec`: `2026-precalculo`, `2026-diferencial`
 
-Fuente de verdad: `data/faculties/index.json`.
+Fuente de verdad: `data/faculties/index.json` (esta lista puede quedar desactualizada; ese archivo nunca miente).
 
 ## Estructura técnica clave
 
@@ -49,9 +47,12 @@ npm run dev
 ## Verificación rápida
 
 ```bash
+npm run lint
 npm run build
 npm run test:run
 ```
+
+`npm run lint` corre en CI en cada push/PR a `main` (`.github/workflows/test.yml`), junto con los tests.
 
 ## Actualizar electivas científicas desde Uniandes
 

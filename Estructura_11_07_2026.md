@@ -24,7 +24,7 @@
 
 ## 1. Visión general
 
-PensuMovil es una aplicación Next.js que permite a estudiantes de la Universidad de los Andes visualizar y planificar su pensum académico. Las carreras soportadas actualmente son **ISIS** (Ingeniería de Sistemas) e **IQUI** (Ingeniería Química).
+PensuMovil es una aplicación Next.js que permite a estudiantes de la Universidad de los Andes visualizar y planificar su pensum académico. Las carreras soportadas actualmente son **ISIS** (Sistemas), **IQUI** (Química), **Civil**, **Ambiental**, **IIND** (Industrial), **IBIO** (Biomédica), **IELC** (Electrónica), **IELE** (Eléctrica) e **IMEC** (Mecánica) — 9 carreras en total, todas bajo la facultad `ingenieria`. Ver `data/faculties/index.json` para la lista siempre actualizada.
 
 **Principio de diseño central:** `data/faculties/index.json` es la única fuente de verdad sobre qué carreras, versiones y archivos existen. Todos los demás sistemas derivan de ahí — no hay listas hardcodeadas en TypeScript.
 
@@ -42,6 +42,7 @@ pensumovil/
 │
 ├── components/
 │   ├── CourseMap.tsx                 # Orquestador principal del mapa de cursos
+│   ├── CourseMap.test.tsx            # Smoke test: monta, renderiza, marca completado
 │   ├── SemesterColumn.tsx            # Columna de semestre (drag & drop)
 │   ├── CourseMapContainer.tsx        # Construye indexes, envuelve CourseMap
 │   ├── PensumShell.tsx               # Alterna modo coursemap / homologaciones
@@ -49,7 +50,8 @@ pensumovil/
 │   ├── course-map/                   # Subcomponentes extraídos de CourseMap
 │   │   ├── CourseDetailPanel.tsx     # Panel de detalle (desktop aside + mobile)
 │   │   ├── CourseMapToolbar.tsx      # Barra de herramientas, áreas, historial
-│   │   └── ElectiveSelectorPanel.tsx # Selector de electivas (science/engineering)
+│   │   ├── ElectiveSelectorPanel.tsx # Selector de electivas (science/engineering)
+│   │   └── SemesterColumnsGrid.tsx   # DndContext + grid de columnas + DragOverlay
 │   └── help/                         # Paneles de ayuda por carrera/ruleset
 │
 ├── data/
@@ -57,7 +59,9 @@ pensumovil/
 │       ├── index.json                # ← FUENTE DE VERDAD del catálogo
 │       └── ingenieria/
 │           ├── isis/                 # JSON de cursos, homologaciones, electivas ISIS
-│           └── iqui/                 # JSON de cursos IQUI
+│           ├── iqui/                 # JSON de cursos IQUI (5 vistas: 2021 a 2026)
+│           └── civil/, ambiental/, iind/, ibio/, ielc/, iele/, imec/
+│                                     # JSON de cursos (una vista 2026 cada una, imec tiene 2)
 │
 └── lib/
     ├── catalog.ts                    # Funciones tipadas sobre index.json
@@ -372,19 +376,30 @@ Funciones principales en `lib/storage.ts`:
 
 ## 10. Tests
 
-Los tests viven en `lib/__tests__/` y corren con Vitest.
+La mayoría de los tests viven en `lib/__tests__/` y corren con Vitest; `CourseMap.test.tsx` está co-ubicado junto al componente en `components/`.
 
 | Archivo | Qué cubre |
 |---|---|
-| `catalogValidation.test.ts` | Valida estructura de todos los JSON de datasets |
+| `catalogValidation.test.ts` | Valida estructura del catálogo (`data/faculties/index.json`) |
+| `allRegisteredDatasets.test.ts` | Carga y valida CADA dataset real registrado en el catálogo (cursos, homologaciones, electivas) — una prueba por archivo |
 | `Generaleducationcompliance.test.ts` | Los 6 requisitos de grado verificables contra el pensum, en todos los datasets activos |
 | `curriculumConfig.test.ts` | Lógica de `createCurriculumConfig` |
+| `careerCatalogResolver.test.ts` | Resolución de vistas/rulesets/homologaciones desde el catálogo |
+| `careerRulesetConfigRegistry.test.ts` | Registro de políticas por ruleset + consistencia con el catálogo real |
+| `homologations.test.ts` | Carga de homologaciones y cálculo de créditos homologados |
+| `homologationService.test.ts` | `mergeHomologationMappings`, `buildInverseHomologationMap`, etc. |
+| `graph.test.ts` | `buildSubgraph` (prerrequisitos/dependientes, profundidad, ciclos) |
+| `catalog.test.ts` | `getFaculties`, `getCareer`, rutas estáticas |
+| `electives.test.ts` | Carga y resolución de electivas científicas/de ingeniería |
 | `optionalCoursesService.test.ts` | Servicio de cursos optativos |
 | `storage.test.ts` | Persistencia en localStorage |
 | `useCourseLayout.test.tsx` | Hook de layout de semestres |
 | `useCourseLayoutHistory.test.tsx` | Historial de movimientos y undo |
+| `CourseMap.test.tsx` (en `components/`) | Smoke test: monta, renderiza cursos por semestre, marca completado al hacer clic |
 
-**Cobertura actual:** lib/ está bien cubierta. Los componentes extraídos (`CourseDetailPanel`, `CourseMapToolbar`, `ElectiveSelectorPanel`, `SemesterColumn`, `useHomologationSync`) no tienen tests todavía.
+**Cobertura actual:** `lib/` está bien cubierta (incluyendo lógica de dominio como homologaciones y el grafo de prerrequisitos). `CourseMap` ya tiene un smoke test, pero los componentes extraídos (`CourseDetailPanel`, `CourseMapToolbar`, `ElectiveSelectorPanel`, `SemesterColumn`, `SemesterColumnsGrid`, `useHomologationSync`) y los modales (`OptionalCourseModal`, `ReverseHomologationModal`, `HomologationModal`, `ElectivasInfoModal`) siguen sin tests propios.
+
+**Linting:** `eslint.config.mjs` (flat config, `eslint-config-next`) corre vía `npm run lint`, y ese comando corre en CI en cada push/PR (`.github/workflows/test.yml`).
 
 ---
 
