@@ -380,7 +380,6 @@ export function loadCoursesDatasetDynamic(
     
     // Usa require para cargar en build time
     // Next.js maneja correctamente este flujo durante el build
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
     const dataset: unknown = require(modulePath)
     
     return isCoursesDataset(dataset) ? dataset : null
@@ -405,10 +404,9 @@ export function loadHomologationsDatasetDynamic(
 ) {
   try {
     const modulePath = `../data/faculties/${faculty}/${career}/${filename}`
-    
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
+
     const dataset = require(modulePath)
-    
+
     return dataset && typeof dataset === 'object' ? dataset : null
   } catch (error) {
     console.warn(
@@ -430,7 +428,6 @@ export function loadElectivesDatasetDynamic(
 ) {
   try {
     const modulePath = `../data/faculties/${faculty}/${career}/${filename}`
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
     const dataset = require(modulePath)
     return dataset && typeof dataset === 'object' ? dataset : null
   } catch (error) {

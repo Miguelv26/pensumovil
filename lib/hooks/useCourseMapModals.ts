@@ -52,7 +52,6 @@ export function useCourseMapModals(deps: UseCourseMapModalsDeps) {
     deps.setCompletedCourses(newCompleted)
     setShowHomologationModal(false)
     setHomologationCourse(null)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [homologationCourse, deps])
 
   const handleReverseHomologationConfirm = useCallback((selectedOldCode: string) => {
@@ -62,7 +61,6 @@ export function useCourseMapModals(deps: UseCourseMapModalsDeps) {
     deps.setCompletedCourses(newCompleted)
     setShowReverseHomologationModal(false)
     setReverseHomologationCourse(null)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reverseHomologationCourse, deps])
 
   return {

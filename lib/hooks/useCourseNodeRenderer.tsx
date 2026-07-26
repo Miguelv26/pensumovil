@@ -190,7 +190,6 @@ export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
         }}
       />
     )
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deps, theme])
 
   const renderSemesterCourses = useCallback((semesterCourses: Course[]): ReactNode[] => {
@@ -320,7 +319,6 @@ export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
     }
 
     return rendered
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deps, theme, renderCourseNode])
 
   return { renderSemesterCourses }

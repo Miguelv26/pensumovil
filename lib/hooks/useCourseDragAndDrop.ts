@@ -35,7 +35,6 @@ export function useCourseDragAndDrop(deps: UseCourseDragAndDropDeps) {
     const course = deps.courseMap.get(code)
     if (typeof course?.semester === 'number' && !Number.isNaN(course.semester)) return course.semester
     return null
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deps.semesterByCourse, deps.courseMap])
 
   const canMoveCourse = useCallback((course: Course, targetSemester: number): MoveValidationResult => {
@@ -70,7 +69,6 @@ export function useCourseDragAndDrop(deps: UseCourseDragAndDropDeps) {
   const handleDragStart = useCallback((event: DragStartEvent) => {
     if (!deps.isDragEnabled) return
     setActiveDragId(String(event.active.id))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deps.isDragEnabled])
 
   const handleDragEnd = useCallback((event: DragEndEvent) => {

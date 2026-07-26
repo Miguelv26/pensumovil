@@ -60,7 +60,7 @@ export default function HelpPanelIsis2025({ ruleset = 'isis-2025', isOpen, onOpe
 								{/* Step 1 */}
 								<div>
 									<h4 className={`font-semibold mb-1 ${theme === 'dark' ? 'text-gray-100' : 'text-gray-900'}`}>1️⃣ Selecciona tu pensum</h4>
-									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>Puedes cambiar entre "Pensum Antiguo", "Pensum 2025-2" y "Pensum 2026-2". Este panel corresponde a la vista reformada activa ({planLabel}).</p>
+									<p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}>Puedes cambiar entre &ldquo;Pensum Antiguo&rdquo;, &ldquo;Pensum 2025-2&rdquo; y &ldquo;Pensum 2026-2&rdquo;. Este panel corresponde a la vista reformada activa ({planLabel}).</p>
 								</div>
 								{/* Step 2 */}
 								<div>
@@ -116,7 +116,7 @@ export default function HelpPanelIsis2025({ ruleset = 'isis-2025', isOpen, onOpe
 									<ul className={`list-disc list-inside ${theme === 'dark' ? 'text-gray-300' : 'text-gray-900'}`}>
 										<li>Botón <span className="font-semibold">+</span> para agregar semestres manualmente en caso de ser necesario.</li>
 										<li>Elimina semestres personalizados cuando estén vacíos.</li>
-										<li><span className="font-semibold">Intersemestrales:</span> Haz clic en el título del semestre para marcarlo como "Intersemestral". Cambiará a color <span className={`font-semibold ${theme === 'dark' ? 'text-emerald-400' : 'text-emerald-600'}`}>esmeralda</span> y la numeración se ajustará automáticamente (saltando el intersemestral). No afecta la lógica académica.</li>
+										<li><span className="font-semibold">Intersemestrales:</span> Haz clic en el título del semestre para marcarlo como &ldquo;Intersemestral&rdquo;. Cambiará a color <span className={`font-semibold ${theme === 'dark' ? 'text-emerald-400' : 'text-emerald-600'}`}>esmeralda</span> y la numeración se ajustará automáticamente (saltando el intersemestral). No afecta la lógica académica.</li>
 										<li>En esta vista reformada, el tope máximo es <span className="font-semibold">21 créditos</span> solo cuando hay aprobación de extracreditación.</li>
 										<li>Ten cuidado al mover cursos ya que pueden moverse otros cursos automáticamente para mantener el orden de prerrequisitos.</li>
 										<li>Usa <span className="font-semibold">∅</span> para desmarcar cursos completados y <span className="font-semibold">↻</span> para volver al layout original.</li>
