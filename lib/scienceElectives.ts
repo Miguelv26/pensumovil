@@ -1,4 +1,5 @@
 import { loadElectivesDatasetDynamic, resolveElectivesFiles } from '@/lib/careerCatalogResolver'
+import { validateElectivesDataset } from '@/lib/datasetValidation'
 
 export type ScienceElectiveCourseOption = {
   code: string
@@ -21,7 +22,12 @@ export function getScienceElectivesDataset(
 ): ScienceElectivesDataset | null {
   const files = resolveElectivesFiles(faculty, career)
   if (!files?.science) return null
-  return loadElectivesDatasetDynamic(faculty, career, files.science) as ScienceElectivesDataset | null
+
+  const dataset = loadElectivesDatasetDynamic(faculty, career, files.science)
+  if (!dataset) return null
+
+  validateElectivesDataset(dataset, `${faculty}/${career}/${files.science}`)
+  return dataset as ScienceElectivesDataset
 }
 
 export function resolveScienceElectivesSemester(

@@ -9,6 +9,7 @@ type HomologationsDataset = {
 
 const validatedCoursesKeys = new Set<string>();
 const validatedHomologationsKeys = new Set<string>();
+const validatedElectivesKeys = new Set<string>();
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -26,7 +27,7 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
-function warn(datasetKind: "courses" | "homologations", datasetKey: string, message: string) {
+function warn(datasetKind: "courses" | "homologations" | "electives", datasetKey: string, message: string) {
   console.warn(`[dataset-validation:${datasetKind}] ${datasetKey}: ${message}`);
 }
 
@@ -222,6 +223,54 @@ export function validateHomologationsDataset(dataset: HomologationsDataset, data
   }
 
   validatedHomologationsKeys.add(datasetKey);
+}
+
+export function validateElectivesDataset(dataset: unknown, datasetKey: string): void {
+  if (validatedElectivesKeys.has(datasetKey)) return;
+
+  if (!isPlainObject(dataset)) {
+    throw new Error(`Dataset inválido (${datasetKey}): debe ser un objeto.`);
+  }
+
+  if (!isPlainObject(dataset.semesters)) {
+    throw new Error(`Dataset inválido (${datasetKey}): falta semesters o no es un objeto.`);
+  }
+
+  for (const [semester, options] of Object.entries(dataset.semesters)) {
+    if (!Array.isArray(options)) {
+      throw new Error(`Dataset inválido (${datasetKey}): semesters["${semester}"] debe ser un arreglo.`);
+    }
+
+    if (options.length === 0) {
+      warn("electives", datasetKey, `semesters["${semester}"] está vacío.`);
+    }
+
+    const seenCodes = new Set<string>();
+    options.forEach((option, index) => {
+      if (!isPlainObject(option)) {
+        throw new Error(`Dataset inválido (${datasetKey}): semesters["${semester}"][${index}] debe ser un objeto.`);
+      }
+
+      if (typeof option.code !== "string" || !option.code.trim()) {
+        throw new Error(
+          `Dataset inválido (${datasetKey}): semesters["${semester}"][${index}].code debe ser string no vacío.`
+        );
+      }
+
+      if (typeof option.name !== "string" || !option.name.trim()) {
+        throw new Error(
+          `Dataset inválido (${datasetKey}): semesters["${semester}"][${index}].name debe ser string no vacío.`
+        );
+      }
+
+      if (seenCodes.has(option.code)) {
+        warn("electives", datasetKey, `semesters["${semester}"]: code duplicado detectado: ${option.code}.`);
+      }
+      seenCodes.add(option.code);
+    });
+  }
+
+  validatedElectivesKeys.add(datasetKey);
 }
 
 type CatalogValidationContext = {
