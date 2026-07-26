@@ -183,7 +183,7 @@ export function getCompletedCourses(storageKey: string): Set<string> {
 
 export function saveCompletedCourses(completed: Set<string>, storageKey: string): void {
   if (typeof window === 'undefined') return
-  
+
   try {
     const current = readState(storageKey)
     const nextState: PersistedStateV1 = {

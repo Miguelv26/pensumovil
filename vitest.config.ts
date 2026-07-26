@@ -7,6 +7,7 @@ export default defineConfig({
     include: ['**/*.{test,spec}.{ts,tsx}'],
     exclude: ['node_modules', '.next', 'out'],
     clearMocks: true,
+    setupFiles: ['./vitest.setup.ts'],
   },
   resolve: {
     alias: {
