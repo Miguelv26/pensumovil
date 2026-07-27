@@ -19,7 +19,7 @@
  * (consultar tambien https://educaciongeneral.uniandes.edu.co para el detalle del CBU).
  *
  * IMPORTANTE: este modulo es la referencia que usa el test de auditoria
- * (lib/__tests__/generalEducationCompliance.test.ts). Cualquier carrera nueva que se
+ * (lib/__tests__/generaleducationcompliance.test.ts). Cualquier carrera nueva que se
  * agregue al catalogo (data/faculties/index.json) DEBE quedar registrada en
  * CAREER_GENERAL_EDUCATION_COMPLIANCE de este archivo o el test fallara.
  * Ver AGREGAR_CARRERA.md, seccion "Requisitos de Educacion General obligatorios".

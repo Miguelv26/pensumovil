@@ -1,7 +1,7 @@
 # Arquitectura actual de PensuMovil
 
 > Documento de referencia para entender el estado actual del proyecto, cómo está organizado, y por qué cada pieza existe donde está.
-> Última actualización: refleja el estado tras los 5 PRs de refactorización de `CourseMap` y la migración de `dataRegistry`.
+> Última actualización: refleja el estado tras la refactorización de `CourseMap`, la eliminación de `dataRegistry.ts`, la configuración de ESLint, y la ampliación de tests (dominio, `CourseMap`, modales de homologación/optativos, validación de todo dataset registrado).
 
 ---
 
@@ -47,6 +47,13 @@ pensumovil/
 │   ├── CourseMapContainer.tsx        # Construye indexes, envuelve CourseMap
 │   ├── PensumShell.tsx               # Alterna modo coursemap / homologaciones
 │   ├── CourseNode.tsx                # Tarjeta individual de materia
+│   ├── ThemeToggle.tsx               # Botón de tema claro/oscuro
+│   ├── OptionalCourseModal.tsx       # Elegir cómo contar un curso optativo/adicional (+ .test.tsx)
+│   ├── ReverseHomologationModal.tsx  # Elegir con qué curso antiguo se homologa uno nuevo (+ .test.tsx)
+│   ├── HomologationModal.tsx         # Selección simple de homologación (sin wildcard rules)
+│   ├── HomologationsCoursesModal.tsx # Lista de cursos homologables
+│   ├── HomologationsViewer.tsx       # Vista comparativa antiguo/nuevo
+│   ├── ElectivasInfoModal.tsx        # Contenido informativo de electivas por ruleset
 │   ├── course-map/                   # Subcomponentes extraídos de CourseMap
 │   │   ├── CourseDetailPanel.tsx     # Panel de detalle (desktop aside + mobile)
 │   │   ├── CourseMapToolbar.tsx      # Barra de herramientas, áreas, historial
@@ -70,20 +77,28 @@ pensumovil/
     ├── homologations.ts              # Carga y lógica de homologaciones
     ├── scienceElectives.ts           # Carga de electivas científicas
     ├── engineeringElectives.ts       # Carga de electivas de ingeniería
-    ├── dataRegistry.ts               # DEPRECADO — stubs vacíos, pendiente eliminar
+    ├── datasetValidation.ts          # Valida forma de catálogo, cursos, homologaciones, electivas
+    ├── electivesInfoRegistry.ts      # Contenido informativo (Formación Ética, Prueba de Logro) por ruleset
+    ├── helpPanelRegistry.ts          # Resuelve el panel de ayuda por helpPanelId
     ├── courseAccents.ts              # Colores y accents por área curricular
     ├── curriculumConfig.ts           # Configuración del pensum (créditos, políticas)
     ├── careerRulesetConfigRegistry.ts # Políticas declarativas por ruleset
     ├── viewRegistry.ts               # Resuelve views del catálogo a tipos tipados
     ├── graph.ts                      # Cálculo de prerrequisitos y estado de cursos
+    ├── useCourseLayout.ts            # Hook: layout de semestres, drag & drop, historial
     ├── storage.ts                    # Persistencia en localStorage
+    ├── themeContext.tsx              # Contexto de tema claro/oscuro
     ├── types.ts                      # Tipos compartidos del dominio
     ├── hooks/
-    │   └── useHomologationSync.ts    # Hook: sincroniza homologaciones entre pensums
+    │   ├── useHomologationSync.ts    # Sincroniza homologaciones entre pensums
+    │   ├── useAreaFilter.ts          # Filtro de áreas curriculares del mapa
+    │   ├── useCourseDragAndDrop.ts   # Valida orden de prerrequisitos al arrastrar
+    │   ├── useCourseMapModals.ts     # Estado de los modales de CourseMap
+    │   └── useCourseNodeRenderer.tsx # Renderiza tarjetas de curso (agrupadas CLE, pareadas electiva-prof)
     ├── services/
     │   ├── homologationService.ts    # Merge y construcción de mapas de homologación
     │   └── optionalCoursesService.ts # Lógica de cursos optativos
-    └── __tests__/                    # Tests de Jest/Vitest
+    └── __tests__/                    # Tests de Vitest
 ```
 
 ---
@@ -116,9 +131,14 @@ CourseMapContainer.tsx  (buildIndexes desde dataset.courses)
 CourseMap.tsx  (orquestador: estado + handlers + layout)
   ├── useHomologationSync()      → sincroniza homologaciones entre pensums
   ├── useCourseLayout()          → layout de semestres, drag & drop, historial
+  ├── useCourseMapModals()       → estado de los modales (homologación, curso optativo, etc.)
+  ├── useCourseDragAndDrop()     → valida orden de prerrequisitos al arrastrar
+  ├── useAreaFilter()            → filtro de áreas curriculares
+  ├── useCourseNodeRenderer()    → arma cada tarjeta de curso (agrupadas CLE, pareadas electiva-prof)
   ├── <CourseMapToolbar />       → botones, áreas, progreso
-  ├── <SemesterColumn />         → columna droppable con SortableContext
-  ├── <CourseNode />             → tarjeta individual con DragOverlay
+  ├── <SemesterColumnsGrid />    → DndContext + columnas droppables + DragOverlay
+  │   └── <SemesterColumn />     → columna droppable con SortableContext
+  │       └── <CourseNode />     → tarjeta individual de materia
   ├── <CourseDetailMobilePanel /> → detalle inline (< lg)
   └── <CourseDetailDesktopPanel /> → aside fijo (≥ lg)
 ```
@@ -173,6 +193,7 @@ Contiene la estructura completa del catálogo:
 | `kind` | ✓ | `"coursemap"` o `"homologations"` |
 | `file` | ✓ | Nombre del archivo JSON en la carpeta de la carrera |
 | `ruleset` | ✓ | ID del ruleset en `rulesets` del mismo JSON |
+| `label` | — | Texto legible que aparece en la UI (ej. `"Pensum DISC Nuevo (2025-2 en adelante)"`) |
 | `helpPanelId` | — | ID del panel de ayuda (o `null`) |
 | `counterpartViewId` | — | Vista contraparte para homologaciones |
 | `homologationsViewId` | — | Vista de homologaciones asociada |
@@ -209,10 +230,6 @@ resolveElectivesFiles(faculty, career) → { science: string, engineering: strin
 loadAllCoursesFromCatalog() → Record<"faculty/career/file", dataset>
 ```
 
-### 4.3 `lib/dataRegistry.ts` — DEPRECADO
-
-Este archivo existía como registro estático de todos los imports JSON. **Ya no tiene función** — todos sus exports son objetos vacíos. Se mantiene temporalmente para no romper imports durante la transición. Puede eliminarse en el próximo cleanup.
-
 ---
 
 ## 5. Capa de componentes
@@ -224,8 +241,9 @@ PensumShell          → decide modo (coursemap / homologations)
 └── CourseMapContainer → construye buildIndexes, pasa props
     └── CourseMap    → estado + handlers + composición
         ├── CourseMapToolbar    → UI de acciones (stateless)
-        ├── SemesterColumn × N → columna droppable
-        │   └── CourseNode × N → tarjeta de materia
+        ├── SemesterColumnsGrid → DndContext + columnas droppables × N
+        │   └── SemesterColumn × N → columna droppable
+        │       └── CourseNode × N → tarjeta de materia
         ├── CourseDetailMobilePanel  → detalle < lg
         └── CourseDetailDesktopPanel → detalle ≥ lg
             └── ElectiveSelectorPanel × 0-2
@@ -244,7 +262,7 @@ PensumShell          → decide modo (coursemap / homologations)
 
 ### 5.3 `CourseMapToolbar`
 
-Stateless. Recibe 33 props agrupables en categorías:
+Stateless. Recibe 38 props agrupables en categorías:
 
 - Layout: `onAddSemester`, `onFormat`, `onResetLayout`
 - Drag: `isDragEnabled`, `onToggleDrag`
@@ -298,18 +316,20 @@ Registro declarativo de políticas por ruleset. Agregar un nuevo ruleset aquí (
 
 ### 6.3 `generaleducationrequirements.ts`
 
-Define y valida los 6 requisitos de educación general verificables contra el pensum (Formación
-Ética y Prueba de Logro de Español son informativos, viven en `electivesInfoRegistry.ts`):
+Define y valida los 6 requisitos de educación general verificables automáticamente contra el
+pensum (`courses[]`). Formación Ética y Prueba de Logro de Español **no están aquí** — no son
+cursos de malla, se cumplen con cualquier curso de la oferta semestral marcado como tal (o son un
+trámite), y por lo tanto no son verificables contra el pensum estático; su contenido informativo
+vive en `electivesInfoRegistry.ts`:
 
 1. CBU (Ciclo Básico Uniandino)
-2. Español
-3. Constitución
-4. Idiomas
-5. Formación Ética
-6. Prueba de Logro
-7. CLE (Cursos Libres de Electiva)
+2. Español (Escritura / Pensar-Comunicar-Colaborar)
+3. Constitución y Democracia (exento solo Derecho)
+4. Idioma extranjero: lectura en inglés
+5. Idioma extranjero: dominio de una lengua extranjera
+6. CLE (Cursos de Libre Elección), mínimo 6 créditos
 
-El test `Generaleducationcompliance.test.ts` valida automáticamente todos los datasets activos contra estos requisitos usando `loadAllCoursesFromCatalog()`.
+El test `generaleducationcompliance.test.ts` valida automáticamente todos los datasets activos contra estos requisitos usando `loadAllCoursesFromCatalog()`.
 
 ---
 
@@ -382,7 +402,7 @@ La mayoría de los tests viven en `lib/__tests__/` y corren con Vitest; `CourseM
 |---|---|
 | `catalogValidation.test.ts` | Valida estructura del catálogo (`data/faculties/index.json`) |
 | `allRegisteredDatasets.test.ts` | Carga y valida CADA dataset real registrado en el catálogo (cursos, homologaciones, electivas) — una prueba por archivo |
-| `Generaleducationcompliance.test.ts` | Los 6 requisitos de grado verificables contra el pensum, en todos los datasets activos |
+| `generaleducationcompliance.test.ts` | Los 6 requisitos de grado verificables contra el pensum, en todos los datasets activos |
 | `curriculumConfig.test.ts` | Lógica de `createCurriculumConfig` |
 | `careerCatalogResolver.test.ts` | Resolución de vistas/rulesets/homologaciones desde el catálogo |
 | `careerRulesetConfigRegistry.test.ts` | Registro de políticas por ruleset + consistencia con el catálogo real |
@@ -396,8 +416,10 @@ La mayoría de los tests viven en `lib/__tests__/` y corren con Vitest; `CourseM
 | `useCourseLayout.test.tsx` | Hook de layout de semestres |
 | `useCourseLayoutHistory.test.tsx` | Historial de movimientos y undo |
 | `CourseMap.test.tsx` (en `components/`) | Smoke test: monta, renderiza cursos por semestre, marca completado al hacer clic |
+| `OptionalCourseModal.test.tsx` (en `components/`) | Elección de electiva científica/de ingeniería/CLE para cursos optativos |
+| `ReverseHomologationModal.test.tsx` (en `components/`) | Selección de curso antiguo a homologar, incluyendo las wildcard rules |
 
-**Cobertura actual:** `lib/` está bien cubierta (incluyendo lógica de dominio como homologaciones y el grafo de prerrequisitos). `CourseMap` ya tiene un smoke test, pero los componentes extraídos (`CourseDetailPanel`, `CourseMapToolbar`, `ElectiveSelectorPanel`, `SemesterColumn`, `SemesterColumnsGrid`, `useHomologationSync`) y los modales (`OptionalCourseModal`, `ReverseHomologationModal`, `HomologationModal`, `ElectivasInfoModal`) siguen sin tests propios.
+**Cobertura actual:** `lib/` está bien cubierta (incluyendo lógica de dominio como homologaciones y el grafo de prerrequisitos). `CourseMap` y los dos modales de homologación/optativos ya tienen tests, pero los componentes extraídos (`CourseDetailPanel`, `CourseMapToolbar`, `ElectiveSelectorPanel`, `SemesterColumn`, `SemesterColumnsGrid`) y los modales restantes (`HomologationModal`, `ElectivasInfoModal`, `HomologationsCoursesModal`, `HomologationsViewer`) siguen sin tests propios, al igual que los hooks `useHomologationSync`, `useCourseDragAndDrop`, `useCourseMapModals`, `useCourseNodeRenderer` y `useAreaFilter`.
 
 **Linting:** `eslint.config.mjs` (flat config, `eslint-config-next`) corre vía `npm run lint`, y ese comando corre en CI en cada push/PR (`.github/workflows/test.yml`).
 
@@ -405,98 +427,35 @@ La mayoría de los tests viven en `lib/__tests__/` y corren con Vitest; `CourseM
 
 ## 11. Agregar una carrera nueva
 
-> El proceso actualizado tras la migración de `dataRegistry`. Ya no hay "Paso 3" de editar imports.
+> **Guía completa y actualizada: [`AGREGAR_CARRERA.md`](./AGREGAR_CARRERA.md).** Lo de abajo es
+> solo un resumen de alto nivel — mantener el procedimiento detallado en un único lugar evita que
+> este documento y esa guía se desincronicen entre sí (ya pasó una vez).
 
-### Paso 1: Crear los archivos JSON
+En resumen: crear los JSON de datos en `data/faculties/{faculty}/{career}/`, registrar la
+carrera/vistas en `data/faculties/index.json` (incluyendo `electivesFiles` si aplica), registrar
+su ruleset tanto en `index.json["rulesets"]` como en `lib/careerRulesetConfigRegistry.ts`, y
+registrar sus requisitos de educación general en `lib/generaleducationrequirements.ts`
+(`CAREER_GENERAL_EDUCATION_COMPLIANCE`). No hay que editar ningún archivo de infraestructura — la
+carga es completamente dinámica desde `index.json`.
 
-```
-data/faculties/{faculty}/{career}/
-  ├── courses-{career}-{version}.json    # dataset de cursos
-  └── homologations-{career}.json        # solo si tiene homologaciones
-```
-
-### Paso 2: Registrar en `data/faculties/index.json`
-
-Añadir la carrera bajo el faculty correspondiente:
-
-```json
-{
-  "id": "ibio",
-  "name": "Ingeniería Biomédica (IBIO)",
-  "views": [
-    {
-      "id": "2025",
-      "kind": "coursemap",
-      "file": "courses-ibio-2025.json",
-      "ruleset": "ibio-2025",
-      "helpPanelId": null,
-      "isReferenceCurriculum": true,
-      "referenceCurriculumViewId": "2025"
-    }
-  ]
-}
-```
-
-Si la carrera tiene electivas reguladas, añadir también:
-
-```json
-"electivesFiles": {
-  "science": "electives-science-ibio.json",
-  "engineering": "electives-engineering-ibio.json"
-}
-```
-
-### Paso 3: Registrar el ruleset
-
-En `data/faculties/index.json` bajo `rulesets`:
-
-```json
-"ibio-2025": {
-  "id": "ibio-2025",
-  "careerPrefix": "IBIO",
-  "threeHundredSeriesPattern": "IBIO-3",
-  "homologationRules": { ... }
-}
-```
-
-Y en `lib/careerRulesetConfigRegistry.ts`:
-
-```typescript
-'ibio-2025': {
-  creditCapPolicy: { kind: 'normative', maxCreditsBase: 18, maxCreditsExtraCredit: 21 },
-  helpPanelId: null,
-  cbuIdentification: { ... },
-}
-```
-
-### Paso 4: Requisitos de educación general
-
-En `lib/generaleducationrequirements.ts`, añadir la entrada de la nueva carrera en `CAREER_GENERAL_EDUCATION_COMPLIANCE`. El test de compliance fallará con un mensaje claro si esto falta.
-
-### Eso es todo
-
-No hay que editar `dataRegistry.ts` ni ningún otro archivo de infraestructura. La carga es completamente dinámica desde `index.json`.
+`npm run test:run` valida los datos nuevos automáticamente: `allRegisteredDatasets.test.ts` carga
+y valida cada dataset registrado (cursos, homologaciones, electivas), y
+`generaleducationcompliance.test.ts` audita los requisitos de grado. `npm run build` además falla
+si el `ruleset` de una vista no está registrado en `careerRulesetConfigRegistry.ts`.
 
 ---
 
 ## 12. Deuda técnica conocida
 
-### Alta prioridad
-
-| Item | Archivo | Acción |
-|---|---|---|
-| `dataRegistry.ts` vacío pendiente de eliminar | `lib/dataRegistry.ts` | Eliminar el archivo y sus imports cuando no queden referencias |
-| `@xyflow/react` instalado sin uso | `package.json` | `npm uninstall @xyflow/react` |
-
-### Media prioridad
+`lib/dataRegistry.ts` (registro estático deprecado) y la dependencia sin uso `@xyflow/react` ya
+fueron eliminados — si ves referencias a ellos en documentación antigua, están obsoletas.
 
 | Item | Archivo | Descripción |
 |---|---|---|
-| 13+ casts `as any` | `lib/careerCatalogResolver.ts` | Las funciones `resolveCatalogView` y `resolveCatalogViewByFile` tienen bloques casi idénticos con casts. Usar el tipo `CareerView` de `catalog.ts` los eliminaría |
 | Strings mágicos legacy | `lib/curriculumConfig.ts` | Fallbacks que inspeccionan `viewId === 'antiguo'` o `storageKey.includes('2025')`. Se mantienen por retrocompatibilidad con localStorage existente de usuarios |
-| Tests de componentes extraídos | `lib/__tests__/` | `useHomologationSync`, `ElectiveSelectorPanel`, `CourseDetailPanel`, `CourseMapToolbar`, `SemesterColumn` no tienen tests todavía |
-| `private: false` en package.json | `package.json` | Para una app Next.js debería ser `true` |
-| Scraper de electivas frágil | `Scripts/update-electivas-reguladas.mjs` | Sin manejo de errores robusto ni alertas en GitHub Actions |
+| Tests de componentes/hooks extraídos | `lib/__tests__/`, `components/` | `CourseMap`, `OptionalCourseModal` y `ReverseHomologationModal` ya tienen tests. Siguen sin tests propios: `CourseDetailPanel`, `CourseMapToolbar`, `ElectiveSelectorPanel`, `SemesterColumn`, `SemesterColumnsGrid`, `HomologationModal`, `ElectivasInfoModal`, y los hooks `useHomologationSync`, `useCourseDragAndDrop`, `useCourseMapModals`, `useCourseNodeRenderer`, `useAreaFilter` |
+| Scraper de electivas sin alertas | `Scripts/update-electivas-reguladas.mjs` | Sí tiene manejo de errores real (valida `res.ok`, falla si no extrae ninguna sección de electivas), pero si el HTML de origen cambia sutilmente y el scraping "funciona" con datos parciales o vacíos, no hay notificación de fallo en el workflow de GitHub Actions |
+| Sin `.nvmrc`/`engines` | `package.json` | Los workflows de CI fijan Node 20, pero nada lo documenta/exige para desarrollo local |
 
 ### Backlog de producto
 

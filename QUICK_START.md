@@ -21,14 +21,23 @@ Abrir: `http://localhost:3000`
 - `http://localhost:3000/ingenieria/isis/antiguo`
 - `http://localhost:3000/ingenieria/isis/homologaciones`
 - `http://localhost:3000/ingenieria/iqui/2026-diferencial`
+- `http://localhost:3000/ingenieria/civil/2026` (ejemplo de una carrera de vista única, sin homologaciones — de las otras 7 registradas además de ISIS/IQUI)
 
-## 4. Validar build de producción
+Lista completa siempre actualizada: `data/faculties/index.json`.
+
+## 4. Correr el linter
+
+```bash
+npm run lint
+```
+
+## 5. Validar build de producción
 
 ```bash
 npm run build
 ```
 
-## 5. Ejecutar pruebas
+## 6. Ejecutar pruebas
 
 ```bash
 npm run test:run

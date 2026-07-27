@@ -102,9 +102,9 @@ El workflow quedó configurado para:
 ## Agregar o editar una carrera
 
 - Guía operativa: `AGREGAR_CARRERA.md`
-- Ejemplo completo: `EJEMPLO_AGREGAR_CARRERA_ECONOMIA.md`
 
 ## Documentos útiles
 
 - Inicio rápido: `QUICK_START.md`
 - Estructura actual: `Estructura_11_07_2026.md`
+- Detalle del scraper de electivas: `GUIA_SUCCION_ELECTIVAS_REGULADAS.md`

@@ -13,6 +13,6 @@
 ## Pendiente / mejoras
 
 1. Exportar o compartir el plan.
-2. Búsqueda y filtros de cursos.
+2. Búsqueda global de cursos (ya existe una búsqueda local, solo dentro del selector de electivas en `components/course-map/ElectiveSelectorPanel.tsx`).
 3. Reglas de grado más completas.
 4. Mejoras de UX para administración de pensum.

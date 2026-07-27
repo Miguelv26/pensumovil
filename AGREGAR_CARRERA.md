@@ -16,7 +16,7 @@ Guía actualizada al estado actual del repositorio.
 | 1 | `data/faculties/{faculty}/{career}/*.json` | ✓ siempre |
 | 2 | `data/faculties/index.json` | ✓ siempre |
 | 3 | `lib/careerRulesetConfigRegistry.ts` | ✓ siempre |
-| 4 | `lib/__tests__/Generaleducationcompliance.test.ts` | ✓ siempre |
+| 4 | `lib/__tests__/generaleducationcompliance.test.ts` | ✓ siempre |
 | — | `lib/dataRegistry.ts` | ✗ ya no hace falta |
 
 ---
@@ -39,7 +39,7 @@ cursos de malla, se cumplen con la oferta semestral o son un trámite):
 - Formación Ética (tipo Épsilon)
 - Prueba de Logro de Español
 
-**El test `Generaleducationcompliance.test.ts` falla si tu carrera no cumple los 6 requisitos
+**El test `generaleducationcompliance.test.ts` falla si tu carrera no cumple los 6 requisitos
 verificables. No puedes ignorarlo.**
 
 ### Cómo cumplirlos
@@ -80,7 +80,7 @@ Registra tu ruleset en `lib/generaleducationrequirements.ts`:
 'derecho-2026': { cbuModel: 'new-2026-2', constitucionExempt: true }
 ```
 
-Y en `lib/__tests__/Generaleducationcompliance.test.ts`, añade tu dataset a `DATASET_TO_RULESET`:
+Y en `lib/__tests__/generaleducationcompliance.test.ts`, añade tu dataset a `DATASET_TO_RULESET`:
 
 ```ts
 'ingenieria/mi-carrera/courses-mi-carrera-2026.json': 'mi-carrera-2026',
@@ -355,8 +355,11 @@ Prueba las rutas nuevas en el navegador:
 http://localhost:3000/{faculty}/{mi-carrera}/{view-id}
 ```
 
+`allRegisteredDatasets.test.ts` carga y valida CADA dataset registrado en el catálogo (cursos,
+homologaciones, electivas) — si tu JSON nuevo tiene un campo mal formado, falla ahí mismo con el
+nombre exacto del archivo y el campo culpable, sin que tengas que abrir la vista en el navegador.
 El test de compliance fallará con mensajes claros si falta algún requisito de educación general.
-El build fallará si algún import o referencia al JSON está mal formado.
+El build fallará si el `ruleset` de una vista no está registrado en `careerRulesetConfigRegistry.ts`.
 
 ---
 
