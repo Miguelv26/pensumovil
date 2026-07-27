@@ -417,7 +417,7 @@ export default function CourseMapToolbar({
         )}
 
         <button onClick={onOpenElectivasInfo} className={`${btnBase} ${btnIdle}`}>
-          Dudas
+          Información sobre el pensum
         </button>
 
         <button
@@ -441,6 +441,13 @@ export default function CourseMapToolbar({
           className="danger-soft rounded-lg px-3 py-1.5 text-sm font-semibold transition"
         >
           ∅ Limpiar todos
+        </button>
+          <button
+          onClick={() => window.open('mailto:ma.velandia2@uniandes.edu.co?subject=PensuMovil — Dudas y sugerencias', '_blank')}
+          title="Dudas y sugerencias: Correo"
+          className={`${btnBase} ${btnIdle}`}
+        >
+          Dudas / Sugerencias
         </button>
       </div>
 

@@ -96,7 +96,7 @@ export default function ThemeToggle() {
     <button
       ref={buttonRef}
       onClick={toggleTheme}
-      className={`fixed top-4 right-3 sm:right-4 z-50 h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 ${hideInPensum ? 'inline-flex opacity-0 pointer-events-none scale-95' : 'inline-flex opacity-100 scale-100'}
+      className={`print:hidden fixed top-4 right-3 sm:right-4 z-50 h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 ${hideInPensum ? 'inline-flex opacity-0 pointer-events-none scale-95' : 'inline-flex opacity-100 scale-100'}
         ${theme === 'dark'
           ? 'border-slate-700 bg-slate-900/90 text-slate-100 shadow-[0_6px_18px_rgba(2,6,23,0.45)] hover:bg-slate-800'
           : 'border-slate-300 bg-white text-slate-700 shadow-[0_6px_14px_rgba(15,23,42,0.14)] hover:bg-slate-100'}

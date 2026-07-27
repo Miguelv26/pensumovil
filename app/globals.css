@@ -603,16 +603,31 @@ h4 {
   height: 0 !important;
 }
 
+/* PlanPrintView (exportar/imprimir el plan) siempre debe verse en tema claro fijo, sin importar
+   el tema activo de la app: las reglas .theme-dark de arriba sobreescriben con !important
+   clases utilitarias de Tailwind como bg-white/text-slate-900, asi que no alcanza con esas
+   clases — este nombre de clase dedicado no coincide con ningun selector .theme-dark. */
+.plan-print-page {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
 /* Exportar plan a PDF via window.print(). Sin esto, Chrome/Firefox quitan los fondos de color
    (ej. los chips de estado de PlanPrintView) solo en el PDF real, aunque se vean bien en pantalla. */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 1.5cm;
+    /* Margen inferior mayor para reservar espacio al pie de pagina de PlanPrintView, que se
+       repite en cada hoja via position:fixed. */
+    margin: 1.5cm 1.5cm 2cm 1.5cm;
   }
 
   html, body {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
+    /* Respaldo: por si algun elemento del arbol de impresion queda sin .plan-print-page,
+       la pagina misma tambien fuerza fondo blanco/texto oscuro sin importar el tema activo. */
+    background-color: #ffffff !important;
+    color: #0f172a !important;
   }
 }

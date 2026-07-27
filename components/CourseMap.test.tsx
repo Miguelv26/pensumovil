@@ -1,9 +1,11 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import CourseMap from './CourseMap'
 import { buildIndexes } from '@/lib/graph'
 import { ThemeProvider } from '@/lib/themeContext'
+import { buildShareHash } from '@/lib/planShare'
+import { getCompletedCourses, saveCompletedCourses } from '@/lib/storage'
 import type { Course } from '@/lib/types'
 
 const COURSES: Course[] = [
@@ -91,5 +93,157 @@ describe('CourseMap smoke test', () => {
       expect(stored).not.toBeNull()
       expect(JSON.parse(stored ?? '[]')).toContain('A')
     })
+  })
+})
+
+// Cubre los handlers de exportar/compartir plan (antes con 0% de cobertura directa) y el flujo
+// de detectar un enlace compartido en el hash. jsdom no implementa window.print/location.reload
+// (lanzan "Not implemented" via el virtual console si no se mockean), igual que alert/confirm.
+describe('exportar / compartir plan', () => {
+  const STORAGE_KEY = 'test-coursemap-share'
+  const originalLocation = window.location
+
+  beforeEach(() => {
+    localStorage.clear()
+    // jsdom's real window.location.reload throws "Cannot redefine property" if spied on
+    // directly (its descriptor is non-configurable) and its navigation methods are stubbed to
+    // report "Not implemented" — so the whole object is swapped for a plain, mutable mock for
+    // this describe block, restored in afterEach.
+    Object.defineProperty(window, 'location', {
+      configurable: true,
+      writable: true,
+      value: {
+        origin: 'http://localhost:3000',
+        pathname: '/test-course-map',
+        search: '',
+        hash: '',
+        reload: vi.fn(),
+      },
+    })
+    vi.spyOn(history, 'replaceState')
+    vi.spyOn(window, 'alert').mockImplementation(() => {})
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    vi.spyOn(window, 'prompt').mockImplementation(() => null)
+    vi.spyOn(window, 'print').mockImplementation(() => {})
+  })
+
+  afterEach(() => {
+    Object.defineProperty(window, 'location', {
+      configurable: true,
+      writable: true,
+      value: originalLocation,
+    })
+    Reflect.deleteProperty(navigator, 'clipboard')
+  })
+
+  async function renderMap(storageKey: string = STORAGE_KEY) {
+    render(
+      <ThemeProvider>
+        <CourseMap
+          indexes={buildIndexes(COURSES)}
+          storageKey={storageKey}
+          courses={COURSES}
+          helpPanelId={null}
+        />
+      </ThemeProvider>
+    )
+    await waitFor(() => {
+      expect(screen.queryByText('Cargando...')).toBeNull()
+    })
+  }
+
+  function buildValidHash(overrides: { storageKey: string; completedCourses: string[] }) {
+    return `#${buildShareHash({
+      v: 1,
+      storageKey: overrides.storageKey,
+      completedCourses: overrides.completedCourses,
+      optionalChoices: [],
+      homologations: [],
+    })}`
+  }
+
+  it('calls window.print when "Exportar PDF" is clicked', async () => {
+    await renderMap()
+
+    fireEvent.click(screen.getByText('⎙ Exportar PDF'))
+
+    expect(window.print).toHaveBeenCalledTimes(1)
+  })
+
+  it('falls back to window.prompt with the share URL when navigator.clipboard is unavailable', async () => {
+    await renderMap()
+
+    fireEvent.click(screen.getByText('↗ Compartir enlace (beta)'))
+
+    await waitFor(() => {
+      expect(window.prompt).toHaveBeenCalledTimes(1)
+    })
+    const [, url] = (window.prompt as unknown as ReturnType<typeof vi.fn>).mock.calls[0]
+    expect(url).toContain('#plan=')
+  })
+
+  it('copies the link to the clipboard and alerts on success when navigator.clipboard is available', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
+
+    await renderMap()
+
+    fireEvent.click(screen.getByText('↗ Compartir enlace (beta)'))
+
+    await waitFor(() => {
+      expect(window.alert).toHaveBeenCalledWith(expect.stringContaining('Enlace copiado al portapapeles'))
+    })
+    expect(writeText).toHaveBeenCalledTimes(1)
+    expect(window.prompt).not.toHaveBeenCalled()
+  })
+
+  it('alerts and clears the hash when the shared-plan link is corrupted', async () => {
+    window.location.hash = '#plan=garbage'
+
+    await renderMap()
+
+    await waitFor(() => {
+      expect(window.alert).toHaveBeenCalledWith(expect.stringContaining('no es válido o está dañado'))
+    })
+    expect(history.replaceState).toHaveBeenCalledWith(null, '', '/test-course-map')
+  })
+
+  it('alerts and clears the hash when the shared plan targets a different storageKey', async () => {
+    window.location.hash = buildValidHash({ storageKey: 'otra-carrera', completedCourses: ['A'] })
+
+    await renderMap(STORAGE_KEY)
+
+    await waitFor(() => {
+      expect(window.alert).toHaveBeenCalledWith(expect.stringContaining('carrera o vista diferente'))
+    })
+    expect(history.replaceState).toHaveBeenCalledWith(null, '', '/test-course-map')
+    expect(localStorage.getItem(`prereq-radar-completed-courses-${STORAGE_KEY}`)).toBeNull()
+  })
+
+  it('applies a shared plan without asking for confirmation when there is no existing progress', async () => {
+    window.location.hash = buildValidHash({ storageKey: STORAGE_KEY, completedCourses: ['A'] })
+
+    await renderMap(STORAGE_KEY)
+
+    await waitFor(() => {
+      expect(window.location.reload).toHaveBeenCalledTimes(1)
+    })
+    expect(window.confirm).not.toHaveBeenCalled()
+    expect(getCompletedCourses(STORAGE_KEY).has('A')).toBe(true)
+  })
+
+  it('asks for confirmation and keeps existing progress when the user declines', async () => {
+    saveCompletedCourses(new Set(['B']), STORAGE_KEY)
+    vi.spyOn(window, 'confirm').mockReturnValue(false)
+    window.location.hash = buildValidHash({ storageKey: STORAGE_KEY, completedCourses: ['A'] })
+
+    await renderMap(STORAGE_KEY)
+
+    await waitFor(() => {
+      expect(window.confirm).toHaveBeenCalledTimes(1)
+    })
+    expect(window.location.reload).not.toHaveBeenCalled()
+    expect(getCompletedCourses(STORAGE_KEY).has('B')).toBe(true)
+    expect(getCompletedCourses(STORAGE_KEY).has('A')).toBe(false)
   })
 })

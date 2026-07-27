@@ -1200,11 +1200,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
         semesterOrder={semesterOrder}
         displayLabelBySemester={displayLabelBySemester}
         laidOutCoursesBySemester={laidOutCoursesBySemester}
-        semesterCredits={semesterCredits}
         semesterTotalCredits={semesterTotalCredits}
-        completedCredits={completedCredits}
-        totalCredits={totalCredits}
-        progressPercent={progressPercent}
       />
     </div>
     </>
