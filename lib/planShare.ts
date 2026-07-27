@@ -18,6 +18,14 @@ import { readLayout, writeStoredLayout, type StoredLayout } from '@/lib/useCours
 const PLAN_SHARE_VERSION = 1 as const
 const HASH_KEY = 'plan'
 
+// Topes defensivos: el payload viene de una URL, potencialmente armada a mano. lz-string
+// comprime muy bien datos repetitivos, asi que un `encoded` corto puede descomprimirse a un JSON
+// enorme — por eso se acota tanto el string codificado como el descomprimido, ademas de la
+// cantidad de entradas de layout, muy por encima de cualquier plan real.
+const MAX_ENCODED_LENGTH = 50_000
+const MAX_DECOMPRESSED_LENGTH = 300_000
+const MAX_LAYOUT_ENTRIES = 1000
+
 export type SharedPlanPayload = {
   v: 1
   storageKey: string
@@ -30,7 +38,12 @@ export type SharedPlanPayload = {
 }
 
 function isStoredLayoutShape(value: unknown): value is StoredLayout {
-  return isRecord(value) && typeof value.version === 'number' && isRecord(value.byCourse)
+  return (
+    isRecord(value) &&
+    typeof value.version === 'number' &&
+    isRecord(value.byCourse) &&
+    Object.keys(value.byCourse).length <= MAX_LAYOUT_ENTRIES
+  )
 }
 
 /**
@@ -80,9 +93,12 @@ export function encodeSharedPlan(payload: SharedPlanPayload): string {
  * incorrecta, version desconocida) en vez de lanzar — el input viene de una URL, nunca confiable.
  */
 export function decodeSharedPlan(encoded: string): SharedPlanPayload | null {
+  if (encoded.length > MAX_ENCODED_LENGTH) return null
+
   try {
     const json = decompressFromEncodedURIComponent(encoded)
     if (!json) return null
+    if (json.length > MAX_DECOMPRESSED_LENGTH) return null
 
     const parsed = JSON.parse(json) as unknown
     if (!isRecord(parsed)) return null

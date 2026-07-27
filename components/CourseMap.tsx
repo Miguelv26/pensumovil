@@ -681,6 +681,11 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     const payload = collectCurrentPlanPayload(storageKey)
     const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${buildShareHash(payload)}`
 
+    if (!navigator.clipboard?.writeText) {
+      window.prompt('Copia este enlace para guardar o compartir tu plan:', url)
+      return
+    }
+
     navigator.clipboard.writeText(url).then(
       () => alert('Enlace copiado al portapapeles. Guárdalo o compártelo para no perder tu progreso actual.'),
       () => window.prompt('Copia este enlace para guardar o compartir tu plan:', url)
@@ -1195,7 +1200,6 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
         semesterOrder={semesterOrder}
         displayLabelBySemester={displayLabelBySemester}
         laidOutCoursesBySemester={laidOutCoursesBySemester}
-        courseStatuses={courseStatuses}
         semesterCredits={semesterCredits}
         semesterTotalCredits={semesterTotalCredits}
         completedCredits={completedCredits}

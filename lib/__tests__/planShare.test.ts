@@ -71,6 +71,24 @@ describe('encodeSharedPlan / decodeSharedPlan', () => {
 
     expect(decoded?.layout).toBeUndefined()
   })
+
+  it('returns null for an encoded string above the size cap, without attempting to decompress it', () => {
+    expect(decodeSharedPlan('a'.repeat(50_001))).toBeNull()
+  })
+
+  it('drops a layout whose byCourse has more entries than the cap allows', () => {
+    const byCourse: Record<string, { semester: number; index: number }> = {}
+    for (let i = 0; i < 1001; i++) {
+      byCourse[`COURSE-${i}`] = { semester: 1, index: i }
+    }
+    const payload = buildPayload({
+      layout: { version: 2, byCourse, extraSemesters: [], hiddenSemesters: [], intersemestrals: [] },
+    })
+    const decoded = decodeSharedPlan(encodeSharedPlan(payload))
+
+    expect(decoded?.layout).toBeUndefined()
+    expect(decoded?.completedCourses).toEqual(payload.completedCourses)
+  })
 })
 
 describe('buildShareHash / parseSharedPlanFromHash', () => {

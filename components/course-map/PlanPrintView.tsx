@@ -1,4 +1,4 @@
-import type { Course, CourseStatus } from '@/lib/types'
+import type { Course } from '@/lib/types'
 
 export type PlanPrintViewProps = {
   careerLabel?: string
@@ -6,19 +6,11 @@ export type PlanPrintViewProps = {
   semesterOrder: number[]
   displayLabelBySemester: Map<number, string>
   laidOutCoursesBySemester: Record<number, Course[]>
-  courseStatuses: Map<string, CourseStatus>
   semesterCredits: Map<number, number>
   semesterTotalCredits: Map<number, number>
   completedCredits: number
   totalCredits: number
   progressPercent: number
-}
-
-const STATUS_LABEL: Record<CourseStatus, string> = {
-  completed: 'Completado',
-  unlocked: 'Disponible',
-  locked: 'Bloqueado',
-  'incomplete-electiva': 'Electiva pendiente',
 }
 
 /**
@@ -33,7 +25,6 @@ export default function PlanPrintView({
   semesterOrder,
   displayLabelBySemester,
   laidOutCoursesBySemester,
-  courseStatuses,
   semesterCredits,
   semesterTotalCredits,
   completedCredits,

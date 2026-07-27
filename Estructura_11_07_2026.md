@@ -58,7 +58,8 @@ pensumovil/
 │   │   ├── CourseDetailPanel.tsx     # Panel de detalle (desktop aside + mobile)
 │   │   ├── CourseMapToolbar.tsx      # Barra de herramientas, áreas, historial
 │   │   ├── ElectiveSelectorPanel.tsx # Selector de electivas (science/engineering)
-│   │   └── SemesterColumnsGrid.tsx   # DndContext + grid de columnas + DragOverlay
+│   │   ├── SemesterColumnsGrid.tsx   # DndContext + grid de columnas + DragOverlay
+│   │   └── PlanPrintView.tsx         # Vista de solo lectura para exportar/imprimir el plan (window.print())
 │   └── help/                         # Paneles de ayuda por carrera/ruleset
 │
 ├── data/
@@ -87,6 +88,7 @@ pensumovil/
     ├── graph.ts                      # Cálculo de prerrequisitos y estado de cursos
     ├── useCourseLayout.ts            # Hook: layout de semestres, drag & drop, historial
     ├── storage.ts                    # Persistencia en localStorage
+    ├── planShare.ts                  # Codifica/decodifica el plan (localStorage + layout) en un hash de URL compartible (usa `lz-string`)
     ├── themeContext.tsx              # Contexto de tema claro/oscuro
     ├── types.ts                      # Tipos compartidos del dominio
     ├── hooks/
@@ -262,7 +264,7 @@ PensumShell          → decide modo (coursemap / homologations)
 
 ### 5.3 `CourseMapToolbar`
 
-Stateless. Recibe 38 props agrupables en categorías:
+Stateless. Recibe 40 props agrupables en categorías:
 
 - Layout: `onAddSemester`, `onFormat`, `onResetLayout`
 - Drag: `isDragEnabled`, `onToggleDrag`
@@ -270,6 +272,7 @@ Stateless. Recibe 38 props agrupables en categorías:
 - Historial: `showHistoryPanel`, `historyActions`, `onClearHistory`, …
 - Áreas: `areaKeys`, `selectedAreas`, `onToggleArea`, …
 - Extracreditación: `extraCreditApproved`, `onToggleExtraCreditApproval`, …
+- Exportar / compartir: `onExportPdf`, `onGenerateShareLink`
 - Progreso (via `<ProgressBar />`): `progressPercent`, `completedCredits`, `totalCredits`
 
 ### 5.4 `ElectiveSelectorPanel`
@@ -415,6 +418,7 @@ La mayoría de los tests viven en `lib/__tests__/` y corren con Vitest; `CourseM
 | `storage.test.ts` | Persistencia en localStorage |
 | `useCourseLayout.test.tsx` | Hook de layout de semestres |
 | `useCourseLayoutHistory.test.tsx` | Historial de movimientos y undo |
+| `planShare.test.ts` | Codificar/decodificar el payload compartido, aplicarlo a `localStorage`, y parsear (incluyendo casos inválidos/corruptos) el hash `#plan=...` |
 | `CourseMap.test.tsx` (en `components/`) | Smoke test: monta, renderiza cursos por semestre, marca completado al hacer clic |
 | `OptionalCourseModal.test.tsx` (en `components/`) | Elección de electiva científica/de ingeniería/CLE para cursos optativos |
 | `ReverseHomologationModal.test.tsx` (en `components/`) | Selección de curso antiguo a homologar, incluyendo las wildcard rules |
@@ -461,6 +465,5 @@ fueron eliminados — si ves referencias a ellos en documentación antigua, est�
 
 | Funcionalidad | Descripción |
 |---|---|
-| Exportar / compartir plan | El estado vive solo en `localStorage`. No hay forma de compartir un plan o exportarlo a PDF |
 | Redo | `undoLastMove` está implementado pero no `redo` |
 | Reglas de grado completas | Inglés, deporte y mínimos por área no se validan en la UI (los datos y tipos ya existen) |
