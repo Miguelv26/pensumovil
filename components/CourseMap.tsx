@@ -228,7 +228,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     return isHomologatedInOldCurriculum || isReplacedInOldCurriculum
   }, [isOldCurriculum, completedCourses, inverseHomologations, replacedByMap])
 
-  const { laidOutCoursesBySemester, moveCourse, resetLayout, addNextCustomSemester, customSemesters, removeCustomSemester, intersemestrals, toggleIntersemestral, renameCustomSemester, undoLastMove, canUndo, historyActions, clearHistory } = useCourseLayout(
+  const { laidOutCoursesBySemester, moveCourse, resetLayout, addNextCustomSemester, customSemesters, removeCustomSemester, intersemestrals, toggleIntersemestral, renameCustomSemester, undoLastMove, canUndo, redoLastMove, canRedo, historyActions, clearHistory } = useCourseLayout(
     courses,
     storageKey,
     curriculumConfig ? resolveCreditCapByContext : maxCreditsPerSemester,
@@ -995,6 +995,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     onToggleDrag: () => setIsDragEnabled(prev => !prev),
     canUndo,
     onUndoLastMove: undoLastMove,
+    canRedo,
+    onRedoLastMove: redoLastMove,
     showHistoryPanel,
     onToggleHistoryPanel: () => setShowHistoryPanel(prev => !prev),
     historyActions: historyActions ?? [],

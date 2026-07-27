@@ -291,6 +291,7 @@ export function useCourseLayout(
 
   const [layout, setLayout] = useState<LayoutState>(() => ({}))
   const [historyEntries, setHistoryEntries] = useState<HistoryEntry[]>([])
+  const [futureEntries, setFutureEntries] = useState<HistoryEntry[]>([])
   const [customSemesters, setCustomSemesters] = useState<number[]>([])
   const [hiddenSemesters, setHiddenSemesters] = useState<number[]>([])
   const [intersemestrals, setIntersemestrals] = useState<number[]>([])
@@ -300,6 +301,7 @@ export function useCourseLayout(
     if (!stored) {
       setLayout({})
       setHistoryEntries([])
+      setFutureEntries([])
       setCustomSemesters([])
       setHiddenSemesters([])
       setIntersemestrals([])
@@ -307,6 +309,7 @@ export function useCourseLayout(
     }
     setLayout(cleanLayout(stored.byCourse, allowedCodes))
     setHistoryEntries([])
+    setFutureEntries([])
     setCustomSemesters(Array.from(new Set((stored.extraSemesters ?? []).filter(n => typeof n === 'number'))))
     setHiddenSemesters(Array.from(new Set((stored.hiddenSemesters ?? []).filter(n => typeof n === 'number'))))
     setIntersemestrals(Array.from(new Set((stored.intersemestrals ?? []).filter(n => typeof n === 'number'))))
@@ -451,6 +454,7 @@ export function useCourseLayout(
         const next = [...prev.slice(-49), entry]
         return next
       })
+      setFutureEntries([])
 
       setLayout(rebuildLayout(enforcedResult.orders, defaults))
     },
@@ -459,6 +463,7 @@ export function useCourseLayout(
 
   const addCustomSemester = useCallback((semester: number) => {
     if (typeof semester !== 'number' || Number.isNaN(semester)) return
+    setFutureEntries([])
     setCustomSemesters(prev => {
       const next = Array.from(new Set([...prev, Math.floor(semester)]))
       next.sort((a, b) => a - b)
@@ -467,6 +472,7 @@ export function useCourseLayout(
   }, [])
 
   const removeCustomSemester = useCallback((semester: number) => {
+    setFutureEntries([])
     setCustomSemesters(prev => prev.filter(s => s !== semester))
   }, [])
 
@@ -475,6 +481,7 @@ export function useCourseLayout(
     if (typeof oldSemester !== 'number' || Number.isNaN(oldSemester)) return
     if (typeof newSemester !== 'number' || Number.isNaN(newSemester)) return
 
+    setFutureEntries([])
     setCustomSemesters(prev => {
       const filtered = prev.filter(s => s !== oldSemester)
       const next = Array.from(new Set([...filtered, newSemester]))
@@ -505,6 +512,7 @@ export function useCourseLayout(
     const lastCustom = Math.max(0, ...(customSemesters.length ? customSemesters : [0]))
     const last = Math.max(lastBase, lastCustom)
     let next = last + 1
+    setFutureEntries([])
     setCustomSemesters(prev => {
       const candidate = Math.floor(next)
       if (prev.includes(candidate)) return prev
@@ -516,19 +524,22 @@ export function useCourseLayout(
 
   const hideSemester = useCallback((semester: number) => {
     if (typeof semester !== 'number' || Number.isNaN(semester)) return
+    setFutureEntries([])
     setHiddenSemesters(prev => {
       const next = Array.from(new Set([...prev, Math.floor(semester)]))
       next.sort((a, b) => a - b)
-      return next 
+      return next
     })
   }, [])
 
   const showSemester = useCallback((semester: number) => {
+    setFutureEntries([])
     setHiddenSemesters(prev => prev.filter(s => s !== semester))
   }, [])
 
   const toggleIntersemestral = useCallback((semester: number) => {
     if (typeof semester !== 'number' || Number.isNaN(semester)) return
+    setFutureEntries([])
     setIntersemestrals(prev => {
       // Usar el número exacto del semestre (incluye decimales en semestres personalizados)
       if (prev.includes(semester)) return prev.filter(s => s !== semester)
@@ -544,17 +555,29 @@ export function useCourseLayout(
     }
     setLayout({})
     setHistoryEntries([])
+    setFutureEntries([])
     setCustomSemesters([])
     setHiddenSemesters([])
     setIntersemestrals([])
   }, [layoutKey])
 
   const canUndo = useMemo(() => historyEntries.length > 0, [historyEntries])
+  const canRedo = useMemo(() => futureEntries.length > 0, [futureEntries])
 
   const undoLastMove = useCallback(() => {
     setHistoryEntries(prev => {
       if (prev.length === 0) return prev
       const last = prev[prev.length - 1]
+
+      // Guardar el estado actual (antes de deshacer) en el stack de "futuro" para poder rehacerlo.
+      const currentSnapshot: LayoutSnapshot = {
+        layout: cleanLayout(layout, allowedCodes),
+        customSemesters: [...customSemesters],
+        hiddenSemesters: [...hiddenSemesters],
+        intersemestrals: [...intersemestrals],
+      }
+      setFutureEntries(prevFuture => [...prevFuture, { snapshot: currentSnapshot, action: last.action }])
+
       // Aplicar el snapshot anterior completo
       setLayout(last.snapshot.layout)
       setCustomSemesters(last.snapshot.customSemesters)
@@ -562,7 +585,30 @@ export function useCourseLayout(
       setIntersemestrals(last.snapshot.intersemestrals)
       return prev.slice(0, prev.length - 1)
     })
-  }, [])
+  }, [layout, customSemesters, hiddenSemesters, intersemestrals, allowedCodes])
+
+  const redoLastMove = useCallback(() => {
+    setFutureEntries(prev => {
+      if (prev.length === 0) return prev
+      const next = prev[prev.length - 1]
+
+      // Guardar el estado actual (antes de rehacer) de vuelta en el historial de undo.
+      const currentSnapshot: LayoutSnapshot = {
+        layout: cleanLayout(layout, allowedCodes),
+        customSemesters: [...customSemesters],
+        hiddenSemesters: [...hiddenSemesters],
+        intersemestrals: [...intersemestrals],
+      }
+      setHistoryEntries(prevHistory => [...prevHistory, { snapshot: currentSnapshot, action: next.action }])
+
+      // Reaplicar el snapshot que se habia deshecho
+      setLayout(next.snapshot.layout)
+      setCustomSemesters(next.snapshot.customSemesters)
+      setHiddenSemesters(next.snapshot.hiddenSemesters)
+      setIntersemestrals(next.snapshot.intersemestrals)
+      return prev.slice(0, prev.length - 1)
+    })
+  }, [layout, customSemesters, hiddenSemesters, intersemestrals, allowedCodes])
 
   const clearHistory = useCallback(() => {
     setHistoryEntries([])
@@ -586,6 +632,8 @@ export function useCourseLayout(
     resetLayout,
     undoLastMove,
     canUndo,
+    redoLastMove,
+    canRedo,
     historyActions,
     clearHistory,
   }

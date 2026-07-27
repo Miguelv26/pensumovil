@@ -32,9 +32,11 @@ export type CourseMapToolbarProps = {
   isDragEnabled: boolean
   onToggleDrag: () => void
 
-  // Undo
+  // Undo / Redo
   canUndo: boolean
   onUndoLastMove: () => void
+  canRedo: boolean
+  onRedoLastMove: () => void
 
   // Historial
   showHistoryPanel: boolean
@@ -259,6 +261,8 @@ export default function CourseMapToolbar({
   onToggleDrag,
   canUndo,
   onUndoLastMove,
+  canRedo,
+  onRedoLastMove,
   showHistoryPanel,
   onToggleHistoryPanel,
   historyActions,
@@ -372,6 +376,21 @@ export default function CourseMapToolbar({
           }`}
         >
           ↶ Deshacer
+        </button>
+
+        <button
+          onClick={onRedoLastMove}
+          disabled={!canRedo}
+          title="Rehacer último movimiento deshecho"
+          className={`${btnBase} ${
+            canRedo
+              ? btnIdle
+              : (isDark
+                  ? 'cursor-not-allowed bg-slate-800/40 text-slate-500'
+                  : 'cursor-not-allowed bg-slate-50 text-slate-300')
+          }`}
+        >
+          ↷ Rehacer
         </button>
 
         <button
