@@ -66,6 +66,10 @@ export type CourseMapToolbarProps = {
   onOpenHelp: () => void
   onOpenElectivasInfo: () => void
 
+  // Exportar / compartir
+  onExportPdf: () => void
+  onGenerateShareLink: () => void
+
   // Limpiar
   onClearAll: () => void
 
@@ -277,6 +281,8 @@ export default function CourseMapToolbar({
   hasHelpPanel,
   onOpenHelp,
   onOpenElectivasInfo,
+  onExportPdf,
+  onGenerateShareLink,
   onClearAll,
   progressPercent,
   completedCredits,
@@ -412,6 +418,22 @@ export default function CourseMapToolbar({
 
         <button onClick={onOpenElectivasInfo} className={`${btnBase} ${btnIdle}`}>
           Dudas
+        </button>
+
+        <button
+          onClick={onExportPdf}
+          title="Exportar el plan actual como PDF para imprimir o guardar"
+          className={`${btnBase} ${btnIdle}`}
+        >
+          ⎙ Exportar PDF
+        </button>
+
+        <button
+          onClick={onGenerateShareLink}
+          title="Genera un enlace con tu progreso actual: guárdalo o compártelo para no perderlo"
+          className={`${btnBase} ${btnIdle}`}
+        >
+          ↗ Compartir enlace (beta)
         </button>
 
         <button

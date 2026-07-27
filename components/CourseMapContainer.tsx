@@ -16,6 +16,8 @@ type CourseMapContainerProps = {
   referenceNewCurriculumCourses?: CoursesDataset['courses']
   storageKey?: string
   curriculumConfig: CurriculumConfig
+  careerLabel?: string
+  viewLabel?: string
   helpPanelId?: string | null
   helpPanelRuleset?: CurriculumRuleset
   onBackHref?: string
@@ -29,6 +31,8 @@ export default function CourseMapContainer({
   referenceNewCurriculumCourses,
   storageKey,
   curriculumConfig,
+  careerLabel,
+  viewLabel,
   helpPanelId,
   helpPanelRuleset,
   onBackHref,
@@ -50,6 +54,8 @@ export default function CourseMapContainer({
       indexes={indexes}
       storageKey={storageKey}
       curriculumConfig={curriculumConfig}
+      careerLabel={careerLabel}
+      viewLabel={viewLabel}
       helpPanelId={helpPanelId}
       helpPanelRuleset={helpPanelRuleset}
       courses={dataset.courses}

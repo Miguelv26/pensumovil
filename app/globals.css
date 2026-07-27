@@ -602,3 +602,17 @@ h4 {
   width: 0 !important;
   height: 0 !important;
 }
+
+/* Exportar plan a PDF via window.print(). Sin esto, Chrome/Firefox quitan los fondos de color
+   (ej. los chips de estado de PlanPrintView) solo en el PDF real, aunque se vean bien en pantalla. */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 1.5cm;
+  }
+
+  html, body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

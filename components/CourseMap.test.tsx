@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import CourseMap from './CourseMap'
@@ -30,6 +30,10 @@ const COURSES: Course[] = [
 // Smoke test de CourseMap tras el refactor que extrajo CourseMapToolbar, CourseDetailPanel,
 // SemesterColumnsGrid y ElectiveSelectorPanel: confirma que el componente sigue montando y
 // renderizando cursos/semestres reales sin lanzar, dado que no tenia ningun test propio.
+//
+// Las queries se acotan a [data-testid="course-map-interactive"] porque PlanPrintView (la vista
+// de exportar a PDF) renderiza el mismo texto de cursos/semestres en paralelo, oculto solo por
+// CSS (`hidden print:block`), y jsdom no aplica esa visibilidad al hacer las queries de RTL.
 describe('CourseMap smoke test', () => {
   beforeEach(() => {
     localStorage.clear()
@@ -53,10 +57,11 @@ describe('CourseMap smoke test', () => {
       expect(screen.queryByText('Cargando...')).toBeNull()
     })
 
-    expect(screen.getByText('Semestre 1')).toBeTruthy()
-    expect(screen.getByText('Semestre 2')).toBeTruthy()
-    expect(screen.getByText('Curso Base')).toBeTruthy()
-    expect(screen.getByText('Curso Dependiente')).toBeTruthy()
+    const interactive = within(screen.getByTestId('course-map-interactive'))
+    expect(interactive.getByText('Semestre 1')).toBeTruthy()
+    expect(interactive.getByText('Semestre 2')).toBeTruthy()
+    expect(interactive.getByText('Curso Base')).toBeTruthy()
+    expect(interactive.getByText('Curso Dependiente')).toBeTruthy()
   })
 
   it('toggles a course as completed when its card is clicked', async () => {
@@ -75,7 +80,8 @@ describe('CourseMap smoke test', () => {
       expect(screen.queryByText('Cargando...')).toBeNull()
     })
 
-    const baseCourseCard = screen.getByText('Curso Base').closest('.course-node')
+    const interactive = within(screen.getByTestId('course-map-interactive'))
+    const baseCourseCard = interactive.getByText('Curso Base').closest('.course-node')
     expect(baseCourseCard).not.toBeNull()
 
     fireEvent.click(baseCourseCard as HTMLElement)

@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useCallback, useState, useEffect, type ReactNode } from 'react'
+import { useMemo, useCallback, useState, useEffect, useRef, type ReactNode } from 'react'
 import {
   PointerSensor,
   TouchSensor,
@@ -22,7 +22,14 @@ import {
   getNonReformedHighLoadApproval,
   saveExtraCreditApproval,
   saveNonReformedHighLoadApproval,
+  hasExistingProgress,
 } from '@/lib/storage'
+import {
+  collectCurrentPlanPayload,
+  buildShareHash,
+  parseSharedPlanFromHash,
+  applySharedPlanPayload,
+} from '@/lib/planShare'
 import OptionalCourseModal from './OptionalCourseModal'
 import HomologationModal from './HomologationModal'
 import ReverseHomologationModal from './ReverseHomologationModal'
@@ -69,6 +76,7 @@ import type { CourseAccent } from '@/lib/courseAccents'
 import { AREA_ACCENTS, resolveAreaAccentKey } from '@/lib/courseAccents'
 import SemesterColumn from './SemesterColumn'
 import SemesterColumnsGrid from './course-map/SemesterColumnsGrid'
+import PlanPrintView from './course-map/PlanPrintView'
 import { useCourseNodeRenderer } from '@/lib/hooks/useCourseNodeRenderer'
 
 export type CourseMapProps = {
@@ -83,12 +91,14 @@ export type CourseMapProps = {
   engineeringElectivesData?: EngineeringElectivesDataset | null
   homologationsData?: Homologations
   referenceNewCurriculumCourses?: Course[]
+  careerLabel?: string
+  viewLabel?: string
   onBack?: () => void
 }
 
 import { useTheme } from "@/lib/themeContext"
 
-export default function CourseMap({ indexes, storageKey, curriculumConfig, helpPanelId, helpPanelRuleset, isOldCurriculum: isOldCurriculumProp, courses, scienceElectivesData, engineeringElectivesData, homologationsData: homologationsDataProp, referenceNewCurriculumCourses, onBack }: Readonly<CourseMapProps>) {
+export default function CourseMap({ indexes, storageKey, curriculumConfig, helpPanelId, helpPanelRuleset, isOldCurriculum: isOldCurriculumProp, courses, scienceElectivesData, engineeringElectivesData, homologationsData: homologationsDataProp, referenceNewCurriculumCourses, careerLabel, viewLabel, onBack }: Readonly<CourseMapProps>) {
   // Fallback temporal de compatibilidad cuando el padre aun no provee datasets.
   const homologationsData: Homologations = homologationsDataProp ?? { newToOld: {}, oldToNew: {} }
   const newCurriculumCourses = referenceNewCurriculumCourses ?? []
@@ -663,6 +673,71 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     setCompletedCourses(empty)
   }, [storageKey])
 
+  const handleExportPdf = useCallback(() => {
+    window.print()
+  }, [])
+
+  const handleGenerateShareLink = useCallback(() => {
+    const payload = collectCurrentPlanPayload(storageKey)
+    const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${buildShareHash(payload)}`
+
+    navigator.clipboard.writeText(url).then(
+      () => alert('Enlace copiado al portapapeles. Guárdalo o compártelo para no perder tu progreso actual.'),
+      () => window.prompt('Copia este enlace para guardar o compartir tu plan:', url)
+    )
+  }, [storageKey])
+
+  // Detecta un plan compartido (#plan=...) en la URL: al montar (enlace abierto fresco en una
+  // pestaña/carga nueva) Y en el evento 'hashchange' (el usuario ya tenia esta pagina abierta y
+  // le agregaron/cambiaron el hash — los navegadores NO recargan la pagina solo por un cambio de
+  // hash, asi que el efecto de montaje nunca dispara en ese caso; hashchange cubre ese hueco).
+  const checkForSharedPlan = useCallback(() => {
+    const clearHash = () => {
+      history.replaceState(null, '', window.location.pathname + window.location.search)
+    }
+
+    const result = parseSharedPlanFromHash(window.location.hash)
+    if (result.status === 'absent') return
+
+    if (result.status === 'invalid') {
+      alert('El enlace de plan compartido no es válido o está dañado.')
+      clearHash()
+      return
+    }
+
+    const { payload } = result
+    if (payload.storageKey !== storageKey) {
+      alert('Este enlace fue generado para una carrera o vista diferente a la que estás viendo. Ábrelo desde la página correspondiente.')
+      clearHash()
+      return
+    }
+
+    const shouldApply = !hasExistingProgress(storageKey) || window.confirm(
+      'Este enlace contiene un plan guardado. ¿Deseas cargarlo? Esto reemplazará tu progreso actual guardado en este dispositivo para esta vista.'
+    )
+    clearHash()
+
+    if (!shouldApply) return
+
+    applySharedPlanPayload(payload)
+    window.location.reload()
+  }, [storageKey])
+
+  // Guardado con useRef para no repetir el chequeo de montaje si React StrictMode invoca el
+  // efecto dos veces en desarrollo (el listener de hashchange no necesita este guard: cada
+  // evento es una ocurrencia real y distinta).
+  const sharedLinkHandledRef = useRef(false)
+  useEffect(() => {
+    if (sharedLinkHandledRef.current) return
+    sharedLinkHandledRef.current = true
+    checkForSharedPlan()
+  }, [checkForSharedPlan])
+
+  useEffect(() => {
+    window.addEventListener('hashchange', checkForSharedPlan)
+    return () => window.removeEventListener('hashchange', checkForSharedPlan)
+  }, [checkForSharedPlan])
+
   const {
     activeDragId,
     canMoveCourse,
@@ -937,6 +1012,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     hasHelpPanel: Boolean(HelpPanelComponent),
     onOpenHelp: () => setShowHelpPanel(true),
     onOpenElectivasInfo: () => setShowElectivasInfo(true),
+    onExportPdf: handleExportPdf,
+    onGenerateShareLink: handleGenerateShareLink,
     onClearAll: handleClearAll,
     progressPercent,
     completedCredits,
@@ -971,7 +1048,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   }
 
   return (
-    <div className={`min-h-[100svh] p-2 sm:p-3 overflow-x-hidden overflow-y-auto ${theme === 'dark' ? 'bg-slate-950' : 'bg-slate-100'}`}>
+    <>
+    <div data-testid="course-map-interactive" className={`print:hidden min-h-[100svh] p-2 sm:p-3 overflow-x-hidden overflow-y-auto ${theme === 'dark' ? 'bg-slate-950' : 'bg-slate-100'}`}>
       <div className={`grid min-h-[calc(100svh-1rem)] grid-cols-1 gap-3 sm:min-h-[calc(100svh-1.5rem)] ${dashboardColumnsClass}`}>
         <section className={`rounded-2xl border p-3 sm:p-4 min-h-0 flex flex-col ${theme === 'dark' ? 'border-slate-800 bg-slate-900/70' : 'border-slate-200 bg-white/95'}`}>
           <div className="mb-3 flex flex-col gap-3">
@@ -1110,5 +1188,21 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
         />
       )}
     </div>
+    <div data-testid="course-map-print-view" className="hidden print:block">
+      <PlanPrintView
+        careerLabel={careerLabel}
+        viewLabel={viewLabel}
+        semesterOrder={semesterOrder}
+        displayLabelBySemester={displayLabelBySemester}
+        laidOutCoursesBySemester={laidOutCoursesBySemester}
+        courseStatuses={courseStatuses}
+        semesterCredits={semesterCredits}
+        semesterTotalCredits={semesterTotalCredits}
+        completedCredits={completedCredits}
+        totalCredits={totalCredits}
+        progressPercent={progressPercent}
+      />
+    </div>
+    </>
   )
 }

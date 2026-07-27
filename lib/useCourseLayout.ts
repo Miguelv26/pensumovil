@@ -11,7 +11,7 @@ const STORAGE_PREFIX = 'prereq-radar-layout-'
 type LayoutEntry = { semester: number; index: number }
 type LayoutState = Record<string, LayoutEntry>
 
-type StoredLayout = {
+export type StoredLayout = {
   version: number
   byCourse: LayoutState
   extraSemesters?: number[]
@@ -19,7 +19,7 @@ type StoredLayout = {
   intersemestrals?: number[]
 }
 
-function readLayout(layoutKey: string): StoredLayout | null {
+export function readLayout(layoutKey: string): StoredLayout | null {
   if (typeof window === 'undefined') return null
 
   try {
@@ -53,6 +53,22 @@ function persistLayout(layoutKey: string, layout: LayoutState, extraSemesters: n
       intersemestrals,
     }
     localStorage.setItem(`${STORAGE_PREFIX}${layoutKey}`, JSON.stringify(payload))
+  } catch {
+    // Ignore persistence errors
+  }
+}
+
+/**
+ * Escribe un layout completo (ej. desde un enlace compartido) para un layoutKey dado, con la
+ * misma validacion de forma que ya usa readLayout.
+ */
+export function writeStoredLayout(layoutKey: string, layout: StoredLayout): void {
+  if (typeof window === 'undefined') return
+  if (!layout || typeof layout !== 'object') return
+  if (layout.version !== LAYOUT_VERSION || typeof layout.byCourse !== 'object') return
+
+  try {
+    localStorage.setItem(`${STORAGE_PREFIX}${layoutKey}`, JSON.stringify(layout))
   } catch {
     // Ignore persistence errors
   }

@@ -22,6 +22,9 @@ export default async function CareerViewPage({
   const storageKey = `${faculty}-${career}-${view}`;
 
   const def = resolveView(faculty, career, view);
+  const careerDefForLabels = resolveCareersCareer(faculty, career);
+  const careerLabel = careerDefForLabels?.name;
+  const viewLabel = careerDefForLabels?.views.find(v => v.viewId === view)?.label;
 
   if (!def) {
     return (
@@ -44,7 +47,7 @@ export default async function CareerViewPage({
 
   if (def.kind === "homologations") {
     const homologationsData = getHomologationsDataset(faculty, career, def.file);
-    const careerDef = resolveCareersCareer(faculty, career)
+    const careerDef = careerDefForLabels
     const coursemapViews = (careerDef?.views ?? []).filter(v => v.kind === 'coursemap')
     const sourceView = (def.referenceCurriculumViewId
       ? coursemapViews.find(v => v.viewId === def.referenceCurriculumViewId)
@@ -106,6 +109,8 @@ export default async function CareerViewPage({
       referenceNewCurriculumCourses={referenceNewCurriculumCourses}
       storageKey={storageKey}
       curriculumConfig={curriculumConfig}
+      careerLabel={careerLabel}
+      viewLabel={viewLabel}
       onBackHref={backTo}
     />
   );

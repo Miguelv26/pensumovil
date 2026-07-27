@@ -21,7 +21,7 @@ export type HomologationMapping = {
   newCourseCode: string
 }
 
-type PersistedStateV1 = {
+export type PersistedStateV1 = {
   version: 1
   completedCourses: string[]
   optionalChoices: OptionalCourseChoice[]
@@ -37,16 +37,16 @@ function getHomologationsKey(storageKey: string): string {
   return `prereq-radar-homologations-${storageKey}`
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-function sanitizeStringArray(value: unknown): string[] {
+export function sanitizeStringArray(value: unknown): string[] {
   if (!Array.isArray(value)) return []
   return value.filter((item): item is string => typeof item === 'string')
 }
 
-function sanitizeOptionalChoicesArray(value: unknown): OptionalCourseChoice[] {
+export function sanitizeOptionalChoicesArray(value: unknown): OptionalCourseChoice[] {
   if (!Array.isArray(value)) return []
 
   const sanitized: OptionalCourseChoice[] = []
@@ -65,7 +65,7 @@ function sanitizeOptionalChoicesArray(value: unknown): OptionalCourseChoice[] {
   return sanitized
 }
 
-function sanitizeHomologationsArray(value: unknown): HomologationMapping[] {
+export function sanitizeHomologationsArray(value: unknown): HomologationMapping[] {
   if (!Array.isArray(value)) return []
 
   const sanitized: HomologationMapping[] = []
@@ -168,6 +168,56 @@ function saveState(storageKey: string, state: PersistedStateV1): void {
   persistVersionedState(state, storageKey)
   // Mantiene compatibilidad con builds/lectores legacy.
   persistLegacyFromState(state, storageKey)
+}
+
+/**
+ * Importa un estado completo (ej. desde un enlace compartido) para un storageKey dado.
+ * Re-sanitiza cada campo (defensa adicional contra datos no confiables) y escribe tanto la
+ * clave versionada como las 3 claves legacy de una sola vez, igual que cualquier otra ruta de
+ * escritura de este archivo.
+ */
+export function importPersistedState(storageKey: string, state: {
+  completedCourses: string[]
+  optionalChoices: OptionalCourseChoice[]
+  homologations: HomologationMapping[]
+  extraCreditApproval?: boolean
+  nonReformedHighLoadApproval?: boolean
+}): void {
+  if (typeof window === 'undefined') return
+
+  const sanitized: PersistedStateV1 = {
+    version: PERSISTED_STATE_VERSION,
+    completedCourses: sanitizeStringArray(state.completedCourses),
+    optionalChoices: sanitizeOptionalChoicesArray(state.optionalChoices),
+    homologations: sanitizeHomologationsArray(state.homologations),
+    extraCreditApproval: typeof state.extraCreditApproval === 'boolean' ? state.extraCreditApproval : undefined,
+    nonReformedHighLoadApproval: typeof state.nonReformedHighLoadApproval === 'boolean' ? state.nonReformedHighLoadApproval : undefined,
+  }
+
+  saveState(storageKey, sanitized)
+}
+
+/**
+ * Devuelve true si ya hay progreso REAL guardado para este storageKey (al menos un curso
+ * completado, una eleccion optativa, una homologacion, o una aprobacion manual). Se usa para
+ * decidir si hace falta confirmar antes de sobreescribir con un plan compartido.
+ *
+ * Importante: no basta con revisar si la clave versionada existe en localStorage. readState()
+ * la auto-crea (vacia) la primera vez que CUALQUIER getter de este archivo se llama, como
+ * migracion silenciosa desde las claves legacy — y CourseMap ya llama esos getters en su efecto
+ * de montaje. Por eso se revisa el CONTENIDO del estado, no solo la presencia de la clave.
+ */
+export function hasExistingProgress(storageKey: string): boolean {
+  if (typeof window === 'undefined') return false
+
+  const state = readState(storageKey)
+  return (
+    state.completedCourses.length > 0 ||
+    state.optionalChoices.length > 0 ||
+    state.homologations.length > 0 ||
+    state.extraCreditApproval === true ||
+    state.nonReformedHighLoadApproval === true
+  )
 }
 
 export function getCompletedCourses(storageKey: string): Set<string> {

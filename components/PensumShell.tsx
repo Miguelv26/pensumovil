@@ -21,6 +21,8 @@ type Props = {
   referenceNewCurriculumCourses?: CoursesDataset['courses']
   storageKey?: string
   curriculumConfig: CurriculumConfig
+  careerLabel?: string
+  viewLabel?: string
   onBackHref?: string
 }
 
@@ -37,6 +39,8 @@ export default function PensumShell({
   referenceNewCurriculumCourses,
   storageKey,
   curriculumConfig,
+  careerLabel,
+  viewLabel,
   onBackHref,
 }: Props) {
   if (mode === 'homologations') {
@@ -74,6 +78,8 @@ export default function PensumShell({
         referenceNewCurriculumCourses={referenceNewCurriculumCourses}
         storageKey={storageKey}
         curriculumConfig={curriculumConfig}
+        careerLabel={careerLabel}
+        viewLabel={viewLabel}
         helpPanelId={curriculumConfig.helpPanel}
         helpPanelRuleset={curriculumConfig.ruleset}
         onBackHref={onBackHref}
