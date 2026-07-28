@@ -228,7 +228,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     return isHomologatedInOldCurriculum || isReplacedInOldCurriculum
   }, [isOldCurriculum, completedCourses, inverseHomologations, replacedByMap])
 
-  const { laidOutCoursesBySemester, moveCourse, resetLayout, addNextCustomSemester, customSemesters, removeCustomSemester, intersemestrals, toggleIntersemestral, renameCustomSemester, undoLastMove, canUndo, redoLastMove, canRedo, historyActions, clearHistory } = useCourseLayout(
+  const { laidOutCoursesBySemester, moveCourse, resetLayout, addCustomSemester, addNextCustomSemester, customSemesters, removeCustomSemester, intersemestrals, toggleIntersemestral, renameCustomSemester, undoLastMove, canUndo, redoLastMove, canRedo, historyActions, clearHistory } = useCourseLayout(
     courses,
     storageKey,
     curriculumConfig ? resolveCreditCapByContext : maxCreditsPerSemester,
@@ -315,6 +315,10 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const handleAddSemester = useCallback(() => {
     addNextCustomSemester()
   }, [addNextCustomSemester])
+
+  const handleInsertSemesterBetween = useCallback((leftSemester: number, rightSemester: number) => {
+    addCustomSemester((leftSemester + rightSemester) / 2)
+  }, [addCustomSemester])
 
   const handleRemoveSemester = useCallback((semester: number) => {
     const coursesInSemester = laidOutCoursesBySemester[semester] ?? []
@@ -1106,6 +1110,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               selectedAreas={selectedAreas}
               getCourseAreas={getCourseAreas}
               onRemoveSemester={handleRemoveSemester}
+              onInsertSemesterBetween={handleInsertSemesterBetween}
               onToggleIntersemestral={toggleIntersemestral}
               onMarkSemesterComplete={handleMarkSemesterComplete}
               moveEmptySemesterLeft={moveEmptySemesterLeft}

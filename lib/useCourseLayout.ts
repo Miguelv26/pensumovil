@@ -465,7 +465,7 @@ export function useCourseLayout(
     if (typeof semester !== 'number' || Number.isNaN(semester)) return
     setFutureEntries([])
     setCustomSemesters(prev => {
-      const next = Array.from(new Set([...prev, Math.floor(semester)]))
+      const next = Array.from(new Set([...prev, semester]))
       next.sort((a, b) => a - b)
       return next
     })

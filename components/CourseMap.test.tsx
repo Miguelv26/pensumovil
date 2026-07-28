@@ -247,3 +247,40 @@ describe('exportar / compartir plan', () => {
     expect(getCompletedCourses(STORAGE_KEY).has('A')).toBe(false)
   })
 })
+
+// El boton "+" entre columnas esta oculto solo visualmente (opacidad/ancho via CSS), asi que
+// existe en el DOM siempre y se puede hacer clic directo sin simular :hover.
+describe('insertar semestre entre columnas', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
+  it('inserta un semestre vacio entre los dos semestres del fixture al hacer clic en el "+" del gap', async () => {
+    render(
+      <ThemeProvider>
+        <CourseMap
+          indexes={buildIndexes(COURSES)}
+          storageKey="test-coursemap-insert-semester"
+          courses={COURSES}
+          helpPanelId={null}
+        />
+      </ThemeProvider>
+    )
+
+    await waitFor(() => {
+      expect(screen.queryByText('Cargando...')).toBeNull()
+    })
+
+    const interactive = within(screen.getByTestId('course-map-interactive'))
+    expect(interactive.queryByText('Semestre 3')).toBeNull()
+
+    fireEvent.click(interactive.getByTitle('Insertar semestre aquí'))
+
+    await waitFor(() => {
+      expect(interactive.getByText('Semestre 3')).toBeTruthy()
+    })
+    // El semestre 2 original (con "Curso Dependiente") pasa a ser el 3; el nuevo, vacio, queda como "Semestre 2".
+    expect(interactive.getByText('Semestre 1')).toBeTruthy()
+    expect(interactive.getByText('Semestre 2')).toBeTruthy()
+  })
+})

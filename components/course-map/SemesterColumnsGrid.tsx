@@ -1,4 +1,5 @@
 import { DndContext, DragOverlay, closestCenter, type DragEndEvent, type DragStartEvent, type useSensors } from '@dnd-kit/core'
+import { AnimatePresence, motion } from 'framer-motion'
 import type { ReactNode } from 'react'
 import SemesterColumn from '@/components/SemesterColumn'
 import CourseNode from '@/components/CourseNode'
@@ -31,6 +32,7 @@ export type SemesterColumnsGridProps = {
 
   // Acciones de columna
   onRemoveSemester: (semester: number) => void
+  onInsertSemesterBetween: (leftSemester: number, rightSemester: number) => void
   onToggleIntersemestral: (semester: number) => void
   onMarkSemesterComplete: (semester: number) => void
   moveEmptySemesterLeft: (semester: number) => void
@@ -84,6 +86,7 @@ export default function SemesterColumnsGrid({
   selectedAreas,
   getCourseAreas,
   onRemoveSemester,
+  onInsertSemesterBetween,
   onToggleIntersemestral,
   onMarkSemesterComplete,
   moveEmptySemesterLeft,
@@ -172,48 +175,89 @@ export default function SemesterColumnsGrid({
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
     >
-      <div className="flex min-w-max snap-x snap-mandatory touch-pan-x items-start gap-2.5 px-1 pb-2 sm:gap-3">
-        {semesterOrder.map(semester => {
-          const semesterCoursesAll = laidOutCoursesBySemester[semester] ?? []
-          const semesterCourses = semesterCoursesAll.filter(c => {
-            if (!isAreaApplicable) return true
-            const areas = getCourseAreas(c).map(a => resolveAreaAccentKey(a))
-            if (!areas || areas.length === 0) return true
-            return areas.some(k => selectedAreas.has(k))
-          })
-          const courseCodes = semesterCourses.map(course => course.code)
-          const isComplete = semesterCourses.every(course => completedCourses.has(course.code))
-          const isCustom = !baseSemesters.includes(semester) && customSemesters.includes(semester)
-          const isInter = Array.isArray(intersemestrals) && intersemestrals.includes(semester)
+      <div className="flex min-w-max snap-x snap-mandatory touch-pan-x items-start px-1 pb-2">
+        <AnimatePresence initial={false} mode="popLayout">
+          {semesterOrder.map((semester, index) => {
+            const semesterCoursesAll = laidOutCoursesBySemester[semester] ?? []
+            const semesterCourses = semesterCoursesAll.filter(c => {
+              if (!isAreaApplicable) return true
+              const areas = getCourseAreas(c).map(a => resolveAreaAccentKey(a))
+              if (!areas || areas.length === 0) return true
+              return areas.some(k => selectedAreas.has(k))
+            })
+            const courseCodes = semesterCourses.map(course => course.code)
+            const isComplete = semesterCourses.every(course => completedCourses.has(course.code))
+            const isCustom = !baseSemesters.includes(semester) && customSemesters.includes(semester)
+            const isInter = Array.isArray(intersemestrals) && intersemestrals.includes(semester)
+            const nextSemester = semesterOrder[index + 1]
 
-          return (
-            <div key={semester} className={`${isCustom ? 'w-[84vw] max-w-[320px] sm:w-[280px] sm:max-w-none' : 'w-[78vw] max-w-[300px] sm:w-[220px] sm:max-w-none'} snap-start flex-shrink-0`}>
-              <SemesterColumn
-                semester={semester}
-                credits={semesterCredits.get(semester) ?? 0}
-                totalCredits={semesterTotalCredits.get(semester) ?? 0}
-                courseCodes={courseCodes}
-                hasCourses={semesterCourses.length > 0}
-                isCustom={isCustom}
-                onRemoveSemester={onRemoveSemester}
-                isIntersemestral={isInter}
-                onToggleIntersemestral={onToggleIntersemestral}
-                label={displayLabelBySemester.get(semester)}
-                onMarkSemesterComplete={onMarkSemesterComplete}
-                isComplete={isComplete}
-                onMoveLeft={isCustom ? moveEmptySemesterLeft : undefined}
-                onMoveRight={isCustom ? moveEmptySemesterRight : undefined}
+            return (
+              <motion.div
+                key={semester}
+                layout
+                initial={{ opacity: 0, width: 0 }}
+                animate={{ opacity: 1, width: 'auto' }}
+                exit={{ opacity: 0, width: 0 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+                className="flex flex-shrink-0 snap-start items-start overflow-visible"
               >
-                {renderSemesterCourses(semesterCourses)}
-              </SemesterColumn>
-            </div>
-          )
-        })}
+                <div className={`${isCustom ? 'w-[84vw] max-w-[320px] sm:w-[280px] sm:max-w-none' : 'w-[78vw] max-w-[300px] sm:w-[220px] sm:max-w-none'}`}>
+                  <SemesterColumn
+                    semester={semester}
+                    credits={semesterCredits.get(semester) ?? 0}
+                    totalCredits={semesterTotalCredits.get(semester) ?? 0}
+                    courseCodes={courseCodes}
+                    hasCourses={semesterCourses.length > 0}
+                    isCustom={isCustom}
+                    onRemoveSemester={onRemoveSemester}
+                    isIntersemestral={isInter}
+                    onToggleIntersemestral={onToggleIntersemestral}
+                    label={displayLabelBySemester.get(semester)}
+                    onMarkSemesterComplete={onMarkSemesterComplete}
+                    isComplete={isComplete}
+                    onMoveLeft={isCustom ? moveEmptySemesterLeft : undefined}
+                    onMoveRight={isCustom ? moveEmptySemesterRight : undefined}
+                  >
+                    {renderSemesterCourses(semesterCourses)}
+                  </SemesterColumn>
+                </div>
+
+                {nextSemester !== undefined && (
+                  <SemesterInsertGap
+                    onInsert={() => onInsertSemesterBetween(semester, nextSemester)}
+                  />
+                )}
+              </motion.div>
+            )
+          })}
+        </AnimatePresence>
       </div>
 
       <DragOverlay dropAnimation={null}>
         {renderDragOverlayCard()}
       </DragOverlay>
     </DndContext>
+  )
+}
+
+/**
+ * Zona angosta entre dos columnas de semestre. Oculta por defecto (solo un separador fino);
+ * al pasar el mouse se ensancha y revela un boton "+" para insertar un semestre nuevo justo
+ * ahi. Puramente CSS (sin framer-motion) para que el boton exista siempre en el DOM y sea
+ * testeable sin simular :hover; framer-motion solo anima el reacomodo de las columnas.
+ */
+function SemesterInsertGap({ onInsert }: Readonly<{ onInsert: () => void }>) {
+  return (
+    <div className="group relative flex w-3 flex-shrink-0 items-start justify-center self-stretch transition-all duration-200 ease-out hover:w-10">
+      <button
+        type="button"
+        onClick={onInsert}
+        title="Insertar semestre aquí"
+        aria-label="Insertar semestre aquí"
+        className="mt-1 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md border border-emerald-500 bg-emerald-500 text-sm font-bold text-white opacity-0 shadow-sm transition-opacity duration-200 ease-out group-hover:opacity-100"
+      >
+        +
+      </button>
+    </div>
   )
 }
