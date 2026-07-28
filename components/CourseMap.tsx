@@ -10,7 +10,7 @@ import {
 } from '@dnd-kit/core'
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { Course, Indexes, CurriculumConfig, CurriculumRuleset } from '@/lib/types'
-import { calculateCourseStatuses } from '@/lib/graph'
+import { calculateCourseStatuses, buildSubgraph } from '@/lib/graph'
 import {
   getCompletedCourses,
   toggleCourseCompletion,
@@ -891,10 +891,20 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     setCompletedCourses(newCompleted)
   }, [selectedCourse, isEngineeringElectiveCode, homologations, completedCourses, applyHomologation, removeHomologationSync, resolveUnifiedCompletionCodes])
 
-  const selectedPrereqSet = useMemo(
-    () => (infoPanelCollapsed ? new Set<string>() : new Set(selectedCourse?.prereq ?? [])),
-    [selectedCourse, infoPanelCollapsed]
+  // Solo los prerrequisitos directos de la materia seleccionada (depth: 1), para resaltar y
+  // conectar con lineas. Antes se mostraba la cadena completa de ancestros con depth: Infinity
+  // (buildSubgraph ya resuelve BFS + proteccion contra ciclos para eso); se dejo asi por
+  // preferencia del usuario, pero si hace falta volver a la ruta completa, restaurar esta linea:
+  // buildSubgraph(selectedCourseCode, indexes, 'Prereqs', Infinity)
+  const prereqSubgraph = useMemo(
+    () => (!infoPanelCollapsed && selectedCourseCode) ? buildSubgraph(selectedCourseCode, indexes, 'Prereqs', 1) : null,
+    [selectedCourseCode, infoPanelCollapsed, indexes]
   )
+  const selectedPrereqSet = useMemo(
+    () => new Set((prereqSubgraph?.nodes ?? []).filter(n => n.id !== selectedCourseCode).map(n => n.id)),
+    [prereqSubgraph, selectedCourseCode]
+  )
+  const prereqPathEdges = useMemo(() => prereqSubgraph?.edges ?? [], [prereqSubgraph])
   const selectedCoreqSet = useMemo(
     () => (infoPanelCollapsed ? new Set<string>() : new Set(selectedCourse?.coreq ?? [])),
     [selectedCourse, infoPanelCollapsed]
@@ -1133,6 +1143,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               theme={theme}
               getCourseAccent={getCourseAccent}
               infoPanelCollapsed={infoPanelCollapsed}
+              prereqPathEdges={prereqPathEdges}
             />
           </main>
 

@@ -28,6 +28,9 @@
   --status-electiva-bg: #fef3c7;
   --status-electiva-border: #f59e0b;
   --status-electiva-text: #92400e;
+
+  --path-ring: #f59e0b;
+  --path-arrow: #dc2626;
 }
 
 .theme-dark {
@@ -55,6 +58,9 @@
   --status-electiva-bg: #3b2a12;
   --status-electiva-border: #f59e0b;
   --status-electiva-text: #fcd34d;
+
+  --path-ring: #fbbf24;
+  --path-arrow: #f87171;
 }
 
 .theme-dark body {

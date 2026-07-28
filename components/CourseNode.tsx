@@ -48,12 +48,13 @@ type CourseNodeProps = {
   dependencyKind?: 'prereq' | 'coreq' | null
   dependencyAccent?: string
   areaAccent?: string
+  isDimmed?: boolean
   theme?: 'light' | 'dark'
   onClick: () => void
   onDetailClick?: () => void
 }
 
-function CourseNode({ course, status, specialCount, creditDisplay, compact = false, compactVariant = 'default', replacedBy, homologatedBy, scienceHomologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, infoPanelOpen = false, dependencyKind = null, dependencyAccent, areaAccent, theme = 'light', onClick, onDetailClick }: Readonly<CourseNodeProps>) {
+function CourseNode({ course, status, specialCount, creditDisplay, compact = false, compactVariant = 'default', replacedBy, homologatedBy, scienceHomologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, infoPanelOpen = false, dependencyKind = null, dependencyAccent, areaAccent, isDimmed = false, theme = 'light', onClick, onDetailClick }: Readonly<CourseNodeProps>) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging, isOver } = useSortable({
     id: course.code,
     disabled: !draggable,
@@ -62,7 +63,8 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
   const colors = STATUS_COLORS[status]
   const dragHandleProps = useMemo(() => (draggable ? { ...listeners, ...attributes } : {}), [draggable, listeners, attributes])
   const showSelectionAura = isSelected && detailVisible
-  
+  const showPrereqPathRing = dependencyKind === 'prereq'
+
   const style: CSSProperties = {
     transform: CSS.Transform.toString(transform),
     transition,
@@ -72,7 +74,14 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
       ? '0 0 0 2px rgba(14, 165, 233, 0.98), 0 0 0 5px rgba(14, 165, 233, 0.25), 0 0 14px rgba(14, 165, 233, 0.28)'
       : isDragging
         ? '0 0 0 2px rgba(59, 130, 246, 0.85), 0 0 0 5px rgba(59, 130, 246, 0.2), 0 0 14px rgba(59, 130, 246, 0.3)'
-        : '0 2px 5px rgba(15, 23, 42, 0.16)',
+        : showPrereqPathRing
+          ? '0 0 0 3px var(--path-ring), 0 0 10px rgba(245, 158, 11, 0.35)'
+          : '0 2px 5px rgba(15, 23, 42, 0.16)',
+    // Con una ruta de prerrequisitos activa, las tarjetas fuera de la ruta se difuminan asi la
+    // ruta resalta como un todo, y las lineas que la conectan pueden cruzarlas sin tapar nada
+    // que en ese momento sea el foco de atencion.
+    filter: isDimmed ? 'blur(1.5px)' : undefined,
+    opacity: isDimmed ? 0.45 : undefined,
   }
 
   const selectedRingClass = showSelectionAura ? 'ring-0' : ''
@@ -115,6 +124,7 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       data-dnd-draggable={draggable ? 'true' : 'false'}
+      data-course-code={course.code}
       title={isDragging ? 'Arrastrando... suelta para soltar' : draggable ? 'Haz clic para marcar/desmarcar, o arrastra para mover' : 'Haz clic para marcar/desmarcar como completada'}
       role="button"
       tabIndex={0}
@@ -138,25 +148,28 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
       )}
 
       {(() => {
-        const hasDependencyAccent = Boolean(dependencyKind && dependencyAccent)
+        // El prerrequisito ya se distingue con el ring de card completa (ver showPrereqPathRing
+        // arriba) + las flechas del overlay de ruta, asi que no necesita ademas este stripe
+        // delgado ni el badge de abajo — solo el correquisito directo los sigue usando.
+        const hasCoreqAccent = Boolean(dependencyKind === 'coreq' && dependencyAccent)
         const hasAreaAccent = Boolean(areaAccent)
-        const showStripe = hasDependencyAccent || (hasAreaAccent && (!infoPanelOpen || Boolean(dependencyKind)))
+        const showStripe = hasCoreqAccent || (hasAreaAccent && (!infoPanelOpen || Boolean(dependencyKind)))
         return showStripe ? (
           <span
             className="absolute left-0 top-0 z-20 h-full w-1 rounded-l-md"
-            style={{ backgroundColor: hasDependencyAccent ? dependencyAccent : areaAccent }}
+            style={{ backgroundColor: hasCoreqAccent ? dependencyAccent : areaAccent }}
             aria-hidden="true"
           />
         ) : null
       })()}
 
-      {dependencyKind && dependencyAccent && (
+      {dependencyKind === 'coreq' && dependencyAccent && (
         <span
           className="absolute bottom-1 left-2 z-40 flex h-5 w-5 items-center justify-center rounded text-[7px] font-bold uppercase text-white shadow-md"
           style={{ backgroundColor: dependencyAccent }}
-          title={dependencyKind === 'prereq' ? 'Es prerrequisito de la materia seleccionada' : 'Es correquisito de la materia seleccionada'}
+          title="Es correquisito de la materia seleccionada"
         >
-          {dependencyKind === 'prereq' ? 'Pre' : 'Co'}
+          Co
         </span>
       )}
 

@@ -1,8 +1,9 @@
 import { DndContext, DragOverlay, closestCenter, type DragEndEvent, type DragStartEvent, type useSensors } from '@dnd-kit/core'
 import { AnimatePresence, motion } from 'framer-motion'
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import SemesterColumn from '@/components/SemesterColumn'
 import CourseNode from '@/components/CourseNode'
+import PrereqPathOverlay, { type PrereqPathEdge } from './PrereqPathOverlay'
 import { resolveAreaAccentKey, type CourseAccent } from '@/lib/courseAccents'
 import type { Course, CourseStatus, CurriculumConfig, Indexes } from '@/lib/types'
 import type { OptionalCourseChoice } from '@/lib/storage'
@@ -29,6 +30,9 @@ export type SemesterColumnsGridProps = {
   isAreaApplicable: boolean
   selectedAreas: Set<string>
   getCourseAreas: (course?: Course | null) => string[]
+
+  // Ruta de prerrequisitos de la materia seleccionada (lineas del overlay)
+  prereqPathEdges: PrereqPathEdge[]
 
   // Acciones de columna
   onRemoveSemester: (semester: number) => void
@@ -85,6 +89,7 @@ export default function SemesterColumnsGrid({
   isAreaApplicable,
   selectedAreas,
   getCourseAreas,
+  prereqPathEdges,
   onRemoveSemester,
   onInsertSemesterBetween,
   onToggleIntersemestral,
@@ -110,6 +115,8 @@ export default function SemesterColumnsGrid({
   getCourseAccent,
   infoPanelCollapsed,
 }: Readonly<SemesterColumnsGridProps>) {
+  const rowRef = useRef<HTMLDivElement>(null)
+
   const renderDragOverlayCard = () => {
     if (!activeDragId) return null
 
@@ -175,7 +182,7 @@ export default function SemesterColumnsGrid({
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
     >
-      <div className="flex min-w-max snap-x snap-mandatory touch-pan-x items-start px-1 pb-2">
+      <div ref={rowRef} className="relative flex min-w-max snap-x snap-mandatory touch-pan-x items-start px-1 pb-2">
         <AnimatePresence initial={false} mode="popLayout">
           {semesterOrder.map((semester, index) => {
             const semesterCoursesAll = laidOutCoursesBySemester[semester] ?? []
@@ -231,6 +238,8 @@ export default function SemesterColumnsGrid({
             )
           })}
         </AnimatePresence>
+
+        {prereqPathEdges.length > 0 && <PrereqPathOverlay rowRef={rowRef} edges={prereqPathEdges} />}
       </div>
 
       <DragOverlay dropAnimation={null}>

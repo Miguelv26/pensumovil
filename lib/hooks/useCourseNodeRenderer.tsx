@@ -71,9 +71,22 @@ export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
     const dependencyKind = deps.selectedPrereqSet.has(course.code)
       ? 'prereq'
       : (deps.selectedCoreqSet.has(course.code) ? 'coreq' : null)
-    const dependencyAccent = dependencyKind ? deps.getCourseAccent(course.code).border : undefined
+    // El prerrequisito usa un color fijo (no el color de area) para que toda la ruta, sin
+    // importar cuantas areas curriculares cruce, se lea como un solo concepto visual. El
+    // correquisito directo mantiene el color de area como antes (fuera de alcance del pedido).
+    const dependencyAccent = dependencyKind === 'prereq'
+      ? 'var(--path-ring)'
+      : dependencyKind === 'coreq'
+        ? deps.getCourseAccent(course.code).border
+        : undefined
     const hasArea = deps.hasArea(course)
     const areaAccent = hasArea ? deps.getCourseAccent(course.code).border : undefined
+    // Con una ruta de prerrequisitos activa, todo lo que NO es parte de ella (ni la seleccionada
+    // ni sus ancestros/correquisitos) se difumina — asi la ruta resalta como un todo y las lineas
+    // que la conectan pueden cruzar tarjetas ajenas sin competir por atencion con su contenido.
+    const hasActivePath = !deps.infoPanelCollapsed && !!deps.selectedCourseCode
+    const isPartOfPath = dependencyKind !== null || course.code === deps.selectedCourseCode
+    const isDimmed = hasActivePath && !isPartOfPath
     const creditDisplay = deps.isPairableProfessionalElective(course) ? '2' : undefined
     let homologatedBy: string | undefined
     let scienceHomologatedBy: string | undefined
@@ -163,6 +176,7 @@ export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
         dependencyKind={dependencyKind}
         dependencyAccent={dependencyAccent}
         areaAccent={areaAccent}
+        isDimmed={isDimmed}
         theme={theme}
         onClick={() => {
           if (hasUnifiedGroup) {

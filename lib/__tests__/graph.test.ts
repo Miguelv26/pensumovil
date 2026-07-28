@@ -133,6 +133,22 @@ describe('buildSubgraph', () => {
     expect(subgraph.edges).toEqual([{ id: 'GHOST->Z', source: 'GHOST', target: 'Z' }])
   })
 
+  it('discovers the full transitive ancestor chain with depth: Infinity (real usage for the prereq-path overlay)', () => {
+    const indexes = buildIndexes(CHAIN)
+    const subgraph = buildSubgraph('D', indexes, 'Prereqs', Infinity)
+
+    const ids = subgraph.nodes.map(n => n.id).sort()
+    expect(ids).toEqual(['A', 'B', 'C', 'D'])
+    expect(subgraph.edges).toEqual(
+      expect.arrayContaining([
+        { id: 'A->B', source: 'A', target: 'B' },
+        { id: 'B->C', source: 'B', target: 'C' },
+        { id: 'C->D', source: 'C', target: 'D' },
+      ])
+    )
+    expect(subgraph.edges).toHaveLength(3)
+  })
+
   it('only includes edges between discovered nodes', () => {
     const indexes = buildIndexes(CHAIN)
     const subgraph = buildSubgraph('C', indexes, 'Prereqs', 10)
