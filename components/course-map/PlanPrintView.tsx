@@ -7,6 +7,7 @@ export type PlanPrintViewProps = {
   displayLabelBySemester: Map<number, string>
   laidOutCoursesBySemester: Record<number, Course[]>
   semesterTotalCredits: Map<number, number>
+  completedCourses?: Set<string>
 }
 
 /**
@@ -22,6 +23,7 @@ export default function PlanPrintView({
   displayLabelBySemester,
   laidOutCoursesBySemester,
   semesterTotalCredits,
+  completedCourses = new Set(),
 }: Readonly<PlanPrintViewProps>) {
   const generatedAt = new Date()
 
@@ -63,7 +65,9 @@ export default function PlanPrintView({
                   <tr key={course.code} className="border-b border-slate-100 text-center">
                     {/* flex justify-center asegura que el cuadro del checkbox quede centrado */}
                     <td className="py-1 px-1 flex justify-center items-center">
-                      <span aria-hidden className="inline-block h-3.5 w-3.5 border border-slate-500" />
+                      <span aria-hidden className="flex h-3.5 w-3.5 items-center justify-center border border-slate-500 text-[10px] font-bold leading-none text-slate-800">
+                        {completedCourses.has(course.code) ? '✓' : ''}
+                      </span>
                     </td>
                     <td className="py-1 px-1 font-mono truncate">{course.code}</td>
                     <td className="py-1 px-1 break-words">{course.name}</td>

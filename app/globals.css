@@ -713,6 +713,46 @@ h4 {
   color: #0f172a;
 }
 
+/* La regla de arriba solo fija el color HEREDADO del contenedor — no alcanza para los hijos
+   que traen su propia clase de color de Tailwind (ej. border-slate-300, text-slate-800), que
+   las reglas .theme-dark de mas arriba siguen pisando con !important pese a estar dentro de
+   .plan-print-page. Se restauran aqui, escopadas bajo .theme-dark .plan-print-page para ganar
+   por especificidad (3 clases > 2) sin importar el orden de las reglas. */
+.theme-dark .plan-print-page .bg-white {
+  background-color: #ffffff !important;
+}
+.theme-dark .plan-print-page .bg-slate-50,
+.theme-dark .plan-print-page .bg-gray-50 {
+  background-color: #f8fafc !important;
+}
+.theme-dark .plan-print-page .bg-slate-100,
+.theme-dark .plan-print-page .bg-gray-100 {
+  background-color: #f1f5f9 !important;
+}
+.theme-dark .plan-print-page .bg-slate-200 {
+  background-color: #e2e8f0 !important;
+}
+.theme-dark .plan-print-page .text-slate-700,
+.theme-dark .plan-print-page .text-gray-700 {
+  color: #334155 !important;
+}
+.theme-dark .plan-print-page .text-slate-800,
+.theme-dark .plan-print-page .text-gray-800 {
+  color: #1e293b !important;
+}
+.theme-dark .plan-print-page .text-slate-900,
+.theme-dark .plan-print-page .text-gray-900 {
+  color: #0f172a !important;
+}
+.theme-dark .plan-print-page .border-slate-200,
+.theme-dark .plan-print-page .border-gray-200 {
+  border-color: #e2e8f0 !important;
+}
+.theme-dark .plan-print-page .border-slate-300,
+.theme-dark .plan-print-page .border-gray-300 {
+  border-color: #cbd5e1 !important;
+}
+
 /* Exportar plan a PDF via window.print(). Sin esto, Chrome/Firefox quitan los fondos de color
    (ej. los chips de estado de PlanPrintView) solo en el PDF real, aunque se vean bien en pantalla. */
 @media print {
@@ -726,9 +766,23 @@ h4 {
   html, body {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
-    /* Respaldo: por si algun elemento del arbol de impresion queda sin .plan-print-page,
-       la pagina misma tambien fuerza fondo blanco/texto oscuro sin importar el tema activo. */
+    /* .theme-dark declara color-scheme: dark (mas abajo en este archivo) — eso le dice al
+       NAVEGADOR que pinte con su lienzo nativo oscuro cualquier area no cubierta por el
+       background-color de algun elemento, como el margen de la pagina impresa. Forzar aqui
+       background-color no alcanza para esa zona: hay que forzar tambien color-scheme a light
+       para que el navegador use su blanco nativo ahi, sin importar el tema activo de la app. */
+    color-scheme: light !important;
     background-color: #ffffff !important;
     color: #0f172a !important;
+  }
+
+  /* El overlay/popover del tutorial (driver.js) se inserta directo en <body>, fuera del arbol
+     de React — ningun print:hidden de nuestros componentes lo alcanza. Si el tour queda abierto
+     y ahi mismo se exporta el PDF, ese overlay oscuro semitransparente se imprime cubriendo todo
+     el contenido. Se oculta explicitamente por sus clases/id propios de driver.js. */
+  .driver-overlay,
+  .driver-popover,
+  #driver-dummy-element {
+    display: none !important;
   }
 }

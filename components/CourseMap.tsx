@@ -1240,6 +1240,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
         displayLabelBySemester={displayLabelBySemester}
         laidOutCoursesBySemester={laidOutCoursesBySemester}
         semesterTotalCredits={semesterTotalCredits}
+        completedCourses={completedCourses}
       />
     </div>
     </>

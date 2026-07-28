@@ -103,9 +103,9 @@ const baseContent = {
     title: 'Extracreditación',
     intro: '¿Por qué cambia el límite de créditos entre pensum?',
     reformedRule:
-      'Programas reformados (De 2025-2 en adelante): El tope depende del semestre matriculado. Referencia usada por el planificador: 16 (1°), 18 (2°), 18 (3°+) y hasta 21 solo con aprobación de extracreditación.',
+      'Programas reformados: El tope depende del semestre matriculado. Referencia usada por el planificador: 16 (1°), 18 (2°), 18 (3°+) y hasta 21 solo con aprobación de extracreditación.',
     oldRule:
-      'Programas no reformados (antes de 2025-2): Estos topes normativos de 16/18/21 no aplican; para Ingeniería de Sistemas antiguo se usa un tope de 20 créditos por defecto, y hasta 25 solo con condición de promedio habilitada.',
+      'Programas no reformados: Estos topes normativos de 16/18/21 no aplican; para Ingeniería de Sistemas antiguo se usa un tope de 20 créditos por defecto, y hasta 25 solo con condición de promedio habilitada.',
     note:
       'Nota: Este planificador no calcula promedio real ni validaciones académicas oficiales. Cuando el promedio no está disponible, la opción de 21 se maneja como aprobación manual explícita.',
   },
