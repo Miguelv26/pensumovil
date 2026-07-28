@@ -111,6 +111,7 @@ export default function SemesterColumn({
           {onMarkSemesterComplete && (
             <button
               onClick={() => onMarkSemesterComplete(semester)}
+              data-tour="tour-semester-complete"
               className={`flex items-center justify-center w-5 h-5 border-2 rounded transition-all ${
                 isComplete
                   ? 'bg-green-400 border-green-500 hover:bg-green-500'

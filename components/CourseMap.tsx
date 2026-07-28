@@ -64,7 +64,8 @@ import {
   calculateCompletedCreditsByRules,
   isProfessionalElectiveCourse,
 } from '@/lib/services/optionalCoursesService'
-import { getHelpPanelComponent } from '@/lib/helpPanelRegistry'
+import { defaultTour } from '@/lib/tours/defaultTour'
+import { useGuidedTour } from '@/lib/hooks/useGuidedTour'
 import {
   resolveScienceElectivesSemester,
 } from '@/lib/scienceElectives'
@@ -118,7 +119,6 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const [selectedCourseCode, setSelectedCourseCode] = useState<string | null>(null)
   const [extraCreditApproved, setExtraCreditApproved] = useState(false)
   const [nonReformedHighLoadApproved, setNonReformedHighLoadApproved] = useState(false)
-  const [showHelpPanel, setShowHelpPanel] = useState(false)
 
   const {
     showAreasPanel,
@@ -133,10 +133,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     getCourseAreas,
   } = useAreaFilter(curriculumConfig)
 
-  const HelpPanelComponent = useMemo(
-    () => getHelpPanelComponent(helpPanelId ?? curriculumConfig?.helpPanel ?? null),
-    [helpPanelId, curriculumConfig?.helpPanel]
-  )
+  const { startTour, hasTour, startTourIfFirstVisit } = useGuidedTour(defaultTour)
 
   useEffect(() => {
     setMounted(true)
@@ -156,6 +153,15 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     setExtraCreditApproved(getExtraCreditApproval(storageKey))
     setNonReformedHighLoadApproved(getNonReformedHighLoadApproval(storageKey))
   }, [storageKey, otherVersionKey, loadHomologations])
+
+  // Auto-inicio del tutorial la primera vez: espera a que `mounted` sea true (y por tanto ya se
+  // haya vuelto a renderizar con las tarjetas/botones reales en el DOM, no el placeholder de
+  // "Cargando...") antes de intentar resaltar elementos.
+  useEffect(() => {
+    if (!mounted || !hasTour) return
+    const id = requestAnimationFrame(() => startTourIfFirstVisit())
+    return () => cancelAnimationFrame(id)
+  }, [mounted, hasTour, startTourIfFirstVisit])
 
   useEffect(() => {
     if (selectedCourseCode && !indexes.courseMap.has(selectedCourseCode)) {
@@ -1024,7 +1030,6 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     curriculumConfig,
     reformStatusLabel,
     onBack,
-    onAddSemester: handleAddSemester,
     onFormat: handleFormat,
     onResetLayout: resetLayout,
     isDragEnabled,
@@ -1052,8 +1057,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     nonReformedHighLoadApproved,
     onToggleExtraCreditApproval: handleToggleExtraCreditApproval,
     onToggleNonReformedHighLoadApproval: handleToggleNonReformedHighLoadApproval,
-    hasHelpPanel: Boolean(HelpPanelComponent),
-    onOpenHelp: () => setShowHelpPanel(true),
+    hasTour,
+    onStartTour: startTour,
     onOpenElectivasInfo: () => setShowElectivasInfo(true),
     onExportPdf: handleExportPdf,
     onGenerateShareLink: handleGenerateShareLink,
@@ -1100,6 +1105,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               {onBack && (
                 <button
                   onClick={onBack}
+                  data-tour="tour-change-plan"
                   className="inline-flex items-center rounded-full bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
                   title="Cambiar pensum"
                 >
@@ -1143,6 +1149,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               getCourseAreas={getCourseAreas}
               onRemoveSemester={handleRemoveSemester}
               onInsertSemesterBetween={handleInsertSemesterBetween}
+              onAppendSemester={handleAddSemester}
               onToggleIntersemestral={toggleIntersemestral}
               onMarkSemesterComplete={handleMarkSemesterComplete}
               moveEmptySemesterLeft={moveEmptySemesterLeft}
@@ -1224,14 +1231,6 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
         />
       )}
 
-      {HelpPanelComponent && (
-        <HelpPanelComponent
-          ruleset={helpPanelRuleset ?? curriculumConfig?.ruleset}
-          isOpen={showHelpPanel}
-          onOpenChange={setShowHelpPanel}
-          hideFloatingTrigger
-        />
-      )}
     </div>
     <div data-testid="course-map-print-view" className="hidden print:block">
       <PlanPrintView

@@ -37,6 +37,7 @@ export type SemesterColumnsGridProps = {
   // Acciones de columna
   onRemoveSemester: (semester: number) => void
   onInsertSemesterBetween: (leftSemester: number, rightSemester: number) => void
+  onAppendSemester: () => void
   onToggleIntersemestral: (semester: number) => void
   onMarkSemesterComplete: (semester: number) => void
   moveEmptySemesterLeft: (semester: number) => void
@@ -92,6 +93,7 @@ export default function SemesterColumnsGrid({
   prereqPathEdges,
   onRemoveSemester,
   onInsertSemesterBetween,
+  onAppendSemester,
   onToggleIntersemestral,
   onMarkSemesterComplete,
   moveEmptySemesterLeft,
@@ -239,6 +241,12 @@ export default function SemesterColumnsGrid({
           })}
         </AnimatePresence>
 
+        <SemesterInsertGap
+          onInsert={onAppendSemester}
+          title="Añadir semestre al final"
+          dataTour="tour-add-semester"
+        />
+
         {prereqPathEdges.length > 0 && <PrereqPathOverlay rowRef={rowRef} edges={prereqPathEdges} />}
       </div>
 
@@ -255,14 +263,19 @@ export default function SemesterColumnsGrid({
  * ahi. Puramente CSS (sin framer-motion) para que el boton exista siempre en el DOM y sea
  * testeable sin simular :hover; framer-motion solo anima el reacomodo de las columnas.
  */
-function SemesterInsertGap({ onInsert }: Readonly<{ onInsert: () => void }>) {
+function SemesterInsertGap({
+  onInsert,
+  title = 'Insertar semestre aquí',
+  dataTour,
+}: Readonly<{ onInsert: () => void; title?: string; dataTour?: string }>) {
   return (
     <div className="group relative flex w-3 flex-shrink-0 items-start justify-center self-stretch transition-all duration-200 ease-out hover:w-10">
       <button
         type="button"
         onClick={onInsert}
-        title="Insertar semestre aquí"
-        aria-label="Insertar semestre aquí"
+        title={title}
+        aria-label={title}
+        data-tour={dataTour}
         className="mt-1 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md border border-emerald-500 bg-emerald-500 text-sm font-bold text-white opacity-0 shadow-sm transition-opacity duration-200 ease-out group-hover:opacity-100"
       >
         +

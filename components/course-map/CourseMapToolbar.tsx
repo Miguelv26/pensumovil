@@ -24,7 +24,6 @@ export type CourseMapToolbarProps = {
   onBack?: () => void
 
   // Acciones de layout
-  onAddSemester: () => void
   onFormat: () => void
   onResetLayout: () => void
 
@@ -64,8 +63,8 @@ export type CourseMapToolbarProps = {
   onToggleNonReformedHighLoadApproval: () => void
 
   // Paneles externos
-  hasHelpPanel: boolean
-  onOpenHelp: () => void
+  hasTour: boolean
+  onStartTour: () => void
   onOpenElectivasInfo: () => void
 
   // Exportar / compartir
@@ -226,7 +225,7 @@ function ProgressBar({
   const isDark = theme === 'dark'
 
   return (
-    <div className={`w-full rounded-xl border px-3 py-2.5 ${isDark ? 'border-slate-800 bg-slate-950/60' : 'border-slate-200 bg-slate-50'}`}>
+    <div data-tour="tour-progress" className={`w-full rounded-xl border px-3 py-2.5 ${isDark ? 'border-slate-800 bg-slate-950/60' : 'border-slate-200 bg-slate-50'}`}>
       <div className="mb-2 flex items-end justify-between">
         <p className="text-2xl font-extrabold leading-none text-amber-500">{progressPercent}%</p>
         <div className="text-right">
@@ -254,7 +253,6 @@ export default function CourseMapToolbar({
   curriculumConfig,
   reformStatusLabel,
   onBack,
-  onAddSemester,
   onFormat,
   onResetLayout,
   isDragEnabled,
@@ -282,8 +280,8 @@ export default function CourseMapToolbar({
   nonReformedHighLoadApproved,
   onToggleExtraCreditApproval,
   onToggleNonReformedHighLoadApproval,
-  hasHelpPanel,
-  onOpenHelp,
+  hasTour,
+  onStartTour,
   onOpenElectivasInfo,
   onExportPdf,
   onGenerateShareLink,
@@ -330,17 +328,6 @@ export default function CourseMapToolbar({
 
       {/* Botones de acción */}
       <div className="flex flex-wrap gap-2">
-        <button
-          onClick={onAddSemester}
-          className={`rounded-lg border px-3 py-1.5 text-sm font-semibold ${
-            isDark
-              ? 'border-emerald-700 bg-emerald-950/30 text-emerald-200 hover:bg-emerald-900/30'
-              : 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
-          }`}
-        >
-          + Añadir semestre
-        </button>
-
         <button onClick={onFormat} className={`${btnBase} ${btnIdle}`}>
           Formatear
         </button>
@@ -351,6 +338,7 @@ export default function CourseMapToolbar({
 
         <button
           onClick={onToggleDrag}
+          data-tour="tour-drag-toggle"
           title={isDragEnabled ? 'Desactivar movimiento de materias' : 'Activar movimiento de materias'}
           className={`${btnBase} font-semibold ${
             isDragEnabled
@@ -414,6 +402,7 @@ export default function CourseMapToolbar({
         {showCreditCapToggle && (
           <button
             onClick={onCreditCapToggle}
+            data-tour="tour-credit-cap"
             title={creditCapTitle}
             className={`rounded-lg border px-3 py-1.5 text-sm font-semibold transition ${
               isDark
@@ -429,13 +418,13 @@ export default function CourseMapToolbar({
           </button>
         )}
 
-        {hasHelpPanel && (
-          <button onClick={onOpenHelp} className={`${btnBase} ${btnIdle}`}>
-            Ayuda
+        {hasTour && (
+          <button onClick={onStartTour} data-tour="tour-trigger" className={`${btnBase} ${btnIdle}`}>
+            🧭 Tutorial
           </button>
         )}
 
-        <button onClick={onOpenElectivasInfo} className={`${btnBase} ${btnIdle}`}>
+        <button onClick={onOpenElectivasInfo} data-tour="tour-electivas-info" className={`${btnBase} ${btnIdle}`}>
           Información sobre el pensum
         </button>
 

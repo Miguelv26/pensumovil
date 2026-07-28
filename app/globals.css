@@ -2,6 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 @import "tailwindcss";
+@import "driver.js/dist/driver.css";
 
 :root {
   --font-display: "Sora", "Trebuchet MS", "Segoe UI", sans-serif;
@@ -66,6 +67,96 @@
   --path-ring-dependent: #c4b5fd;
   --path-arrow-dependent: #c4b5fd;
 }
+
+/* Tour guiado (driver.js): reemplaza la hoja de estilos por defecto de la libreria (recuadro
+   blanco, esquinas de 5px, botones grises) por algo acorde a la identidad visual de la app —
+   mismo radio de esquina que los paneles grandes (rounded-2xl), gradiente sky-a-cyan que ya
+   usa el boton "Detalle" de las tarjetas, y las variables de tema para que calce en claro/oscuro. */
+.driver-popover {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--status-locked-border);
+  border-radius: 16px;
+  padding: 20px 20px 16px;
+  min-width: 280px;
+  max-width: 340px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22), 0 2px 8px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+}
+.driver-popover::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.95) 0%, rgba(2, 132, 199, 0.95) 100%);
+}
+.driver-popover-title {
+  font-family: var(--font-display);
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  padding-right: 20px;
+  margin-top: 4px;
+}
+.driver-popover-description {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.driver-popover-progress-text {
+  color: var(--muted);
+  background-color: var(--surface-2);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.driver-popover-footer-btn {
+  background-color: var(--surface-2);
+  color: var(--text);
+  border-color: var(--status-locked-border);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.driver-popover-footer-btn:hover,
+.driver-popover-footer-btn:focus {
+  background-color: var(--surface);
+  transform: translateY(-1px);
+}
+.driver-popover-footer-btn.driver-popover-next-btn,
+.driver-popover-footer-btn.driver-popover-done-btn {
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.98) 0%, rgba(2, 132, 199, 0.98) 100%);
+  color: rgb(248, 250, 252);
+  border-color: transparent;
+}
+.driver-popover-footer-btn.driver-popover-next-btn:hover,
+.driver-popover-footer-btn.driver-popover-next-btn:focus,
+.driver-popover-footer-btn.driver-popover-done-btn:hover,
+.driver-popover-footer-btn.driver-popover-done-btn:focus {
+  background: linear-gradient(180deg, rgba(2, 132, 199, 0.98) 0%, rgba(3, 105, 161, 0.98) 100%);
+}
+.driver-popover-close-btn {
+  color: var(--muted);
+  top: 4px;
+  right: 2px;
+}
+.driver-popover-arrow {
+  border-width: 6px;
+}
+/* Elementos que normalmente solo se ven al pasar el mouse (ej. el "+" de agregar semestre,
+   oculto con opacity-0 hasta hacer hover) se fuerzan visibles mientras el tour los resalta —
+   ver useGuidedTour.ts, que agrega/quita esta clase en onHighlightStarted/onDeselected. */
+.tour-force-visible {
+  opacity: 1 !important;
+}
+.driver-popover-arrow-side-left { border-left-color: var(--surface); }
+.driver-popover-arrow-side-right { border-right-color: var(--surface); }
+.driver-popover-arrow-side-top { border-top-color: var(--surface); }
+.driver-popover-arrow-side-bottom { border-bottom-color: var(--surface); }
 
 .theme-dark body {
   background-color: #0b1220;

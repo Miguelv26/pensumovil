@@ -231,6 +231,7 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
           <button
             type="button"
             onClick={handleDetailClick}
+            data-tour="tour-course-detail"
             className="ml-auto rounded-md border px-1.5 py-0.5 text-[8.5px] font-semibold leading-tight shadow-sm"
             style={{
               borderColor: detailVisible ? 'rgba(14, 165, 233, 0.95)' : 'rgba(148, 163, 184, 0.9)',
