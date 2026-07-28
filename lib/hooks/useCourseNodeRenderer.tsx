@@ -11,6 +11,7 @@ export type CourseNodeRendererDeps = {
   replacedByMap: Map<string, string>
   resolveCourseDisplayNameByCode: (code?: string) => string | undefined
   selectedPrereqSet: Set<string>
+  selectedDependentSet: Set<string>
   selectedCoreqSet: Set<string>
   getCourseAccent: (code: string) => CourseAccent
   isPairableProfessionalElective: (course: Course) => boolean
@@ -70,15 +71,20 @@ export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
     const replacedBy = deps.resolveCourseDisplayNameByCode(replacedByCode ?? pairReplacedByCode)
     const dependencyKind = deps.selectedPrereqSet.has(course.code)
       ? 'prereq'
-      : (deps.selectedCoreqSet.has(course.code) ? 'coreq' : null)
-    // El prerrequisito usa un color fijo (no el color de area) para que toda la ruta, sin
-    // importar cuantas areas curriculares cruce, se lea como un solo concepto visual. El
-    // correquisito directo mantiene el color de area como antes (fuera de alcance del pedido).
+      : deps.selectedDependentSet.has(course.code)
+        ? 'dependent'
+        : (deps.selectedCoreqSet.has(course.code) ? 'coreq' : null)
+    // El prerrequisito y la materia que se desbloquea usan cada uno un color fijo (no el color
+    // de area) para que toda la ruta, sin importar cuantas areas curriculares cruce, se lea como
+    // un solo concepto visual — distinto segun la direccion (--path-ring vs --path-ring-dependent).
+    // El correquisito directo mantiene el color de area como antes (fuera de alcance del pedido).
     const dependencyAccent = dependencyKind === 'prereq'
       ? 'var(--path-ring)'
-      : dependencyKind === 'coreq'
-        ? deps.getCourseAccent(course.code).border
-        : undefined
+      : dependencyKind === 'dependent'
+        ? 'var(--path-ring-dependent)'
+        : dependencyKind === 'coreq'
+          ? deps.getCourseAccent(course.code).border
+          : undefined
     const hasArea = deps.hasArea(course)
     const areaAccent = hasArea ? deps.getCourseAccent(course.code).border : undefined
     // Con una ruta de prerrequisitos activa, todo lo que NO es parte de ella (ni la seleccionada

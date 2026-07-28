@@ -45,7 +45,7 @@ type CourseNodeProps = {
   isSelected?: boolean
   detailVisible?: boolean
   infoPanelOpen?: boolean
-  dependencyKind?: 'prereq' | 'coreq' | null
+  dependencyKind?: 'prereq' | 'dependent' | 'coreq' | null
   dependencyAccent?: string
   areaAccent?: string
   isDimmed?: boolean
@@ -63,7 +63,14 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
   const colors = STATUS_COLORS[status]
   const dragHandleProps = useMemo(() => (draggable ? { ...listeners, ...attributes } : {}), [draggable, listeners, attributes])
   const showSelectionAura = isSelected && detailVisible
-  const showPrereqPathRing = dependencyKind === 'prereq'
+  // 'prereq' (ancestro requerido) y 'dependent' (se desbloquea con la seleccionada) comparten el
+  // mismo tratamiento visual — ring de card completa —, solo cambia el color segun la direccion.
+  const pathRingColor = dependencyKind === 'prereq'
+    ? 'var(--path-ring)'
+    : dependencyKind === 'dependent'
+      ? 'var(--path-ring-dependent)'
+      : null
+  const pathGlowColor = dependencyKind === 'dependent' ? 'rgba(124, 58, 237, 0.35)' : 'rgba(245, 158, 11, 0.35)'
 
   const style: CSSProperties = {
     transform: CSS.Transform.toString(transform),
@@ -74,8 +81,8 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
       ? '0 0 0 2px rgba(14, 165, 233, 0.98), 0 0 0 5px rgba(14, 165, 233, 0.25), 0 0 14px rgba(14, 165, 233, 0.28)'
       : isDragging
         ? '0 0 0 2px rgba(59, 130, 246, 0.85), 0 0 0 5px rgba(59, 130, 246, 0.2), 0 0 14px rgba(59, 130, 246, 0.3)'
-        : showPrereqPathRing
-          ? '0 0 0 3px var(--path-ring), 0 0 10px rgba(245, 158, 11, 0.35)'
+        : pathRingColor
+          ? `0 0 0 3px ${pathRingColor}, 0 0 10px ${pathGlowColor}`
           : '0 2px 5px rgba(15, 23, 42, 0.16)',
     // Con una ruta de prerrequisitos activa, las tarjetas fuera de la ruta se difuminan asi la
     // ruta resalta como un todo, y las lineas que la conectan pueden cruzarlas sin tapar nada
@@ -148,9 +155,10 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
       )}
 
       {(() => {
-        // El prerrequisito ya se distingue con el ring de card completa (ver showPrereqPathRing
-        // arriba) + las flechas del overlay de ruta, asi que no necesita ademas este stripe
-        // delgado ni el badge de abajo — solo el correquisito directo los sigue usando.
+        // El prerrequisito y la materia que se desbloquea ya se distinguen con el ring de card
+        // completa (ver pathRingColor arriba) + las flechas del overlay de ruta, asi que no
+        // necesitan ademas este stripe delgado ni el badge de abajo — solo el correquisito
+        // directo los sigue usando.
         const hasCoreqAccent = Boolean(dependencyKind === 'coreq' && dependencyAccent)
         const hasAreaAccent = Boolean(areaAccent)
         const showStripe = hasCoreqAccent || (hasAreaAccent && (!infoPanelOpen || Boolean(dependencyKind)))

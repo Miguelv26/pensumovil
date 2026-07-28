@@ -905,6 +905,27 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     [prereqSubgraph, selectedCourseCode]
   )
   const prereqPathEdges = useMemo(() => prereqSubgraph?.edges ?? [], [prereqSubgraph])
+
+  // Materias que se desbloquean directamente al completar la seleccionada (mode: 'Dependents',
+  // depth: 1) — mismo criterio de "solo directos" que prereqSubgraph arriba, mirando hacia
+  // adelante en vez de hacia atras.
+  const dependentSubgraph = useMemo(
+    () => (!infoPanelCollapsed && selectedCourseCode) ? buildSubgraph(selectedCourseCode, indexes, 'Dependents', 1) : null,
+    [selectedCourseCode, infoPanelCollapsed, indexes]
+  )
+  const selectedDependentSet = useMemo(
+    () => new Set((dependentSubgraph?.nodes ?? []).filter(n => n.id !== selectedCourseCode).map(n => n.id)),
+    [dependentSubgraph, selectedCourseCode]
+  )
+  const dependentPathEdges = useMemo(() => dependentSubgraph?.edges ?? [], [dependentSubgraph])
+
+  // El overlay pinta ambos grupos de flechas en un solo SVG; se etiqueta cada arista con su
+  // tipo para que PrereqPathOverlay elija el color (ver --path-arrow vs --path-arrow-dependent).
+  const coursePathEdges = useMemo(() => [
+    ...prereqPathEdges.map(edge => ({ ...edge, kind: 'prereq' as const })),
+    ...dependentPathEdges.map(edge => ({ ...edge, kind: 'dependent' as const })),
+  ], [prereqPathEdges, dependentPathEdges])
+
   const selectedCoreqSet = useMemo(
     () => (infoPanelCollapsed ? new Set<string>() : new Set(selectedCourse?.coreq ?? [])),
     [selectedCourse, infoPanelCollapsed]
@@ -962,6 +983,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     replacedByMap,
     resolveCourseDisplayNameByCode,
     selectedPrereqSet,
+    selectedDependentSet,
     selectedCoreqSet,
     getCourseAccent,
     isPairableProfessionalElective,
@@ -1143,7 +1165,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               theme={theme}
               getCourseAccent={getCourseAccent}
               infoPanelCollapsed={infoPanelCollapsed}
-              prereqPathEdges={prereqPathEdges}
+              prereqPathEdges={coursePathEdges}
             />
           </main>
 

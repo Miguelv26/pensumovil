@@ -2,14 +2,14 @@
 
 import { useLayoutEffect, useRef, useState, type RefObject } from 'react'
 
-export type PrereqPathEdge = { id: string; source: string; target: string }
+export type PrereqPathEdge = { id: string; source: string; target: string; kind: 'prereq' | 'dependent' }
 
 type PrereqPathOverlayProps = {
   rowRef: RefObject<HTMLDivElement | null>
   edges: PrereqPathEdge[]
 }
 
-type EdgePath = { id: string; d: string }
+type EdgePath = { id: string; d: string; kind: 'prereq' | 'dependent' }
 type Point = { x: number; y: number }
 type LocalRect = { left: number; right: number; top: number; bottom: number }
 
@@ -294,7 +294,7 @@ export default function PrereqPathOverlay({ rowRef, edges }: Readonly<PrereqPath
         pathLocalRectByCode.forEach((rect, code) => {
           if (code !== edge.source && code !== edge.target) obstacles.push(rect)
         })
-        nextPaths.push({ id: edge.id, d: buildEdgePath(sourceRect, targetRect, containerRect, obstacles) })
+        nextPaths.push({ id: edge.id, d: buildEdgePath(sourceRect, targetRect, containerRect, obstacles), kind: edge.kind })
       }
       setSize({ width: row.scrollWidth, height: row.scrollHeight })
       setEdgePaths(nextPaths)
@@ -349,16 +349,27 @@ export default function PrereqPathOverlay({ rowRef, edges }: Readonly<PrereqPath
           >
             <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--path-arrow)" />
           </marker>
+          <marker
+            id="dependent-arrowhead"
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--path-arrow-dependent)" />
+          </marker>
         </defs>
         {edgePaths.map(edge => (
           <path
             key={edge.id}
             d={edge.d}
             fill="none"
-            stroke="var(--path-arrow)"
+            stroke={edge.kind === 'dependent' ? 'var(--path-arrow-dependent)' : 'var(--path-arrow)'}
             strokeWidth={2}
             strokeLinecap="round"
-            markerEnd="url(#prereq-arrowhead)"
+            markerEnd={edge.kind === 'dependent' ? 'url(#dependent-arrowhead)' : 'url(#prereq-arrowhead)'}
           />
         ))}
       </svg>

@@ -31,6 +31,8 @@
 
   --path-ring: #f59e0b;
   --path-arrow: #dc2626;
+  --path-ring-dependent: #7c3aed;
+  --path-arrow-dependent: #7c3aed;
 }
 
 .theme-dark {
@@ -61,6 +63,8 @@
 
   --path-ring: #fbbf24;
   --path-arrow: #f87171;
+  --path-ring-dependent: #c4b5fd;
+  --path-arrow-dependent: #c4b5fd;
 }
 
 .theme-dark body {
