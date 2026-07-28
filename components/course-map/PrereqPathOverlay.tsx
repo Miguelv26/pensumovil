@@ -21,13 +21,18 @@ const DODGE_OFFSETS = [24, 45, 70, 100, 140, 190, 250, 320]
 // rect (agrandado este margen) ni siquiera toca la caja que envuelve el segmento origen-destino,
 // ninguna curva razonable la va a cruzar — se descarta como obstaculo para no desviar de mas.
 const RELEVANCE_MARGIN = 160
+// Colchon (px) que se le agrega a cada tarjeta-obstaculo antes de medir cruces: sin esto, una
+// curva que pasa justo pegada al borde de una tarjeta (sin tocar su rect exacto) se contaba como
+// "libre", pero visualmente se ve como si cruzara por encima. Con el colchon, esos casi-rozes
+// tambien cuentan como cruce y el desvio los aleja un poco mas.
+const OBSTACLE_PADDING = 10
 
-function toLocalRect(rect: DOMRect, containerRect: DOMRect): LocalRect {
+function toLocalRect(rect: DOMRect, containerRect: DOMRect, padding = 0): LocalRect {
   return {
-    left: rect.left - containerRect.left,
-    right: rect.right - containerRect.left,
-    top: rect.top - containerRect.top,
-    bottom: rect.bottom - containerRect.top,
+    left: rect.left - containerRect.left - padding,
+    right: rect.right - containerRect.left + padding,
+    top: rect.top - containerRect.top - padding,
+    bottom: rect.bottom - containerRect.top + padding,
   }
 }
 
@@ -57,7 +62,7 @@ function sampleCubicBezier(p0: Point, c1: Point, c2: Point, p3: Point, steps: nu
 // de conformarse con el primero/ultimo probado.
 function countObstacleHits(p0: Point, c1: Point, c2: Point, p3: Point, obstacles: LocalRect[]): number {
   if (obstacles.length === 0) return 0
-  const pts = sampleCubicBezier(p0, c1, c2, p3, 30)
+  const pts = sampleCubicBezier(p0, c1, c2, p3, 60)
   let hits = 0
   for (const pt of pts) {
     if (obstacles.some(rect => pointInRect(pt, rect))) hits += 1
@@ -76,10 +81,17 @@ function exitPoint(rect: DOMRect, containerRect: DOMRect, axis: Axis, towardPosi
   return { x: cx, y: (towardPositive ? rect.bottom : rect.top) - containerRect.top }
 }
 
-function controlPoint(from: Point, toward: Point, axis: Axis, fraction: number): Point {
+// `lean` inclina la tangente en el extremo hacia la direccion real del otro punto, en vez de
+// dejarla perfectamente perpendicular al borde de la tarjeta (eje bloqueado, lean=0). Sin esto,
+// la punta de la flecha queda siempre horizontal o vertical sin importar que tan diagonal sea
+// el recorrido real, y se ve como si "no llegara bien" cuando el origen y destino estan muy
+// desalineados en el otro eje.
+const TANGENT_LEAN = 0.32
+
+function controlPoint(from: Point, toward: Point, axis: Axis, fraction: number, lean = 0): Point {
   return axis === 'horizontal'
-    ? { x: from.x + (toward.x - from.x) * fraction, y: from.y }
-    : { x: from.x, y: from.y + (toward.y - from.y) * fraction }
+    ? { x: from.x + (toward.x - from.x) * fraction, y: from.y + (toward.y - from.y) * lean }
+    : { x: from.x + (toward.x - from.x) * lean, y: from.y + (toward.y - from.y) * fraction }
 }
 
 function hitsForWaypoint(p0: Point, waypoint: Point, p3: Point, obstacles: LocalRect[]) {
@@ -168,8 +180,8 @@ function buildEdgePath(sourceRect: DOMRect, targetRect: DOMRect, containerRect: 
     for (const targetAxis of targetAxes) {
       const p3 = exitPoint(targetRect, containerRect, targetAxis, targetAxis === 'horizontal' ? dx < 0 : dy < 0)
 
-      const baseC1 = controlPoint(p0, p3, sourceAxis, 0.5)
-      const baseC2 = controlPoint(p3, p0, targetAxis, 0.5)
+      const baseC1 = controlPoint(p0, p3, sourceAxis, 0.5, TANGENT_LEAN)
+      const baseC2 = controlPoint(p3, p0, targetAxis, 0.5, TANGENT_LEAN)
       const baseHits = countObstacleHits(p0, baseC1, baseC2, p3, obstacles)
       if (!best || baseHits < best.hits) best = { c1: baseC1, c2: baseC2, p0, p3, hits: baseHits }
       if (best.hits === 0) break
@@ -279,7 +291,7 @@ export default function PrereqPathOverlay({ rowRef, edges }: Readonly<PrereqPath
       const pathLocalRectByCode = new Map<string, LocalRect>()
       pathCodes.forEach(code => {
         const el = cardByCode.get(code)
-        if (el) pathLocalRectByCode.set(code, toLocalRect(el.getBoundingClientRect(), containerRect))
+        if (el) pathLocalRectByCode.set(code, toLocalRect(el.getBoundingClientRect(), containerRect, OBSTACLE_PADDING))
       })
 
       const nextPaths: EdgePath[] = []

@@ -111,15 +111,15 @@ export default async function CareerMenuPage({
     const normalized = label.toLowerCase();
 
     if (id.includes("homolog") || normalized.includes("homolog")) {
-      return "Compara equivalencias y revisa transiciones entre trayectorias curriculares.";
+      return "Compara equivalencias y revisa transiciones entre trayectorias curriculares. (Recomendado revisar si entraste antes de 2025)";
     }
     if (id.includes("antigu") || normalized.includes("antigu") || normalized.includes("legacy")) {
       return "Plan previo para estudiantes admitidos bajo estructura anterior.";
     }
     if (id.includes("2026") || normalized.includes("reforma")) {
-      return "Vista de reforma curricular para analizar cambios académicos y secuencias.";
+      return "Vista de reforma curricular para analizar cambios académicos y secuencias. ";
     }
-    return "Ruta principal para seguimiento académico, prerrequisitos y planeación de avance.";
+    return "Ruta principal para seguimiento académico, prerrequisitos y planeación de avance. (Recomendado si entraste entre 2024 y 2025)";
   };
 
   return (

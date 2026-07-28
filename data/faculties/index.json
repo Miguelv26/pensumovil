@@ -14,7 +14,7 @@
           "views": [
             {
               "id": "2025",
-              "label": "Pensum DISC Nuevo (2025-2 en adelante)",
+              "label": "Pensum DISC Nuevo (2025-2)",
               "kind": "coursemap",
               "file": "courses-isis-2025.json",
               "ruleset": "isis-2025",
