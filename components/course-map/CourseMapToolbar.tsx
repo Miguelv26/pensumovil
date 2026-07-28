@@ -1,5 +1,7 @@
 'use client'
 
+import { useState } from 'react'
+import { motion } from 'framer-motion'
 import type { CurriculumConfig } from '@/lib/types'
 import type { CourseAccent } from '@/lib/courseAccents'
 import { AREA_ACCENTS, resolveAreaAccentKey, hexToRgba } from '@/lib/courseAccents'
@@ -293,6 +295,7 @@ export default function CourseMapToolbar({
   theme,
 }: Readonly<CourseMapToolbarProps>) {
   const isDark = theme === 'dark'
+  const [showMoreSheet, setShowMoreSheet] = useState(false)
 
   const isCreditCapNormative = curriculumConfig?.creditCapPolicy.kind === 'normative'
   const isCreditCapNone      = curriculumConfig?.creditCapPolicy.kind === 'none'
@@ -326,8 +329,60 @@ export default function CourseMapToolbar({
         </div>
       </div>
 
-      {/* Botones de acción */}
-      <div className="flex flex-wrap gap-2">
+      {/* Barra primaria móvil: solo las acciones de uso frecuente + acceso al resto */}
+      <div className="flex sm:hidden items-center gap-2">
+        <button
+          onClick={onToggleDrag}
+          data-tour="tour-drag-toggle"
+          title={isDragEnabled ? 'Desactivar movimiento de materias' : 'Activar movimiento de materias'}
+          className={`min-h-[40px] flex-1 rounded-lg px-3 text-sm font-semibold transition ${
+            isDragEnabled
+              ? (isDark
+                  ? 'border border-emerald-700/60 bg-emerald-950/50 text-emerald-100'
+                  : 'border border-emerald-300 bg-emerald-100 text-emerald-900')
+              : btnIdle
+          }`}
+        >
+          {isDragEnabled ? 'Movimientos activos' : 'Mover materias'}
+        </button>
+
+        <button
+          onClick={onUndoLastMove}
+          disabled={!canUndo}
+          title="Deshacer último movimiento"
+          className={`min-h-[40px] min-w-[44px] rounded-lg text-base ${
+            canUndo
+              ? btnIdle
+              : (isDark ? 'cursor-not-allowed bg-slate-800/40 text-slate-500' : 'cursor-not-allowed bg-slate-50 text-slate-300')
+          }`}
+        >
+          ↶
+        </button>
+
+        <button
+          onClick={onRedoLastMove}
+          disabled={!canRedo}
+          title="Rehacer último movimiento deshecho"
+          className={`min-h-[40px] min-w-[44px] rounded-lg text-base ${
+            canRedo
+              ? btnIdle
+              : (isDark ? 'cursor-not-allowed bg-slate-800/40 text-slate-500' : 'cursor-not-allowed bg-slate-50 text-slate-300')
+          }`}
+        >
+          ↷
+        </button>
+
+        <button
+          onClick={() => setShowMoreSheet(true)}
+          title="Más opciones"
+          className={`min-h-[40px] min-w-[44px] rounded-lg text-base font-semibold ${btnIdle}`}
+        >
+          ⋯
+        </button>
+      </div>
+
+      {/* Botones de acción (tablet / escritorio) — sin cambios respecto al comportamiento previo */}
+      <div className="hidden sm:flex sm:flex-wrap gap-2">
         <button onClick={onFormat} className={`${btnBase} ${btnIdle}`}>
           Formatear
         </button>
@@ -482,6 +537,95 @@ export default function CourseMapToolbar({
           resolveCourseDisplayNameByCode={resolveCourseDisplayNameByCode}
           theme={theme}
         />
+      )}
+
+      {/* Sheet móvil "Más": agrupa las acciones secundarias fuera de la barra primaria.
+          Sin AnimatePresence a propósito: con un hijo directo que no es el propio
+          componente motion, el exit no siempre dispara el desmontaje y el backdrop
+          fixed queda bloqueando toda la pantalla. Solo se anima la entrada. */}
+      {showMoreSheet && (
+          <div className="sm:hidden">
+            <div
+              className="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm"
+              onClick={() => setShowMoreSheet(false)}
+            />
+            <motion.div
+              initial={{ y: '100%' }}
+              animate={{ y: 0 }}
+              transition={{ type: 'spring', stiffness: 340, damping: 32 }}
+              className={`fixed inset-x-0 bottom-0 z-50 max-h-[75vh] overflow-y-auto rounded-t-2xl border-t p-3 pb-[calc(env(safe-area-inset-bottom)+12px)] ${
+                isDark ? 'border-slate-800 bg-slate-950 text-slate-100' : 'border-slate-200 bg-white text-slate-900'
+              }`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className={`mx-auto mb-2 h-1 w-10 rounded-full ${isDark ? 'bg-slate-700' : 'bg-slate-300'}`} />
+              <div className="mb-2 flex items-center justify-between">
+                <strong className="text-sm">Más opciones</strong>
+                <button
+                  onClick={() => setShowMoreSheet(false)}
+                  className={`rounded-md px-2 py-1 text-xs font-semibold ${btnIdle}`}
+                >
+                  Cerrar
+                </button>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <button onClick={() => { onFormat(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
+                  Formatear
+                </button>
+                <button onClick={() => { onResetLayout(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
+                  ↻ Restablecer orden
+                </button>
+                <button onClick={() => { onToggleHistoryPanel(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
+                  ☰ Historial
+                </button>
+                {isAreaApplicable && (
+                  <button onClick={() => { onToggleAreasPanel(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
+                    ⚑ Áreas
+                  </button>
+                )}
+                {showCreditCapToggle && (
+                  <button
+                    onClick={() => { onCreditCapToggle(); setShowMoreSheet(false) }}
+                    title={creditCapTitle}
+                    className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm font-semibold ${
+                      isDark
+                        ? (creditCapActive ? 'bg-amber-950/40 text-amber-200' : 'bg-slate-900 text-slate-200')
+                        : (creditCapActive ? 'bg-amber-50 text-amber-800' : 'bg-white text-slate-700')
+                    } border ${isDark ? 'border-slate-700' : 'border-slate-300'}`}
+                  >
+                    {creditCapLabel}
+                  </button>
+                )}
+                {hasTour && (
+                  <button onClick={() => { onStartTour(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
+                    🧭 Tutorial
+                  </button>
+                )}
+                <button onClick={() => { onOpenElectivasInfo(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
+                  Información sobre el pensum
+                </button>
+                <button onClick={() => { onExportPdf(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
+                  ⎙ Exportar PDF
+                </button>
+                <button onClick={() => { onGenerateShareLink(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
+                  ↗ Compartir enlace (beta)
+                </button>
+                <button
+                  onClick={() => { onClearAll(); setShowMoreSheet(false) }}
+                  className="danger-soft min-h-[44px] w-full rounded-lg px-3 text-left text-sm font-semibold"
+                >
+                  ∅ Limpiar todos
+                </button>
+                <button
+                  onClick={() => { window.open('mailto:ma.velandia2@uniandes.edu.co?subject=PensuMovil — Dudas y sugerencias', '_blank'); setShowMoreSheet(false) }}
+                  className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}
+                >
+                  Dudas / Sugerencias
+                </button>
+              </div>
+            </motion.div>
+          </div>
       )}
     </div>
   )

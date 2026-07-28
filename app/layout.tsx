@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 import ThemeToggle from '@/components/ThemeToggle'
@@ -9,6 +9,10 @@ export const metadata: Metadata = {
   icons: {
     icon: '/favicon.ico.png',
   },
+}
+
+export const viewport: Viewport = {
+  viewportFit: 'cover',
 }
 
 import { ThemeProvider } from "@/lib/themeContext";

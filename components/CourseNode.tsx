@@ -125,7 +125,7 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
     <div
       ref={setNodeRef}
       style={style}
-      className={`course-node relative flex ${compactMode ? compactClass : 'h-[92px] p-1.5 sm:h-[98px] sm:p-1.5'} ${isOverlay ? 'w-[138px] sm:w-[156px]' : 'w-full'} flex-shrink-0 flex-col gap-1 overflow-hidden rounded-md transition-all ${
+      className={`course-node relative flex ${compactMode ? compactClass : 'h-[104px] p-2 sm:h-[98px] sm:p-1.5'} ${isOverlay ? 'w-[138px] sm:w-[156px]' : 'w-full'} flex-shrink-0 flex-col gap-1 overflow-hidden rounded-md transition-all ${
         isDragging ? 'z-10 border-dashed opacity-50 scale-95 ring-2 ring-blue-500' : ''
       } ${status === 'locked' && !showSelectionAura && !dependencyKind ? 'opacity-45' : ''} ${isOver ? 'ring-1 ring-indigo-400' : ''} ${selectedRingClass} cursor-pointer`}
       onClick={handleClick}
@@ -232,7 +232,7 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
             type="button"
             onClick={handleDetailClick}
             data-tour="tour-course-detail"
-            className="ml-auto rounded-md border px-1.5 py-0.5 text-[8.5px] font-semibold leading-tight shadow-sm"
+            className="ml-auto min-h-[34px] rounded-md border px-3 py-2 text-[11px] font-semibold leading-tight shadow-sm sm:min-h-0 sm:px-1.5 sm:py-0.5 sm:text-[8.5px]"
             style={{
               borderColor: detailVisible ? 'rgba(14, 165, 233, 0.95)' : 'rgba(148, 163, 184, 0.9)',
               background: detailVisible ? 'linear-gradient(180deg, rgba(14, 165, 233, 0.95) 0%, rgba(2, 132, 199, 0.95) 100%)' : 'rgba(226, 232, 240, 0.92)',

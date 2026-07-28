@@ -1,5 +1,6 @@
 'use client'
 
+import { motion } from 'framer-motion'
 import type { Course, Indexes, CourseStatus } from '@/lib/types'
 import type { CourseAccent } from '@/lib/courseAccents'
 import ElectiveSelectorPanel from './ElectiveSelectorPanel'
@@ -211,7 +212,16 @@ export function CourseDetailMobilePanel(props: Readonly<CourseDetailPanelProps>)
   if (!selectedCourse) return null
 
   return (
-    <div className={`mt-3 rounded-xl border p-3 lg:hidden ${isDark ? 'border-slate-800 bg-slate-950/70 text-slate-100' : 'border-slate-200 bg-white text-slate-900'}`}>
+    <>
+      <div className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden" onClick={onClose} />
+      <motion.div
+        initial={{ y: '100%' }}
+        animate={{ y: 0 }}
+        transition={{ type: 'spring', stiffness: 340, damping: 32 }}
+        className={`fixed inset-x-0 bottom-0 z-50 max-h-[75vh] overflow-y-auto rounded-t-2xl border-t p-3 pb-[calc(env(safe-area-inset-bottom)+12px)] lg:hidden ${isDark ? 'border-slate-800 bg-slate-950/95 text-slate-100' : 'border-slate-200 bg-white text-slate-900'}`}
+        onClick={(e) => e.stopPropagation()}
+      >
+      <div className={`mx-auto mb-2 h-1 w-10 rounded-full ${isDark ? 'bg-slate-700' : 'bg-slate-300'}`} />
       <div className="mb-2 flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className={`text-[11px] uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
@@ -277,7 +287,8 @@ export function CourseDetailMobilePanel(props: Readonly<CourseDetailPanelProps>)
       >
         {isCompleted ? 'Marcar como pendiente' : 'Marcar completada'}
       </button>
-    </div>
+      </motion.div>
+    </>
   )
 }
 
