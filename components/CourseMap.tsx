@@ -65,6 +65,7 @@ import {
   isProfessionalElectiveCourse,
 } from '@/lib/services/optionalCoursesService'
 import { defaultTour } from '@/lib/tours/defaultTour'
+import { mobileTour } from '@/lib/tours/mobileTour'
 import { useGuidedTour } from '@/lib/hooks/useGuidedTour'
 import {
   resolveScienceElectivesSemester,
@@ -77,6 +78,8 @@ import type { CourseAccent } from '@/lib/courseAccents'
 import { AREA_ACCENTS, resolveAreaAccentKey } from '@/lib/courseAccents'
 import SemesterColumn from './SemesterColumn'
 import SemesterColumnsGrid from './course-map/SemesterColumnsGrid'
+import MobileSemesterList from './course-map/MobileSemesterList'
+import MoveCourseSheet from './course-map/MoveCourseSheet'
 import PlanPrintView from './course-map/PlanPrintView'
 import { useCourseNodeRenderer } from '@/lib/hooks/useCourseNodeRenderer'
 
@@ -117,6 +120,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const [showHistoryPanel, setShowHistoryPanel] = useState(false)
   const [isDragEnabled, setIsDragEnabled] = useState(false)
   const [selectedCourseCode, setSelectedCourseCode] = useState<string | null>(null)
+  const [moveSheetCourse, setMoveSheetCourse] = useState<Course | null>(null)
   const [extraCreditApproved, setExtraCreditApproved] = useState(false)
   const [nonReformedHighLoadApproved, setNonReformedHighLoadApproved] = useState(false)
 
@@ -133,7 +137,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     getCourseAreas,
   } = useAreaFilter(curriculumConfig)
 
-  const { startTour, hasTour, startTourIfFirstVisit } = useGuidedTour(defaultTour)
+  const { startTour, hasTour, startTourIfFirstVisit } = useGuidedTour(defaultTour, mobileTour)
 
   useEffect(() => {
     setMounted(true)
@@ -983,7 +987,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     return fromHomologations ?? code
   }, [indexes.courseMap, newCurriculumCourses, homologationsData])
 
-  const { renderSemesterCourses } = useCourseNodeRenderer({
+  const { renderSemesterCourses, renderSemesterCourseRows } = useCourseNodeRenderer({
     courseStatuses,
     resolveChoiceForCourse,
     replacedByMap,
@@ -1030,6 +1034,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     curriculumConfig,
     reformStatusLabel,
     onBack,
+    careerLabel,
+    viewLabel,
     onFormat: handleFormat,
     onResetLayout: resetLayout,
     isDragEnabled,
@@ -1093,7 +1099,10 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     theme,
     onToggleCourse: handleCourseCardClick,
     onClose: () => setInfoPanelCollapsed(true),
+    onRequestMove: setMoveSheetCourse,
   }
+
+  const moveSheetCurrentSemester = moveSheetCourse ? semesterByCourse.get(moveSheetCourse.code) : undefined
 
   return (
     <>
@@ -1101,7 +1110,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
       <div className={`grid min-h-[calc(100svh-1rem)] grid-cols-1 gap-3 sm:min-h-[calc(100svh-1.5rem)] ${dashboardColumnsClass}`}>
         <section className={`rounded-2xl border p-3 sm:p-4 min-h-0 flex flex-col ${theme === 'dark' ? 'border-slate-800 bg-slate-900/70' : 'border-slate-200 bg-white/95'}`}>
           <div className="mb-3 flex flex-col gap-3">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="hidden flex-wrap items-center gap-2 sm:flex">
               {onBack && (
                 <button
                   onClick={onBack}
@@ -1117,7 +1126,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               </span>
             </div>
 
-            <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
               <CourseMapToolbar {...toolbarProps} />
               <ProgressBar
                 progressPercent={progressPercent}
@@ -1130,6 +1139,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
           </div>
 
                     <main className="flex-1 min-h-0 overflow-auto">
+            <div className="hidden sm:block" data-testid="semester-columns-desktop">
             <SemesterColumnsGrid
               sensors={sensors}
               onDragStart={handleDragStart}
@@ -1174,10 +1184,55 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               infoPanelCollapsed={infoPanelCollapsed}
               prereqPathEdges={coursePathEdges}
             />
+            </div>
+
+            <MobileSemesterList
+              className="sm:hidden"
+              semesterOrder={semesterOrder}
+              laidOutCoursesBySemester={laidOutCoursesBySemester}
+              baseSemesters={baseSemesters}
+              customSemesters={customSemesters}
+              intersemestrals={intersemestrals}
+              semesterCredits={semesterCredits}
+              semesterTotalCredits={semesterTotalCredits}
+              displayLabelBySemester={displayLabelBySemester}
+              completedCourses={completedCourses}
+              isAreaApplicable={isAreaApplicable}
+              selectedAreas={selectedAreas}
+              getCourseAreas={getCourseAreas}
+              renderSemesterCourseRows={renderSemesterCourseRows}
+              onToggleIntersemestral={toggleIntersemestral}
+              onMarkSemesterComplete={handleMarkSemesterComplete}
+              onRemoveSemester={handleRemoveSemester}
+              moveEmptySemesterLeft={moveEmptySemesterLeft}
+              moveEmptySemesterRight={moveEmptySemesterRight}
+              onAppendSemester={handleAddSemester}
+              theme={theme}
+            />
           </main>
 
           {selectedCourse && !infoPanelCollapsed && (
             <CourseDetailMobilePanel {...detailPanelProps} />
+          )}
+
+          {moveSheetCourse && (
+            <MoveCourseSheet
+              course={moveSheetCourse}
+              currentSemester={moveSheetCurrentSemester}
+              semesterOrder={semesterOrder}
+              displayLabelBySemester={displayLabelBySemester}
+              semesterCredits={semesterCredits}
+              semesterTotalCredits={semesterTotalCredits}
+              intersemestrals={intersemestrals}
+              canMoveCourse={canMoveCourse}
+              resolveCourseDisplayNameByCode={resolveCourseDisplayNameByCode}
+              onConfirmMove={(targetSemester) => {
+                moveCourse(moveSheetCourse.code, targetSemester, (laidOutCoursesBySemester[targetSemester] ?? []).length)
+                setMoveSheetCourse(null)
+              }}
+              onClose={() => setMoveSheetCourse(null)}
+              theme={theme}
+            />
           )}
         </section>
 

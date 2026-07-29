@@ -1,5 +1,6 @@
 import { useCallback, type ReactNode } from 'react'
 import CourseNode from '@/components/CourseNode'
+import CourseListRow from '@/components/course-map/CourseListRow'
 import { useTheme } from '@/lib/themeContext'
 import type { Course, CourseStatus, CurriculumConfig } from '@/lib/types'
 import type { OptionalCourseChoice } from '@/lib/storage'
@@ -36,6 +37,24 @@ export type CourseNodeRendererDeps = {
   hasArea: (course: Course) => boolean
 }
 
+type CourseViewModel = {
+  status: CourseStatus
+  specialCount: 'electiva-prof' | 'cle' | null
+  creditDisplay?: string
+  replacedBy?: string
+  homologatedBy?: string
+  scienceHomologatedBy?: string
+  dependencyKind: 'prereq' | 'dependent' | 'coreq' | null
+  dependencyAccent?: string
+  areaAccent?: string
+  isDimmed: boolean
+  isPairSelected: boolean
+  isPairDetailVisible: boolean
+  selectTargetCode: string
+  hasUnifiedGroup: boolean
+  hideInlineMetaBadges: boolean
+}
+
 /**
  * Encapsula la logica de renderizado de tarjetas de curso dentro de una columna de
  * semestre: estado visual (locked/unlocked/completado), homologaciones, agrupacion de
@@ -46,18 +65,21 @@ export type CourseNodeRendererDeps = {
  * definido dentro del .map() de semestres (se recreaba en cada render, por cada
  * semestre). Ahora se llama una sola vez por render de CourseMap, y renderSemesterCourses
  * se invoca por semestre con la lista de cursos ya filtrada de ese semestre.
+ *
+ * El calculo de estado/badges (buildViewModel) es compartido entre la tarjeta de
+ * escritorio (CourseNode, via renderSemesterCourses) y la fila de lista movil
+ * (CourseListRow, via renderSemesterCourseRows) para no duplicar la logica de
+ * homologaciones/agrupacion entre ambas presentaciones.
  */
 export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
   const { theme } = useTheme()
 
-  const renderCourseNode = useCallback((
+  const buildViewModel = useCallback((
     course: Course,
-    compact = false,
     pairPrimaryCode?: string,
     pairPeer?: Course,
-    unifiedGroupCodes?: string[],
-    compactVariant: 'default' | 'slightly-larger' = 'default'
-  ): ReactNode => {
+    unifiedGroupCodes?: string[]
+  ): CourseViewModel => {
     const status = deps.courseStatuses.get(course.code) ?? 'locked'
     const choice = deps.resolveChoiceForCourse(course)
     const pairChoice = pairPeer ? deps.resolveChoiceForCourse(pairPeer) : undefined
@@ -147,7 +169,7 @@ export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
     const hideInlineMetaBadges = Boolean((pairPrimaryCode && pairPeer) || hasUnifiedGroup)
 
     const isPairSelected = hasUnifiedGroup
-      ? unifiedGroupCodes.includes(deps.selectedCourseCode ?? '')
+      ? unifiedGroupCodes!.includes(deps.selectedCourseCode ?? '')
       : pairPrimaryCode
         ? (deps.selectedCourseCode === pairPrimaryCode || deps.selectedCourseCode === course.code || (pairPeer ? deps.selectedCourseCode === pairPeer.code : false))
         : (deps.selectedCourseCode === course.code)
@@ -159,58 +181,129 @@ export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
         : (!deps.infoPanelCollapsed && deps.selectedCourseCode === course.code)
 
     const selectTargetCode = hasUnifiedGroup
-      ? (deps.selectedCourseCode && unifiedGroupCodes.includes(deps.selectedCourseCode) ? deps.selectedCourseCode : unifiedGroupCodes[0])
+      ? (deps.selectedCourseCode && unifiedGroupCodes!.includes(deps.selectedCourseCode) ? deps.selectedCourseCode : unifiedGroupCodes![0])
       : (pairPrimaryCode ?? course.code)
+
+    return {
+      status,
+      specialCount,
+      creditDisplay,
+      replacedBy: hideInlineMetaBadges ? undefined : replacedBy,
+      homologatedBy: hideInlineMetaBadges ? undefined : unifiedHomologatedBy,
+      scienceHomologatedBy: hideInlineMetaBadges ? undefined : unifiedScienceHomologatedBy,
+      dependencyKind,
+      dependencyAccent,
+      areaAccent,
+      isDimmed,
+      isPairSelected,
+      isPairDetailVisible,
+      selectTargetCode,
+      hasUnifiedGroup,
+      hideInlineMetaBadges,
+    }
+  }, [deps])
+
+  const handleCardClick = useCallback((
+    course: Course,
+    pairPrimaryCode: string | undefined,
+    pairPeer: Course | undefined,
+    unifiedGroupCodes: string[] | undefined,
+    selectTargetCode: string,
+    hasUnifiedGroup: boolean
+  ) => {
+    if (hasUnifiedGroup) {
+      deps.handleUnifiedGroupToggle(unifiedGroupCodes!)
+      deps.setSelectedCourseCode(selectTargetCode)
+      deps.setInfoPanelCollapsed(true)
+      return
+    }
+    if (pairPrimaryCode) {
+      const pairCodes = pairPeer?.code
+        ? [course.code, pairPeer.code]
+        : [pairPrimaryCode, course.code]
+      deps.handleUnifiedGroupToggle(pairCodes)
+      deps.setSelectedCourseCode(selectTargetCode)
+      deps.setInfoPanelCollapsed(true)
+      return
+    }
+    deps.setSelectedCourseCode(selectTargetCode)
+    deps.handleCourseCardClick(course)
+  }, [deps])
+
+  const handleDetailClickFor = useCallback((selectTargetCode: string) => {
+    const isSameCourse = deps.selectedCourseCode === selectTargetCode
+    deps.setSelectedCourseCode(selectTargetCode)
+    deps.setInfoPanelCollapsed(isSameCourse ? !deps.infoPanelCollapsed : false)
+  }, [deps])
+
+  const renderCourseNode = useCallback((
+    course: Course,
+    compact = false,
+    pairPrimaryCode?: string,
+    pairPeer?: Course,
+    unifiedGroupCodes?: string[],
+    compactVariant: 'default' | 'slightly-larger' = 'default'
+  ): ReactNode => {
+    const vm = buildViewModel(course, pairPrimaryCode, pairPeer, unifiedGroupCodes)
 
     return (
       <CourseNode
         key={course.code}
         course={course}
-        status={status}
-        specialCount={specialCount}
-        creditDisplay={creditDisplay}
+        status={vm.status}
+        specialCount={vm.specialCount}
+        creditDisplay={vm.creditDisplay}
         compact={compact}
         compactVariant={compactVariant}
-        replacedBy={hideInlineMetaBadges ? undefined : replacedBy}
-        homologatedBy={hideInlineMetaBadges ? undefined : unifiedHomologatedBy}
-        scienceHomologatedBy={hideInlineMetaBadges ? undefined : unifiedScienceHomologatedBy}
+        replacedBy={vm.replacedBy}
+        homologatedBy={vm.homologatedBy}
+        scienceHomologatedBy={vm.scienceHomologatedBy}
         curriculumConfig={deps.curriculumConfig}
         draggable={deps.isDragEnabled && deps.isDraggable(course)}
-        isSelected={isPairSelected}
-        detailVisible={isPairDetailVisible}
+        isSelected={vm.isPairSelected}
+        detailVisible={vm.isPairDetailVisible}
         infoPanelOpen={!deps.infoPanelCollapsed}
-        dependencyKind={dependencyKind}
-        dependencyAccent={dependencyAccent}
-        areaAccent={areaAccent}
-        isDimmed={isDimmed}
+        dependencyKind={vm.dependencyKind}
+        dependencyAccent={vm.dependencyAccent}
+        areaAccent={vm.areaAccent}
+        isDimmed={vm.isDimmed}
         theme={theme}
-        onClick={() => {
-          if (hasUnifiedGroup) {
-            deps.handleUnifiedGroupToggle(unifiedGroupCodes)
-            deps.setSelectedCourseCode(selectTargetCode)
-            deps.setInfoPanelCollapsed(true)
-            return
-          }
-          if (pairPrimaryCode) {
-            const pairCodes = pairPeer?.code
-              ? [course.code, pairPeer.code]
-              : [pairPrimaryCode, course.code]
-            deps.handleUnifiedGroupToggle(pairCodes)
-            deps.setSelectedCourseCode(selectTargetCode)
-            deps.setInfoPanelCollapsed(true)
-            return
-          }
-          deps.setSelectedCourseCode(selectTargetCode)
-          deps.handleCourseCardClick(course)
-        }}
-        onDetailClick={() => {
-          const isSameCourse = deps.selectedCourseCode === selectTargetCode
-          deps.setSelectedCourseCode(selectTargetCode)
-          deps.setInfoPanelCollapsed(isSameCourse ? !deps.infoPanelCollapsed : false)
-        }}
+        onClick={() => handleCardClick(course, pairPrimaryCode, pairPeer, unifiedGroupCodes, vm.selectTargetCode, vm.hasUnifiedGroup)}
+        onDetailClick={() => handleDetailClickFor(vm.selectTargetCode)}
       />
     )
-  }, [deps, theme])
+  }, [deps, theme, buildViewModel, handleCardClick, handleDetailClickFor])
+
+  const renderCourseRow = useCallback((
+    course: Course,
+    pairPrimaryCode?: string,
+    pairPeer?: Course,
+    unifiedGroupCodes?: string[]
+  ): ReactNode => {
+    const vm = buildViewModel(course, pairPrimaryCode, pairPeer, unifiedGroupCodes)
+
+    return (
+      <CourseListRow
+        key={course.code}
+        course={course}
+        status={vm.status}
+        specialCount={vm.specialCount}
+        creditDisplay={vm.creditDisplay}
+        replacedBy={vm.replacedBy}
+        homologatedBy={vm.homologatedBy}
+        scienceHomologatedBy={vm.scienceHomologatedBy}
+        isSelected={vm.isPairSelected}
+        detailVisible={vm.isPairDetailVisible}
+        dependencyKind={vm.dependencyKind}
+        dependencyAccent={vm.dependencyAccent}
+        areaAccent={vm.areaAccent}
+        isDimmed={vm.isDimmed}
+        theme={theme}
+        onClick={() => handleCardClick(course, pairPrimaryCode, pairPeer, unifiedGroupCodes, vm.selectTargetCode, vm.hasUnifiedGroup)}
+        onDetailClick={() => handleDetailClickFor(vm.selectTargetCode)}
+      />
+    )
+  }, [buildViewModel, theme, handleCardClick, handleDetailClickFor])
 
   const renderSemesterCourses = useCallback((semesterCourses: Course[]): ReactNode[] => {
     const rendered: ReactNode[] = []
@@ -341,5 +434,55 @@ export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
     return rendered
   }, [deps, theme, renderCourseNode])
 
-  return { renderSemesterCourses }
+  const renderSemesterCourseRows = useCallback((semesterCourses: Course[]): ReactNode[] => {
+    const rendered: ReactNode[] = []
+    for (let index = 0; index < semesterCourses.length; index += 1) {
+      const current = semesterCourses[index]
+      const next = semesterCourses[index + 1]
+
+      if (deps.isGroupableCLE(current)) {
+        const cleGroup: Course[] = [current]
+        let cursor = index + 1
+        while (cursor < semesterCourses.length && cleGroup.length < 4 && deps.isGroupableCLE(semesterCourses[cursor])) {
+          cleGroup.push(semesterCourses[cursor])
+          cursor += 1
+        }
+
+        if (cleGroup.length > 1) {
+          const cleGroupCodes = cleGroup.map(course => course.code)
+          rendered.push(
+            <div
+              key={`cle-row-group-${cleGroupCodes.join('-')}`}
+              className={`space-y-1 rounded-lg border border-dashed p-1.5 ${theme === 'dark' ? 'border-amber-600/80 bg-amber-950/20' : 'border-amber-500 bg-amber-100/50'}`}
+            >
+              {cleGroup.map(groupCourse => renderCourseRow(groupCourse, undefined, undefined, cleGroupCodes))}
+            </div>
+          )
+
+          index += cleGroup.length - 1
+          continue
+        }
+      }
+
+      if (next && deps.isPairableProfessionalElective(current) && deps.isPairableProfessionalElective(next)) {
+        rendered.push(
+          <div
+            key={`ep-row-pair-${current.code}-${next.code}`}
+            className={`space-y-1 rounded-lg border border-dashed p-1.5 ${theme === 'dark' ? 'border-rose-600/80 bg-rose-950/15' : 'border-rose-400 bg-rose-50/50'}`}
+          >
+            {renderCourseRow(current, current.code, next)}
+            {renderCourseRow(next, current.code, current)}
+          </div>
+        )
+        index += 1
+        continue
+      }
+
+      rendered.push(renderCourseRow(current))
+    }
+
+    return rendered
+  }, [deps, theme, renderCourseRow])
+
+  return { renderSemesterCourses, renderSemesterCourseRows }
 }

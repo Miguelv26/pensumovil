@@ -36,6 +36,12 @@ const COURSES: Course[] = [
 // Las queries se acotan a [data-testid="course-map-interactive"] porque PlanPrintView (la vista
 // de exportar a PDF) renderiza el mismo texto de cursos/semestres en paralelo, oculto solo por
 // CSS (`hidden print:block`), y jsdom no aplica esa visibilidad al hacer las queries de RTL.
+//
+// Dentro de ese contenedor, ademas, el carrusel de escritorio (SemesterColumnsGrid) y la lista
+// vertical movil (MobileSemesterList) renderizan los MISMOS cursos/semestres en paralelo (uno
+// oculto via `hidden sm:block` / `sm:hidden`, tambien invisible para jsdom) — por eso estos tests,
+// que ejercitan interacciones especificas del carrusel de escritorio (tarjetas .course-node, el
+// gap "+" entre columnas), acotan ademas a [data-testid="semester-columns-desktop"].
 describe('CourseMap smoke test', () => {
   beforeEach(() => {
     localStorage.clear()
@@ -59,11 +65,11 @@ describe('CourseMap smoke test', () => {
       expect(screen.queryByText('Cargando...')).toBeNull()
     })
 
-    const interactive = within(screen.getByTestId('course-map-interactive'))
-    expect(interactive.getByText('Semestre 1')).toBeTruthy()
-    expect(interactive.getByText('Semestre 2')).toBeTruthy()
-    expect(interactive.getByText('Curso Base')).toBeTruthy()
-    expect(interactive.getByText('Curso Dependiente')).toBeTruthy()
+    const desktop = within(screen.getByTestId('semester-columns-desktop'))
+    expect(desktop.getByText('Semestre 1')).toBeTruthy()
+    expect(desktop.getByText('Semestre 2')).toBeTruthy()
+    expect(desktop.getByText('Curso Base')).toBeTruthy()
+    expect(desktop.getByText('Curso Dependiente')).toBeTruthy()
   })
 
   it('toggles a course as completed when its card is clicked', async () => {
@@ -82,8 +88,8 @@ describe('CourseMap smoke test', () => {
       expect(screen.queryByText('Cargando...')).toBeNull()
     })
 
-    const interactive = within(screen.getByTestId('course-map-interactive'))
-    const baseCourseCard = interactive.getByText('Curso Base').closest('.course-node')
+    const desktop = within(screen.getByTestId('semester-columns-desktop'))
+    const baseCourseCard = desktop.getByText('Curso Base').closest('.course-node')
     expect(baseCourseCard).not.toBeNull()
 
     fireEvent.click(baseCourseCard as HTMLElement)
@@ -271,16 +277,16 @@ describe('insertar semestre entre columnas', () => {
       expect(screen.queryByText('Cargando...')).toBeNull()
     })
 
-    const interactive = within(screen.getByTestId('course-map-interactive'))
-    expect(interactive.queryByText('Semestre 3')).toBeNull()
+    const desktop = within(screen.getByTestId('semester-columns-desktop'))
+    expect(desktop.queryByText('Semestre 3')).toBeNull()
 
-    fireEvent.click(interactive.getByTitle('Insertar semestre aquí'))
+    fireEvent.click(desktop.getByTitle('Insertar semestre aquí'))
 
     await waitFor(() => {
-      expect(interactive.getByText('Semestre 3')).toBeTruthy()
+      expect(desktop.getByText('Semestre 3')).toBeTruthy()
     })
     // El semestre 2 original (con "Curso Dependiente") pasa a ser el 3; el nuevo, vacio, queda como "Semestre 2".
-    expect(interactive.getByText('Semestre 1')).toBeTruthy()
-    expect(interactive.getByText('Semestre 2')).toBeTruthy()
+    expect(desktop.getByText('Semestre 1')).toBeTruthy()
+    expect(desktop.getByText('Semestre 2')).toBeTruthy()
   })
 })

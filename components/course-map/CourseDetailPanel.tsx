@@ -52,6 +52,7 @@ export type CourseDetailPanelProps = {
   theme: 'dark' | 'light'
   onToggleCourse: (course: Course) => void
   onClose: () => void
+  onRequestMove?: (course: Course) => void
 }
 
 // ── Sub-bloque: badge de estado ───────────────────────────────────────────────
@@ -202,7 +203,10 @@ function HomologationCandidates({
 export function CourseDetailMobilePanel(props: Readonly<CourseDetailPanelProps>) {
   const {
     selectedCourse, selectedCourseStatus, selectedCanToggle,
-    completedCourses, indexes, theme, onToggleCourse, onClose,
+    completedCourses, indexes, theme, onToggleCourse, onClose, onRequestMove,
+    isOldCurriculum, selectedCourseHomologationCandidates, homologations, onDetailHomologationToggle,
+    isScientificElectiveCode, scienceElectiveSemesters, scienceElectivesSemester, onScienceElectiveToggle,
+    isEngineeringElectiveCode, engineeringElectiveSemesters, engineeringElectivesSemester, onEngineeringElectiveToggle,
   } = props
   const isDark = theme === 'dark'
   const prereqs = selectedCourse?.prereq ?? []
@@ -274,6 +278,60 @@ export function CourseDetailMobilePanel(props: Readonly<CourseDetailPanelProps>)
           </p>
         </div>
       </div>
+
+      {isScientificElectiveCode(selectedCourse.code) && (
+        <div className="mt-3">
+          <ElectiveSelectorPanel
+            kind="science"
+            semesters={scienceElectiveSemesters}
+            defaultOpenSemester={scienceElectivesSemester}
+            homologations={homologations}
+            selectedCourseCode={selectedCourse.code}
+            isElectiveCode={isScientificElectiveCode}
+            onToggle={onScienceElectiveToggle}
+            theme={theme}
+          />
+        </div>
+      )}
+
+      {isEngineeringElectiveCode(selectedCourse.code) && (
+        <div className="mt-3">
+          <ElectiveSelectorPanel
+            kind="engineering"
+            semesters={engineeringElectiveSemesters}
+            defaultOpenSemester={engineeringElectivesSemester}
+            homologations={homologations}
+            selectedCourseCode={selectedCourse.code}
+            isElectiveCode={isEngineeringElectiveCode}
+            onToggle={onEngineeringElectiveToggle}
+            theme={theme}
+          />
+        </div>
+      )}
+
+      {isOldCurriculum && selectedCourseHomologationCandidates.length > 0 && (
+        <div className="mt-3">
+          <HomologationCandidates
+            candidates={selectedCourseHomologationCandidates}
+            homologations={homologations}
+            selectedCourseCode={selectedCourse.code}
+            onToggle={onDetailHomologationToggle}
+            theme={theme}
+          />
+        </div>
+      )}
+
+      {onRequestMove && (
+        <button
+          type="button"
+          onClick={() => onRequestMove(selectedCourse)}
+          className={`mt-3 w-full rounded-lg border px-3 py-2 text-sm font-semibold transition ${
+            isDark ? 'border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800' : 'border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100'
+          }`}
+        >
+          ⇄ Mover a otro semestre
+        </button>
+      )}
 
       <button
         type="button"

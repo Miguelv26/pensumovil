@@ -24,6 +24,8 @@ export type CourseMapToolbarProps = {
   curriculumConfig?: CurriculumConfig
   reformStatusLabel: string
   onBack?: () => void
+  careerLabel?: string
+  viewLabel?: string
 
   // Acciones de layout
   onFormat: () => void
@@ -255,6 +257,8 @@ export default function CourseMapToolbar({
   curriculumConfig,
   reformStatusLabel,
   onBack,
+  careerLabel,
+  viewLabel,
   onFormat,
   onResetLayout,
   isDragEnabled,
@@ -316,8 +320,8 @@ export default function CourseMapToolbar({
 
   return (
     <div className={`rounded-xl border p-3 ${isDark ? 'border-slate-800 bg-slate-950/55' : 'border-slate-200 bg-slate-50/90'}`}>
-      {/* Header */}
-      <div className="mb-2 flex items-end justify-between gap-3">
+      {/* Header (tablet / escritorio) */}
+      <div className="mb-2 hidden items-end justify-between gap-3 sm:flex">
         <div>
           <p className={`text-[11px] uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
             Planificador de pensum
@@ -329,55 +333,33 @@ export default function CourseMapToolbar({
         </div>
       </div>
 
-      {/* Barra primaria móvil: solo las acciones de uso frecuente + acceso al resto */}
+      {/* Header compacto móvil: volver + título + menú "Más" */}
       <div className="flex sm:hidden items-center gap-2">
-        <button
-          onClick={onToggleDrag}
-          data-tour="tour-drag-toggle"
-          title={isDragEnabled ? 'Desactivar movimiento de materias' : 'Activar movimiento de materias'}
-          className={`min-h-[40px] flex-1 rounded-lg px-3 text-sm font-semibold transition ${
-            isDragEnabled
-              ? (isDark
-                  ? 'border border-emerald-700/60 bg-emerald-950/50 text-emerald-100'
-                  : 'border border-emerald-300 bg-emerald-100 text-emerald-900')
-              : btnIdle
-          }`}
-        >
-          {isDragEnabled ? 'Movimientos activos' : 'Mover materias'}
-        </button>
+        {onBack && (
+          <button
+            onClick={onBack}
+            data-tour="tour-change-plan"
+            title="Cambiar pensum"
+            className={`flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-base ${btnIdle}`}
+          >
+            ←
+          </button>
+        )}
 
-        <button
-          onClick={onUndoLastMove}
-          disabled={!canUndo}
-          title="Deshacer último movimiento"
-          className={`min-h-[40px] min-w-[44px] rounded-lg text-base ${
-            canUndo
-              ? btnIdle
-              : (isDark ? 'cursor-not-allowed bg-slate-800/40 text-slate-500' : 'cursor-not-allowed bg-slate-50 text-slate-300')
-          }`}
-        >
-          ↶
-        </button>
-
-        <button
-          onClick={onRedoLastMove}
-          disabled={!canRedo}
-          title="Rehacer último movimiento deshecho"
-          className={`min-h-[40px] min-w-[44px] rounded-lg text-base ${
-            canRedo
-              ? btnIdle
-              : (isDark ? 'cursor-not-allowed bg-slate-800/40 text-slate-500' : 'cursor-not-allowed bg-slate-50 text-slate-300')
-          }`}
-        >
-          ↷
-        </button>
+        <div className="min-w-0 flex-1">
+          <h2 className="truncate text-sm font-bold uppercase tracking-wide">Planificador Académico</h2>
+          <p className={`truncate text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+            {[careerLabel, viewLabel].filter(Boolean).join(' · ') || `Vista ${curriculumConfig?.viewId ?? 'principal'}`}
+          </p>
+        </div>
 
         <button
           onClick={() => setShowMoreSheet(true)}
+          data-tour="tour-mobile-menu"
           title="Más opciones"
-          className={`min-h-[40px] min-w-[44px] rounded-lg text-base font-semibold ${btnIdle}`}
+          className={`flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-lg font-semibold ${btnIdle}`}
         >
-          ⋯
+          ⋮
         </button>
       </div>
 
@@ -570,6 +552,20 @@ export default function CourseMapToolbar({
               </div>
 
               <div className="flex flex-col gap-1.5">
+                <button
+                  onClick={() => { onUndoLastMove(); setShowMoreSheet(false) }}
+                  disabled={!canUndo}
+                  className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${canUndo ? btnIdle : (isDark ? 'cursor-not-allowed bg-slate-800/40 text-slate-500' : 'cursor-not-allowed bg-slate-50 text-slate-300')}`}
+                >
+                  ↶ Deshacer último movimiento
+                </button>
+                <button
+                  onClick={() => { onRedoLastMove(); setShowMoreSheet(false) }}
+                  disabled={!canRedo}
+                  className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${canRedo ? btnIdle : (isDark ? 'cursor-not-allowed bg-slate-800/40 text-slate-500' : 'cursor-not-allowed bg-slate-50 text-slate-300')}`}
+                >
+                  ↷ Rehacer movimiento
+                </button>
                 <button onClick={() => { onFormat(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
                   Formatear
                 </button>
