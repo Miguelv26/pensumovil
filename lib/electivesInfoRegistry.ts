@@ -185,7 +185,7 @@ const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
       paragraphs: [
         'Regla 2026-2 (CBU): mínimo 5 cursos, 12 créditos y 2 áreas.',
         'Para este plan, Pensamiento Científico y Ciencia, Tecnología y Sociedad se consideran áreas equivalentes para el conteo por áreas.',
-        'Comunicación en 2026-2: se modela con el curso PCC-XXXX (Pensar, Comunicar y Colaborar) en prerrequisitos/correquisitos del mapa.',
+        'Comunicación en 2026-2: se modela con el curso CCOM-1100 (Pensar, Comunicar y Colaborar) en prerrequisitos/correquisitos del mapa.',
       ],
       note:
         'Nota de transparencia: este modal explica reglas del pensum activo; las validaciones oficiales siempre dependen de la normativa y revisión académica institucional.',

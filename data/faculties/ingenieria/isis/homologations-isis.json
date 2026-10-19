@@ -43,7 +43,7 @@
     "ISIS-3212": [
       "ISIS-3XXX"
     ],
-    "FISI-A": [
+    "FISI-1418": [
       "FISI-1528"
     ],
     "FISI-B": [
@@ -95,7 +95,7 @@
       "ISIS-3212"
     ],
     "FISI-1528": [
-      "FISI-A",
+      "FISI-1418",
       "FISI-B"
     ]
   },
@@ -129,7 +129,7 @@
     "ISIS-2611": "Aprendizaje de Máquina",
     "ISIS-3311": "Ciberseguridad",
     "ISIS-3212": "Tecnologías Emergentes para Ingeniería de Software",
-    "FISI-A": "Física A (Electromagnetismo)",
+    "FISI-1418": "Física A (Electromagnetismo)",
     "FISI-B": "Física B (Física para Computación Cuántica)"
   }
 }

@@ -256,7 +256,7 @@ export const NEW_CAREER_GENERAL_EDUCATION_TEMPLATE: Record<CbuModel, Course[]> =
       description: 'Segundo de los dos cursos CBU de libre elección (cualquier área).',
     },
     {
-      code: 'PCC-XXXX',
+      code: 'CCOM-1100',
       name: 'Pensar, Comunicar y Colaborar',
       credits: 3,
       prereq: [],

@@ -37,7 +37,7 @@
       ]
     },
     {
-      "code": "PCC-XXXX",
+      "code": "CCOM-1100",
       "name": "Pensar, Comunicar y Colaborar",
       "credits": 3,
       "prereq": [],
@@ -189,7 +189,7 @@
       "credits": 3,
       "prereq": [
         "ISIS-1225",
-        "PCC-XXXX"
+        "CCOM-1100"
       ],
       "coreq": [],
       "semester": 3,
@@ -207,7 +207,7 @@
         "MATE-1203"
       ],
       "coreq": [
-        "PCC-XXXX"
+        "CCOM-1100"
       ],
       "semester": 3,
       "description": "Introducir a los estudiantes en el tema de la Inteligencia Artificial, presentando los principales conceptos y técnicas para que en cursos posteriores puedan profundizar en ellos.",
@@ -230,11 +230,12 @@
       ]
     },
     {
-      "code": "FISI-A",
+      "code": "FISI-1418",
       "name": "Física A (Electromagnetismo)",
       "credits": 3,
       "prereq": [
-        "MATE-1203"
+        "MATE-1203",
+        "ISIS-1221"
       ],
       "coreq": [],
       "semester": 3,
@@ -438,7 +439,7 @@
       "name": "Física B (Física para Computación Cuántica)",
       "credits": 3,
       "prereq": [
-        "FISI-A",
+        "FISI-1418",
         "MATE-1105"
       ],
       "coreq": [],
@@ -502,7 +503,7 @@
         "ISIS-2311",
         "ISIS-1511",
         "ISIS-2212",
-        "PCC-XXXX",
+        "CCOM-1100",
         "RLEC"
       ],
       "coreq": [],
@@ -545,7 +546,7 @@
       "prereq": [
         "ISIS-2213",
         "ISIS-3311",
-        "PCC-XXXX",
+        "CCOM-1100",
         "RLEC"
       ],
       "coreq": [],
@@ -584,13 +585,13 @@
       ]
     },
     {
-      "code": "ISIS-3212",
+      "code": "ISIS-2214",
       "name": "Tecnologías Emergentes para Ingeniería de Software",
       "credits": 3,
       "prereq": [
-        "ISIS-2213",
-        "ISIS-2611",
-        "PCC-XXXX",
+        "ISIS-2212",
+        "ISIS-1611",
+        "CCOM-1100",
         "RLEC"
       ],
       "coreq": [],

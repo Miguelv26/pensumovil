@@ -245,11 +245,12 @@
       ]
     },
     {
-      "code": "FISI-A",
+      "code": "FISI-1418",
       "name": "Física A (Electromagnetismo)",
       "credits": 3,
       "prereq": [
-        "MATE-1203"
+        "MATE-1203",
+        "ISIS-1221"
       ],
       "coreq": [],
       "semester": 3,
@@ -453,7 +454,7 @@
       "name": "Física B (Física para Computación Cuántica)",
       "credits": 3,
       "prereq": [
-        "FISI-A",
+        "FISI-1418",
         "MATE-1105"
       ],
       "coreq": [],
@@ -599,12 +600,12 @@
       ]
     },
     {
-      "code": "ISIS-3212",
+      "code": "ISIS-2214",
       "name": "Tecnologías Emergentes para Ingeniería de Software",
       "credits": 3,
       "prereq": [
         "ISIS-2213",
-        "ISIS-2611",
+        "ISIS-1611",
         "ESCR-1102",
         "RLEC"
       ],
