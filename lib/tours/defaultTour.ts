@@ -11,7 +11,7 @@ export const defaultTour: TourStep[] = [
   {
     popover: {
       title: 'Bienvenido a PensuMovil',
-      description: 'Este tutorial rápido te muestra cómo planear tu carrera en unos pocos pasos. Puedes cerrarlo cuando quieras y volver a verlo con el botón "Tutorial".',
+      description: 'Este tutorial rápido te muestra cómo planear tu carrera en unos pocos pasos. Puedes cerrarlo cuando quieras y volver a verlo desde el menú "Más".',
     },
   },
   {
@@ -79,19 +79,17 @@ export const defaultTour: TourStep[] = [
     },
   },
   {
-    element: '[data-tour="tour-electivas-info"]',
+    element: '[data-tour="tour-more-menu"]',
     popover: {
-      title: 'Dudas sobre electivas y CLE',
-      description: 'Aquí encuentras las reglas de electivas, CLE y extracreditación de este pensum.',
+      title: 'Más opciones',
+      description: 'En este menú están la información del pensum (reglas de electivas, CLE y extracreditación), el historial de cambios, formatear o restablecer el orden, limpiar todo y este mismo tutorial.',
       side: 'bottom',
     },
   },
   {
-    element: '[data-tour="tour-trigger"]',
     popover: {
       title: '¡Listo!',
-      description: 'Puedes repetir este tutorial cuando quieras desde este mismo botón.',
-      side: 'bottom',
+      description: 'Puedes repetir este tutorial cuando quieras desde el menú "Más" → Tutorial.',
     },
   },
 ]

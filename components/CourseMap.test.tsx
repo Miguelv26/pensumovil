@@ -290,7 +290,7 @@ describe('exportar / compartir plan', () => {
   it('calls window.print when "Exportar PDF" is clicked', async () => {
     await renderMap()
 
-    fireEvent.click(screen.getByText('⎙ Exportar PDF'))
+    fireEvent.click(screen.getByRole('button', { name: /Exportar PDF/ }))
 
     expect(window.print).toHaveBeenCalledTimes(1)
   })
@@ -298,7 +298,7 @@ describe('exportar / compartir plan', () => {
   it('falls back to window.prompt with the share URL when navigator.clipboard is unavailable', async () => {
     await renderMap()
 
-    fireEvent.click(screen.getByText('↗ Compartir enlace (beta)'))
+    fireEvent.click(screen.getByRole('button', { name: /Compartir/ }))
 
     await waitFor(() => {
       expect(window.prompt).toHaveBeenCalledTimes(1)
@@ -313,7 +313,7 @@ describe('exportar / compartir plan', () => {
 
     await renderMap()
 
-    fireEvent.click(screen.getByText('↗ Compartir enlace (beta)'))
+    fireEvent.click(screen.getByRole('button', { name: /Compartir/ }))
 
     await waitFor(() => {
       expect(window.alert).toHaveBeenCalledWith(expect.stringContaining('Enlace copiado al portapapeles'))
@@ -370,6 +370,64 @@ describe('exportar / compartir plan', () => {
     expect(window.location.reload).not.toHaveBeenCalled()
     expect(getCompletedCourses(STORAGE_KEY).has('B')).toBe(true)
     expect(getCompletedCourses(STORAGE_KEY).has('A')).toBe(false)
+  })
+})
+
+// Menu "Mas" de la barra de escritorio: acciones secundarias detras de un boton con teclado.
+describe('menú "Más" de la barra de herramientas', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    vi.spyOn(window, 'alert').mockImplementation(() => {})
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+  })
+
+  async function renderMap() {
+    render(
+      <ThemeProvider>
+        <CourseMap
+          indexes={buildIndexes(COURSES)}
+          storageKey="test-coursemap-more-menu"
+          courses={COURSES}
+          helpPanelId={null}
+        />
+      </ThemeProvider>
+    )
+    await waitFor(() => {
+      expect(screen.queryByText('Cargando...')).toBeNull()
+    })
+  }
+
+  it('opens with focus on the first item, moves with arrows and closes on Escape returning focus', async () => {
+    await renderMap()
+    const trigger = screen.getByRole('button', { name: 'Más' })
+    expect(trigger.getAttribute('aria-expanded')).toBe('false')
+
+    fireEvent.click(trigger)
+    const menu = screen.getByRole('menu')
+    const items = within(menu).getAllByRole('menuitem')
+    expect(trigger.getAttribute('aria-expanded')).toBe('true')
+    expect(document.activeElement).toBe(items[0])
+
+    fireEvent.keyDown(menu, { key: 'ArrowUp' })
+    expect(document.activeElement).toBe(items[items.length - 1])
+    expect(items[items.length - 1].textContent).toContain('Limpiar todos')
+
+    fireEvent.keyDown(menu, { key: 'Escape' })
+    expect(screen.queryByRole('menu')).toBeNull()
+    expect(document.activeElement).toBe(trigger)
+  })
+
+  it('runs the selected action and closes the menu', async () => {
+    saveCompletedCourses(new Set(['A']), 'test-coursemap-more-menu')
+    await renderMap()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Más' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: /Limpiar todos/ }))
+
+    expect(screen.queryByRole('menu')).toBeNull()
+    await waitFor(() => {
+      expect(getCompletedCourses('test-coursemap-more-menu').size).toBe(0)
+    })
   })
 })
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { motion } from 'framer-motion'
 import type { CurriculumConfig } from '@/lib/types'
 import type { CourseAccent } from '@/lib/courseAccents'
@@ -287,6 +287,147 @@ function ProgressBar({
   )
 }
 
+// ── Menú "Más" (escritorio) ───────────────────────────────────────────────────
+
+type MoreMenuItem = {
+  key: string
+  label: string
+  icon: string
+  onSelect: () => void
+  title?: string
+  dataTour?: string
+  destructive?: boolean
+}
+
+function focusMenuItem(menu: HTMLElement | null, index: number) {
+  const items = menu?.querySelectorAll<HTMLElement>('[role="menuitem"]')
+  if (!items || items.length === 0) return
+  items[(index + items.length) % items.length].focus()
+}
+
+// Menú desplegable con el patrón "menu button" de WAI-ARIA: flechas, Inicio/Fin, Escape cierra y
+// devuelve el foco al botón, Tab o un clic afuera lo cierran sin robar el foco.
+function MoreMenu({
+  items,
+  triggerClassName,
+  theme,
+}: {
+  items: MoreMenuItem[]
+  triggerClassName: string
+  theme: 'dark' | 'light'
+}) {
+  const isDark = theme === 'dark'
+  const [open, setOpen] = useState(false)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const initialFocus = useRef<'first' | 'last'>('first')
+  const menuId = useId()
+
+  useEffect(() => {
+    if (!open) return
+    focusMenuItem(menuRef.current, initialFocus.current === 'first' ? 0 : -1)
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node
+      if (menuRef.current?.contains(target) || triggerRef.current?.contains(target)) return
+      setOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => document.removeEventListener('pointerdown', onPointerDown)
+  }, [open])
+
+  const openMenu = (focus: 'first' | 'last') => {
+    initialFocus.current = focus
+    setOpen(true)
+  }
+
+  const closeAndRestoreFocus = () => {
+    setOpen(false)
+    triggerRef.current?.focus()
+  }
+
+  const onTriggerKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); openMenu('first') }
+    if (e.key === 'ArrowUp') { e.preventDefault(); openMenu('last') }
+  }
+
+  const onMenuKeyDown = (e: KeyboardEvent) => {
+    const menuItems = Array.from(menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])
+    const current = menuItems.indexOf(document.activeElement as HTMLElement)
+    switch (e.key) {
+      case 'ArrowDown': e.preventDefault(); focusMenuItem(menuRef.current, current + 1); break
+      case 'ArrowUp':   e.preventDefault(); focusMenuItem(menuRef.current, current - 1); break
+      case 'Home':      e.preventDefault(); focusMenuItem(menuRef.current, 0); break
+      case 'End':       e.preventDefault(); focusMenuItem(menuRef.current, -1); break
+      case 'Escape':    e.preventDefault(); e.stopPropagation(); closeAndRestoreFocus(); break
+      case 'Tab':       setOpen(false); break
+    }
+  }
+
+  return (
+    <div className="relative">
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={() => (open ? setOpen(false) : openMenu('first'))}
+        onKeyDown={onTriggerKeyDown}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={open ? menuId : undefined}
+        data-tour="tour-more-menu"
+        title="Más opciones"
+        className={triggerClassName}
+      >
+        Más
+        <svg className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+        </svg>
+      </button>
+
+      {open && (
+        <motion.div
+          ref={menuRef}
+          id={menuId}
+          role="menu"
+          aria-label="Más opciones"
+          initial={{ opacity: 0, y: -4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.12 }}
+          onKeyDown={onMenuKeyDown}
+          className={`absolute right-0 top-full z-40 mt-1.5 w-64 rounded-xl border p-1.5 shadow-lg ${
+            isDark ? 'border-slate-700 bg-slate-900 text-slate-100 shadow-black/40' : 'border-slate-200 bg-white text-slate-800 shadow-slate-900/10'
+          }`}
+        >
+          {items.map(item => (
+            <div key={item.key}>
+              {item.destructive && (
+                <div role="separator" className={`my-1.5 h-px ${isDark ? 'bg-slate-700' : 'bg-slate-200'}`} />
+              )}
+              <button
+                type="button"
+                role="menuitem"
+                tabIndex={-1}
+                title={item.title}
+                data-tour={item.dataTour}
+                onClick={() => { closeAndRestoreFocus(); item.onSelect() }}
+                className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium outline-none transition ${
+                  item.destructive
+                    ? (isDark ? 'text-rose-300! hover:bg-rose-950/60 focus:bg-rose-950/60' : 'text-rose-700 hover:bg-rose-50 focus:bg-rose-50')
+                    : (isDark ? 'hover:bg-slate-800 focus:bg-slate-800' : 'hover:bg-slate-100 focus:bg-slate-100')
+                }`}
+              >
+                <span className={`w-4 text-center ${item.destructive ? '' : (isDark ? 'text-slate-400' : 'text-slate-500')}`} aria-hidden="true">
+                  {item.icon}
+                </span>
+                {item.label}
+              </button>
+            </div>
+          ))}
+        </motion.div>
+      )}
+    </div>
+  )
+}
+
 // ── Componente principal ──────────────────────────────────────────────────────
 
 export default function CourseMapToolbar({
@@ -335,28 +476,26 @@ export default function CourseMapToolbar({
   const isDark = theme === 'dark'
   const [showMoreSheet, setShowMoreSheet] = useState(false)
 
-  const btnBase  = `rounded-lg px-3 py-1.5 text-sm transition`
   const btnIdle  = isDark ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-  const btnEditing = isDark ? 'bg-amber-500/20 text-amber-200 ring-1 ring-amber-400/50' : 'bg-amber-100 text-amber-900 ring-1 ring-amber-300'
+  const btnEditing = isDark ? 'border-amber-400/50 bg-amber-500/20 text-amber-200 ring-1 ring-amber-400/50' : 'border-amber-300 bg-amber-100 text-amber-900 ring-1 ring-amber-300'
+
+  // Barra de escritorio: botones de una sola altura (h-8) para que todo quepa en una fila.
+  const btnBar     = 'inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/70'
+  const btnOutline = isDark ? 'border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+  const btnActive  = isDark ? 'border-sky-700/70 bg-sky-950/60 text-sky-100' : 'border-sky-300 bg-sky-50 text-sky-900'
+  const btnDragOn  = isDark ? 'border-emerald-700/60 bg-emerald-950/50 text-emerald-100' : 'border-emerald-300 bg-emerald-50 text-emerald-900'
+  const btnPrimary = 'border-sky-600 bg-sky-600 text-white hover:bg-sky-700 hover:border-sky-700'
+  const btnIcon    = 'flex w-7 items-center justify-center text-base transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-500/70'
+  const btnIconIdle     = isDark ? 'bg-slate-900 text-slate-200 hover:bg-slate-800' : 'bg-white text-slate-700 hover:bg-slate-100'
+  // `!` en los colores de texto: globals.css fuerza `.theme-dark button { color }` por fuera de las capas de Tailwind.
+  const btnIconDisabled = isDark ? 'cursor-not-allowed bg-slate-900/40 text-slate-600!' : 'cursor-not-allowed bg-slate-50 text-slate-300'
   const { toggleTheme } = useTheme()
   const editsContext = useCurriculumEditsContext()
   const isEditing = editsContext?.isEditing ?? false
   const toggleEditing = () => editsContext?.setEditing(!isEditing)
 
   return (
-    <div className={`rounded-xl border p-3 ${isDark ? 'border-slate-800 bg-slate-950/55' : 'border-slate-200 bg-slate-50/90'}`}>
-      {/* Header (tablet / escritorio) */}
-      <div className="mb-2 hidden items-end justify-between gap-3 sm:flex">
-        <div>
-          <p className={`text-[11px] uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-            Planificador de pensum
-          </p>
-          <h2 className="text-lg font-bold leading-tight">{careerLabel ?? 'Pensum'}</h2>
-          <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-            {viewLabel ?? `Vista ${curriculumConfig?.viewId ?? 'principal'}`}
-          </p>
-        </div>
-      </div>
+    <div className={`@container rounded-xl border p-3 ${isDark ? 'border-slate-800 bg-slate-950/55' : 'border-slate-200 bg-slate-50/90'}`}>
 
       {/* Header compacto móvil: volver + título + menú "Más" */}
       <div className="flex sm:hidden items-center gap-2">
@@ -388,129 +527,127 @@ export default function CourseMapToolbar({
         </button>
       </div>
 
-      {/* Botones de acción (tablet / escritorio) — sin cambios respecto al comportamiento previo */}
-      <div className="hidden sm:flex sm:flex-wrap gap-2">
-        <button onClick={onFormat} className={`${btnBase} ${btnIdle}`}>
-          Formatear
-        </button>
+      {/* Barra de escritorio: titulo + una sola fila de acciones. Las secundarias viven en "Más". */}
+      <div className="hidden flex-wrap items-center justify-between gap-x-4 gap-y-2.5 sm:flex">
+        <div className="min-w-0">
+          <h2 className="truncate text-base font-bold leading-tight">{careerLabel ?? 'Pensum'}</h2>
+          <p className={`truncate text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+            {viewLabel ?? `Vista ${curriculumConfig?.viewId ?? 'principal'}`}
+          </p>
+        </div>
 
-        <button onClick={onResetLayout} className={`${btnBase} ${btnIdle}`}>
-          ↻ Restablecer orden
-        </button>
-
-        <button
-          onClick={onToggleDrag}
-          data-tour="tour-drag-toggle"
-          title={isDragEnabled ? 'Desactivar movimiento de materias' : 'Activar movimiento de materias'}
-          className={`${btnBase} font-semibold ${
-            isDragEnabled
-              ? (isDark
-                  ? 'border border-emerald-700/60 bg-emerald-950/50 text-emerald-100'
-                  : 'border border-emerald-300 bg-emerald-100 text-emerald-900')
-              : btnIdle
-          }`}
-        >
-          {isDragEnabled ? 'Movimientos activos' : 'Movimientos inactivos'}
-        </button>
-
-        <button
-          onClick={onUndoLastMove}
-          disabled={!canUndo}
-          title="Deshacer último movimiento"
-          className={`${btnBase} ${
-            canUndo
-              ? btnIdle
-              : (isDark
-                  ? 'cursor-not-allowed bg-slate-800/40 text-slate-500'
-                  : 'cursor-not-allowed bg-slate-50 text-slate-300')
-          }`}
-        >
-          ↶ Deshacer
-        </button>
-
-        <button
-          onClick={onRedoLastMove}
-          disabled={!canRedo}
-          title="Rehacer último movimiento deshecho"
-          className={`${btnBase} ${
-            canRedo
-              ? btnIdle
-              : (isDark
-                  ? 'cursor-not-allowed bg-slate-800/40 text-slate-500'
-                  : 'cursor-not-allowed bg-slate-50 text-slate-300')
-          }`}
-        >
-          ↷ Rehacer
-        </button>
-
-        <button
-          onClick={onToggleHistoryPanel}
-          title="Mostrar historial de cambios"
-          className={`${btnBase} ${btnIdle}`}
-        >
-          ☰ Historial
-        </button>
-
-        {isAreaApplicable && (
+        <div className="flex flex-wrap items-center gap-1">
           <button
-            onClick={onToggleAreasPanel}
-            title={showAreasPanel ? 'Ocultar panel de Áreas' : 'Mostrar panel de Áreas'}
-            className={`${btnBase} ${showAreasPanel ? btnIdle : 'opacity-80'}`}
+            type="button"
+            onClick={onToggleDrag}
+            aria-pressed={isDragEnabled}
+            data-tour="tour-drag-toggle"
+            title={isDragEnabled ? 'Desactivar movimiento de materias' : 'Activar movimiento de materias'}
+            className={`${btnBar} ${isDragEnabled ? btnDragOn : btnOutline}`}
           >
-            ⚑ Áreas
+            <span
+              className={`relative h-4 w-7 flex-shrink-0 rounded-full transition-colors ${
+                isDragEnabled ? 'bg-emerald-500' : (isDark ? 'bg-slate-600' : 'bg-slate-300')
+              }`}
+              aria-hidden="true"
+            >
+              <span className={`absolute top-0.5 h-3 w-3 rounded-full bg-white shadow transition-all ${isDragEnabled ? 'left-3.5' : 'left-0.5'}`} />
+            </span>
+            Movimientos
           </button>
-        )}
 
-        {hasTour && (
-          <button onClick={onStartTour} data-tour="tour-trigger" className={`${btnBase} ${btnIdle}`}>
-            🧭 Tutorial
-          </button>
-        )}
+          <div className={`inline-flex h-8 overflow-hidden rounded-lg border ${isDark ? 'border-slate-700' : 'border-slate-200'}`}>
+            <button
+              type="button"
+              onClick={onUndoLastMove}
+              disabled={!canUndo}
+              aria-label="Deshacer último movimiento"
+              title="Deshacer último movimiento"
+              className={`${btnIcon} ${canUndo ? btnIconIdle : btnIconDisabled}`}
+            >
+              ↶
+            </button>
+            <span className={`w-px ${isDark ? 'bg-slate-700' : 'bg-slate-200'}`} aria-hidden="true" />
+            <button
+              type="button"
+              onClick={onRedoLastMove}
+              disabled={!canRedo}
+              aria-label="Rehacer último movimiento deshecho"
+              title="Rehacer último movimiento deshecho"
+              className={`${btnIcon} ${canRedo ? btnIconIdle : btnIconDisabled}`}
+            >
+              ↷
+            </button>
+          </div>
 
-        <button onClick={onOpenElectivasInfo} data-tour="tour-electivas-info" className={`${btnBase} ${btnIdle}`}>
-          Información sobre el pensum
-        </button>
+          {isAreaApplicable && (
+            <button
+              type="button"
+              onClick={onToggleAreasPanel}
+              aria-pressed={showAreasPanel}
+              title={showAreasPanel ? 'Ocultar panel de Áreas' : 'Mostrar panel de Áreas'}
+              className={`${btnBar} ${showAreasPanel ? btnActive : btnOutline}`}
+            >
+              <span aria-hidden="true">⚑</span> Áreas
+            </button>
+          )}
 
-        {editsContext && (
+          {editsContext && (
+            <button
+              type="button"
+              onClick={toggleEditing}
+              aria-pressed={isEditing}
+              title="Corrige tu propia versión del pensum: prerrequisitos, créditos, cursos nuevos"
+              className={`${btnBar} ${isEditing ? btnEditing : btnOutline}`}
+            >
+              <span aria-hidden="true">✎</span>
+              <span>
+                {isEditing ? 'Terminar' : 'Editar'}
+                <span className="hidden @3xl:inline"> {isEditing ? 'edición' : 'pensum'}</span>
+              </span>
+            </button>
+          )}
+
           <button
-            onClick={toggleEditing}
-            aria-pressed={isEditing}
-            title="Corrige tu propia versión del pensum: prerrequisitos, créditos, cursos nuevos"
-            className={`${btnBase} ${isEditing ? btnEditing : btnIdle}`}
+            type="button"
+            onClick={onExportPdf}
+            title="Exportar el plan actual como PDF para imprimir o guardar"
+            aria-label="Exportar PDF"
+            className={`${btnBar} ${btnOutline}`}
           >
-            ✎ {isEditing ? 'Terminar edición' : 'Editar pensum'}
+            <span aria-hidden="true">⎙</span>
+            <span><span className="hidden @3xl:inline">Exportar </span>PDF</span>
           </button>
-        )}
 
-        <button
-          onClick={onExportPdf}
-          title="Exportar el plan actual como PDF para imprimir o guardar"
-          className={`${btnBase} ${btnIdle}`}
-        >
-          ⎙ Exportar PDF
-        </button>
-
-        <button
-          onClick={onGenerateShareLink}
-          title="Genera un enlace con tu progreso actual: guárdalo o compártelo para no perderlo"
-          className={`${btnBase} ${btnIdle}`}
-        >
-          ↗ Compartir enlace (beta)
-        </button>
-
-        <button
-          onClick={onClearAll}
-          className="danger-soft rounded-lg px-3 py-1.5 text-sm font-semibold transition"
-        >
-          ∅ Limpiar todos
-        </button>
           <button
-          onClick={() => window.open('mailto:ma.velandia2@uniandes.edu.co?subject=PensuMovil — Dudas y sugerencias', '_blank')}
-          title="Dudas y sugerencias: Correo"
-          className={`${btnBase} ${btnIdle}`}
-        >
-          Dudas / Sugerencias
-        </button>
+            type="button"
+            onClick={onGenerateShareLink}
+            title="Compartir enlace (beta): genera un enlace con tu progreso actual; guárdalo o compártelo para no perderlo"
+            className={`${btnBar} ${btnPrimary}`}
+          >
+            <span aria-hidden="true">↗</span> Compartir
+          </button>
+
+          <MoreMenu
+            theme={theme}
+            triggerClassName={`${btnBar} ${btnOutline}`}
+            items={[
+              { key: 'format', icon: '▦', label: 'Formatear', onSelect: onFormat },
+              { key: 'reset', icon: '↻', label: 'Restablecer orden', onSelect: onResetLayout },
+              { key: 'history', icon: '☰', label: showHistoryPanel ? 'Ocultar historial' : 'Historial de cambios', onSelect: onToggleHistoryPanel },
+              { key: 'info', icon: 'ⓘ', label: 'Información sobre el pensum', onSelect: onOpenElectivasInfo, dataTour: 'tour-electivas-info' },
+              ...(hasTour ? [{ key: 'tour', icon: '🧭', label: 'Tutorial', onSelect: onStartTour, dataTour: 'tour-trigger' }] : []),
+              {
+                key: 'feedback',
+                icon: '✉',
+                label: 'Dudas / Sugerencias',
+                title: 'Dudas y sugerencias: Correo',
+                onSelect: () => window.open('mailto:ma.velandia2@uniandes.edu.co?subject=PensuMovil — Dudas y sugerencias', '_blank'),
+              },
+              { key: 'clear', icon: '∅', label: 'Limpiar todos', onSelect: onClearAll, destructive: true, title: 'Desmarca todos los cursos completados' },
+            ]}
+          />
+        </div>
       </div>
 
       {/* Panel de áreas */}
