@@ -79,7 +79,8 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
     transform: CSS.Transform.toString(transform),
     transition,
     background: colors.bg,
-    border: `2px solid ${colors.border}`,
+    // Bloqueada: borde punteado + candado en vez de bajar la opacidad (que dejaba el texto ilegible).
+    border: `2px ${status === 'locked' ? 'dashed' : 'solid'} ${colors.border}`,
     boxShadow: showSelectionAura
       ? '0 0 0 2px rgba(14, 165, 233, 0.98), 0 0 0 5px rgba(14, 165, 233, 0.25), 0 0 14px rgba(14, 165, 233, 0.28)'
       : isDragging
@@ -130,7 +131,7 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
       style={style}
       className={`course-node relative flex ${compactMode ? compactClass : 'h-[104px] p-2 sm:h-[98px] sm:p-1.5'} ${isOverlay ? 'w-[138px] sm:w-[156px]' : 'w-full'} flex-shrink-0 flex-col gap-1 overflow-hidden rounded-md transition-all ${
         isDragging ? 'z-10 border-dashed opacity-50 scale-95 ring-2 ring-blue-500' : ''
-      } ${status === 'locked' && !showSelectionAura && !dependencyKind ? 'opacity-45' : ''} ${isOver ? 'ring-1 ring-indigo-400' : ''} ${selectedRingClass} cursor-pointer`}
+      } ${isOver ? 'ring-1 ring-indigo-400' : ''} ${selectedRingClass} cursor-pointer`}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       data-dnd-draggable={draggable ? 'true' : 'false'}
@@ -217,38 +218,44 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
         </span>
       )}
 
-      <div className={`grid h-full pl-1 ${compactMode ? 'grid-rows-[auto_auto]' : 'grid-rows-[auto_minmax(0,1fr)_auto_auto]'} gap-0.5 text-[11px] leading-[1.1] sm:text-[11px]`} style={{ color: colors.text }}>
-        <p className="text-[11px] font-bold leading-tight sm:text-[11px] truncate" style={{ color: colors.text }}>
-          {course.code}
+      <div className={`grid h-full pl-1 ${compactMode ? 'grid-rows-[auto_auto]' : 'grid-rows-[auto_minmax(0,1fr)_auto]'} gap-0.5 text-[11px] leading-[1.1] sm:text-[11px]`} style={{ color: colors.text }}>
+        <p className="flex items-center gap-1 truncate text-[11px] font-bold leading-tight sm:text-[11px]" style={{ color: colors.text }}>
+          {status === 'locked' && (
+            <svg className="h-3 w-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-label="Bloqueada">
+              <rect x="4" y="11" width="16" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+          )}
+          <span className="truncate">{course.code}</span>
         </p>
-        <p className={`${compactMode ? 'hidden' : 'line-clamp-2'} overflow-hidden text-[11px] font-medium leading-tight sm:text-[11px]`} style={{ color: colors.text }}>
+        <p className={`${compactMode ? 'hidden' : 'line-clamp-2'} overflow-hidden text-[12px] font-semibold leading-tight`} style={{ color: colors.text }}>
           {course.name}
         </p>
-        <div className="flex items-center justify-between text-[11px] font-semibold sm:text-[11px]" style={{ color: colors.text }}>
-          <span>{specialCount === 'electiva-prof' ? '2' : (creditDisplay ?? `${course.credits}`)}</span>
-          {status === 'completed' && (
-            <span className="text-sm font-bold" style={{ color: colors.text }}>✓</span>
-          )}
+        {/* Creditos, check y boton de detalle en una sola fila: deja espacio al nombre para 2 lineas. */}
+        <div className="flex items-center justify-between gap-1 text-[11px] font-semibold sm:text-[11px]" style={{ color: colors.text }}>
+          <span>{specialCount === 'electiva-prof' ? '2' : (creditDisplay ?? `${course.credits}`)} cr</span>
+          <span className="flex items-center gap-1">
+            {status === 'completed' && (
+              <span className="text-sm font-bold leading-none" style={{ color: colors.text }}>✓</span>
+            )}
+            {!compactMode && (
+              <button
+                type="button"
+                onClick={handleDetailClick}
+                data-tour="tour-course-detail"
+                className="min-h-[34px] rounded-md border px-3 py-2 text-[11px] font-semibold leading-tight shadow-sm sm:min-h-0 sm:px-1.5 sm:py-0.5 sm:text-[9px]"
+                style={{
+                  borderColor: detailVisible ? 'rgba(14, 165, 233, 0.95)' : 'rgba(148, 163, 184, 0.9)',
+                  background: detailVisible ? 'linear-gradient(180deg, rgba(14, 165, 233, 0.95) 0%, rgba(2, 132, 199, 0.95) 100%)' : 'rgba(226, 232, 240, 0.92)',
+                  color: detailVisible ? 'rgb(248, 250, 252)' : 'rgb(15, 23, 42)',
+                }}
+                title={detailVisible ? 'Ocultar detalle de materia' : 'Ver detalle de materia'}
+              >
+                {detailVisible ? 'Ocultar' : 'Detalle'}
+              </button>
+            )}
+          </span>
         </div>
-
-        {!compactMode && (
-        <div className="mt-0.5 flex items-end gap-1">
-          <button
-            type="button"
-            onClick={handleDetailClick}
-            data-tour="tour-course-detail"
-            className="ml-auto min-h-[34px] rounded-md border px-3 py-2 text-[11px] font-semibold leading-tight shadow-sm sm:min-h-0 sm:px-1.5 sm:py-0.5 sm:text-[8.5px]"
-            style={{
-              borderColor: detailVisible ? 'rgba(14, 165, 233, 0.95)' : 'rgba(148, 163, 184, 0.9)',
-              background: detailVisible ? 'linear-gradient(180deg, rgba(14, 165, 233, 0.95) 0%, rgba(2, 132, 199, 0.95) 100%)' : 'rgba(226, 232, 240, 0.92)',
-              color: detailVisible ? 'rgb(248, 250, 252)' : 'rgb(15, 23, 42)',
-            }}
-            title={detailVisible ? 'Ocultar detalle de materia' : 'Ver detalle de materia'}
-          >
-            {detailVisible ? 'Ocultar' : 'Detalle'}
-          </button>
-        </div>
-        )}
       </div>
     </div>
   )

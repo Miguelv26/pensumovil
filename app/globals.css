@@ -5,8 +5,8 @@
 @import "driver.js/dist/driver.css";
 
 :root {
-  --font-display: "Sora", "Trebuchet MS", "Segoe UI", sans-serif;
-  --font-body: "Nunito Sans", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-display: "Sora Variable", "Sora", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-body: "Nunito Sans Variable", "Nunito Sans", "Segoe UI", "Helvetica Neue", sans-serif;
   --bg: 255 255 255;
   --surface: #ffffff;
   --surface-2: #f8fafc;

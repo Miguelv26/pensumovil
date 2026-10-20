@@ -149,7 +149,7 @@ function CourseListRow({
             </span>
           )}
         </div>
-        <p className="truncate text-sm font-bold leading-tight" style={{ color: colors.text }}>
+        <p className="line-clamp-2 text-sm font-bold leading-tight" style={{ color: colors.text }}>
           {course.name}
         </p>
         {badgeText && (

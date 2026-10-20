@@ -36,6 +36,14 @@ export default function ThemeToggle() {
         return;
       }
 
+      // En celular el mapa tiene su propio encabezado con menu "Mas" (que incluye el cambio de
+      // tema): el boton flotante se superponia a ese menu.
+      if (window.innerWidth < 640) {
+        setHideInPensum(true);
+        setDynamicRight(null);
+        return;
+      }
+
       // Verificar si el panel de detalle esta abierto (visible) y mover el toggle a su izquierda
       const detailPanel = document.querySelector('[data-course-detail-panel="true"]') as HTMLElement | null;
       const isPanelVisible = detailPanel && window.getComputedStyle(detailPanel).display !== 'none' && window.innerWidth >= 1024;

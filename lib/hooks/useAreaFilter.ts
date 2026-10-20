@@ -12,7 +12,8 @@ import { AREA_ACCENTS, resolveAreaAccentKey } from '@/lib/courseAccents'
  * entre el bloque de useState inicial y la zona de cálculo de acentos de curso.
  */
 export function useAreaFilter(curriculumConfig?: CurriculumConfig) {
-  const [showAreasPanel, setShowAreasPanel] = useState(true)
+  // Cerrado por defecto: abierto empujaba el mapa media pantalla hacia abajo.
+  const [showAreasPanel, setShowAreasPanel] = useState(false)
 
   // ISIS 2025/2026 conserva un fallback global (AREA_ACCENTS) por compatibilidad con datos
   // existentes de antes de que curriculumConfig.areas existiera como campo.

@@ -6,6 +6,7 @@ import type { CurriculumConfig } from '@/lib/types'
 import type { CourseAccent } from '@/lib/courseAccents'
 import { AREA_ACCENTS, resolveAreaAccentKey, hexToRgba } from '@/lib/courseAccents'
 import { useCurriculumEditsContext } from '@/lib/curriculumEditsContext'
+import { useTheme } from '@/lib/themeContext'
 
 // ── Tipos ─────────────────────────────────────────────────────────────────────
 
@@ -319,6 +320,7 @@ export default function CourseMapToolbar({
   const btnBase  = `rounded-lg px-3 py-1.5 text-sm transition`
   const btnIdle  = isDark ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
   const btnEditing = isDark ? 'bg-amber-500/20 text-amber-200 ring-1 ring-amber-400/50' : 'bg-amber-100 text-amber-900 ring-1 ring-amber-300'
+  const { toggleTheme } = useTheme()
   const editsContext = useCurriculumEditsContext()
   const isEditing = editsContext?.isEditing ?? false
   const toggleEditing = () => editsContext?.setEditing(!isEditing)
@@ -331,9 +333,9 @@ export default function CourseMapToolbar({
           <p className={`text-[11px] uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
             Planificador de pensum
           </p>
-          <h2 className="text-base font-bold">Gestión Académica</h2>
+          <h2 className="text-lg font-bold leading-tight">{careerLabel ?? 'Pensum'}</h2>
           <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-            Vista {curriculumConfig?.viewId ?? 'principal'}
+            {viewLabel ?? `Vista ${curriculumConfig?.viewId ?? 'principal'}`}
           </p>
         </div>
       </div>
@@ -352,9 +354,9 @@ export default function CourseMapToolbar({
         )}
 
         <div className="min-w-0 flex-1">
-          <h2 className="truncate text-sm font-bold uppercase tracking-wide">Planificador Académico</h2>
+          <h2 className="truncate text-sm font-bold leading-tight">{careerLabel ?? 'Planificador de pensum'}</h2>
           <p className={`truncate text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-            {[careerLabel, viewLabel].filter(Boolean).join(' · ') || `Vista ${curriculumConfig?.viewId ?? 'principal'}`}
+            {viewLabel ?? `Vista ${curriculumConfig?.viewId ?? 'principal'}`}
           </p>
         </div>
 
@@ -633,6 +635,9 @@ export default function CourseMapToolbar({
                   className="danger-soft min-h-[44px] w-full rounded-lg px-3 text-left text-sm font-semibold"
                 >
                   ∅ Limpiar todos
+                </button>
+                <button onClick={() => { toggleTheme(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
+                  {isDark ? '☀ Tema claro' : '☾ Tema oscuro'}
                 </button>
                 <button
                   onClick={() => { window.open('mailto:ma.velandia2@uniandes.edu.co?subject=PensuMovil — Dudas y sugerencias', '_blank'); setShowMoreSheet(false) }}

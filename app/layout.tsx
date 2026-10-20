@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from 'next'
+// Fuentes servidas desde el propio sitio (antes solo se declaraban y nunca se cargaban).
+import '@fontsource-variable/nunito-sans'
+import '@fontsource-variable/sora'
 import './globals.css'
 
 import ThemeToggle from '@/components/ThemeToggle'
