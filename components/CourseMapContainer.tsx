@@ -1,8 +1,12 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import CourseMap from '@/components/CourseMap'
+import ProposeEditsModal from '@/components/course-map/ProposeEditsModal'
 import { buildIndexes } from '@/lib/graph'
+import { applyCurriculumEdits, findEditIssues, type CurriculumEdits, type CurriculumEditsBase } from '@/lib/curriculumEdits'
+import { CurriculumEditsProvider, type CurriculumEditsContextValue } from '@/lib/curriculumEditsContext'
+import { useCurriculumEdits } from '@/lib/hooks/useCurriculumEdits'
 import type { CoursesDataset, CurriculumConfig, CurriculumRuleset } from '@/lib/types'
 import type { Homologations } from '@/lib/homologations'
 import type { ScienceElectivesDataset } from '@/lib/scienceElectives'
@@ -21,7 +25,10 @@ type CourseMapContainerProps = {
   helpPanelId?: string | null
   helpPanelRuleset?: CurriculumRuleset
   onBackHref?: string
+  editsBase?: CurriculumEditsBase
 }
+
+const EMPTY_COURSES: CoursesDataset['courses'] = []
 
 export default function CourseMapContainer({
   dataset,
@@ -36,10 +43,44 @@ export default function CourseMapContainer({
   helpPanelId,
   helpPanelRuleset,
   onBackHref,
+  editsBase,
 }: CourseMapContainerProps) {
-  const indexes = useMemo(() => (dataset ? buildIndexes(dataset.courses) : null), [dataset])
+  const officialCourses = dataset?.courses ?? EMPTY_COURSES
+  const base = useMemo<CurriculumEditsBase>(
+    () => editsBase ?? { faculty: 'local', career: 'local', view: curriculumConfig.viewId || 'local' },
+    [editsBase, curriculumConfig.viewId],
+  )
+  const { edits, ready, updateCourse, addCourse, removeCourse, revertCourse, resetAll } = useCurriculumEdits(storageKey ?? '', base, officialCourses)
+  const [isEditing, setEditing] = useState(false)
+  const [showProposal, setShowProposal] = useState(false)
 
-  if (!indexes || !dataset || !storageKey) {
+  const { courses: editedCourses, skipped } = useMemo(() => applyCurriculumEdits(officialCourses, edits), [officialCourses, edits])
+  const indexes = useMemo(() => (dataset ? buildIndexes(editedCourses) : null), [dataset, editedCourses])
+
+  const previewIssues = useCallback(
+    (candidate: CurriculumEdits) => findEditIssues(applyCurriculumEdits(officialCourses, candidate).courses, officialCourses),
+    [officialCourses],
+  )
+
+  const editsContextValue = useMemo<CurriculumEditsContextValue>(() => ({
+    officialCourses,
+    editedCourses,
+    edits,
+    skipped,
+    isEditing,
+    setEditing,
+    previewIssues,
+    updateCourse,
+    addCourse,
+    removeCourse,
+    revertCourse,
+    resetAll,
+    openProposal: () => setShowProposal(true),
+  }), [officialCourses, editedCourses, edits, skipped, isEditing, previewIssues, updateCourse, addCourse, removeCourse, revertCourse, resetAll])
+
+  // Hasta leer las ediciones de localStorage no se monta el mapa: useCourseLayout limpia el layout
+  // guardado contra los codigos presentes, y perderia las posiciones de los cursos agregados.
+  if (!indexes || !dataset || !storageKey || !ready) {
     return (
       <div className="flex h-screen items-center justify-center bg-gray-100 px-4">
         <p className="text-center text-base text-gray-500 sm:text-xl">Cargando pensum...</p>
@@ -50,6 +91,7 @@ export default function CourseMapContainer({
   const handleBack = onBackHref ? () => { window.location.href = onBackHref } : undefined
 
   return (
+    <CurriculumEditsProvider value={editsContextValue}>
     <CourseMap
       indexes={indexes}
       storageKey={storageKey}
@@ -58,12 +100,16 @@ export default function CourseMapContainer({
       viewLabel={viewLabel}
       helpPanelId={helpPanelId}
       helpPanelRuleset={helpPanelRuleset}
-      courses={dataset.courses}
+      courses={editedCourses}
       scienceElectivesData={scienceElectivesData}
       engineeringElectivesData={engineeringElectivesData}
       homologationsData={homologationsData}
       referenceNewCurriculumCourses={referenceNewCurriculumCourses}
       onBack={handleBack}
     />
+    {showProposal && (
+      <ProposeEditsModal careerLabel={careerLabel} viewLabel={viewLabel} onClose={() => setShowProposal(false)} />
+    )}
+    </CurriculumEditsProvider>
   )
 }

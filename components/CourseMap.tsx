@@ -101,12 +101,15 @@ export type CourseMapProps = {
 }
 
 import { useTheme } from "@/lib/themeContext"
+import { useCurriculumEditsContext } from "@/lib/curriculumEditsContext"
+import CurriculumEditsBanner from "@/components/course-map/CurriculumEditsBanner"
 
 export default function CourseMap({ indexes, storageKey, curriculumConfig, helpPanelId, helpPanelRuleset, isOldCurriculum: isOldCurriculumProp, courses, scienceElectivesData, engineeringElectivesData, homologationsData: homologationsDataProp, referenceNewCurriculumCourses, careerLabel, viewLabel, onBack }: Readonly<CourseMapProps>) {
   // Fallback temporal de compatibilidad cuando el padre aun no provee datasets.
   const homologationsData: Homologations = homologationsDataProp ?? { newToOld: {}, oldToNew: {} }
   const newCurriculumCourses = referenceNewCurriculumCourses ?? []
   const { theme } = useTheme();
+  const isEditing = useCurriculumEditsContext()?.isEditing ?? false
   const [completedCourses, setCompletedCourses] = useState<Set<string>>(new Set())
   const [mounted, setMounted] = useState(false)
   const [optionalChoices, setOptionalChoices] = useState<Map<string, OptionalCourseChoice>>(new Map())
@@ -1016,6 +1019,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     handleCourseCardClick,
     isGroupableCLE,
     hasArea: (course) => getCourseAreas(course).length > 0,
+    isEditing,
   })
 
   if (!mounted) {
@@ -1137,6 +1141,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               />
             </div>
           </div>
+
+          <CurriculumEditsBanner theme={theme} />
 
                     <main className="flex-1 min-h-0 overflow-auto">
             <div className="hidden sm:block" data-testid="semester-columns-desktop">

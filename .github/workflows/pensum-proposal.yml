@@ -1,0 +1,95 @@
+name: Propuesta de pensum
+
+# Convierte un issue "Propuesta de cambio al pensum" en un pull request validado.
+# El cuerpo del issue es entrada no confiable: solo pasa por variables de entorno (nunca
+# interpolado en un `run:`) y el script solo parsea un bloque JSON.
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: pensum-proposal-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  proposal:
+    if: >-
+      github.event.issue.state == 'open' &&
+      (contains(github.event.issue.labels.*.name, 'propuesta-pensum') || startsWith(github.event.issue.title, '[Propuesta]'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+
+      - name: Install
+        run: npm ci
+
+      - name: Aplicar propuesta
+        id: apply
+        continue-on-error: true
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          SUMMARY_PATH: ${{ runner.temp }}/summary.md
+        run: npx tsx Scripts/apply-pensum-proposal.ts
+
+      - name: Validar todos los datasets
+        id: tests
+        if: steps.apply.outputs.ok == 'true'
+        continue-on-error: true
+        run: npm run test:run
+
+      - name: Crear o actualizar el pull request
+        id: pr
+        if: steps.apply.outputs.ok == 'true' && steps.tests.outcome == 'success'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: propuesta/issue-${{ github.event.issue.number }}
+          add-paths: ${{ steps.apply.outputs.file }}
+          commit-message: "Propuesta de pensum (issue #${{ github.event.issue.number }})"
+          title: "Propuesta de pensum: issue #${{ github.event.issue.number }}"
+          body: |
+            Cambios propuestos desde la página en #${{ github.event.issue.number }}. Validados con `npm run test:run`.
+
+            Revisa la fuente citada en el issue antes de hacer merge.
+
+            Closes #${{ github.event.issue.number }}
+          labels: propuesta-pensum
+          delete-branch: true
+
+      - name: Comentar el resultado en el issue
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          SUMMARY_PATH: ${{ runner.temp }}/summary.md
+          TESTS_OUTCOME: ${{ steps.tests.outcome }}
+          PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+        with:
+          script: |
+            const fs = require('fs')
+            let body = fs.existsSync(process.env.SUMMARY_PATH)
+              ? fs.readFileSync(process.env.SUMMARY_PATH, 'utf8')
+              : '❌ El bot no pudo procesar la propuesta. El mantenedor revisará el error en GitHub Actions.'
+            if (process.env.TESTS_OUTCOME === 'failure') {
+              body += '\n\n❌ Los cambios no pasan la validación de los pensums (requisitos de grado o formato). El mantenedor revisará el detalle.'
+            }
+            if (process.env.PR_URL) {
+              body += `\n\n🔀 Pull request listo para revisión: ${process.env.PR_URL}`
+            }
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            })

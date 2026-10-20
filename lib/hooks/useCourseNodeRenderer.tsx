@@ -35,6 +35,8 @@ export type CourseNodeRendererDeps = {
   handleCourseCardClick: (course: Course) => void
   isGroupableCLE: (course: Course) => boolean
   hasArea: (course: Course) => boolean
+  // En modo "Editar pensum" el clic selecciona el curso para editarlo en vez de marcarlo.
+  isEditing?: boolean
 }
 
 type CourseViewModel = {
@@ -211,6 +213,11 @@ export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
     selectTargetCode: string,
     hasUnifiedGroup: boolean
   ) => {
+    if (deps.isEditing) {
+      deps.setSelectedCourseCode(course.code)
+      deps.setInfoPanelCollapsed(false)
+      return
+    }
     if (hasUnifiedGroup) {
       deps.handleUnifiedGroupToggle(unifiedGroupCodes!)
       deps.setSelectedCourseCode(selectTargetCode)

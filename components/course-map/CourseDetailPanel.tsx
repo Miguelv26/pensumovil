@@ -4,6 +4,8 @@ import { motion } from 'framer-motion'
 import type { Course, Indexes, CourseStatus } from '@/lib/types'
 import type { CourseAccent } from '@/lib/courseAccents'
 import ElectiveSelectorPanel from './ElectiveSelectorPanel'
+import CourseEditForm from './CourseEditForm'
+import { useCurriculumEditsContext } from '@/lib/curriculumEditsContext'
 
 // ── Tipos ─────────────────────────────────────────────────────────────────────
 
@@ -200,6 +202,18 @@ function HomologationCandidates({
 // Usar en CourseMap justo antes de </section>, guardado con:
 //   {selectedCourse && !infoPanelCollapsed && <CourseDetailMobilePanel ... />}
 
+// ── Sub-bloque: formulario de edicion (solo en modo "Editar pensum") ───────────
+
+function EditFormSlot({ course, theme, className }: { course: Course | null; theme: 'dark' | 'light'; className?: string }) {
+  const editsContext = useCurriculumEditsContext()
+  if (!course || !editsContext?.isEditing) return null
+  return (
+    <div className={className}>
+      <CourseEditForm key={course.code} course={course} theme={theme} />
+    </div>
+  )
+}
+
 export function CourseDetailMobilePanel(props: Readonly<CourseDetailPanelProps>) {
   const {
     selectedCourse, selectedCourseStatus, selectedCanToggle,
@@ -246,6 +260,8 @@ export function CourseDetailMobilePanel(props: Readonly<CourseDetailPanelProps>)
           </button>
         </div>
       </div>
+
+      <EditFormSlot course={selectedCourse} theme={theme} className="mb-3" />
 
       <div className="mb-2 flex flex-wrap items-center gap-2 text-[11px]">
         <span className={`rounded px-2 py-0.5 font-semibold ${isDark ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-700'}`}>
@@ -407,6 +423,8 @@ export function CourseDetailDesktopPanel(props: Readonly<CourseDetailPanelProps>
           <StatusBadge status={selectedCourseStatus} theme={theme} />
         </div>
       </div>
+
+      <EditFormSlot course={selectedCourse} theme={theme} className="mt-4" />
 
       {/* Body */}
       <div className="mt-4 space-y-4 text-sm">

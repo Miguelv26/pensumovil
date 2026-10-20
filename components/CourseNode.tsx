@@ -5,6 +5,7 @@ import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { Course, CourseStatus, CurriculumConfig } from '@/lib/types'
 import { isElectiveLikeCourse } from '@/lib/services/optionalCoursesService'
+import { CourseEditMarkBadge, useCourseEditMark, useCurriculumEditsContext } from '@/lib/curriculumEditsContext'
 
 const STATUS_COLORS: Record<CourseStatus, { bg: string; border: string; text: string }> = {
   completed: {
@@ -60,6 +61,8 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
     disabled: !draggable,
   })
 
+  const editMark = useCourseEditMark(course.code)
+  const isEditing = useCurriculumEditsContext()?.isEditing ?? false
   const colors = STATUS_COLORS[status]
   const dragHandleProps = useMemo(() => (draggable ? { ...listeners, ...attributes } : {}), [draggable, listeners, attributes])
   const showSelectionAura = isSelected && detailVisible
@@ -132,11 +135,13 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
       onKeyDown={handleKeyDown}
       data-dnd-draggable={draggable ? 'true' : 'false'}
       data-course-code={course.code}
-      title={isDragging ? 'Arrastrando... suelta para soltar' : draggable ? 'Haz clic para marcar/desmarcar, o arrastra para mover' : 'Haz clic para marcar/desmarcar como completada'}
+      title={isDragging ? 'Arrastrando... suelta para soltar' : isEditing ? 'Haz clic para editar esta materia' : draggable ? 'Haz clic para marcar/desmarcar, o arrastra para mover' : 'Haz clic para marcar/desmarcar como completada'}
       role="button"
       tabIndex={0}
       {...dragHandleProps}
     >
+      <CourseEditMarkBadge mark={editMark} className="absolute right-0.5 top-0.5 z-40" />
+
       {course.isOptional && !isElectiveLikeCourse(course, curriculumConfig) && (
         <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-500 text-[10px] font-bold text-white shadow-sm" title="Materia opcional">
           ?

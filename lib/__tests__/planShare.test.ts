@@ -10,6 +10,16 @@ import {
   type SharedPlanPayload,
 } from '@/lib/planShare'
 import { getCompletedCourses, hasExistingProgress, saveCompletedCourses } from '@/lib/storage'
+import { readCurriculumEdits, writeCurriculumEdits } from '@/lib/hooks/useCurriculumEdits'
+import type { CurriculumEdits } from '@/lib/curriculumEdits'
+
+const SAMPLE_EDITS: CurriculumEdits = {
+  v: 1,
+  base: { faculty: 'ingenieria', career: 'isis', view: '2025' },
+  edited: { 'ISIS-1225': { credits: 4 } },
+  added: [],
+  removed: ['ISIS-1001'],
+}
 
 function buildPayload(overrides: Partial<SharedPlanPayload> = {}): SharedPlanPayload {
   return {
@@ -135,5 +145,40 @@ describe('collectCurrentPlanPayload / applySharedPlanPayload', () => {
 
     expect(getCompletedCourses(storageKey).has('ISIS-1001')).toBe(true)
     expect(hasExistingProgress(storageKey)).toBe(true)
+  })
+})
+
+describe('curriculum edits in shared plans', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
+  it('round-trips edits through the encoded link', () => {
+    const payload = buildPayload({ edits: SAMPLE_EDITS })
+    expect(decodeSharedPlan(encodeSharedPlan(payload))?.edits).toEqual(SAMPLE_EDITS)
+  })
+
+  it('keeps old links without edits valid', () => {
+    const decoded = decodeSharedPlan(encodeSharedPlan(buildPayload()))
+    expect(decoded).not.toBeNull()
+    expect(decoded?.edits).toBeUndefined()
+  })
+
+  it('drops corrupt edits but keeps the rest of the plan', () => {
+    const corrupt = { ...buildPayload(), edits: { v: 1, base: { faculty: '../x', career: 'isis', view: '2025' } } }
+    const decoded = decodeSharedPlan(encodeSharedPlan(corrupt as unknown as SharedPlanPayload))
+    expect(decoded?.completedCourses).toEqual(['ISIS-1001', 'ISIS-1221'])
+    expect(decoded?.edits).toBeUndefined()
+  })
+
+  it('collects stored edits and writes them back when applied', () => {
+    const storageKey = 'ingenieria-isis-ediciones'
+    writeCurriculumEdits(storageKey, SAMPLE_EDITS)
+    const payload = collectCurrentPlanPayload(storageKey)
+    expect(payload.edits).toEqual(SAMPLE_EDITS)
+
+    localStorage.clear()
+    applySharedPlanPayload(payload)
+    expect(readCurriculumEdits(storageKey)).toEqual(SAMPLE_EDITS)
   })
 })

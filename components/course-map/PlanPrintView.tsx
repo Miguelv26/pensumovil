@@ -1,4 +1,6 @@
 import type { Course } from '@/lib/types'
+import { useCurriculumEditsContext } from '@/lib/curriculumEditsContext'
+import { countEdits } from '@/lib/curriculumEdits'
 
 export type PlanPrintViewProps = {
   careerLabel?: string
@@ -26,6 +28,7 @@ export default function PlanPrintView({
   completedCourses = new Set(),
 }: Readonly<PlanPrintViewProps>) {
   const generatedAt = new Date()
+  const editCount = countEdits(useCurriculumEditsContext()?.edits)
 
   return (
     <div className="plan-print-page p-6 pb-10">
@@ -36,6 +39,11 @@ export default function PlanPrintView({
           {viewLabel ? ` — ${viewLabel}` : ''}
         </h1>
         <p className="text-xs text-slate-500">Generado el {generatedAt.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+        {editCount > 0 && (
+          <p className="mt-1 text-xs font-semibold text-amber-700">
+            Versión editada por el estudiante: {editCount} {editCount === 1 ? 'cambio' : 'cambios'} respecto al pensum oficial.
+          </p>
+        )}
       </header>
 
       {semesterOrder.map(semester => {

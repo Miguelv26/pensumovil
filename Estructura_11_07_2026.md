@@ -60,7 +60,6 @@ pensumovil/
 │   │   ├── ElectiveSelectorPanel.tsx # Selector de electivas (science/engineering)
 │   │   ├── SemesterColumnsGrid.tsx   # DndContext + grid de columnas + DragOverlay
 │   │   └── PlanPrintView.tsx         # Vista de solo lectura para exportar/imprimir el plan (window.print())
-│   └── help/                         # Paneles de ayuda por carrera/ruleset
 │
 ├── data/
 │   └── faculties/
@@ -80,7 +79,6 @@ pensumovil/
     ├── engineeringElectives.ts       # Carga de electivas de ingeniería
     ├── datasetValidation.ts          # Valida forma de catálogo, cursos, homologaciones, electivas
     ├── electivesInfoRegistry.ts      # Contenido informativo (Formación Ética, Prueba de Logro) por ruleset
-    ├── helpPanelRegistry.ts          # Resuelve el panel de ayuda por helpPanelId
     ├── courseAccents.ts              # Colores y accents por área curricular
     ├── curriculumConfig.ts           # Configuración del pensum (créditos, políticas)
     ├── careerRulesetConfigRegistry.ts # Políticas declarativas por ruleset
@@ -89,10 +87,14 @@ pensumovil/
     ├── useCourseLayout.ts            # Hook: layout de semestres, drag & drop, historial
     ├── storage.ts                    # Persistencia en localStorage
     ├── planShare.ts                  # Codifica/decodifica el plan (localStorage + layout) en un hash de URL compartible (usa `lz-string`)
+    ├── curriculumEdits.ts            # Ediciones personales del pensum como patch sobre el oficial (aplicar, diff, validar, sanitizar)
+    ├── curriculumEditsContext.tsx    # Contexto del modo "Editar pensum" (lo provee CourseMapContainer)
+    ├── pensumProposal.ts             # Arma/lee el issue de GitHub para proponer cambios al pensum oficial
     ├── themeContext.tsx              # Contexto de tema claro/oscuro
     ├── types.ts                      # Tipos compartidos del dominio
     ├── hooks/
     │   ├── useHomologationSync.ts    # Sincroniza homologaciones entre pensums
+    │   ├── useCurriculumEdits.ts     # Estado + persistencia de las ediciones personales del pensum
     │   ├── useAreaFilter.ts          # Filtro de áreas curriculares del mapa
     │   ├── useCourseDragAndDrop.ts   # Valida orden de prerrequisitos al arrastrar
     │   ├── useCourseMapModals.ts     # Estado de los modales de CourseMap
@@ -459,11 +461,9 @@ fueron eliminados — si ves referencias a ellos en documentación antigua, est�
 | Strings mágicos legacy | `lib/curriculumConfig.ts` | Fallbacks que inspeccionan `viewId === 'antiguo'` o `storageKey.includes('2025')`. Se mantienen por retrocompatibilidad con localStorage existente de usuarios |
 | Tests de componentes/hooks extraídos | `lib/__tests__/`, `components/` | `CourseMap`, `OptionalCourseModal` y `ReverseHomologationModal` ya tienen tests. Siguen sin tests propios: `CourseDetailPanel`, `CourseMapToolbar`, `ElectiveSelectorPanel`, `SemesterColumn`, `SemesterColumnsGrid`, `HomologationModal`, `ElectivasInfoModal`, y los hooks `useHomologationSync`, `useCourseDragAndDrop`, `useCourseMapModals`, `useCourseNodeRenderer`, `useAreaFilter` |
 | Scraper de electivas sin alertas | `Scripts/update-electivas-reguladas.mjs` | Sí tiene manejo de errores real (valida `res.ok`, falla si no extrae ninguna sección de electivas), pero si el HTML de origen cambia sutilmente y el scraping "funciona" con datos parciales o vacíos, no hay notificación de fallo en el workflow de GitHub Actions |
-| Sin `.nvmrc`/`engines` | `package.json` | Los workflows de CI fijan Node 20, pero nada lo documenta/exige para desarrollo local |
 
 ### Backlog de producto
 
 | Funcionalidad | Descripción |
 |---|---|
-| Redo | `undoLastMove` está implementado pero no `redo` |
 | Reglas de grado completas | Inglés, deporte y mínimos por área no se validan en la UI (los datos y tipos ya existen) |

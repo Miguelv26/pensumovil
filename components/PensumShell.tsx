@@ -6,6 +6,7 @@ import type { CoursesDataset, CurriculumConfig } from '@/lib/types'
 import type { Homologations } from '@/lib/homologations'
 import type { ScienceElectivesDataset } from '@/lib/scienceElectives'
 import type { EngineeringElectivesDataset } from '@/lib/engineeringElectives'
+import type { CurriculumEditsBase } from '@/lib/curriculumEdits'
 import Link from 'next/link'
 
 type Props = {
@@ -24,6 +25,7 @@ type Props = {
   careerLabel?: string
   viewLabel?: string
   onBackHref?: string
+  editsBase?: CurriculumEditsBase
 }
 
 export default function PensumShell({
@@ -42,6 +44,7 @@ export default function PensumShell({
   careerLabel,
   viewLabel,
   onBackHref,
+  editsBase,
 }: Props) {
   if (mode === 'homologations') {
     return (
@@ -83,6 +86,7 @@ export default function PensumShell({
         helpPanelId={curriculumConfig.helpPanel}
         helpPanelRuleset={curriculumConfig.ruleset}
         onBackHref={onBackHref}
+        editsBase={editsBase}
       />
     </>
   )

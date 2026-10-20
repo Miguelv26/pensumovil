@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import type { CurriculumConfig } from '@/lib/types'
 import type { CourseAccent } from '@/lib/courseAccents'
 import { AREA_ACCENTS, resolveAreaAccentKey, hexToRgba } from '@/lib/courseAccents'
+import { useCurriculumEditsContext } from '@/lib/curriculumEditsContext'
 
 // ── Tipos ─────────────────────────────────────────────────────────────────────
 
@@ -317,6 +318,10 @@ export default function CourseMapToolbar({
 
   const btnBase  = `rounded-lg px-3 py-1.5 text-sm transition`
   const btnIdle  = isDark ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+  const btnEditing = isDark ? 'bg-amber-500/20 text-amber-200 ring-1 ring-amber-400/50' : 'bg-amber-100 text-amber-900 ring-1 ring-amber-300'
+  const editsContext = useCurriculumEditsContext()
+  const isEditing = editsContext?.isEditing ?? false
+  const toggleEditing = () => editsContext?.setEditing(!isEditing)
 
   return (
     <div className={`rounded-xl border p-3 ${isDark ? 'border-slate-800 bg-slate-950/55' : 'border-slate-200 bg-slate-50/90'}`}>
@@ -465,6 +470,17 @@ export default function CourseMapToolbar({
           Información sobre el pensum
         </button>
 
+        {editsContext && (
+          <button
+            onClick={toggleEditing}
+            aria-pressed={isEditing}
+            title="Corrige tu propia versión del pensum: prerrequisitos, créditos, cursos nuevos"
+            className={`${btnBase} ${isEditing ? btnEditing : btnIdle}`}
+          >
+            ✎ {isEditing ? 'Terminar edición' : 'Editar pensum'}
+          </button>
+        )}
+
         <button
           onClick={onExportPdf}
           title="Exportar el plan actual como PDF para imprimir o guardar"
@@ -601,6 +617,11 @@ export default function CourseMapToolbar({
                 <button onClick={() => { onOpenElectivasInfo(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
                   Información sobre el pensum
                 </button>
+                {editsContext && (
+                  <button onClick={() => { toggleEditing(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${isEditing ? btnEditing : btnIdle}`}>
+                    ✎ {isEditing ? 'Terminar edición' : 'Editar pensum'}
+                  </button>
+                )}
                 <button onClick={() => { onExportPdf(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
                   ⎙ Exportar PDF
                 </button>

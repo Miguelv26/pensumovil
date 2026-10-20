@@ -14,6 +14,8 @@ import {
   type HomologationMapping,
 } from '@/lib/storage'
 import { readLayout, writeStoredLayout, type StoredLayout } from '@/lib/useCourseLayout'
+import { hasEdits, sanitizeCurriculumEdits, type CurriculumEdits } from '@/lib/curriculumEdits'
+import { readCurriculumEdits, writeCurriculumEdits } from '@/lib/hooks/useCurriculumEdits'
 
 const PLAN_SHARE_VERSION = 1 as const
 const HASH_KEY = 'plan'
@@ -35,6 +37,8 @@ export type SharedPlanPayload = {
   extraCreditApproval?: boolean
   nonReformedHighLoadApproval?: boolean
   layout?: StoredLayout
+  // Ediciones personales del pensum (opcional: los enlaces anteriores no lo traen).
+  edits?: CurriculumEdits
 }
 
 function isStoredLayoutShape(value: unknown): value is StoredLayout {
@@ -53,6 +57,7 @@ function isStoredLayoutShape(value: unknown): value is StoredLayout {
  */
 export function collectCurrentPlanPayload(storageKey: string): SharedPlanPayload {
   const layout = readLayout(storageKey) ?? undefined
+  const edits = readCurriculumEdits(storageKey)
 
   return {
     v: PLAN_SHARE_VERSION,
@@ -66,6 +71,7 @@ export function collectCurrentPlanPayload(storageKey: string): SharedPlanPayload
     extraCreditApproval: getExtraCreditApproval(storageKey),
     nonReformedHighLoadApproval: getNonReformedHighLoadApproval(storageKey),
     layout,
+    ...(hasEdits(edits) ? { edits } : {}),
   }
 }
 
@@ -81,6 +87,10 @@ export function applySharedPlanPayload(payload: SharedPlanPayload): void {
 
   if (payload.layout) {
     writeStoredLayout(payload.storageKey, payload.layout)
+  }
+
+  if (payload.edits) {
+    writeCurriculumEdits(payload.storageKey, payload.edits)
   }
 }
 
@@ -106,6 +116,7 @@ export function decodeSharedPlan(encoded: string): SharedPlanPayload | null {
     if (typeof parsed.storageKey !== 'string' || !parsed.storageKey) return null
 
     const layout = isStoredLayoutShape(parsed.layout) ? (parsed.layout as StoredLayout) : undefined
+    const edits = parsed.edits === undefined ? null : sanitizeCurriculumEdits(parsed.edits)
 
     return {
       v: PLAN_SHARE_VERSION,
@@ -116,6 +127,7 @@ export function decodeSharedPlan(encoded: string): SharedPlanPayload | null {
       extraCreditApproval: typeof parsed.extraCreditApproval === 'boolean' ? parsed.extraCreditApproval : undefined,
       nonReformedHighLoadApproval: typeof parsed.nonReformedHighLoadApproval === 'boolean' ? parsed.nonReformedHighLoadApproval : undefined,
       layout,
+      ...(hasEdits(edits) ? { edits } : {}),
     }
   } catch {
     return null

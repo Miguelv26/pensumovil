@@ -99,6 +99,19 @@ El workflow quedó configurado para:
 2. Permitir ejecución manual desde Actions (`workflow_dispatch`).
 3. Actualizar el JSON y hacer commit automático solo si detecta cambios.
 
+## Editar pensums desde la página
+
+- **Edición personal**: el botón "Editar pensum" del mapa permite cambiar nombre, créditos, semestre, área,
+  prerrequisitos y correquisitos de un curso, y agregar o eliminar cursos. Los cambios no tocan el JSON oficial:
+  se guardan como una capa de cambios en `localStorage` (`prereq-radar-edits-{storageKey}`), viajan en el enlace
+  de compartir y se aplican en `components/CourseMapContainer.tsx` antes de construir el grafo.
+  Lógica pura y validación (ciclos, referencias inexistentes): `lib/curriculumEdits.ts`.
+- **Propuestas al pensum oficial**: "Proponer a todos" abre un issue de GitHub prellenado
+  (`.github/ISSUE_TEMPLATE/propuesta-pensum.yml`). El workflow `.github/workflows/pensum-proposal.yml` corre
+  `Scripts/apply-pensum-proposal.ts`, valida con `npm run test:run` y abre un PR (`propuesta/issue-N`) para revisión.
+  Requiere en el repo: la etiqueta `propuesta-pensum` y, en *Settings → Actions → General*, permitir que GitHub
+  Actions cree pull requests.
+
 ## Agregar o editar una carrera
 
 - Guía operativa: `AGREGAR_CARRERA.md`

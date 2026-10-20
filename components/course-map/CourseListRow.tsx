@@ -2,6 +2,7 @@
 
 import { memo } from 'react'
 import type { Course, CourseStatus } from '@/lib/types'
+import { CourseEditMarkBadge, useCourseEditMark } from '@/lib/curriculumEditsContext'
 
 const STATUS_COLORS: Record<CourseStatus, { bg: string; border: string; text: string }> = {
   completed: {
@@ -77,6 +78,7 @@ function CourseListRow({
   onDetailClick,
 }: Readonly<CourseListRowProps>) {
   const isDark = theme === 'dark'
+  const editMark = useCourseEditMark(course.code)
   const colors = STATUS_COLORS[status]
   const badgeText = homologatedBy ?? scienceHomologatedBy ?? replacedBy
   const creditLabel = specialCount === 'electiva-prof' ? '2' : (creditDisplay ?? `${course.credits}`)
@@ -140,6 +142,7 @@ function CourseListRow({
               {specialCount === 'cle' ? 'CLE' : 'ELEC'}
             </span>
           )}
+          <CourseEditMarkBadge mark={editMark} />
           {course.isOptional && (
             <span className="rounded-full bg-blue-500 px-1.5 text-[9px] font-bold text-white" title="Materia opcional">
               ?

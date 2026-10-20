@@ -112,6 +112,7 @@ export default async function CareerViewPage({
       careerLabel={careerLabel}
       viewLabel={viewLabel}
       onBackHref={backTo}
+      editsBase={{ faculty, career, view }}
     />
   );
 }

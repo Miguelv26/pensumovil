@@ -1,0 +1,31 @@
+name: Propuesta de cambio al pensum
+description: Corrige un pensum (prerrequisitos, créditos, cursos). Normalmente se llena solo desde el botón "Proponer a todos" de la página.
+title: "[Propuesta] "
+labels: ["propuesta-pensum"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por ayudar a mantener los pensums al día. Un bot valida esta propuesta y, si está bien, abre un pull request para que el mantenedor la revise.
+        **No borres el bloque `json` del campo "Cambios"**: es lo que el bot lee. Si el bot reporta un error, edita este issue y lo volverá a revisar.
+  - type: input
+    id: carrera
+    attributes:
+      label: Carrera y vista
+      placeholder: "Ingeniería de Sistemas (ISIS) — Pensum 2026 (ingenieria/isis/2026)"
+    validations:
+      required: true
+  - type: textarea
+    id: cambios
+    attributes:
+      label: Cambios
+      description: Resumen y bloque JSON generados por la página.
+    validations:
+      required: true
+  - type: textarea
+    id: fuente
+    attributes:
+      label: Fuente
+      description: Link al pensum oficial o al catálogo de cursos, o explica de dónde sale el cambio.
+    validations:
+      required: true

@@ -76,17 +76,8 @@ export function validateCoursesDataset(dataset: CoursesDataset, datasetKey: stri
     throw new Error(`Dataset inválido (${datasetKey}): falta courses[] o no es un arreglo.`);
   }
 
-  const seenCodes = new Set<string>();
-  const allCodes = new Set<string>();
-
   dataset.courses.forEach((course, index) => {
     validateCourseStrict(course, datasetKey, index);
-    allCodes.add(course.code);
-
-    if (seenCodes.has(course.code)) {
-      warn("courses", datasetKey, `code duplicado detectado: ${course.code}.`);
-    }
-    seenCodes.add(course.code);
 
     if (course.semester !== undefined && course.semester !== null && typeof course.semester !== "number") {
       warn("courses", datasetKey, `${course.code}: semester debería ser number | null.`);
@@ -121,21 +112,84 @@ export function validateCoursesDataset(dataset: CoursesDataset, datasetKey: stri
     }
   });
 
-  dataset.courses.forEach((course) => {
+  for (const issue of findCourseReferenceIssues(dataset.courses)) {
+    warn("courses", datasetKey, issue.message);
+  }
+
+  validatedCoursesKeys.add(datasetKey);
+}
+
+export type CourseReferenceIssue = {
+  kind: "duplicate-code" | "missing-prereq" | "missing-coreq" | "prereq-cycle";
+  code: string;
+  ref?: string;
+  message: string;
+};
+
+/**
+ * Chequeos de consistencia entre cursos (codigos duplicados, prerrequisitos/correquisitos que
+ * apuntan a cursos inexistentes y ciclos de prerrequisitos). Es pura: no lanza ni cachea, para
+ * que tambien la use el editor de pensum en el navegador (lib/curriculumEdits.ts).
+ */
+export function findCourseReferenceIssues(courses: Course[]): CourseReferenceIssue[] {
+  const issues: CourseReferenceIssue[] = [];
+  const allCodes = new Set<string>();
+  const prereqsByCode = new Map<string, string[]>();
+
+  for (const course of courses) {
+    if (allCodes.has(course.code)) {
+      issues.push({ kind: "duplicate-code", code: course.code, message: `code duplicado detectado: ${course.code}.` });
+    }
+    allCodes.add(course.code);
+    prereqsByCode.set(course.code, course.prereq);
+  }
+
+  for (const course of courses) {
     for (const prereqCode of course.prereq) {
       if (!allCodes.has(prereqCode)) {
-        warn("courses", datasetKey, `${course.code}: prereq ${prereqCode} no existe en el dataset.`);
+        issues.push({ kind: "missing-prereq", code: course.code, ref: prereqCode, message: `${course.code}: prereq ${prereqCode} no existe en el dataset.` });
       }
     }
 
     for (const coreqCode of course.coreq) {
       if (!allCodes.has(coreqCode)) {
-        warn("courses", datasetKey, `${course.code}: coreq ${coreqCode} no existe en el dataset.`);
+        issues.push({ kind: "missing-coreq", code: course.code, ref: coreqCode, message: `${course.code}: coreq ${coreqCode} no existe en el dataset.` });
       }
     }
-  });
+  }
 
-  validatedCoursesKeys.add(datasetKey);
+  // DFS iterativo de tres colores sobre las aristas curso -> prerrequisito. Solo los
+  // prerrequisitos forman ciclos invalidos; los correquisitos mutuos son normales.
+  const state = new Map<string, "visiting" | "done">();
+  for (const start of prereqsByCode.keys()) {
+    if (state.has(start)) continue;
+    const stack: Array<{ code: string; next: number }> = [{ code: start, next: 0 }];
+    state.set(start, "visiting");
+
+    while (stack.length > 0) {
+      const frame = stack[stack.length - 1];
+      const prereqs = prereqsByCode.get(frame.code) ?? [];
+
+      if (frame.next >= prereqs.length) {
+        state.set(frame.code, "done");
+        stack.pop();
+        continue;
+      }
+
+      const prereqCode = prereqs[frame.next++];
+      if (!prereqsByCode.has(prereqCode)) continue;
+
+      const prereqState = state.get(prereqCode);
+      if (prereqState === "visiting") {
+        issues.push({ kind: "prereq-cycle", code: frame.code, ref: prereqCode, message: `${frame.code}: prereq ${prereqCode} forma un ciclo de prerrequisitos.` });
+      } else if (prereqState === undefined) {
+        state.set(prereqCode, "visiting");
+        stack.push({ code: prereqCode, next: 0 });
+      }
+    }
+  }
+
+  return issues;
 }
 
 function validateMapOfStringArraysStrict(
