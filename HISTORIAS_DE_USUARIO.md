@@ -10,9 +10,9 @@
 6. Persistir progreso en almacenamiento local.
 7. Alternar tema visual.
 8. Exportar o compartir el plan.
+9. Buscar un curso del mapa por código o nombre y saltar a él (`components/course-map/CourseSearch.tsx`).
 
 ## Pendiente / mejoras
 
-1. Búsqueda global de cursos (ya existe una búsqueda local, solo dentro del selector de electivas en `components/course-map/ElectiveSelectorPanel.tsx`).
-2. Reglas de grado más completas.
-3. Mejoras de UX para administración de pensum.
+1. Reglas de grado más completas.
+2. Mejoras de UX para administración de pensum.

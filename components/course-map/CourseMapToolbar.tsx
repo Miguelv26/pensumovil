@@ -9,6 +9,7 @@ import { useCurriculumEditsContext } from '@/lib/curriculumEditsContext'
 import { useTheme } from '@/lib/themeContext'
 import type { GeneralEducationProgress } from '@/lib/generaleducationrequirements'
 import GeneralEducationChecklist from './GeneralEducationChecklist'
+import CourseSearch, { SearchIcon, type CourseSearchItem } from './CourseSearch'
 
 // ── Tipos ─────────────────────────────────────────────────────────────────────
 
@@ -78,6 +79,10 @@ export type CourseMapToolbarProps = {
 
   // Limpiar
   onClearAll: () => void
+
+  // Buscador de cursos del encabezado de celular (sin onSelectSearchResult no se muestra)
+  searchEntries?: CourseSearchItem[]
+  onSelectSearchResult?: (code: string) => void
 
   // Progreso
   progressPercent: number
@@ -488,6 +493,8 @@ export default function CourseMapToolbar({
   onExportPdf,
   onGenerateShareLink,
   onClearAll,
+  searchEntries = [],
+  onSelectSearchResult,
   progressPercent,
   completedCredits,
   totalCredits,
@@ -496,6 +503,8 @@ export default function CourseMapToolbar({
 }: Readonly<CourseMapToolbarProps>) {
   const isDark = theme === 'dark'
   const [showMoreSheet, setShowMoreSheet] = useState(false)
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
+  const mobileSearchTriggerRef = useRef<HTMLButtonElement>(null)
 
   const btnIdle  = isDark ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
   const btnEditing = isDark ? 'border-amber-400/50 bg-amber-500/20 text-amber-200 ring-1 ring-amber-400/50' : 'border-amber-300 bg-amber-100 text-amber-900 ring-1 ring-amber-300'
@@ -538,6 +547,20 @@ export default function CourseMapToolbar({
           </p>
         </div>
 
+        {onSelectSearchResult && (
+          <button
+            ref={mobileSearchTriggerRef}
+            type="button"
+            onClick={() => setMobileSearchOpen(open => !open)}
+            aria-expanded={mobileSearchOpen}
+            aria-label={mobileSearchOpen ? 'Cerrar buscador de cursos' : 'Buscar curso'}
+            title="Buscar curso"
+            className={`flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg ${mobileSearchOpen ? `border ${btnActive}` : btnIdle}`}
+          >
+            <SearchIcon className="h-[18px] w-[18px]" />
+          </button>
+        )}
+
         <button
           onClick={() => setShowMoreSheet(true)}
           data-tour="tour-mobile-menu"
@@ -547,6 +570,20 @@ export default function CourseMapToolbar({
           ⋮
         </button>
       </div>
+
+      {/* Buscador de celular: se abre con la lupa del encabezado. En escritorio el campo vive en
+          la fila de "Volver" (CourseMap.tsx) para no sumar ancho a esta barra de una sola fila. */}
+      {onSelectSearchResult && mobileSearchOpen && (
+        <div className={`mt-2 rounded-xl border p-1.5 sm:hidden ${isDark ? 'border-slate-700 bg-slate-900 text-slate-100' : 'border-slate-200 bg-white text-slate-800'}`}>
+          <CourseSearch
+            variant="panel"
+            entries={searchEntries}
+            theme={theme}
+            onSelect={code => { setMobileSearchOpen(false); onSelectSearchResult(code) }}
+            onDismiss={() => { setMobileSearchOpen(false); mobileSearchTriggerRef.current?.focus() }}
+          />
+        </div>
+      )}
 
       {/* Barra de escritorio: titulo + una sola fila de acciones. Las secundarias viven en "Más". */}
       <div className="hidden flex-wrap items-center justify-between gap-x-4 gap-y-2.5 sm:flex">

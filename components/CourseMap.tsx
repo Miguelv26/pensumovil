@@ -86,6 +86,8 @@ import MobileSemesterList from './course-map/MobileSemesterList'
 import MoveCourseSheet from './course-map/MoveCourseSheet'
 import PlanPrintView from './course-map/PlanPrintView'
 import { useCourseNodeRenderer } from '@/lib/hooks/useCourseNodeRenderer'
+import { useCourseReveal } from '@/lib/hooks/useCourseReveal'
+import CourseSearch, { type CourseSearchItem } from './course-map/CourseSearch'
 
 export type CourseMapProps = {
   indexes: Indexes
@@ -1107,6 +1109,46 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     return fromHomologations ?? code
   }, [indexes.courseMap, newCurriculumCourses, homologationsData])
 
+  // Buscador de cursos (campo de escritorio y lupa del encabezado de celular): todos los cursos
+  // del mapa en orden de semestre, aunque el filtro de areas oculte algunos (al elegirlo se vuelve
+  // a mostrar su area).
+  const searchEntries = useMemo<CourseSearchItem[]>(() => semesterOrder.flatMap(semester =>
+    (laidOutCoursesBySemester[semester] ?? []).map(course => ({
+      code: course.code,
+      name: course.name,
+      semesterLabel: displayLabelBySemester.get(semester),
+      completed: completedCourses.has(course.code),
+    }))
+  ), [semesterOrder, laidOutCoursesBySemester, displayLabelBySemester, completedCourses])
+
+  const mapRef = useRef<HTMLElement>(null)
+  const revealCourse = useCourseReveal(mapRef)
+  const openDetailTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => () => clearTimeout(openDetailTimeoutRef.current), [])
+
+  // Al elegir un resultado: se selecciona el curso, se abre su detalle y se lleva a la vista
+  // resaltado. En celular y tablet el detalle es una hoja que tapa el mapa, asi que se abre un
+  // momento despues, cuando ya se vio donde quedo el curso.
+  const handleSearchSelect = useCallback((code: string) => {
+    const course = indexes.courseMap.get(code)
+    if (!course) return
+
+    const courseAreaKeys = new Set(getCourseAreas(course).map(resolveAreaAccentKey))
+    if (isAreaApplicable && courseAreaKeys.size > 0 && ![...courseAreaKeys].some(key => selectedAreas.has(key))) {
+      courseAreaKeys.forEach(toggleArea)
+    }
+
+    setSelectedCourseCode(code)
+    clearTimeout(openDetailTimeoutRef.current)
+    if (window.matchMedia?.('(min-width: 1024px)').matches) {
+      setInfoPanelCollapsed(false)
+    } else {
+      setInfoPanelCollapsed(true)
+      openDetailTimeoutRef.current = setTimeout(() => setInfoPanelCollapsed(false), 900)
+    }
+    revealCourse(code)
+  }, [indexes.courseMap, getCourseAreas, isAreaApplicable, selectedAreas, toggleArea, revealCourse])
+
   const { renderSemesterCourses, renderSemesterCourseRows } = useCourseNodeRenderer({
     courseStatuses,
     resolveChoiceForCourse,
@@ -1188,6 +1230,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     onExportPdf: handleExportPdf,
     onGenerateShareLink: handleGenerateShareLink,
     onClearAll: handleClearAll,
+    searchEntries,
+    onSelectSearchResult: handleSearchSelect,
     progressPercent,
     completedCredits,
     totalCredits,
@@ -1243,6 +1287,13 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${theme === 'dark' ? 'bg-sky-950/50 text-sky-200' : 'bg-sky-100 text-sky-800'}`}>
                 {reformStatusLabel}
               </span>
+              {/* Buscador de escritorio; en celular va en el encabezado compacto de la barra. */}
+              <CourseSearch
+                entries={searchEntries}
+                onSelect={handleSearchSelect}
+                theme={theme}
+                className="ml-1 w-72 lg:w-80"
+              />
             </div>
 
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
@@ -1262,7 +1313,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
 
           <CurriculumEditsBanner theme={theme} />
 
-                    <main className="flex-1 min-h-0 overflow-auto">
+                    <main ref={mapRef} className="flex-1 min-h-0 overflow-auto">
             <div className="hidden sm:block" data-testid="semester-columns-desktop">
             <SemesterColumnsGrid
               sensors={sensors}

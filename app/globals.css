@@ -34,6 +34,8 @@
   --path-arrow: #dc2626;
   --path-ring-dependent: #7c3aed;
   --path-arrow-dependent: #7c3aed;
+
+  --search-flash: #0284c7;
 }
 
 .theme-dark {
@@ -66,6 +68,8 @@
   --path-arrow: #f87171;
   --path-ring-dependent: #c4b5fd;
   --path-arrow-dependent: #c4b5fd;
+
+  --search-flash: #38bdf8;
 }
 
 /* Tour guiado (driver.js): reemplaza la hoja de estilos por defecto de la libreria (recuadro
@@ -689,6 +693,51 @@ h4 {
 
 .drag-handle {
   touch-action: none;
+}
+
+/* Resaltado momentaneo del curso elegido en el buscador de la barra (lib/hooks/useCourseReveal.ts).
+   Va con outline para no pelear con los ring-* (box-shadow) de seleccion y de ruta de
+   prerrequisitos, y con z-index para que la tarjeta de al lado no lo tape. */
+@keyframes course-search-flash {
+  0% {
+    outline-color: transparent;
+    outline-offset: 8px;
+  }
+  15%,
+  35%,
+  65% {
+    outline-color: var(--search-flash);
+    outline-offset: 2px;
+  }
+  50% {
+    outline-color: color-mix(in srgb, var(--search-flash) 35%, transparent);
+    outline-offset: 2px;
+  }
+  100% {
+    outline-color: transparent;
+    outline-offset: 2px;
+  }
+}
+
+[data-search-flash] {
+  z-index: 30;
+  outline: 3px solid transparent;
+  animation: course-search-flash 1.8s ease-out;
+}
+
+/* Sin movimiento ni parpadeo: el contorno aparece fijo y se desvanece al final. */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes course-search-flash {
+    0%,
+    70% {
+      outline-color: var(--search-flash);
+      outline-offset: 2px;
+    }
+    100% {
+      outline-color: transparent;
+      outline-offset: 2px;
+    }
+  }
 }
 
 /* Hide scrollbar but allow scrolling */
