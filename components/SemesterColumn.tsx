@@ -1,8 +1,11 @@
 'use client'
 
 import type { ReactNode } from 'react'
+import { motion } from 'framer-motion'
+import { useRejectionShake } from '@/lib/hooks/useRejectionShake'
 import { useDroppable } from '@dnd-kit/core'
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable'
+import { semesterCreditWarningText, type SemesterCreditWarning } from '@/lib/curriculumConfig'
 
 export type SemesterColumnProps = {
   semester: number
@@ -15,6 +18,12 @@ export type SemesterColumnProps = {
   isComplete?: boolean
   // Cursos bloqueados que impiden marcar el semestre completo (deshabilita el boton).
   completionBlockers?: string[]
+  // Presente si el semestre pasa el tope normal de creditos (solo valido extracreditado).
+  creditWarning?: SemesterCreditWarning
+  // Mientras se arrastra una materia que aqui no cabe: creditos con los que quedaria y maximo.
+  dragOverflow?: { total: number; max: number }
+  // Id del ultimo rechazo por maximo de creditos que incluye este semestre (sacude al cambiar).
+  rejectionKey?: number
   width?: number
   isCustom?: boolean
   onRemoveSemester?: (semester: number) => void
@@ -44,6 +53,9 @@ export default function SemesterColumn({
   onMarkSemesterComplete,
   isComplete,
   completionBlockers = [],
+  creditWarning,
+  dragOverflow,
+  rejectionKey,
   width,
   isCustom,
   onRemoveSemester,
@@ -56,10 +68,17 @@ export default function SemesterColumn({
 }: Readonly<SemesterColumnProps>) {
   const containerId = `semester-${semester}`
   const { setNodeRef, isOver } = useDroppable({ id: containerId })
+  const shakeControls = useRejectionShake(rejectionKey)
+  const isRejected = Boolean(rejectionKey)
+  const blockedDrop = Boolean(dragOverflow && isOver)
 
   return (
-    <div
-      className="semester-card flex min-w-0 flex-col gap-1 rounded-lg border border-slate-300 shadow-sm"
+    <motion.div
+      animate={shakeControls}
+      data-full-for-drag={dragOverflow ? 'true' : undefined}
+      className={`semester-card relative flex min-w-0 flex-col gap-1 rounded-lg border shadow-sm transition-shadow ${
+        isRejected || dragOverflow ? 'border-rose-400 ring-2 ring-rose-400/70' : 'border-slate-300'
+      }`}
       style={width ? { width: '100%', maxWidth: width, margin: '0 auto' } : undefined}
     >
       <div className={`flex flex-wrap items-center justify-between gap-1 border-b border-slate-300 px-2 py-1.5 sm:gap-1 sm:px-3 rounded-t-lg ${
@@ -164,7 +183,9 @@ export default function SemesterColumn({
       <div
         ref={setNodeRef}
         className={`semester-drop flex flex-col gap-1 px-2 pb-2 pt-1 transition-all duration-200 min-h-[90px] ${
-          isOver
+          blockedDrop
+            ? (theme === 'dark' ? 'bg-rose-950/40 ring-2 ring-rose-500 ring-inset' : 'bg-rose-50 ring-2 ring-rose-500 ring-inset')
+            : isOver
             ? (isIntersemestral
                 ? 'bg-gradient-to-r from-emerald-100 to-teal-100 ring-2 ring-emerald-500 ring-inset shadow-inner'
                 : 'bg-gradient-to-r from-indigo-100 to-blue-100 ring-2 ring-indigo-500 ring-inset shadow-inner')
@@ -173,7 +194,31 @@ export default function SemesterColumn({
                 : 'bg-transparent')
         }`}
       >
-        <SortableContext id={containerId} items={courseCodes} strategy={verticalListSortingStrategy}>
+        {dragOverflow && (
+          <p
+            data-testid="semester-full-badge"
+            className={`mx-1.5 flex items-start gap-1.5 rounded-md px-2 py-1.5 text-[11px] font-bold leading-snug text-white ${blockedDrop ? 'bg-rose-600' : 'bg-rose-500/90'}`}
+          >
+            <span aria-hidden="true">⛔</span>
+            <span>
+              {blockedDrop ? 'No cabe aquí: ' : 'Lleno: '}quedaría con {dragOverflow.total} de {dragOverflow.max} créditos máximos.
+            </span>
+          </p>
+        )}
+
+        {creditWarning && (
+        <p
+          role="status"
+          className={`mx-1.5 flex items-start gap-1.5 rounded-md border px-2 py-1.5 text-[11px] font-semibold leading-snug ${
+            theme === 'dark' ? 'border-amber-500/40 bg-amber-500/10 text-amber-200' : 'border-amber-300 bg-amber-50 text-amber-900'
+          }`}
+        >
+          <span aria-hidden="true">⚠</span>
+          <span>{semesterCreditWarningText(creditWarning)}</span>
+        </p>
+      )}
+
+      <SortableContext id={containerId} items={courseCodes} strategy={verticalListSortingStrategy}>
           {hasCourses ? (
             children
           ) : (
@@ -189,6 +234,6 @@ export default function SemesterColumn({
           )}
         </SortableContext>
       </div>
-    </div>
+    </motion.div>
   )
 }

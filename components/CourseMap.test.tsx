@@ -185,6 +185,42 @@ describe('cursos homologables del pensum antiguo', () => {
   })
 })
 
+describe('semestre lleno (máximo de créditos)', () => {
+  // Dos cursos de 15 créditos sin prerrequisitos: juntos (30) pasan el tope por defecto (25).
+  const HEAVY: Course[] = [
+    { code: 'H1', name: 'Pesado Uno', credits: 15, prereq: [], coreq: [], category: ['Test'], semester: 1 },
+    { code: 'H2', name: 'Pesado Dos', credits: 15, prereq: [], coreq: [], category: ['Test'], semester: 2 },
+  ]
+
+  beforeEach(() => {
+    localStorage.clear()
+    vi.spyOn(window, 'alert').mockImplementation(() => {})
+  })
+
+  it('shows a message and marks the semester instead of a browser alert', async () => {
+    render(
+      <ThemeProvider>
+        <CourseMap indexes={buildIndexes(HEAVY)} storageKey="test-full-semester" courses={HEAVY} helpPanelId={null} />
+      </ThemeProvider>
+    )
+    await waitFor(() => expect(screen.queryByText('Cargando...')).toBeNull())
+
+    // Abre el detalle de H2 en movil y usa "Mover a otro semestre" hacia el semestre 1.
+    const row = await waitFor(() => {
+      const found = [...document.querySelectorAll('[data-course-code="H2"]')].find(el => !el.closest('[data-testid="semester-columns-desktop"]') && !el.closest('[data-testid="course-map-print-view"]'))
+      expect(found).toBeTruthy()
+      return found as HTMLElement
+    })
+    fireEvent.click(within(row).getByRole('button', { name: /Detalle/ }))
+    fireEvent.click((await screen.findAllByRole('button', { name: /Mover a otro semestre/ }))[0])
+
+    const semester1Option = (await screen.findAllByText('Semestre 1')).map(el => el.closest('button')).find(btn => btn?.closest('.fixed')) as HTMLButtonElement
+    expect(semester1Option.disabled).toBe(true)
+    expect(semester1Option.textContent).toContain('Semestre lleno')
+    expect(window.alert).not.toHaveBeenCalled()
+  })
+})
+
 // Cubre los handlers de exportar/compartir plan (antes con 0% de cobertura directa) y el flujo
 // de detectar un enlace compartido en el hash. jsdom no implementa window.print/location.reload
 // (lanzan "Not implemented" via el virtual console si no se mockean), igual que alert/confirm.

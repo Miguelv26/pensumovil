@@ -133,6 +133,10 @@ export function useCourseDragAndDrop(deps: UseCourseDragAndDropDeps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deps.isDragEnabled, deps.laidOutCoursesBySemester, deps.moveCourse, deps.semesterByCourse, deps.courseMap, canMoveCourse])
 
+  // Escape o soltar fuera: sin esto activeDragId quedaba fijo y los semestres seguian marcados
+  // como "Lleno" despues de cancelar el arrastre.
+  const handleDragCancel = useCallback(() => setActiveDragId(null), [])
+
   const isDraggable = useCallback((course: Course) => {
     if (!course.code) return false
     // Todos pueden ser draggables ahora - la validación ocurre en handleDragEnd
@@ -144,6 +148,7 @@ export function useCourseDragAndDrop(deps: UseCourseDragAndDropDeps) {
     canMoveCourse,
     handleDragStart,
     handleDragEnd,
+    handleDragCancel,
     isDraggable,
   }
 }

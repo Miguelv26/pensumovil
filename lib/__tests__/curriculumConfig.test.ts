@@ -7,6 +7,8 @@ import {
   getCounterpartStorageKey,
   getCurriculumTotalCredits,
   resolveConfiguredCreditCap,
+  resolveSemesterCreditLimits,
+  semesterCreditWarningText,
 } from '@/lib/curriculumConfig'
 import type { Course, CourseStatus } from '@/lib/types'
 
@@ -330,5 +332,28 @@ describe('findSemesterCompletionBlockers', () => {
       statuses({ FLAG: 'locked' }),
     )
     expect(blockers.map(c => c.code)).toEqual(['FLAG'])
+  })
+})
+
+describe('resolveSemesterCreditLimits', () => {
+  const context = (enrollmentSemester: number) => ({ semester: enrollmentSemester, enrollmentSemester, isIntersemestral: false, totalCredits: 0 })
+
+  it('uses the extracredit maximum as the hard limit from the third semester on (reformed)', () => {
+    const curriculumConfig = createCurriculumConfig({ viewId: '2026', storageKey: 'ingenieria-isis-2026', ruleset: 'isis-2026-2' })
+
+    expect(resolveSemesterCreditLimits({ curriculumConfig, storageKey: 'k', context: context(1) })).toEqual({ normal: 16, max: 16 })
+    expect(resolveSemesterCreditLimits({ curriculumConfig, storageKey: 'k', context: context(2) })).toEqual({ normal: 18, max: 18 })
+    expect(resolveSemesterCreditLimits({ curriculumConfig, storageKey: 'k', context: context(3) })).toEqual({ normal: 18, max: 21 })
+  })
+
+  it('uses the high-load maximum for non-reformed curricula', () => {
+    const curriculumConfig = createCurriculumConfig({ viewId: 'antiguo', storageKey: 'ingenieria-isis-antiguo', ruleset: 'isis-old' })
+    expect(resolveSemesterCreditLimits({ curriculumConfig, storageKey: 'k', context: context(4) })).toEqual({ normal: 20, max: 25 })
+  })
+
+  it('describes the warning for the student', () => {
+    expect(semesterCreditWarningText({ load: 20, normal: 18, max: 21 })).toBe(
+      '20 créditos: más de lo normal (18). Solo es válido si estás extracreditado (máx. 21).',
+    )
   })
 })

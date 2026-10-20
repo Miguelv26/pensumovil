@@ -91,6 +91,19 @@ describe('useCourseLayout credit-cap compatibility', () => {
     expect(window.alert).toHaveBeenCalled()
   })
 
+  it('reports the overflow to the callback instead of alerting', () => {
+    const onRejected = vi.fn()
+    const { result } = renderHook(() => useCourseLayout(COURSES, 'layout-cap-callback', 16, undefined, undefined, onRejected))
+
+    act(() => {
+      result.current.moveCourse('B', 1, 1)
+    })
+
+    expect(onRejected).toHaveBeenCalledWith([{ semester: 1, total: 20, max: 16 }])
+    expect(window.alert).not.toHaveBeenCalled()
+    expect((result.current.laidOutCoursesBySemester[1] ?? []).map(c => c.code)).toEqual(['A'])
+  })
+
   it('allows move when dynamic policy returns no normative cap', () => {
     const resolver = () => null
     const { result } = renderHook(() => useCourseLayout(COURSES, 'layout-no-cap', resolver))

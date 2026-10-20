@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import type { CurriculumConfig } from '@/lib/types'
 import type { CourseAccent } from '@/lib/courseAccents'
-import { AREA_ACCENTS, resolveAreaAccentKey, hexToRgba } from '@/lib/courseAccents'
+import { AREA_ACCENTS, formatAreaLabel, resolveAreaAccentKey, hexToRgba } from '@/lib/courseAccents'
 import { useCurriculumEditsContext } from '@/lib/curriculumEditsContext'
 import { useTheme } from '@/lib/themeContext'
 
@@ -57,16 +57,13 @@ export type CourseMapToolbarProps = {
   onToggleAreasPanel: () => void
   areaKeys: string[]
   areaSource: Record<string, CourseAccent>
+  // Nombre legible (con mayusculas y tildes) y cantidad de cursos por clave de area.
+  areaLabels?: Map<string, string>
+  areaCourseCounts?: Map<string, number>
   selectedAreas: Set<string>
   onToggleArea: (area: string) => void
   onSelectAllAreas: () => void
   onClearAllAreas: () => void
-
-  // Extracreditación
-  extraCreditApproved: boolean
-  nonReformedHighLoadApproved: boolean
-  onToggleExtraCreditApproval: () => void
-  onToggleNonReformedHighLoadApproval: () => void
 
   // Paneles externos
   hasTour: boolean
@@ -94,6 +91,8 @@ export type CourseMapToolbarProps = {
 function AreasPanel({
   areaKeys,
   areaSource,
+  areaLabels,
+  areaCourseCounts,
   selectedAreas,
   onToggleArea,
   onSelectAllAreas,
@@ -101,45 +100,80 @@ function AreasPanel({
   theme,
 }: Pick<
   CourseMapToolbarProps,
-  'areaKeys' | 'areaSource' | 'selectedAreas' | 'onToggleArea' | 'onSelectAllAreas' | 'onClearAllAreas' | 'theme'
+  'areaKeys' | 'areaSource' | 'areaLabels' | 'areaCourseCounts' | 'selectedAreas' | 'onToggleArea' | 'onSelectAllAreas' | 'onClearAllAreas' | 'theme'
 >) {
   const isDark = theme === 'dark'
+  const activeCount = areaKeys.filter(a => selectedAreas.has(resolveAreaAccentKey(a))).length
+  const linkBtn = `rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+    isDark ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-600 hover:bg-slate-200/70'
+  }`
 
   return (
-    <div className="mt-2 rounded-md border p-2">
-      <div className="mb-1 flex items-center justify-between">
-        <strong className={`text-sm ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>Áreas</strong>
-        <div className="flex items-center gap-2">
-          <button onClick={onSelectAllAreas} className="text-xs text-sky-600">Todo</button>
-          <button onClick={onClearAllAreas} className="text-xs text-rose-600">Ninguno</button>
+    <div className={`mt-3 rounded-xl border p-3 ${isDark ? 'border-slate-700 bg-slate-900/60' : 'border-slate-200 bg-white'}`}>
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p className={`text-sm font-bold ${isDark ? 'text-slate-100' : 'text-slate-800'}`}>Áreas</p>
+          <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+            Mostrando {activeCount} de {areaKeys.length}. Toca un área para ocultarla o mostrarla.
+          </p>
+        </div>
+        <div className="flex items-center gap-1">
+          <button type="button" onClick={onSelectAllAreas} className={linkBtn}>Todas</button>
+          <button type="button" onClick={onClearAllAreas} className={linkBtn}>Ninguna</button>
         </div>
       </div>
       <div className="flex flex-wrap gap-2">
         {areaKeys.map(a => {
           const key = resolveAreaAccentKey(a)
           const active = selectedAreas.has(key)
-          const areaAccentObj = (areaSource as Record<string, CourseAccent | undefined>)[key] ?? AREA_ACCENTS[key as keyof typeof AREA_ACCENTS]
-          const borderColor = areaAccentObj?.border ?? '#94a3b8'
-          const bgColor = isDark
-            ? hexToRgba(borderColor, 0.10)
-            : (areaAccentObj?.bg ?? 'rgba(0,0,0,0.03)')
-          const effectiveTextColor = active
-            ? (isDark ? '#e6edf3' : (areaAccentObj?.text ?? '#0f1724'))
-            : (isDark ? 'rgba(230,237,243,0.75)' : undefined)
+          const accent = (areaSource as Record<string, CourseAccent | undefined>)[key] ?? AREA_ACCENTS[key as keyof typeof AREA_ACCENTS]
+          const color = accent?.border ?? '#94a3b8'
+          const count = areaCourseCounts?.get(key)
+          const label = formatAreaLabel(a, areaLabels)
 
           return (
             <button
               key={a}
+              type="button"
               onClick={() => onToggleArea(a)}
-              className={`rounded-full border px-2 py-1 text-xs ${active ? 'font-semibold' : 'opacity-70'}`}
+              aria-pressed={active}
+              title={active ? `Ocultar ${label}` : `Mostrar ${label}`}
+              className={`group inline-flex items-center gap-2 rounded-full border py-1.5 pl-2 pr-2.5 text-[13px] leading-none transition hover:-translate-y-px hover:shadow-sm ${
+                active ? 'font-semibold shadow-sm' : 'font-medium'
+              }`}
               style={{
-                borderColor: active ? borderColor : undefined,
-                background: active ? bgColor : undefined,
-                color: effectiveTextColor,
+                borderColor: active ? color : (isDark ? 'rgb(51, 65, 85)' : 'rgb(226, 232, 240)'),
+                background: active
+                  ? (isDark ? hexToRgba(color, 0.18) : (accent?.bg ?? hexToRgba(color, 0.12)))
+                  : (isDark ? 'transparent' : 'rgb(248, 250, 252)'),
+                color: active
+                  ? (isDark ? '#f1f5f9' : (accent?.text ?? '#0f172a'))
+                  : (isDark ? 'rgb(148, 163, 184)' : 'rgb(100, 116, 139)'),
               }}
             >
-              <span className="mr-2 inline-block h-2 w-2 rounded-full" style={{ background: borderColor }} />
-              {a}
+              {/* Punto relleno con check si el area esta visible; aro vacio si esta oculta. */}
+              <span
+                className="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border-2"
+                style={{ borderColor: color, background: active ? color : 'transparent' }}
+                aria-hidden="true"
+              >
+                {active && (
+                  <svg className="h-2.5 w-2.5 text-white" viewBox="0 0 20 20" fill="currentColor">
+                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                  </svg>
+                )}
+              </span>
+              <span>{label}</span>
+              {typeof count === 'number' && (
+                <span
+                  className="rounded-full px-1.5 py-0.5 text-[11px] font-bold tabular-nums"
+                  style={{
+                    background: active ? hexToRgba(color, isDark ? 0.35 : 0.18) : (isDark ? 'rgb(30, 41, 59)' : 'rgb(226, 232, 240)'),
+                  }}
+                >
+                  {count}
+                </span>
+              )}
             </button>
           )
         })}
@@ -280,14 +314,12 @@ export default function CourseMapToolbar({
   onToggleAreasPanel,
   areaKeys,
   areaSource,
+  areaLabels,
+  areaCourseCounts,
   selectedAreas,
   onToggleArea,
   onSelectAllAreas,
   onClearAllAreas,
-  extraCreditApproved,
-  nonReformedHighLoadApproved,
-  onToggleExtraCreditApproval,
-  onToggleNonReformedHighLoadApproval,
   hasTour,
   onStartTour,
   onOpenElectivasInfo,
@@ -302,20 +334,6 @@ export default function CourseMapToolbar({
 }: Readonly<CourseMapToolbarProps>) {
   const isDark = theme === 'dark'
   const [showMoreSheet, setShowMoreSheet] = useState(false)
-
-  const isCreditCapNormative = curriculumConfig?.creditCapPolicy.kind === 'normative'
-  const isCreditCapNone      = curriculumConfig?.creditCapPolicy.kind === 'none'
-  const showCreditCapToggle  = isCreditCapNormative || isCreditCapNone
-  const creditCapActive      = isCreditCapNormative ? extraCreditApproved : nonReformedHighLoadApproved
-  const creditCapLabel       = isCreditCapNormative
-    ? (extraCreditApproved      ? 'Extracreditado: 21' : 'No extracreditado: 18')
-    : (nonReformedHighLoadApproved ? 'Extracreditado: 25' : 'No extracreditado: 20')
-  const creditCapTitle       = isCreditCapNormative
-    ? 'Extracreditación manual (semestres 3+): este toggle no calcula promedio automáticamente'
-    : 'Extracreditado: habilitar manualmente condición para subir tope de 20 a 25 (promedio no se valida automáticamente)'
-  const onCreditCapToggle    = isCreditCapNormative
-    ? onToggleExtraCreditApproval
-    : onToggleNonReformedHighLoadApproval
 
   const btnBase  = `rounded-lg px-3 py-1.5 text-sm transition`
   const btnIdle  = isDark ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -443,25 +461,6 @@ export default function CourseMapToolbar({
           </button>
         )}
 
-        {showCreditCapToggle && (
-          <button
-            onClick={onCreditCapToggle}
-            data-tour="tour-credit-cap"
-            title={creditCapTitle}
-            className={`rounded-lg border px-3 py-1.5 text-sm font-semibold transition ${
-              isDark
-                ? (creditCapActive
-                    ? 'border-amber-700/70 bg-amber-950/40 text-amber-200 hover:bg-amber-900/45'
-                    : 'border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800')
-                : (creditCapActive
-                    ? 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100'
-                    : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100')
-            }`}
-          >
-            {creditCapLabel}
-          </button>
-        )}
-
         {hasTour && (
           <button onClick={onStartTour} data-tour="tour-trigger" className={`${btnBase} ${btnIdle}`}>
             🧭 Tutorial
@@ -519,6 +518,8 @@ export default function CourseMapToolbar({
         <AreasPanel
           areaKeys={areaKeys}
           areaSource={areaSource}
+          areaLabels={areaLabels}
+          areaCourseCounts={areaCourseCounts}
           selectedAreas={selectedAreas}
           onToggleArea={onToggleArea}
           onSelectAllAreas={onSelectAllAreas}
@@ -596,19 +597,6 @@ export default function CourseMapToolbar({
                 {isAreaApplicable && (
                   <button onClick={() => { onToggleAreasPanel(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
                     ⚑ Áreas
-                  </button>
-                )}
-                {showCreditCapToggle && (
-                  <button
-                    onClick={() => { onCreditCapToggle(); setShowMoreSheet(false) }}
-                    title={creditCapTitle}
-                    className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm font-semibold ${
-                      isDark
-                        ? (creditCapActive ? 'bg-amber-950/40 text-amber-200' : 'bg-slate-900 text-slate-200')
-                        : (creditCapActive ? 'bg-amber-50 text-amber-800' : 'bg-white text-slate-700')
-                    } border ${isDark ? 'border-slate-700' : 'border-slate-300'}`}
-                  >
-                    {creditCapLabel}
                   </button>
                 )}
                 {hasTour && (

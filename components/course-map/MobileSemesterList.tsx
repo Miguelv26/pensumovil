@@ -1,9 +1,13 @@
 'use client'
 
 import type { ReactNode } from 'react'
+import { motion } from 'framer-motion'
+import { useRejectionShake } from '@/lib/hooks/useRejectionShake'
+import type { CreditLimitRejection } from './CreditLimitToast'
 import { resolveAreaAccentKey } from '@/lib/courseAccents'
 import type { Course } from '@/lib/types'
 import { semesterCompleteTitle } from '@/components/SemesterColumn'
+import { semesterCreditWarningText, type SemesterCreditWarning } from '@/lib/curriculumConfig'
 
 export type MobileSemesterListProps = {
   className?: string
@@ -23,6 +27,8 @@ export type MobileSemesterListProps = {
   onToggleIntersemestral: (semester: number) => void
   onMarkSemesterComplete: (semester: number) => void
   semesterCompletionBlockers?: Map<number, string[]>
+  semesterCreditWarnings?: Map<number, SemesterCreditWarning>
+  creditRejection?: CreditLimitRejection | null
   onRemoveSemester: (semester: number) => void
   moveEmptySemesterLeft: (semester: number) => void
   moveEmptySemesterRight: (semester: number) => void
@@ -48,6 +54,8 @@ export default function MobileSemesterList({
   onToggleIntersemestral,
   onMarkSemesterComplete,
   semesterCompletionBlockers,
+  semesterCreditWarnings,
+  creditRejection,
   onRemoveSemester,
   moveEmptySemesterLeft,
   moveEmptySemesterRight,
@@ -68,13 +76,15 @@ export default function MobileSemesterList({
         })
         const isComplete = semesterCourses.length > 0 && semesterCourses.every(course => completedCourses.has(course.code))
         const blockers = semesterCompletionBlockers?.get(semester) ?? []
+        const creditWarning = semesterCreditWarnings?.get(semester)
         const isCustom = !baseSemesters.includes(semester) && customSemesters.includes(semester)
         const isInter = intersemestrals.includes(semester)
         const label = displayLabelBySemester.get(semester) ?? (isInter ? 'Intersemestral' : `Semestre ${semester}`)
 
         return (
-          <section
+          <ShakeSection
             key={semester}
+            rejectionKey={creditRejection?.items.some(item => item.semester === semester) ? creditRejection.id : undefined}
             className={`rounded-2xl border ${isDark ? 'border-slate-800 bg-slate-900/60' : 'border-slate-200 bg-white'}`}
           >
             <div className={`flex flex-wrap items-center justify-between gap-2 rounded-t-2xl border-b px-3 py-2 ${
@@ -148,6 +158,17 @@ export default function MobileSemesterList({
             </div>
 
             <div className="space-y-2 p-2">
+              {creditWarning && (
+                <p
+                  role="status"
+                  className={`flex items-start gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-semibold leading-snug ${
+                    isDark ? 'border-amber-500/40 bg-amber-500/10 text-amber-200' : 'border-amber-300 bg-amber-50 text-amber-900'
+                  }`}
+                >
+                  <span aria-hidden="true">⚠</span>
+                  <span>{semesterCreditWarningText(creditWarning)}</span>
+                </p>
+              )}
               {semesterCourses.length > 0 ? (
                 renderSemesterCourseRows(semesterCourses)
               ) : (
@@ -156,7 +177,7 @@ export default function MobileSemesterList({
                 </div>
               )}
             </div>
-          </section>
+          </ShakeSection>
         )
       })}
 
@@ -171,5 +192,15 @@ export default function MobileSemesterList({
         + Añadir semestre
       </button>
     </div>
+  )
+}
+
+/** Seccion de semestre que se sacude y se resalta en rojo cuando un movimiento la pasaria del maximo. */
+function ShakeSection({ rejectionKey, className, children }: { rejectionKey?: number; className: string; children: ReactNode }) {
+  const controls = useRejectionShake(rejectionKey)
+  return (
+    <motion.section animate={controls} className={`${className} ${rejectionKey ? 'ring-2 ring-rose-400/80' : ''}`}>
+      {children}
+    </motion.section>
   )
 }

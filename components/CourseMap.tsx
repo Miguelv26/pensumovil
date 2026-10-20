@@ -18,10 +18,6 @@ import {
   getOptionalChoices,
   saveOptionalChoices,
   OptionalCourseChoice,
-  getExtraCreditApproval,
-  getNonReformedHighLoadApproval,
-  saveExtraCreditApproval,
-  saveNonReformedHighLoadApproval,
   hasExistingProgress,
 } from '@/lib/storage'
 import {
@@ -44,7 +40,8 @@ import {
   getCurriculumTotalCredits,
   findSemesterCompletionBlockers,
   isFlexibleCourse,
-  resolveConfiguredCreditCap,
+  resolveSemesterCreditLimits,
+  type SemesterCreditWarning,
   resolveCurriculumMaxCreditsPerSemester,
 } from '@/lib/curriculumConfig'
 import {
@@ -104,6 +101,7 @@ export type CourseMapProps = {
 import { useTheme } from "@/lib/themeContext"
 import { useCurriculumEditsContext } from "@/lib/curriculumEditsContext"
 import CurriculumEditsBanner from "@/components/course-map/CurriculumEditsBanner"
+import CreditLimitToast, { type CreditLimitRejection } from "@/components/course-map/CreditLimitToast"
 
 export default function CourseMap({ indexes, storageKey, curriculumConfig, helpPanelId, helpPanelRuleset, isOldCurriculum: isOldCurriculumProp, courses, scienceElectivesData, engineeringElectivesData, homologationsData: homologationsDataProp, referenceNewCurriculumCourses, careerLabel, viewLabel, onBack }: Readonly<CourseMapProps>) {
   // Fallback temporal de compatibilidad cuando el padre aun no provee datasets.
@@ -127,8 +125,6 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const [isDragEnabled, setIsDragEnabled] = useState(false)
   const [selectedCourseCode, setSelectedCourseCode] = useState<string | null>(null)
   const [moveSheetCourse, setMoveSheetCourse] = useState<Course | null>(null)
-  const [extraCreditApproved, setExtraCreditApproved] = useState(false)
-  const [nonReformedHighLoadApproved, setNonReformedHighLoadApproved] = useState(false)
 
   const {
     showAreasPanel,
@@ -141,7 +137,9 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     selectAllAreas,
     clearAllAreas,
     getCourseAreas,
-  } = useAreaFilter(curriculumConfig)
+    areaLabels,
+    areaCourseCounts,
+  } = useAreaFilter(curriculumConfig, courses)
 
   const { startTour, hasTour, startTourIfFirstVisit } = useGuidedTour(defaultTour, mobileTour)
 
@@ -160,8 +158,6 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     setCompletedCourses(mergedCompleted)
     setOptionalChoices(getOptionalChoices(storageKey))
     loadHomologations()
-    setExtraCreditApproved(getExtraCreditApproval(storageKey))
-    setNonReformedHighLoadApproved(getNonReformedHighLoadApproval(storageKey))
   }, [storageKey, otherVersionKey, loadHomologations])
 
   // Auto-inicio del tutorial la primera vez: espera a que `mounted` sea true (y por tanto ya se
@@ -215,41 +211,16 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
 
   const maxCreditsPerSemester = resolveCurriculumMaxCreditsPerSemester(storageKey, curriculumConfig)
 
+  // Limite duro al mover materias: el maximo posible (con extracreditacion). Pasar el tope
+  // normal solo genera un aviso en el semestre (ver semesterCreditWarnings).
   const resolveCreditCapByContext = useCallback((context: {
     semester: number
     enrollmentSemester: number
     isIntersemestral: boolean
     totalCredits: number
-    hasExtraCreditApproval?: boolean
-    hasNonReformedHighLoadApproval?: boolean
   }) => {
-    // Preferir politica explicita desde curriculum config; mantener fallback numerico por compatibilidad.
-    return resolveConfiguredCreditCap({
-      curriculumConfig,
-      storageKey,
-      context: {
-        ...context,
-        hasExtraCreditApproval: extraCreditApproved,
-        hasNonReformedHighLoadApproval: nonReformedHighLoadApproved,
-      },
-    })
-  }, [curriculumConfig, storageKey, extraCreditApproved, nonReformedHighLoadApproved])
-
-  const handleToggleExtraCreditApproval = useCallback(() => {
-    setExtraCreditApproved(prev => {
-      const next = !prev
-      saveExtraCreditApproval(next, storageKey)
-      return next
-    })
-  }, [storageKey])
-
-  const handleToggleNonReformedHighLoadApproval = useCallback(() => {
-    setNonReformedHighLoadApproved(prev => {
-      const next = !prev
-      saveNonReformedHighLoadApproval(next, storageKey)
-      return next
-    })
-  }, [storageKey])
+    return resolveSemesterCreditLimits({ curriculumConfig, storageKey, context }).max
+  }, [curriculumConfig, storageKey])
 
   const shouldCountCourseTowardCap = useCallback((course: Course) => {
     return countsTowardConfiguredLoadLimit({
@@ -267,12 +238,25 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     return isHomologatedInOldCurriculum || isReplacedInOldCurriculum
   }, [isOldCurriculum, completedCourses, inverseHomologations, replacedByMap])
 
+  // Ultimo movimiento rechazado por pasar el maximo de creditos: dispara la sacudida y el
+  // resaltado de esos semestres y el mensaje flotante (se oculta solo a los 6 s).
+  const [creditRejection, setCreditRejection] = useState<CreditLimitRejection | null>(null)
+  const handleMoveRejectedByCreditLimit = useCallback((items: CreditLimitRejection['items']) => {
+    setCreditRejection(previous => ({ id: (previous?.id ?? 0) + 1, items }))
+  }, [])
+  useEffect(() => {
+    if (!creditRejection) return
+    const timeout = setTimeout(() => setCreditRejection(null), 6000)
+    return () => clearTimeout(timeout)
+  }, [creditRejection])
+
   const { laidOutCoursesBySemester, moveCourse, resetLayout, addCustomSemester, addNextCustomSemester, customSemesters, removeCustomSemester, intersemestrals, toggleIntersemestral, renameCustomSemester, undoLastMove, canUndo, redoLastMove, canRedo, historyActions, clearHistory } = useCourseLayout(
     courses,
     storageKey,
     curriculumConfig ? resolveCreditCapByContext : maxCreditsPerSemester,
     curriculumConfig ? shouldCountCourseTowardCap : undefined,
-    canIgnorePrerequisitesForMovement
+    canIgnorePrerequisitesForMovement,
+    handleMoveRejectedByCreditLimit
   )
 
   const baseSemesters = useMemo(() => {
@@ -418,6 +402,52 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
 
     return totals
   }, [semesterOrder, laidOutCoursesBySemester])
+
+  // Semestres que pasan el tope normal sin pasar el maximo: solo son validos estando
+  // extracreditado. Se cuenta igual que el limite al mover (mismas exclusiones).
+  const semesterCreditLoads = useMemo(() => {
+    const loads = new Map<number, { load: number; normal: number | null; max: number | null }>()
+    const enrollmentOrder = semesterOrder.filter(semester => !intersemestrals.includes(semester))
+
+    semesterOrder.forEach(semester => {
+      const load = (laidOutCoursesBySemester[semester] ?? []).reduce((sum, course) => {
+        if (curriculumConfig && !shouldCountCourseTowardCap(course)) return sum
+        return sum + (course.credits ?? 0)
+      }, 0)
+      const enrollmentIndex = enrollmentOrder.indexOf(semester)
+      const { normal, max } = resolveSemesterCreditLimits({
+        curriculumConfig,
+        storageKey,
+        context: {
+          semester,
+          enrollmentSemester: enrollmentIndex >= 0 ? enrollmentIndex + 1 : 1,
+          isIntersemestral: intersemestrals.includes(semester),
+          totalCredits: load,
+        },
+      })
+      loads.set(semester, { load, normal, max })
+    })
+
+    return loads
+  }, [semesterOrder, intersemestrals, laidOutCoursesBySemester, curriculumConfig, shouldCountCourseTowardCap, storageKey])
+
+  const semesterCreditWarnings = useMemo(() => {
+    const warnings = new Map<number, SemesterCreditWarning>()
+    semesterCreditLoads.forEach(({ load, normal, max }, semester) => {
+      if (typeof normal === 'number' && load > normal) warnings.set(semester, { load, normal, max: max ?? normal })
+    })
+    return warnings
+  }, [semesterCreditLoads])
+
+  // Si mover `course` a `targetSemester` pasaria el maximo de ese semestre: { total, max }.
+  const getCreditOverflow = useCallback((course: Course, targetSemester: number) => {
+    if (semesterByCourse.get(course.code) === targetSemester) return null
+    const credits = curriculumConfig && !shouldCountCourseTowardCap(course) ? 0 : (course.credits ?? 0)
+    const limits = semesterCreditLoads.get(targetSemester)
+    if (!limits || credits === 0 || typeof limits.max !== 'number') return null
+    const total = limits.load + credits
+    return total > limits.max ? { total, max: limits.max } : null
+  }, [semesterByCourse, curriculumConfig, shouldCountCourseTowardCap, semesterCreditLoads])
 
   const availableCLEs = useMemo(() => {
     return filterAvailableCLEs(coursesFromIndex, curriculumConfig)
@@ -809,6 +839,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     canMoveCourse,
     handleDragStart,
     handleDragEnd,
+    handleDragCancel,
     isDraggable,
   } = useCourseDragAndDrop({
     isDragEnabled,
@@ -819,6 +850,18 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     canIgnorePrerequisitesForMovement,
     moveCourse,
   })
+
+  // Mientras se arrastra: semestres donde la materia activa no cabe (pasaria el maximo).
+  const dragCreditOverflow = useMemo(() => {
+    const overflow = new Map<number, { total: number; max: number }>()
+    const course = activeDragId ? indexes.courseMap.get(activeDragId) : undefined
+    if (!course) return overflow
+    semesterOrder.forEach(semester => {
+      const result = getCreditOverflow(course, semester)
+      if (result) overflow.set(semester, result)
+    })
+    return overflow
+  }, [activeDragId, indexes.courseMap, semesterOrder, getCreditOverflow])
 
   const completedCount = completedCourses.size
   const unlockedCount = useMemo(() => Array.from(courseStatuses.values()).filter(status => status === 'unlocked').length, [courseStatuses])
@@ -1104,13 +1147,11 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     areaKeys,
     areaSource,
     selectedAreas,
+    areaLabels,
+    areaCourseCounts,
     onToggleArea: toggleArea,
     onSelectAllAreas: selectAllAreas,
     onClearAllAreas: clearAllAreas,
-    extraCreditApproved,
-    nonReformedHighLoadApproved,
-    onToggleExtraCreditApproval: handleToggleExtraCreditApproval,
-    onToggleNonReformedHighLoadApproval: handleToggleNonReformedHighLoadApproval,
     hasTour,
     onStartTour: startTour,
     onOpenElectivasInfo: () => setShowElectivasInfo(true),
@@ -1194,6 +1235,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               sensors={sensors}
               onDragStart={handleDragStart}
               onDragEnd={handleDragEnd}
+              onDragCancel={handleDragCancel}
               activeDragId={activeDragId}
               semesterOrder={semesterOrder}
               laidOutCoursesBySemester={laidOutCoursesBySemester}
@@ -1213,6 +1255,9 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               onToggleIntersemestral={toggleIntersemestral}
               onMarkSemesterComplete={handleMarkSemesterComplete}
               semesterCompletionBlockers={semesterCompletionBlockers}
+              semesterCreditWarnings={semesterCreditWarnings}
+              dragCreditOverflow={dragCreditOverflow}
+              creditRejection={creditRejection}
               moveEmptySemesterLeft={moveEmptySemesterLeft}
               moveEmptySemesterRight={moveEmptySemesterRight}
               renderSemesterCourses={renderSemesterCourses}
@@ -1255,6 +1300,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               onToggleIntersemestral={toggleIntersemestral}
               onMarkSemesterComplete={handleMarkSemesterComplete}
               semesterCompletionBlockers={semesterCompletionBlockers}
+              semesterCreditWarnings={semesterCreditWarnings}
+              creditRejection={creditRejection}
               onRemoveSemester={handleRemoveSemester}
               moveEmptySemesterLeft={moveEmptySemesterLeft}
               moveEmptySemesterRight={moveEmptySemesterRight}
@@ -1277,6 +1324,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               semesterTotalCredits={semesterTotalCredits}
               intersemestrals={intersemestrals}
               canMoveCourse={canMoveCourse}
+              getCreditOverflow={getCreditOverflow}
               resolveCourseDisplayNameByCode={resolveCourseDisplayNameByCode}
               onConfirmMove={(targetSemester) => {
                 moveCourse(moveSheetCourse.code, targetSemester, (laidOutCoursesBySemester[targetSemester] ?? []).length)
@@ -1328,6 +1376,15 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
           alreadyHomologated={new Set(homologations.keys())}
           homologationsData={homologationsData as any}
           reverseHomologationBehavior={curriculumConfig?.reverseHomologationBehavior}
+        />
+      )}
+
+      {creditRejection && (
+        <CreditLimitToast
+          rejection={creditRejection}
+          displayLabelBySemester={displayLabelBySemester}
+          onClose={() => setCreditRejection(null)}
+          theme={theme}
         />
       )}
 

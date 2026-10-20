@@ -11,7 +11,7 @@ import { AREA_ACCENTS, resolveAreaAccentKey } from '@/lib/courseAccents'
  * Extraido de CourseMap.tsx, donde vivía como ~10 piezas de estado/derivados dispersas
  * entre el bloque de useState inicial y la zona de cálculo de acentos de curso.
  */
-export function useAreaFilter(curriculumConfig?: CurriculumConfig) {
+export function useAreaFilter(curriculumConfig?: CurriculumConfig, courses: Course[] = []) {
   // Cerrado por defecto: abierto empujaba el mapa media pantalla hacia abajo.
   const [showAreasPanel, setShowAreasPanel] = useState(false)
 
@@ -32,6 +32,21 @@ export function useAreaFilter(curriculumConfig?: CurriculumConfig) {
   }, [curriculumConfig, isIsisLegacyAreaFallback])
 
   const areaKeys = useMemo(() => Object.keys(areaSource), [areaSource])
+
+  // Nombre original (con mayusculas y tildes) y cantidad de cursos de cada area en este pensum.
+  const { areaLabels, areaCourseCounts } = useMemo(() => {
+    const labels = new Map<string, string>()
+    const counts = new Map<string, number>()
+    for (const course of courses) {
+      const categories = Array.isArray(course.category) ? course.category : course.category ? [course.category] : []
+      for (const category of categories) {
+        const key = resolveAreaAccentKey(category)
+        if (!labels.has(key)) labels.set(key, category.trim())
+        counts.set(key, (counts.get(key) ?? 0) + 1)
+      }
+    }
+    return { areaLabels: labels, areaCourseCounts: counts }
+  }, [courses])
 
   // El panel de "Áreas" aplica siempre que haya al menos un área configurada para este
   // pensum (por curriculumConfig.areas o por el fallback de ISIS), sin importar la carrera.
@@ -73,6 +88,8 @@ export function useAreaFilter(curriculumConfig?: CurriculumConfig) {
     isAreaApplicable,
     areaSource,
     areaKeys,
+    areaLabels,
+    areaCourseCounts,
     selectedAreas,
     toggleArea,
     selectAllAreas,

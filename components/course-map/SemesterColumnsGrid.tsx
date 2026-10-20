@@ -6,6 +6,8 @@ import CourseNode from '@/components/CourseNode'
 import PrereqPathOverlay, { type PrereqPathEdge } from './PrereqPathOverlay'
 import { resolveAreaAccentKey, type CourseAccent } from '@/lib/courseAccents'
 import type { Course, CourseStatus, CurriculumConfig, Indexes } from '@/lib/types'
+import type { SemesterCreditWarning } from '@/lib/curriculumConfig'
+import type { CreditLimitRejection } from './CreditLimitToast'
 import type { OptionalCourseChoice } from '@/lib/storage'
 
 export type SemesterColumnsGridProps = {
@@ -13,6 +15,7 @@ export type SemesterColumnsGridProps = {
   sensors: ReturnType<typeof useSensors>
   onDragStart: (event: DragStartEvent) => void
   onDragEnd: (event: DragEndEvent) => void
+  onDragCancel?: () => void
   activeDragId: string | null
 
   // Datos de semestres
@@ -41,6 +44,9 @@ export type SemesterColumnsGridProps = {
   onToggleIntersemestral: (semester: number) => void
   onMarkSemesterComplete: (semester: number) => void
   semesterCompletionBlockers?: Map<number, string[]>
+  semesterCreditWarnings?: Map<number, SemesterCreditWarning>
+  dragCreditOverflow?: Map<number, { total: number; max: number }>
+  creditRejection?: CreditLimitRejection | null
   moveEmptySemesterLeft: (semester: number) => void
   moveEmptySemesterRight: (semester: number) => void
 
@@ -78,6 +84,7 @@ export default function SemesterColumnsGrid({
   sensors,
   onDragStart,
   onDragEnd,
+  onDragCancel,
   activeDragId,
   semesterOrder,
   laidOutCoursesBySemester,
@@ -98,6 +105,9 @@ export default function SemesterColumnsGrid({
   onToggleIntersemestral,
   onMarkSemesterComplete,
   semesterCompletionBlockers,
+  semesterCreditWarnings,
+  dragCreditOverflow,
+  creditRejection,
   moveEmptySemesterLeft,
   moveEmptySemesterRight,
   renderSemesterCourses,
@@ -185,6 +195,7 @@ export default function SemesterColumnsGrid({
       collisionDetection={closestCenter}
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
+      onDragCancel={onDragCancel}
     >
       <div ref={rowRef} className="relative flex min-w-max snap-x snap-mandatory touch-pan-x items-start px-1 pb-2">
         <AnimatePresence initial={false} mode="popLayout">
@@ -227,6 +238,10 @@ export default function SemesterColumnsGrid({
                     onMarkSemesterComplete={onMarkSemesterComplete}
                     isComplete={isComplete}
                     completionBlockers={semesterCompletionBlockers?.get(semester)}
+                    creditWarning={semesterCreditWarnings?.get(semester)}
+                    dragOverflow={dragCreditOverflow?.get(semester)}
+                    rejectionKey={creditRejection?.items.some(item => item.semester === semester) ? creditRejection.id : undefined}
+                    theme={theme}
                     onMoveLeft={isCustom ? moveEmptySemesterLeft : undefined}
                     onMoveRight={isCustom ? moveEmptySemesterRight : undefined}
                   >

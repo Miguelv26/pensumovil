@@ -205,6 +205,39 @@ export function resolveConfiguredCreditCap({ curriculumConfig, storageKey, conte
   return policy.extracreditation.maxCredits
 }
 
+export type SemesterCreditWarning = {
+  load: number
+  normal: number
+  max: number
+}
+
+/** Texto del aviso de un semestre que pasa el tope normal. */
+export function semesterCreditWarningText({ load, normal, max }: SemesterCreditWarning): string {
+  return load > max
+    ? `${load} créditos: supera el máximo de ${max}, incluso extracreditado.`
+    : `${load} créditos: más de lo normal (${normal}). Solo es válido si estás extracreditado (máx. ${max}).`
+}
+
+export type SemesterCreditLimits = {
+  // Tope sin extracreditacion (o sin aprobacion de carga alta en pensums no reformados).
+  normal: number | null
+  // Tope maximo posible: con extracreditacion. Es el limite duro al mover materias.
+  max: number | null
+}
+
+/**
+ * Topes de un semestre. Ya no hay un interruptor de "extracreditado": el limite duro es el
+ * maximo con extracreditacion, y pasar el tope normal solo genera un aviso.
+ */
+export function resolveSemesterCreditLimits(params: ResolveConfiguredCreditCapParams): SemesterCreditLimits {
+  const base = { ...params.context, hasExtraCreditApproval: false, hasNonReformedHighLoadApproval: false }
+  const approved = { ...params.context, hasExtraCreditApproval: true, hasNonReformedHighLoadApproval: true }
+  return {
+    normal: resolveConfiguredCreditCap({ ...params, context: base }),
+    max: resolveConfiguredCreditCap({ ...params, context: approved }),
+  }
+}
+
 function normalize(value: string): string {
   return value
     .normalize('NFD')

@@ -13,6 +13,8 @@ export type MoveCourseSheetProps = {
   semesterTotalCredits: Map<number, number>
   intersemestrals: number[]
   canMoveCourse: (course: Course, targetSemester: number) => MoveValidationResult
+  // Si mover aqui pasaria el maximo de creditos del semestre: { total, max }.
+  getCreditOverflow?: (course: Course, targetSemester: number) => { total: number; max: number } | null
   resolveCourseDisplayNameByCode: (code?: string) => string | undefined
   onConfirmMove: (targetSemester: number) => void
   onClose: () => void
@@ -28,6 +30,7 @@ export default function MoveCourseSheet({
   semesterTotalCredits,
   intersemestrals,
   canMoveCourse,
+  getCreditOverflow,
   resolveCourseDisplayNameByCode,
   onConfirmMove,
   onClose,
@@ -71,12 +74,15 @@ export default function MoveCourseSheet({
 
         <div className="flex flex-col gap-1.5">
           {targets.map(semester => {
-            const validation = canMoveCourse(course, semester)
+            const prereqValidation = canMoveCourse(course, semester)
+            const overflow = getCreditOverflow?.(course, semester) ?? null
+            const validation = { ...prereqValidation, allowed: prereqValidation.allowed && !overflow }
             const label = displayLabelBySemester.get(semester) ?? (intersemestrals.includes(semester) ? 'Intersemestral' : `Semestre ${semester}`)
             const credits = semesterCredits.get(semester) ?? 0
             const total = semesterTotalCredits.get(semester) ?? 0
             const reason = !validation.allowed
               ? [
+                overflow ? `Semestre lleno: quedaría con ${overflow.total} de ${overflow.max} créditos máximos` : null,
                 validation.prereqBlockers.length ? `Debe ir después de: ${formatBlockers(validation.prereqBlockers)}` : null,
                 validation.coreqBlockers.length ? `Debe ir con: ${formatBlockers(validation.coreqBlockers)}` : null,
               ].filter(Boolean).join(' · ')

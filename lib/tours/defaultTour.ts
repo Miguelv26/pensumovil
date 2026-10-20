@@ -71,14 +71,6 @@ export const defaultTour: TourStep[] = [
     },
   },
   {
-    element: '[data-tour="tour-credit-cap"]',
-    popover: {
-      title: 'Ajusta el tope de créditos',
-      description: 'Este botón cambia el máximo de créditos permitidos por semestre según si tienes aprobada la condición correspondiente.',
-      side: 'bottom',
-    },
-  },
-  {
     element: '[data-tour="tour-add-semester"]',
     popover: {
       title: 'Agrega semestres si los necesitas',

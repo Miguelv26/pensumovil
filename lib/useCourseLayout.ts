@@ -278,13 +278,18 @@ const DEFAULT_MAX_CREDITS_PER_SEMESTER = 25
 type CreditCapInput = number | ResolveCreditCapByContext
 type ShouldCountCourseTowardCap = (course: Course) => boolean
 type ShouldIgnorePrereqOrdering = (course: Course) => boolean
+export type CreditLimitOverflow = { semester: number; total: number; max: number }
+type OnMoveRejectedByCreditLimit = (overflow: CreditLimitOverflow[]) => void
 
 export function useCourseLayout(
   courses: Course[],
   layoutKey: string,
   creditCapInput?: CreditCapInput,
   shouldCountCourseTowardCap?: ShouldCountCourseTowardCap,
-  shouldIgnorePrereqOrdering?: ShouldIgnorePrereqOrdering
+  shouldIgnorePrereqOrdering?: ShouldIgnorePrereqOrdering,
+  // Si se pasa, recibe los semestres que quedarian sobre el maximo (para mostrar el aviso en la
+  // UI); si no, se usa alert() como antes.
+  onMoveRejectedByCreditLimit?: OnMoveRejectedByCreditLimit
 ) {
   const defaults = useMemo(() => buildDefaultIndex(courses), [courses])
   const allowedCodes = useMemo(() => new Set(defaults.semesterByCourse.keys()), [defaults])
@@ -416,14 +421,16 @@ export function useCourseLayout(
         }))
         .filter(item => typeof item.max === 'number' && item.total > item.max)
 
+      if (overLimit.length > 0 && onMoveRejectedByCreditLimit) {
+        onMoveRejectedByCreditLimit(overLimit.map(item => ({ semester: item.semester, total: item.total, max: item.max as number })))
+        return
+      }
+
       if (overLimit.length > 0 && typeof window !== 'undefined') {
         const msg = overLimit
-          .map(item => `Semestre del plan ${item.semester}: ${item.total} créditos (máx ${item.max})`)
+          .map(item => `Semestre del plan ${item.semester}: ${item.total} créditos (máximo ${item.max})`)
           .join('\n')
-        const sourceLabel = typeof creditCapInput === 'function'
-          ? 'política de créditos configurada'
-          : 'tope de créditos legacy'
-        alert(`No se puede aplicar el cambio porque se supera el límite de créditos (${sourceLabel}):\n\n${msg}`)
+        alert(`No se puede aplicar el cambio: se supera el máximo de créditos por semestre, incluso estando extracreditado.\n\n${msg}`)
         return
       }
 
@@ -458,7 +465,7 @@ export function useCourseLayout(
 
       setLayout(rebuildLayout(enforcedResult.orders, defaults))
     },
-    [layout, allowedCodes, courses, defaults, creditCapInput, intersemestrals, shouldCountCourseTowardCap, shouldIgnorePrereqOrdering]
+    [layout, allowedCodes, courses, defaults, creditCapInput, intersemestrals, shouldCountCourseTowardCap, shouldIgnorePrereqOrdering, onMoveRejectedByCreditLimit]
   )
 
   const addCustomSemester = useCallback((semester: number) => {

@@ -33,6 +33,18 @@ export const resolveAreaAccentKey = (area: string) => {
   return AREA_ALIASES[nk] ?? nk
 }
 
+/**
+ * Nombre legible de un area. Las claves de configuracion vienen normalizadas (minusculas, sin
+ * tildes), asi que se prefiere el nombre tal como aparece en los cursos del pensum
+ * ("Programación y Software"); si no hay, se usa la clave con la primera letra en mayuscula.
+ */
+export const formatAreaLabel = (area: string, labelsByKey?: Map<string, string>) => {
+  const fromCourses = labelsByKey?.get(resolveAreaAccentKey(area))
+  if (fromCourses) return fromCourses
+  const trimmed = area.trim()
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1)
+}
+
 export const hexToRgba = (hex: string, alpha: number) => {
   const cleaned = hex.replace('#', '')
   const bigint = parseInt(cleaned.length === 3 ? cleaned.split('').map(c => c + c).join('') : cleaned, 16)
