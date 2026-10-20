@@ -5,7 +5,7 @@ import CourseMap from './CourseMap'
 import { buildIndexes } from '@/lib/graph'
 import { ThemeProvider } from '@/lib/themeContext'
 import { buildShareHash } from '@/lib/planShare'
-import { getCompletedCourses, saveCompletedCourses } from '@/lib/storage'
+import { addHomologation, getCompletedCourses, saveCompletedCourses } from '@/lib/storage'
 import type { Course } from '@/lib/types'
 
 const COURSES: Course[] = [
@@ -99,6 +99,89 @@ describe('CourseMap smoke test', () => {
       expect(stored).not.toBeNull()
       expect(JSON.parse(stored ?? '[]')).toContain('A')
     })
+  })
+})
+
+describe('marcar semestre completo', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
+  function renderMap(storageKey: string) {
+    render(
+      <ThemeProvider>
+        <CourseMap indexes={buildIndexes(COURSES)} storageKey={storageKey} courses={COURSES} helpPanelId={null} />
+      </ThemeProvider>
+    )
+  }
+
+  function semesterCompleteButtons() {
+    return within(screen.getByTestId('semester-columns-desktop')).getAllByLabelText('Marcar semestre completo')
+  }
+
+  it('does not mark a semester whose courses are still locked', async () => {
+    renderMap('test-semester-locked')
+    await waitFor(() => expect(screen.queryByText('Cargando...')).toBeNull())
+
+    // Semestre 2 tiene a B, que requiere A (sin aprobar).
+    const semester2Button = semesterCompleteButtons()[1] as HTMLButtonElement
+    expect(semester2Button.disabled).toBe(true)
+    expect(semester2Button.title).toContain('B')
+
+    fireEvent.click(semester2Button)
+    expect(getCompletedCourses('test-semester-locked').has('B')).toBe(false)
+  })
+
+  it('allows it once the courses are unlocked', async () => {
+    saveCompletedCourses(new Set(['A']), 'test-semester-unlocked')
+    renderMap('test-semester-unlocked')
+    await waitFor(() => expect(screen.queryByText('Cargando...')).toBeNull())
+
+    const semester2Button = semesterCompleteButtons()[1] as HTMLButtonElement
+    await waitFor(() => expect(semester2Button.disabled).toBe(false))
+    fireEvent.click(semester2Button)
+
+    await waitFor(() => expect(getCompletedCourses('test-semester-unlocked').has('B')).toBe(true))
+  })
+})
+
+describe('cursos homologables del pensum antiguo', () => {
+  // B requiere A y viene marcado como homologable en el dataset (como en courses-isis-old.json).
+  const OLD_COURSES: Course[] = COURSES.map(course => (course.code === 'B' ? { ...course, isHomologable: true } : course))
+
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
+  function renderOldMap(storageKey: string) {
+    render(
+      <ThemeProvider>
+        <CourseMap indexes={buildIndexes(OLD_COURSES)} storageKey={storageKey} courses={OLD_COURSES} helpPanelId={null} isOldCurriculum />
+      </ThemeProvider>
+    )
+  }
+
+  async function clickCard(code: string) {
+    await waitFor(() => expect(screen.queryByText('Cargando...')).toBeNull())
+    const card = await waitFor(() => {
+      const found = document.querySelector(`[data-testid="semester-columns-desktop"] [data-course-code="${code}"]`)
+      expect(found).not.toBeNull()
+      return found as HTMLElement
+    })
+    fireEvent.click(card)
+  }
+
+  it('does not let a locked course be marked just because it is homologable', async () => {
+    renderOldMap('test-old-locked')
+    await clickCard('B')
+    expect(getCompletedCourses('test-old-locked').has('B')).toBe(false)
+  })
+
+  it('lets a locked course be toggled once it is homologated', async () => {
+    addHomologation('NEW-1', 'B', 'test-old-homologated')
+    renderOldMap('test-old-homologated')
+    await clickCard('B')
+    await waitFor(() => expect(getCompletedCourses('test-old-homologated').has('B')).toBe(true))
   })
 })
 

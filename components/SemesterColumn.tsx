@@ -13,6 +13,8 @@ export type SemesterColumnProps = {
   children: ReactNode
   onMarkSemesterComplete?: (semester: number) => void
   isComplete?: boolean
+  // Cursos bloqueados que impiden marcar el semestre completo (deshabilita el boton).
+  completionBlockers?: string[]
   width?: number
   isCustom?: boolean
   onRemoveSemester?: (semester: number) => void
@@ -24,6 +26,14 @@ export type SemesterColumnProps = {
   onMoveRight?: (semester: number) => void
 }
 
+export function semesterCompleteTitle(isComplete: boolean | undefined, completionBlockers: string[]): string {
+  if (isComplete) return 'Desmarcar semestre completo'
+  if (completionBlockers.length > 0) {
+    return `No puedes marcar el semestre: faltan prerrequisitos de ${completionBlockers.join(', ')}`
+  }
+  return 'Marcar semestre completo'
+}
+
 export default function SemesterColumn({
   semester,
   credits,
@@ -33,6 +43,7 @@ export default function SemesterColumn({
   children,
   onMarkSemesterComplete,
   isComplete,
+  completionBlockers = [],
   width,
   isCustom,
   onRemoveSemester,
@@ -112,12 +123,16 @@ export default function SemesterColumn({
             <button
               onClick={() => onMarkSemesterComplete(semester)}
               data-tour="tour-semester-complete"
+              disabled={!isComplete && completionBlockers.length > 0}
+              aria-label="Marcar semestre completo"
               className={`flex items-center justify-center w-5 h-5 border-2 rounded transition-all ${
                 isComplete
                   ? 'bg-green-400 border-green-500 hover:bg-green-500'
-                  : 'border-slate-300 hover:border-slate-400'
+                  : completionBlockers.length > 0
+                    ? 'border-slate-300/50 cursor-not-allowed opacity-50'
+                    : 'border-slate-300 hover:border-slate-400'
               }`}
-              title="Marcar semestre completo"
+              title={semesterCompleteTitle(isComplete, completionBlockers)}
             >
               {isComplete ? (
                 <svg className="h-3.5 w-3.5 text-white" fill="currentColor" viewBox="0 0 20 20">

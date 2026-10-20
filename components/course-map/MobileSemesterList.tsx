@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { resolveAreaAccentKey } from '@/lib/courseAccents'
 import type { Course } from '@/lib/types'
+import { semesterCompleteTitle } from '@/components/SemesterColumn'
 
 export type MobileSemesterListProps = {
   className?: string
@@ -21,6 +22,7 @@ export type MobileSemesterListProps = {
   renderSemesterCourseRows: (courses: Course[]) => ReactNode[]
   onToggleIntersemestral: (semester: number) => void
   onMarkSemesterComplete: (semester: number) => void
+  semesterCompletionBlockers?: Map<number, string[]>
   onRemoveSemester: (semester: number) => void
   moveEmptySemesterLeft: (semester: number) => void
   moveEmptySemesterRight: (semester: number) => void
@@ -45,6 +47,7 @@ export default function MobileSemesterList({
   renderSemesterCourseRows,
   onToggleIntersemestral,
   onMarkSemesterComplete,
+  semesterCompletionBlockers,
   onRemoveSemester,
   moveEmptySemesterLeft,
   moveEmptySemesterRight,
@@ -64,6 +67,7 @@ export default function MobileSemesterList({
           return areas.some(k => selectedAreas.has(k))
         })
         const isComplete = semesterCourses.length > 0 && semesterCourses.every(course => completedCourses.has(course.code))
+        const blockers = semesterCompletionBlockers?.get(semester) ?? []
         const isCustom = !baseSemesters.includes(semester) && customSemesters.includes(semester)
         const isInter = intersemestrals.includes(semester)
         const label = displayLabelBySemester.get(semester) ?? (isInter ? 'Intersemestral' : `Semestre ${semester}`)
@@ -126,12 +130,19 @@ export default function MobileSemesterList({
                   type="button"
                   onClick={() => onMarkSemesterComplete(semester)}
                   data-tour="tour-semester-complete"
+                  disabled={!isComplete && blockers.length > 0}
+                  aria-label="Marcar semestre completo"
                   className={`flex h-6 w-6 items-center justify-center rounded-md border-2 ${
-                    isComplete ? 'border-green-400 bg-green-400 text-white' : 'border-white/60 text-transparent'
+                    isComplete
+                      ? 'border-green-400 bg-green-400 text-white'
+                      : blockers.length > 0
+                        ? 'cursor-not-allowed border-white/30 text-transparent opacity-50'
+                        : 'border-white/60 text-transparent'
                   }`}
-                  title="Marcar semestre completo"
+                  title={semesterCompleteTitle(isComplete, blockers)}
                 >
-                  ✓
+                  {/* Solo se pinta si esta completo: en tema oscuro una regla global pisaba text-transparent. */}
+                  {isComplete ? '✓' : null}
                 </button>
               </div>
             </div>

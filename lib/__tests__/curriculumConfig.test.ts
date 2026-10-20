@@ -3,11 +3,12 @@ import { describe, expect, it } from 'vitest'
 import {
   countsTowardConfiguredLoadLimit,
   createCurriculumConfig,
+  findSemesterCompletionBlockers,
   getCounterpartStorageKey,
   getCurriculumTotalCredits,
   resolveConfiguredCreditCap,
 } from '@/lib/curriculumConfig'
-import type { Course } from '@/lib/types'
+import type { Course, CourseStatus } from '@/lib/types'
 
 describe('credit policy configuration', () => {
   it('returns default cap 20 for non-reformed curriculum without approval', () => {
@@ -289,5 +290,45 @@ describe('credit policy configuration', () => {
 
     const effectiveTotal = getCurriculumTotalCredits(sampleCourses, config)
     expect(effectiveTotal).toBe(134)
+  })
+})
+
+describe('findSemesterCompletionBlockers', () => {
+  const course = (code: string, overrides: Partial<Course> = {}): Course => ({
+    code, name: code, credits: 3, prereq: [], coreq: [], category: [], semester: 2, ...overrides,
+  })
+  const statuses = (entries: Record<string, CourseStatus>) => new Map(Object.entries(entries))
+
+  it('returns the locked courses that would be marked', () => {
+    const blockers = findSemesterCompletionBlockers(
+      [course('A'), course('B', { prereq: ['X'] })],
+      new Set(),
+      statuses({ A: 'unlocked', B: 'locked' }),
+    )
+    expect(blockers.map(c => c.code)).toEqual(['B'])
+  })
+
+  it('ignores completed, already homologated and non-included optional courses', () => {
+    const blockers = findSemesterCompletionBlockers(
+      [
+        course('DONE', { prereq: ['X'] }),
+        course('HOMO', { prereq: ['X'] }),
+        course('OPT', { prereq: ['X'], optionalGroup: 'web-empresarial' }),
+      ],
+      new Set(['DONE']),
+      statuses({ DONE: 'completed', HOMO: 'locked', OPT: 'locked' }),
+      undefined,
+      code => code === 'HOMO',
+    )
+    expect(blockers).toEqual([])
+  })
+
+  it('blocks a locked course even if the dataset marks it as homologable', () => {
+    const blockers = findSemesterCompletionBlockers(
+      [course('FLAG', { prereq: ['X'], isHomologable: true })],
+      new Set(),
+      statuses({ FLAG: 'locked' }),
+    )
+    expect(blockers.map(c => c.code)).toEqual(['FLAG'])
   })
 })

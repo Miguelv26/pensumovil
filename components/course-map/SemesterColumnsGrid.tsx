@@ -40,6 +40,7 @@ export type SemesterColumnsGridProps = {
   onAppendSemester: () => void
   onToggleIntersemestral: (semester: number) => void
   onMarkSemesterComplete: (semester: number) => void
+  semesterCompletionBlockers?: Map<number, string[]>
   moveEmptySemesterLeft: (semester: number) => void
   moveEmptySemesterRight: (semester: number) => void
 
@@ -96,6 +97,7 @@ export default function SemesterColumnsGrid({
   onAppendSemester,
   onToggleIntersemestral,
   onMarkSemesterComplete,
+  semesterCompletionBlockers,
   moveEmptySemesterLeft,
   moveEmptySemesterRight,
   renderSemesterCourses,
@@ -224,6 +226,7 @@ export default function SemesterColumnsGrid({
                     label={displayLabelBySemester.get(semester)}
                     onMarkSemesterComplete={onMarkSemesterComplete}
                     isComplete={isComplete}
+                    completionBlockers={semesterCompletionBlockers?.get(semester)}
                     onMoveLeft={isCustom ? moveEmptySemesterLeft : undefined}
                     onMoveRight={isCustom ? moveEmptySemesterRight : undefined}
                   >

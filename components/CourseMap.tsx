@@ -42,6 +42,7 @@ import {
   countsTowardConfiguredLoadLimit,
   getCounterpartStorageKey,
   getCurriculumTotalCredits,
+  findSemesterCompletionBlockers,
   isFlexibleCourse,
   resolveConfiguredCreditCap,
   resolveCurriculumMaxCreditsPerSemester,
@@ -570,6 +571,18 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     resolveUnifiedCompletionCodes,
   })
 
+  // Un curso solo se marca/desmarca a mano si ya cumple sus prerrequisitos, o si ya quedo
+  // homologado (la homologacion desde el panel de detalle si lo marca sin prerrequisitos).
+  // `isHomologable` del dataset ya NO basta: dejaba marcar cursos del pensum antiguo sin requisitos.
+  const isCourseHomologated = useCallback(
+    (code: string) => homologations.has(code) || inverseHomologations.has(code),
+    [homologations, inverseHomologations],
+  )
+  const canToggleCourse = useCallback((code: string) => {
+    const status = courseStatuses.get(code) ?? 'locked'
+    return status !== 'locked' || isCourseHomologated(code)
+  }, [courseStatuses, isCourseHomologated])
+
   const handleCourseToggle = useCallback((courseCode: string) => {
     const course = indexes.courseMap.get(courseCode)
     if (!course) return
@@ -627,12 +640,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const handleUnifiedGroupToggle = useCallback((courseCodes: string[]) => {
     if (courseCodes.length === 0) return
 
-    const canToggleAll = courseCodes.every(code => {
-      const status = courseStatuses.get(code) ?? 'locked'
-      const course = indexes.courseMap.get(code)
-      return status !== 'locked' || Boolean(course?.isHomologable)
-    })
-    if (!canToggleAll) return
+    if (!courseCodes.every(canToggleCourse)) return
 
     const nextCompleted = new Set(completedCourses)
     const allCompleted = courseCodes.every(code => nextCompleted.has(code))
@@ -654,12 +662,26 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
 
     saveCompletedCourses(nextCompleted, storageKey)
     setCompletedCourses(nextCompleted)
-  }, [courseStatuses, indexes.courseMap, completedCourses, optionalChoices, storageKey])
+  }, [canToggleCourse, completedCourses, optionalChoices, storageKey])
+
+  // Codigos que impiden marcar cada semestre como completo (cursos que se marcarian pero siguen
+  // bloqueados). El boton del semestre se deshabilita mientras haya alguno.
+  const semesterCompletionBlockers = useMemo(() => {
+    const blockers = new Map<number, string[]>()
+    for (const [semester, semesterCourses] of Object.entries(laidOutCoursesBySemester)) {
+      const codes = findSemesterCompletionBlockers(semesterCourses, completedCourses, courseStatuses, curriculumConfig, isCourseHomologated)
+        .map(course => course.code)
+      if (codes.length > 0) blockers.set(Number(semester), codes)
+    }
+    return blockers
+  }, [laidOutCoursesBySemester, completedCourses, courseStatuses, curriculumConfig, isCourseHomologated])
 
   const handleMarkSemesterComplete = useCallback((semester: number) => {
     const semesterCourses = laidOutCoursesBySemester[semester] ?? []
     const newCompleted = new Set(completedCourses)
     const isCurrentlyComplete = semesterCourses.every(course => completedCourses.has(course.code))
+    // Marcar solo si todo lo que se marcaria esta desbloqueado; desmarcar siempre se permite.
+    if (!isCurrentlyComplete && semesterCompletionBlockers.has(semester)) return
     
     semesterCourses.forEach(course => {
       if (isFlexibleCourse(course, curriculumConfig)) {
@@ -673,14 +695,11 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     
     saveCompletedCourses(newCompleted, storageKey)
     setCompletedCourses(newCompleted)
-  }, [laidOutCoursesBySemester, completedCourses, storageKey, curriculumConfig])
+  }, [laidOutCoursesBySemester, completedCourses, storageKey, curriculumConfig, semesterCompletionBlockers])
 
   const handleCourseCardClick = useCallback((course: Course) => {
-    const status = courseStatuses.get(course.code) ?? 'locked'
-    if (status !== 'locked' || course.isHomologable) {
-      handleCourseToggle(course.code)
-    }
-  }, [courseStatuses, handleCourseToggle])
+    if (canToggleCourse(course.code)) handleCourseToggle(course.code)
+  }, [canToggleCourse, handleCourseToggle])
 
   const handleOptionalChoice = useCallback((courseCode: string, countAs: 'regular' | 'electiva-prof' | 'cle', replacesCourse?: string) => {
     const newChoices = new Map(optionalChoices)
@@ -969,7 +988,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     [selectedCourse, infoPanelCollapsed]
   )
 
-  const selectedCanToggle = Boolean(selectedCourse && (selectedCourseStatus !== 'locked' || selectedCourse.isHomologable))
+  const selectedCanToggle = Boolean(selectedCourse && canToggleCourse(selectedCourse.code))
 
   const selectedCourseAreas = useMemo(() => getCourseAreas(selectedCourse), [getCourseAreas, selectedCourse])
 
@@ -1193,6 +1212,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               onAppendSemester={handleAddSemester}
               onToggleIntersemestral={toggleIntersemestral}
               onMarkSemesterComplete={handleMarkSemesterComplete}
+              semesterCompletionBlockers={semesterCompletionBlockers}
               moveEmptySemesterLeft={moveEmptySemesterLeft}
               moveEmptySemesterRight={moveEmptySemesterRight}
               renderSemesterCourses={renderSemesterCourses}
@@ -1234,6 +1254,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
               renderSemesterCourseRows={renderSemesterCourseRows}
               onToggleIntersemestral={toggleIntersemestral}
               onMarkSemesterComplete={handleMarkSemesterComplete}
+              semesterCompletionBlockers={semesterCompletionBlockers}
               onRemoveSemester={handleRemoveSemester}
               moveEmptySemesterLeft={moveEmptySemesterLeft}
               moveEmptySemesterRight={moveEmptySemesterRight}

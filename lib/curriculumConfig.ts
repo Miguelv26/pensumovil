@@ -3,6 +3,7 @@ import type {
   CreditCapResolutionContext,
   CreditCapPolicy,
   Course,
+  CourseStatus,
   CurriculumConfig,
   CurriculumReformStatus,
   CurriculumRuleset,
@@ -399,6 +400,26 @@ export function shouldIncludeCourseWhenMarkingSemesterComplete(course: Course, c
 
 export function isFlexibleCourse(course: Course, curriculumConfig?: CurriculumConfig): boolean {
   return shouldIncludeCourseWhenMarkingSemesterComplete(course, curriculumConfig)
+}
+
+/**
+ * Cursos que impiden marcar un semestre como completo: se marcarian con el boton del semestre
+ * pero siguen bloqueados (les faltan prerrequisitos). Igual que al hacer clic en una tarjeta,
+ * un curso bloqueado solo se puede marcar si ya quedo homologado.
+ */
+export function findSemesterCompletionBlockers(
+  semesterCourses: Course[],
+  completedCourses: Set<string>,
+  courseStatuses: Map<string, CourseStatus>,
+  curriculumConfig?: CurriculumConfig,
+  isHomologated: (code: string) => boolean = () => false,
+): Course[] {
+  return semesterCourses.filter(course =>
+    shouldIncludeCourseWhenMarkingSemesterComplete(course, curriculumConfig) &&
+    !completedCourses.has(course.code) &&
+    (courseStatuses.get(course.code) ?? 'locked') === 'locked' &&
+    !isHomologated(course.code)
+  )
 }
 
 export function resolveCurriculumMaxCreditsPerSemester(storageKey: string, curriculumConfig?: CurriculumConfig): number {

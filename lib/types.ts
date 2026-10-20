@@ -9,7 +9,7 @@ export type Course = {
   semester?: number | null // Numero de semestre opcional para layout; null significa fuera del pensum principal
   optionalGroup?: string // ID de grupo para cursos mutuamente excluyentes
   isOptional?: boolean // Indica si el curso es opcional
-  isHomologable?: boolean // Indica si el curso puede homologarse (marcado completado sin prerrequisitos)
+  isHomologable?: boolean // Informativo: el curso tiene equivalencia en otro pensum. NO permite marcarlo sin prerrequisitos (solo si ya quedo homologado)
   countsTowardLoadLimit?: boolean // Forzado explicito para conteo de tope de carga normativa
   cbuArea?: string // Clasificacion de area CBU para color/UI (ej: "Colombia"). Ver tambien generalEducationTag.
   optionalType?: string // Clasificacion opcional explicita (ej: "cle", "electiva-prof", "electiva-cien")
