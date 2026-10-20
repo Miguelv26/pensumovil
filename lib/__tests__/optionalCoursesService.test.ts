@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  calculateCompletedCreditsByRules,
   filterAvailableCLEs,
   filterAvailableCientificas,
   filterAvailableElectivas,
@@ -72,5 +73,33 @@ describe('optionalCoursesService classification', () => {
     expect(filterAvailableElectivas(courses).map(c => c.code)).toEqual(['EP-1'])
     expect(filterAvailableCientificas(courses).map(c => c.code)).toEqual(['ELEC-CIEN-2'])
     expect(filterAvailableCLEs(courses).map(c => c.code)).toEqual(['CLE-2'])
+  })
+})
+
+describe('calculateCompletedCreditsByRules', () => {
+  it('ajusta créditos por homologación, electiva profesional y cursos reemplazados', () => {
+    const courses = [
+      buildCourse('HOMO-1', { credits: 4 }),
+      buildCourse('PROF-3', { credits: 3 }),
+      buildCourse('CLE-1', { credits: 1 }),
+      buildCourse('EXTRA-1', { credits: 3, optionalGroup: 'additional-courses' }),
+      buildCourse('EXTRA-2', { credits: 3, optionalGroup: 'additional-courses' }),
+      buildCourse('NORMAL', { credits: 2 }),
+    ]
+    const total = calculateCompletedCreditsByRules({
+      completedCourses: new Set(['HOMO-1', 'PROF-3', 'CLE-1', 'EXTRA-1', 'EXTRA-2', 'NORMAL', 'OTRO-PENSUM']),
+      courseMap: new Map(courses.map(course => [course.code, course])),
+      optionalChoices: new Map([
+        ['PROF-3', { courseCode: 'PROF-3', countAs: 'electiva-prof' as const }],
+        ['EXTRA-1', { courseCode: 'EXTRA-1', countAs: 'cle' as const, replacesCourse: 'CLE-1' }],
+      ]),
+      replacedByMap: new Map([['CLE-1', 'EXTRA-1']]),
+      homologations: new Map([['HOMO-1', 'VIEJO-1']]),
+      inverseHomologations: new Map(),
+    })
+
+    // HOMO-1: 3 (homologado) + PROF-3: 2 (electiva profesional) + CLE-1: 0 (reemplazado)
+    // + EXTRA-1: 3 (reemplaza un CLE) + EXTRA-2: 0 (adicional sin elección) + NORMAL: 2.
+    expect(total).toBe(10)
   })
 })

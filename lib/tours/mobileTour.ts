@@ -57,7 +57,7 @@ export const mobileTour: TourStep[] = [
     element: '[data-tour="tour-progress"]',
     popover: {
       title: 'Sigue tu progreso',
-      description: 'Aquí ves el porcentaje y los créditos completados sobre el total de la carrera.',
+      description: 'Aquí ves el porcentaje y los créditos completados sobre el total de la carrera. Toca "Requisitos de grado" para ver cuáles ya cumples (CBU, CLE, idiomas…).',
       side: 'bottom',
     },
   },

@@ -255,36 +255,38 @@ export default function ElectivasInfoModal({ onClose, curriculumConfig }: Omit<E
             </div>
           </div>
 
-          {/* Prueba de Logro de Español */}
-          <div style={{
-            backgroundColor: theme === 'dark' ? 'rgba(225, 29, 72, 0.1)' : '#ffe4e6',
-            borderColor: theme === 'dark' ? '#e11d48' : '#fecdd3',
-          }} className="rounded-lg border-2 p-3 sm:p-4">
-            <h3 style={{
-              color: theme === 'dark' ? '#fda4af' : '#9f1239',
-            }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
-              <span>{content.pruebaLogroEspanol.title}</span>
-            </h3>
-            <p style={{
-              color: theme === 'dark' ? '#fecdd3' : '#be123c',
-            }} className="text-sm mb-3">
-              {content.pruebaLogroEspanol.description}
-            </p>
-            <a
-              href={content.pruebaLogroEspanol.link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                backgroundColor: theme === 'dark' ? '#be123c' : '#e11d48',
-              }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
-            >
-              {content.pruebaLogroEspanol.link.label}
-              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </a>
-          </div>
+          {/* Prueba de Logro de Español (solo pensums anteriores a 2026-20) */}
+          {content.pruebaLogroEspanol && (
+            <div style={{
+              backgroundColor: theme === 'dark' ? 'rgba(225, 29, 72, 0.1)' : '#ffe4e6',
+              borderColor: theme === 'dark' ? '#e11d48' : '#fecdd3',
+            }} className="rounded-lg border-2 p-3 sm:p-4">
+              <h3 style={{
+                color: theme === 'dark' ? '#fda4af' : '#9f1239',
+              }} className="mb-2 flex items-center gap-2 text-base font-bold sm:text-lg">
+                <span>{content.pruebaLogroEspanol.title}</span>
+              </h3>
+              <p style={{
+                color: theme === 'dark' ? '#fecdd3' : '#be123c',
+              }} className="text-sm mb-3">
+                {content.pruebaLogroEspanol.description}
+              </p>
+              <a
+                href={content.pruebaLogroEspanol.link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  backgroundColor: theme === 'dark' ? '#be123c' : '#e11d48',
+                }}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 sm:w-auto"
+              >
+                {content.pruebaLogroEspanol.link.label}
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          )}
 
           {content.tipoEpsilon && (
               <div style={{

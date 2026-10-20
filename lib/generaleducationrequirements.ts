@@ -3,7 +3,10 @@
  * verificar automaticamente contra los datos de un pensum (courses[]):
  *
  *   1. CBU (Ciclo Basico Uniandino)
- *   2. Español (Escritura / Pensar-Comunicar-Colaborar)
+ *   2. Curso de comunicacion (Escritura I/II o Pensar-Comunicar-Colaborar, etiqueta
+ *      'espanol-escritura'). OJO: estos cursos NO cumplen el requisito de Español, que se cumple
+ *      con la Prueba de Logro de Español (ver abajo); la auditoria solo valida que el pensum los
+ *      traiga, y el avance del estudiante (computeGeneralEducationProgress) no los muestra.
  *   3. Constitucion y Democracia (exento solo para Derecho)
  *   4. Idioma extranjero: Lectura en Ingles (antes de 80 creditos)
  *   5. Idioma extranjero: Dominio de una lengua extranjera
@@ -39,16 +42,47 @@ export type GeneralEducationComplianceOptions = {
 
 export type GeneralEducationIssueSeverity = 'error' | 'warning'
 
+export type GeneralEducationRequirement =
+  | 'cbu'
+  | 'espanol'
+  | 'constitucion'
+  | 'idioma-lectura'
+  | 'idioma-dominio'
+  | 'cle'
+
 export type GeneralEducationIssue = {
-  requirement:
-    | 'cbu'
-    | 'espanol'
-    | 'constitucion'
-    | 'idioma-lectura'
-    | 'idioma-dominio'
-    | 'cle'
+  requirement: GeneralEducationRequirement
   severity: GeneralEducationIssueSeverity
   message: string
+}
+
+// Requisitos que muestra el avance del estudiante. Sin 'espanol': Escritura y CCOM-1100 no cumplen
+// el requisito de Español (es la Prueba de Logro, un tramite que no se verifica contra el pensum).
+export type GeneralEducationProgressRequirement = Exclude<GeneralEducationRequirement, 'espanol'>
+
+export const GENERAL_EDUCATION_REQUIREMENT_LABELS: Record<GeneralEducationProgressRequirement, string> = {
+  cbu: 'CBU',
+  constitucion: 'Constitución y Democracia',
+  'idioma-lectura': 'Lectura en inglés',
+  'idioma-dominio': 'Dominio de lengua extranjera',
+  cle: 'CLE',
+}
+
+// Requisitos que se cumplen con un curso (o marcador administrativo) etiquetado, sin contar creditos.
+type CourseRequirement = Exclude<GeneralEducationRequirement, 'cbu' | 'cle'>
+
+const REQUIREMENT_TAG: Record<CourseRequirement, GeneralEducationTag> = {
+  espanol: 'espanol-escritura',
+  constitucion: 'constitucion-democracia',
+  'idioma-lectura': 'idioma-lectura-ingles',
+  'idioma-dominio': 'idioma-dominio',
+}
+
+const CBU_AREA_LABELS: Partial<Record<GeneralEducationTag, string>> = {
+  'cbu-colombia': 'Colombia',
+  'cbu-cultura-artes-humanidades': 'Cultura, Artes y Humanidades',
+  'cbu-ciencia-tecnologia-sociedad': 'Ciencia, Tecnología y Sociedad',
+  'cbu-pensamiento-cientifico': 'Pensamiento Científico',
 }
 
 const CBU_RULES: Record<CbuModel, { totalCredits: number; requiredTags: GeneralEducationTag[]; areaTags: GeneralEducationTag[] }> = {
@@ -74,10 +108,23 @@ function hasTag(courses: Course[], tag: GeneralEducationTag): boolean {
   return courses.some(c => c.generalEducationTag === tag)
 }
 
+function countByTag(courses: Course[], tag: GeneralEducationTag): number {
+  return courses.filter(c => c.generalEducationTag === tag).length
+}
+
+function cbuCredits(courses: Course[], cbuModel: CbuModel): number {
+  return CBU_RULES[cbuModel].areaTags.reduce((sum, tag) => sum + creditsByTag(courses, tag), 0)
+}
+
+function missingCbuAreaTags(courses: Course[], cbuModel: CbuModel): GeneralEducationTag[] {
+  return CBU_RULES[cbuModel].requiredTags.filter(tag => !hasTag(courses, tag))
+}
+
 /**
  * Audita un dataset de cursos contra los 7 requisitos de grado transversales.
  * No lanza excepciones: devuelve la lista de incumplimientos encontrados para que el
- * caller (test, script de validacion, UI de checklist futura) decida que hacer con ellos.
+ * caller (test, script de validacion) decida que hacer con ellos. El avance de un estudiante
+ * (lo que muestra el mapa de cursos) lo calcula computeGeneralEducationProgress.
  */
 export function auditGeneralEducationRequirements(
   courses: Course[],
@@ -90,7 +137,7 @@ export function auditGeneralEducationRequirements(
   //    (Colombia, Cultura-Artes-Humanidades, y el area cientifica con el nombre que
   //    corresponda segun el modelo: "Pensamiento Cientifico" antes de 2026-20, o
   //    "Ciencia, Tecnologia y Sociedad" desde 2026-20 en adelante).
-  const cbuTotalCredits = cbuRule.areaTags.reduce((sum, tag) => sum + creditsByTag(courses, tag), 0)
+  const cbuTotalCredits = cbuCredits(courses, options.cbuModel)
   if (cbuTotalCredits !== cbuRule.totalCredits) {
     issues.push({
       requirement: 'cbu',
@@ -98,18 +145,16 @@ export function auditGeneralEducationRequirements(
       message: `CBU: se esperaban ${cbuRule.totalCredits} créditos (modelo ${options.cbuModel}), se encontraron ${cbuTotalCredits}.`,
     })
   }
-  for (const requiredTag of cbuRule.requiredTags) {
-    if (!hasTag(courses, requiredTag)) {
-      issues.push({
-        requirement: 'cbu',
-        severity: 'error',
-        message: `CBU: falta un curso etiquetado '${requiredTag}'.`,
-      })
-    }
+  for (const requiredTag of missingCbuAreaTags(courses, options.cbuModel)) {
+    issues.push({
+      requirement: 'cbu',
+      severity: 'error',
+      message: `CBU: falta un curso etiquetado '${requiredTag}'.`,
+    })
   }
 
   // 2. Español: Escritura I/II o Pensar-Comunicar-Colaborar.
-  if (!hasTag(courses, 'espanol-escritura')) {
+  if (!hasTag(courses, REQUIREMENT_TAG.espanol)) {
     issues.push({
       requirement: 'espanol',
       severity: 'error',
@@ -118,7 +163,7 @@ export function auditGeneralEducationRequirements(
   }
 
   // 3. Constitucion y Democracia (exento solo Derecho).
-  if (!options.constitucionExempt && !hasTag(courses, 'constitucion-democracia')) {
+  if (!options.constitucionExempt && !hasTag(courses, REQUIREMENT_TAG.constitucion)) {
     issues.push({
       requirement: 'constitucion',
       severity: 'error',
@@ -127,7 +172,7 @@ export function auditGeneralEducationRequirements(
   }
 
   // 4. Idioma: lectura en ingles.
-  if (!hasTag(courses, 'idioma-lectura-ingles')) {
+  if (!hasTag(courses, REQUIREMENT_TAG['idioma-lectura'])) {
     issues.push({
       requirement: 'idioma-lectura',
       severity: 'error',
@@ -136,7 +181,7 @@ export function auditGeneralEducationRequirements(
   }
 
   // 5. Idioma: dominio de lengua extranjera.
-  if (!hasTag(courses, 'idioma-dominio')) {
+  if (!hasTag(courses, REQUIREMENT_TAG['idioma-dominio'])) {
     issues.push({
       requirement: 'idioma-dominio',
       severity: 'error',
@@ -155,6 +200,90 @@ export function auditGeneralEducationRequirements(
   }
 
   return issues
+}
+
+export type GeneralEducationProgressStatus = 'met' | 'pending' | 'exempt'
+
+export type GeneralEducationProgress = {
+  requirement: GeneralEducationProgressRequirement
+  label: string
+  status: GeneralEducationProgressStatus
+  // Creditos para CBU y CLE; cursos (o marcadores) para el resto.
+  unit: 'credits' | 'courses'
+  completed: number
+  required: number
+  // Solo CBU: nombres de las areas obligatorias que aun no tienen un curso aprobado.
+  missingAreas?: string[]
+}
+
+/**
+ * Avance de un estudiante en los requisitos verificables, a partir de los cursos que ya aprobo.
+ * A diferencia de la auditoria (que valida que el pensum ofrezca cada requisito), aqui se cuenta
+ * lo aprobado: CBU y CLE por creditos minimos, y los demas exigen aprobar todos los cursos del
+ * pensum con esa etiqueta. Español no esta: ver GeneralEducationProgressRequirement.
+ *
+ * `completedCourses` debe traer los creditos y etiquetas con los que ya cuenta cada curso
+ * (homologaciones y elecciones de cursos optativos resueltas): ver resolveCountedCompletedCourses
+ * en lib/services/optionalCoursesService.ts.
+ */
+export function computeGeneralEducationProgress(
+  pensumCourses: Course[],
+  completedCourses: Course[],
+  options: GeneralEducationComplianceOptions
+): GeneralEducationProgress[] {
+  const cbuRule = CBU_RULES[options.cbuModel]
+  const cbuCompleted = cbuCredits(completedCourses, options.cbuModel)
+  const missingAreas = missingCbuAreaTags(completedCourses, options.cbuModel).map(tag => CBU_AREA_LABELS[tag] ?? tag)
+  const cleCompleted = creditsByTag(completedCourses, 'cle')
+
+  const byCourses = (requirement: Exclude<CourseRequirement, 'espanol'>): GeneralEducationProgress => {
+    const tag = REQUIREMENT_TAG[requirement]
+    // Si el pensum no trae el curso, igual se exige uno: queda pendiente.
+    const required = Math.max(1, countByTag(pensumCourses, tag))
+    const completed = Math.min(required, countByTag(completedCourses, tag))
+    return {
+      requirement,
+      label: GENERAL_EDUCATION_REQUIREMENT_LABELS[requirement],
+      status: completed >= required ? 'met' : 'pending',
+      unit: 'courses',
+      completed,
+      required,
+    }
+  }
+
+  const constitucion: GeneralEducationProgress = options.constitucionExempt
+    ? {
+        requirement: 'constitucion',
+        label: GENERAL_EDUCATION_REQUIREMENT_LABELS.constitucion,
+        status: 'exempt',
+        unit: 'courses',
+        completed: 0,
+        required: 0,
+      }
+    : byCourses('constitucion')
+
+  return [
+    {
+      requirement: 'cbu',
+      label: GENERAL_EDUCATION_REQUIREMENT_LABELS.cbu,
+      status: cbuCompleted >= cbuRule.totalCredits && missingAreas.length === 0 ? 'met' : 'pending',
+      unit: 'credits',
+      completed: cbuCompleted,
+      required: cbuRule.totalCredits,
+      missingAreas,
+    },
+    constitucion,
+    byCourses('idioma-lectura'),
+    byCourses('idioma-dominio'),
+    {
+      requirement: 'cle',
+      label: GENERAL_EDUCATION_REQUIREMENT_LABELS.cle,
+      status: cleCompleted >= CLE_MIN_CREDITS ? 'met' : 'pending',
+      unit: 'credits',
+      completed: cleCompleted,
+      required: CLE_MIN_CREDITS,
+    },
+  ]
 }
 
 /**
@@ -179,6 +308,11 @@ export const CAREER_GENERAL_EDUCATION_COMPLIANCE: Record<string, GeneralEducatio
   'iele-2026': { cbuModel: 'new-2026-2' },
   'imec-2026': { cbuModel: 'new-2026-2' },
   'imec-2026-precalculo': { cbuModel: 'new-2026-2' },
+}
+
+export function getGeneralEducationComplianceOptions(ruleset: string | undefined): GeneralEducationComplianceOptions | null {
+  if (!ruleset) return null
+  return CAREER_GENERAL_EDUCATION_COMPLIANCE[ruleset] ?? null
 }
 
 /**

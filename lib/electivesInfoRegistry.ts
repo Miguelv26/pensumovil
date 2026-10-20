@@ -61,7 +61,8 @@ export type ElectivesInfoContent = {
   extracreditation: ExtracreditationSection
   intersemestral: IntersemestralSection
   tipoEpsilon?: TipoEpsilonSection
-  pruebaLogroEspanol: SimpleSection
+  // Solo pensums anteriores a 2026-20: desde 2026-20 ya no se exige la Prueba de Logro de Español.
+  pruebaLogroEspanol?: SimpleSection
 }
 
 const baseContent = {
@@ -120,14 +121,17 @@ const baseContent = {
       url: 'https://sistemas.uniandes.edu.co/es/isis-activos/oferta-cursos',
     },
   },
-  pruebaLogroEspanol: {
-    title: 'Prueba de Logro de Español',
-    description:
-      'Examen diagnóstico de salida de español que debes presentar antes de completar 85 créditos aprobados. No es un curso de malla: es un trámite que se gestiona directamente con el registro, independiente del pénsum.',
-    link: {
-      label: 'Ver requisitos de pregrado en el registro',
-      url: 'https://registroapps.uniandes.edu.co/RequisitosPregrado/Inicio.php',
-    },
+}
+
+// Requisito de Español de los pensums anteriores a 2026-20. No lo cumplen Escritura Universitaria
+// ni Pensar, Comunicar y Colaborar (CCOM-1100): es este examen. Va solo en los rulesets antiguos.
+const pruebaLogroEspanol: SimpleSection = {
+  title: 'Prueba de Logro de Español',
+  description:
+    'Requisito de Español de los pensums anteriores a 2026-20: examen diagnóstico de salida de español que debes presentar antes de completar 85 créditos aprobados. No lo cumplen los cursos de Escritura Universitaria ni Pensar, Comunicar y Colaborar. No es un curso de malla: es un trámite que se gestiona directamente con el registro, independiente del pénsum.',
+  link: {
+    label: 'Ver requisitos de pregrado en el registro',
+    url: 'https://registroapps.uniandes.edu.co/RequisitosPregrado/Inicio.php',
   },
 }
 
@@ -156,6 +160,7 @@ const tipoEpsilonWithoutImportant: TipoEpsilonSection = {
 const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
   'isis-2025': {
     ...baseContent,
+    pruebaLogroEspanol,
     cbuCommunication: {
       title: 'Transición CBU para cohortes anteriores a 2026-20',
       paragraphs: [
@@ -198,6 +203,7 @@ const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
   },
   'isis-old': {
     ...baseContent,
+    pruebaLogroEspanol,
     cbuCommunication: {
       title: 'Transición CBU para cohortes anteriores a 2026-20',
       paragraphs: [
@@ -221,6 +227,7 @@ const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
   },
   'legacy-default': {
     ...baseContent,
+    pruebaLogroEspanol,
     cbuCommunication: {
       title: 'Transición CBU para cohortes anteriores a 2026-20',
       paragraphs: [
@@ -242,6 +249,7 @@ const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
   // todo estudiante de estos rulesets ingreso antes de 2026-20.
   'iqui-2021': {
     ...baseContent,
+    pruebaLogroEspanol,
     tipoEpsilon: {
       ...tipoEpsilonWithoutImportant,
       importantNote:
@@ -250,6 +258,7 @@ const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
   },
   'iqui-2025-diferencial': {
     ...baseContent,
+    pruebaLogroEspanol,
     tipoEpsilon: {
       ...tipoEpsilonWithoutImportant,
       importantNote:
@@ -258,6 +267,7 @@ const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
   },
   'iqui-2025-precalculo': {
     ...baseContent,
+    pruebaLogroEspanol,
     tipoEpsilon: {
       ...tipoEpsilonWithoutImportant,
       importantNote:

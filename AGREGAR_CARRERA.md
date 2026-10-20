@@ -29,7 +29,8 @@ cursos de malla, se cumplen con la oferta semestral o son un trámite):
 
 **Verificables contra el pensum (van en `courses[]` con `generalEducationTag`):**
 1. CBU (Ciclo Básico Uniandino)
-2. Español
+2. Curso de comunicación (Escritura I/II o Pensar, Comunicar y Colaborar; etiqueta `espanol-escritura`).
+   Ojo: no cumple el requisito de Español, que es la Prueba de Logro de Español (ver abajo).
 3. Constitución y Democracia *(exento solo Derecho)*
 4. Lectura en inglés
 5. Dominio de idioma extranjero
@@ -37,7 +38,7 @@ cursos de malla, se cumplen con la oferta semestral o son un trámite):
 
 **Informativos (NO van como curso — ver "Cómo cumplirlos" abajo):**
 - Formación Ética (tipo Épsilon)
-- Prueba de Logro de Español
+- Prueba de Logro de Español *(solo pensums anteriores a 2026-20)*
 
 **El test `generaleducationcompliance.test.ts` falla si tu carrera no cumple los 6 requisitos
 verificables. No puedes ignorarlo.**
@@ -62,8 +63,8 @@ al menos 6 créditos.
 duplicadas/falsas en el mapa. En vez de eso, agrega (o confirma) la entrada de tu ruleset en
 `lib/electivesInfoRegistry.ts`:
 
-- `pruebaLogroEspanol` ya es universal (vive en `baseContent`), no necesitas tocarlo salvo que
-  tu carrera tenga una regla distinta.
+- `pruebaLogroEspanol` solo aplica a pensums anteriores a 2026-20: agrégalo (`pruebaLogroEspanol,`)
+  únicamente si tu ruleset usa `cbuModel: 'legacy-pre-2026-2'`. Un test exige que coincidan.
 - `tipoEpsilon` es opcional por ruleset. Si no registras uno propio, tu carrera cae a
   `'legacy-default'` (genérico, sin aclarar si aplica sin condición o solo en transición). Si tu
   carrera tiene una regla de transición 2026-20 como ISIS, registra tu propio `tipoEpsilon` con

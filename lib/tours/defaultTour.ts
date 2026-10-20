@@ -58,7 +58,7 @@ export const defaultTour: TourStep[] = [
     element: '[data-tour="tour-progress"]',
     popover: {
       title: 'Sigue tu progreso',
-      description: 'Aquí ves el porcentaje y los créditos completados sobre el total de la carrera.',
+      description: 'Aquí ves el porcentaje y los créditos completados sobre el total de la carrera, y cuáles requisitos de grado (CBU, CLE, idiomas…) ya cumples.',
       side: 'left',
     },
   },

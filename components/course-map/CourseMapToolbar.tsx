@@ -7,6 +7,8 @@ import type { CourseAccent } from '@/lib/courseAccents'
 import { AREA_ACCENTS, formatAreaLabel, resolveAreaAccentKey, hexToRgba } from '@/lib/courseAccents'
 import { useCurriculumEditsContext } from '@/lib/curriculumEditsContext'
 import { useTheme } from '@/lib/themeContext'
+import type { GeneralEducationProgress } from '@/lib/generaleducationrequirements'
+import GeneralEducationChecklist from './GeneralEducationChecklist'
 
 // ── Tipos ─────────────────────────────────────────────────────────────────────
 
@@ -252,16 +254,27 @@ function HistoryPanel({
 
 // ── Barra de progreso ─────────────────────────────────────────────────────────
 
+type ProgressBarProps = Pick<
+  CourseMapToolbarProps,
+  'progressPercent' | 'completedCredits' | 'totalCredits' | 'progressCareerLabel' | 'theme'
+> & {
+  // Avance en requisitos de grado; null si el ruleset no esta registrado en
+  // CAREER_GENERAL_EDUCATION_COMPLIANCE (lib/generaleducationrequirements.ts).
+  generalEducationProgress?: GeneralEducationProgress[] | null
+  generalEducationInfoTopics?: string[]
+  onOpenGeneralEducationInfo?: () => void
+}
+
 function ProgressBar({
   progressPercent,
   completedCredits,
   totalCredits,
   progressCareerLabel,
   theme,
-}: Pick<
-  CourseMapToolbarProps,
-  'progressPercent' | 'completedCredits' | 'totalCredits' | 'progressCareerLabel' | 'theme'
->) {
+  generalEducationProgress,
+  generalEducationInfoTopics = [],
+  onOpenGeneralEducationInfo,
+}: Readonly<ProgressBarProps>) {
   const isDark = theme === 'dark'
 
   return (
@@ -283,6 +296,14 @@ function ProgressBar({
           style={{ width: `${progressPercent}%` }}
         />
       </div>
+      {generalEducationProgress && generalEducationProgress.length > 0 && (
+        <GeneralEducationChecklist
+          items={generalEducationProgress}
+          infoTopics={generalEducationInfoTopics}
+          onOpenInfo={onOpenGeneralEducationInfo}
+          theme={theme}
+        />
+      )}
     </div>
   )
 }

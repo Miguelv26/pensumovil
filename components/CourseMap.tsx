@@ -60,8 +60,14 @@ import {
   filterAvailableCientificas,
   calculateSemesterCreditsByRules,
   calculateCompletedCreditsByRules,
+  resolveCountedCompletedCourses,
   isProfessionalElectiveCourse,
 } from '@/lib/services/optionalCoursesService'
+import {
+  computeGeneralEducationProgress,
+  getGeneralEducationComplianceOptions,
+} from '@/lib/generaleducationrequirements'
+import { getElectivesInfoContent } from '@/lib/electivesInfoRegistry'
 import { defaultTour } from '@/lib/tours/defaultTour'
 import { mobileTour } from '@/lib/tours/mobileTour'
 import { useGuidedTour } from '@/lib/hooks/useGuidedTour'
@@ -878,6 +884,30 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     })
   }, [completedCourses, indexes.courseMap, optionalChoices, replacedByMap, homologations, inverseHomologations])
 
+  // Avance en los requisitos de grado de educacion general, con los mismos creditos que cuenta
+  // el progreso (homologaciones y cursos optativos que reemplazan un CLE ya resueltos).
+  const generalEducationOptions = getGeneralEducationComplianceOptions(curriculumConfig?.ruleset)
+  const generalEducationProgress = useMemo(() => {
+    if (!generalEducationOptions) return null
+    const countedCourses = resolveCountedCompletedCourses({
+      completedCourses,
+      courseMap: indexes.courseMap,
+      optionalChoices,
+      replacedByMap,
+      homologations,
+      inverseHomologations,
+    })
+    return computeGeneralEducationProgress(courses, countedCourses, generalEducationOptions)
+  }, [generalEducationOptions, completedCourses, indexes.courseMap, optionalChoices, replacedByMap, homologations, inverseHomologations, courses])
+
+  // Formacion Etica (Tipo E / Epsilon) y Prueba de Logro de Español (solo pensums anteriores a
+  // 2026-20) no se verifican contra el pensum: se listan como informativos y su detalle vive en el
+  // modal de informacion.
+  const generalEducationInfoTopics = useMemo(() => {
+    const content = getElectivesInfoContent(curriculumConfig?.ruleset)
+    return [content.pruebaLogroEspanol?.title, content.tipoEpsilon?.title].filter((title): title is string => Boolean(title))
+  }, [curriculumConfig?.ruleset])
+
   const totalCredits = useMemo(() => getCurriculumTotalCredits(courses, curriculumConfig), [courses, curriculumConfig])
   const progressPercent = totalCredits > 0 ? Math.min(100, Math.round((completedCredits / totalCredits) * 100)) : 0
   const reformStatusLabel = curriculumConfig?.reformStatus === 'reformed' ? 'Plan reformado' : 'Plan no reformado'
@@ -1223,6 +1253,9 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                 totalCredits={totalCredits}
                 progressCareerLabel={progressCareerLabel}
                 theme={theme}
+                generalEducationProgress={generalEducationProgress}
+                generalEducationInfoTopics={generalEducationInfoTopics}
+                onOpenGeneralEducationInfo={() => setShowElectivasInfo(true)}
               />
             </div>
           </div>

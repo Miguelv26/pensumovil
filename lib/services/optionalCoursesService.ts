@@ -193,40 +193,54 @@ type CompletedCreditsParams = {
   inverseHomologations: Map<string, string>
 }
 
-export function calculateCompletedCreditsByRules({
+/**
+ * Cursos completados tal como cuentan en el avance: sin los que otro curso reemplaza, con los
+ * creditos ajustados (homologacion: 3, electiva profesional: 2) y, si un curso optativo reemplaza
+ * a otro (p. ej. un curso adicional que cuenta como CLE-1), con la etiqueta de educacion general
+ * del curso reemplazado, porque ocupa su cupo.
+ */
+export function resolveCountedCompletedCourses({
   completedCourses,
   courseMap,
   optionalChoices,
   replacedByMap,
   homologations,
   inverseHomologations,
-}: CompletedCreditsParams): number {
-  return Array.from(completedCourses).reduce((total, courseCode) => {
-    const course = courseMap.get(courseCode)
-    if (!course) return total
+}: CompletedCreditsParams): Course[] {
+  const counted: Course[] = []
 
-    if (replacedByMap.has(courseCode)) return total
+  completedCourses.forEach(courseCode => {
+    const course = courseMap.get(courseCode)
+    if (!course) return
+
+    if (replacedByMap.has(courseCode)) return
 
     const choice = optionalChoices.get(courseCode)
+    const isAdditional = course.optionalGroup === 'additional-courses'
 
-    if (course.optionalGroup === 'additional-courses') {
-      if (choice?.replacesCourse) {
-        return total + (course.credits || 0)
-      }
-      return total
+    if (isAdditional && !choice?.replacesCourse) return
+
+    let credits = course.credits || 0
+    if (!isAdditional && (homologations.has(courseCode) || inverseHomologations.has(courseCode))) {
+      credits = 3
+    } else if (!isAdditional && choice?.countAs === 'electiva-prof') {
+      credits = 2
     }
 
-    const isHomologating = homologations.has(courseCode)
-    const isHomologated = inverseHomologations.has(courseCode)
-
-    if (isHomologating || isHomologated) {
-      return total + 3
+    let generalEducationTag = course.generalEducationTag
+    if (choice?.replacesCourse) {
+      const replaced = courseMap.get(choice.replacesCourse)
+      generalEducationTag = replaced
+        ? replaced.generalEducationTag
+        : (choice.countAs === 'cle' ? 'cle' : undefined)
     }
 
-    if (choice?.countAs === 'electiva-prof') {
-      return total + 2
-    }
+    counted.push({ ...course, credits, generalEducationTag })
+  })
 
-    return total + (course.credits || 0)
-  }, 0)
+  return counted
+}
+
+export function calculateCompletedCreditsByRules(params: CompletedCreditsParams): number {
+  return resolveCountedCompletedCourses(params).reduce((total, course) => total + course.credits, 0)
 }
