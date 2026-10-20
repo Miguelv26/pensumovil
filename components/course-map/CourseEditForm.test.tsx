@@ -32,6 +32,7 @@ function Harness({ code }: { code: string }) {
     revertCourse,
     resetAll,
     openProposal: () => {},
+    lastRename: null,
   }
   const course = courses.find(item => item.code === code)
   if (!ready) return null
@@ -84,5 +85,14 @@ describe('CourseEditForm', () => {
 
     expect(screen.getByText('eliminado')).toBeTruthy()
     expect(storedEdits().removed).toEqual(['ISIS-1221'])
+  })
+
+  it('renames a course code and updates its dependents', async () => {
+    render(<Harness code="ISIS-1221" />)
+
+    fireEvent.change(await screen.findByLabelText('Código'), { target: { value: 'isis-1220' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar cambios' }))
+
+    expect(storedEdits().edited).toEqual({ 'ISIS-1221': { code: 'ISIS-1220' } })
   })
 })

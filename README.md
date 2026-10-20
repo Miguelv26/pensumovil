@@ -101,7 +101,7 @@ El workflow quedó configurado para:
 
 ## Editar pensums desde la página
 
-- **Edición personal**: el botón "Editar pensum" del mapa permite cambiar nombre, créditos, semestre, área,
+- **Edición personal**: el botón "Editar pensum" del mapa permite cambiar código, nombre, créditos, semestre, área,
   prerrequisitos y correquisitos de un curso, y agregar o eliminar cursos. Los cambios no tocan el JSON oficial:
   se guardan como una capa de cambios en `localStorage` (`prereq-radar-edits-{storageKey}`), viajan en el enlace
   de compartir y se aplican en `components/CourseMapContainer.tsx` antes de construir el grafo.

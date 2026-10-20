@@ -109,7 +109,9 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const homologationsData: Homologations = homologationsDataProp ?? { newToOld: {}, oldToNew: {} }
   const newCurriculumCourses = referenceNewCurriculumCourses ?? []
   const { theme } = useTheme();
-  const isEditing = useCurriculumEditsContext()?.isEditing ?? false
+  const editsContext = useCurriculumEditsContext()
+  const isEditing = editsContext?.isEditing ?? false
+  const lastRename = editsContext?.lastRename ?? null
   const [completedCourses, setCompletedCourses] = useState<Set<string>>(new Set())
   const [mounted, setMounted] = useState(false)
   const [optionalChoices, setOptionalChoices] = useState<Map<string, OptionalCourseChoice>>(new Map())
@@ -175,6 +177,29 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
       setSelectedCourseCode(null)
     }
   }, [selectedCourseCode, indexes.courseMap])
+
+  // Al cambiar el codigo de un curso en modo edicion: sigue seleccionado y conserva su estado de
+  // completado. Va declarado despues del efecto de arriba (que deja en null la seleccion del
+  // codigo viejo) para que su setState gane; por eso compara con el valor del render y no con un
+  // updater, que ya veria el null encolado.
+  const handledRenameIdRef = useRef(0)
+  useEffect(() => {
+    if (!lastRename || lastRename.id === handledRenameIdRef.current) return
+    handledRenameIdRef.current = lastRename.id
+    const { from, to } = lastRename
+    if (selectedCourseCode === from) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reacciona a un evento externo (renombrado en el contexto de ediciones)
+      setSelectedCourseCode(to)
+    }
+    setCompletedCourses(previous => {
+      if (!previous.has(from)) return previous
+      const next = new Set(previous)
+      next.delete(from)
+      next.add(to)
+      saveCompletedCourses(next, storageKey)
+      return next
+    })
+  }, [lastRename, storageKey, selectedCourseCode])
 
   // Crear mapeo inverso para pensum antiguo: cursoAntiguo -> cursoNuevo
   const inverseHomologations = useMemo(() => {

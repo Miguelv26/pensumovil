@@ -33,6 +33,16 @@ describe('applyProposal', () => {
     expect(result.summary).toContain('ISIS-1225: créditos 3 → 4')
   })
 
+  it('applies a course code rename to the course and its dependents', () => {
+    const result = applyProposal(issueBody(proposal({ edited: { 'ISIS-1221': { code: 'ISIS-1220' } } })), readOfficial)
+
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    const courses = JSON.parse(result.content).courses
+    expect(courses.map((c: Course) => c.code)).toEqual(['ISIS-1220', 'ISIS-1225'])
+    expect(courses[1].prereq).toEqual(['ISIS-1220'])
+  })
+
   it('accepts CRLF issue bodies (GitHub stores them that way)', () => {
     const body = issueBody(proposal({ removed: ['ISIS-1225'] })).replace(/\n/g, '\r\n')
     expect(applyProposal(body, readOfficial).ok).toBe(true)

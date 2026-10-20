@@ -6,6 +6,7 @@ import {
   createEmptyEdits,
   diffCourses,
   findEditIssues,
+  resolveOriginalCode,
   sanitizeCurriculumEdits,
   summarizeEdits,
   withAddedCourse,
@@ -105,7 +106,7 @@ describe('edit helpers', () => {
     expect(next.removed).toEqual(['ISIS-1225'])
     expect(next.edited).toEqual({})
 
-    next = withRevertedCourse(next, 'ISIS-1225')
+    next = withRevertedCourse(next, OFFICIAL, 'ISIS-1225')
     expect(countEdits(next)).toBe(0)
   })
 })
@@ -221,5 +222,73 @@ describe('sanitizeCurriculumEdits', () => {
   it('caps huge inputs', () => {
     const removed = Array.from({ length: 5000 }, (_, i) => `ABCD-${i}`)
     expect(sanitizeCurriculumEdits({ ...edits(), removed })?.removed.length).toBe(300)
+  })
+})
+
+describe('renaming a course code', () => {
+  it('renames an official course and updates the references of the others', () => {
+    const next = withCourseUpdate(edits(), OFFICIAL, 'ISIS-1221', { code: 'ISIS-1220' })
+    const { courses } = applyCurriculumEdits(OFFICIAL, next)
+
+    expect(next.edited).toEqual({ 'ISIS-1221': { code: 'ISIS-1220' } })
+    expect(courses.map(c => c.code)).toEqual(['ISIS-1220', 'ISIS-1225', 'ISIS-2603'])
+    expect(courses.find(c => c.code === 'ISIS-1225')?.prereq).toEqual(['ISIS-1220'])
+    expect(courses.find(c => c.code === 'ISIS-2603')?.coreq).toEqual(['ISIS-1220'])
+    expect(findEditIssues(courses, OFFICIAL)).toEqual([])
+  })
+
+  it('keeps editing, removing and reverting a renamed course by its current code', () => {
+    let next = withCourseUpdate(edits(), OFFICIAL, 'ISIS-1225', { code: 'ISIS-1230' })
+    expect(resolveOriginalCode(next, 'ISIS-1230')).toBe('ISIS-1225')
+
+    next = withCourseUpdate(next, OFFICIAL, 'ISIS-1230', { credits: 4 })
+    expect(next.edited).toEqual({ 'ISIS-1225': { code: 'ISIS-1230', credits: 4 } })
+
+    // Renombrar de vuelta al codigo oficial deja solo el cambio de creditos.
+    next = withCourseUpdate(next, OFFICIAL, 'ISIS-1230', { code: 'ISIS-1225' })
+    expect(next.edited).toEqual({ 'ISIS-1225': { credits: 4 } })
+
+    next = withCourseUpdate(next, OFFICIAL, 'ISIS-1225', { code: 'ISIS-1230' })
+    const removed = withRemovedCourse(next, OFFICIAL, 'ISIS-1230')
+    expect(removed.removed).toEqual(['ISIS-1225'])
+    expect(removed.edited).toEqual({})
+
+    expect(countEdits(withRevertedCourse(next, OFFICIAL, 'ISIS-1230'))).toBe(0)
+  })
+
+  it('updates references the student added when renaming or reverting', () => {
+    let next = withCourseUpdate(edits(), OFFICIAL, 'ISIS-1221', { code: 'ISIS-1220' })
+    next = withAddedCourse(next, course('ISIS-9999', { prereq: ['ISIS-1220'] }))
+    next = withCourseUpdate(next, OFFICIAL, 'ISIS-1220', { code: 'ISIS-1219' })
+    expect(next.added[0].prereq).toEqual(['ISIS-1219'])
+
+    next = withRevertedCourse(next, OFFICIAL, 'ISIS-1219')
+    expect(next.added[0].prereq).toEqual(['ISIS-1221'])
+    expect(next.edited).toEqual({})
+  })
+
+  it('renames an added course and the references to it', () => {
+    let next = withAddedCourse(edits(), course('ISIS-9999'))
+    next = withCourseUpdate(next, OFFICIAL, 'ISIS-2603', { prereq: ['ISIS-1225', 'ISIS-9999'] })
+    next = withCourseUpdate(next, OFFICIAL, 'ISIS-9999', { code: 'ISIS-9998' })
+
+    expect(next.added.map(c => c.code)).toEqual(['ISIS-9998'])
+    expect(next.edited['ISIS-2603'].prereq).toEqual(['ISIS-1225', 'ISIS-9998'])
+  })
+
+  it('blocks renaming to a code that already exists or is malformed', () => {
+    const duplicate = applyCurriculumEdits(OFFICIAL, withCourseUpdate(edits(), OFFICIAL, 'ISIS-1221', { code: 'ISIS-1225' })).courses
+    expect(findEditIssues(duplicate, OFFICIAL).map(issue => issue.message).join('\n')).toContain('Ya existe un curso con el código ISIS-1225')
+
+    const malformed = applyCurriculumEdits(OFFICIAL, withCourseUpdate(edits(), OFFICIAL, 'ISIS-1221', { code: 'isis 1' })).courses
+    expect(findEditIssues(malformed, OFFICIAL).map(issue => issue.message).join('\n')).toContain('el código debe tener')
+  })
+
+  it('summarizes and sanitizes code changes', () => {
+    const renamed = withCourseUpdate(edits(), OFFICIAL, 'ISIS-1221', { code: 'ISIS-1220' })
+    expect(summarizeEdits(renamed, OFFICIAL)).toEqual(['ISIS-1221: código ISIS-1221 → ISIS-1220'])
+
+    const sanitized = sanitizeCurriculumEdits({ ...edits(), edited: { 'ISIS-1221': { code: '../x', credits: 4 } } })
+    expect(sanitized?.edited).toEqual({ 'ISIS-1221': { credits: 4 } })
   })
 })

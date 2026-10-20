@@ -6,6 +6,7 @@ import { useCurriculumEditsContext } from '@/lib/curriculumEditsContext'
 import {
   MAX_COURSE_CREDITS,
   MAX_COURSE_SEMESTER,
+  resolveOriginalCode,
   withCourseUpdate,
   type CurriculumEditIssue,
   type EditableCourseFields,
@@ -18,6 +19,7 @@ type CourseEditFormProps = {
 }
 
 type Draft = {
+  code: string
   name: string
   credits: string
   semester: string
@@ -30,6 +32,7 @@ type Draft = {
 function toDraft(course: Course): Draft {
   const category = course.category === undefined ? [] : Array.isArray(course.category) ? course.category : [course.category]
   return {
+    code: course.code,
     name: course.name,
     credits: String(course.credits),
     semester: course.semester === null || course.semester === undefined ? '' : String(course.semester),
@@ -42,6 +45,7 @@ function toDraft(course: Course): Draft {
 
 function fromDraft(draft: Draft): Partial<EditableCourseFields> {
   return {
+    code: draft.code.trim().toUpperCase(),
     name: draft.name.trim(),
     credits: draft.credits.trim() === '' ? Number.NaN : Number(draft.credits),
     semester: draft.semester.trim() === '' ? null : Number(draft.semester),
@@ -65,8 +69,9 @@ export default function CourseEditForm({ course, theme }: CourseEditFormProps) {
   if (!context) return null
   const { edits, officialCourses, editedCourses, previewIssues, updateCourse, revertCourse, removeCourse } = context
 
+  const originalCode = resolveOriginalCode(edits, course.code)
   const isAdded = edits.added.some(added => added.code === course.code)
-  const isEdited = Boolean(edits.edited[course.code])
+  const isEdited = Boolean(edits.edited[originalCode])
   const isDark = theme === 'dark'
 
   const update = <K extends keyof Draft>(field: K, value: Draft[K]) => {
@@ -85,7 +90,7 @@ export default function CourseEditForm({ course, theme }: CourseEditFormProps) {
 
   const handleRevert = () => {
     revertCourse(course.code)
-    const official = officialCourses.find(item => item.code === course.code)
+    const official = officialCourses.find(item => item.code === originalCode)
     if (official) setDraft(toDraft(official))
     setIssues([])
     setSaved(false)
@@ -117,6 +122,16 @@ export default function CourseEditForm({ course, theme }: CourseEditFormProps) {
           </span>
         )}
       </div>
+
+      <label className="block">
+        <span className={labelClass}>Código</span>
+        <input className={inputClass} value={draft.code} onChange={(event) => update('code', event.target.value)} />
+        {!isAdded && originalCode !== draft.code.trim().toUpperCase() && (
+          <span className={`mt-1 block text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+            Código oficial: {originalCode}. Los cursos que lo tienen como requisito se actualizan solos.
+          </span>
+        )}
+      </label>
 
       <label className="block">
         <span className={labelClass}>Nombre</span>

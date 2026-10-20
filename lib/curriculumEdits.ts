@@ -10,7 +10,7 @@ import { isRecord } from '@/lib/storage'
  * (ver Scripts/apply-pensum-proposal.ts).
  */
 
-export const EDITABLE_COURSE_FIELDS = ['name', 'credits', 'prereq', 'coreq', 'semester', 'description', 'category'] as const
+export const EDITABLE_COURSE_FIELDS = ['code', 'name', 'credits', 'prereq', 'coreq', 'semester', 'description', 'category'] as const
 export type EditableCourseField = (typeof EDITABLE_COURSE_FIELDS)[number]
 export type EditableCourseFields = Pick<Course, EditableCourseField>
 
@@ -23,6 +23,8 @@ export type CurriculumEditsBase = {
 export type CurriculumEdits = {
   v: 1
   base: CurriculumEditsBase
+  // Clave: codigo OFICIAL del curso. Si el patch trae `code`, el curso se renombra y las
+  // referencias (prereq/coreq) de los demas cursos se actualizan al aplicar.
   edited: Record<string, Partial<EditableCourseFields>>
   added: Course[]
   removed: string[]
@@ -112,10 +114,12 @@ export function applyCurriculumEdits(courses: Course[], edits: CurriculumEdits |
     if (!officialCodes.has(code) || removed.has(code)) skipped.push(code)
   }
 
+  const renamed = new Map<string, string>()
   const result: Course[] = []
   for (const course of courses) {
     if (removed.has(course.code)) continue
     const patch = edits.edited[course.code]
+    if (patch?.code && patch.code !== course.code) renamed.set(course.code, patch.code)
     result.push(patch ? { ...course, ...patch } : course)
   }
 
@@ -129,23 +133,98 @@ export function applyCurriculumEdits(courses: Course[], edits: CurriculumEdits |
     result.push(added)
   }
 
-  // Al eliminar un curso oficial, deja de ser prerrequisito/correquisito de los demas.
-  const withoutRemovedRefs = removed.size === 0
+  // Un curso oficial eliminado deja de ser prerrequisito/correquisito de los demas, y uno
+  // renombrado se sigue referenciando con su codigo nuevo.
+  const affectsRefs = (code: string) => removed.has(code) || renamed.has(code)
+  const withFixedRefs = removed.size === 0 && renamed.size === 0
     ? result
     : result.map(course => {
-      const referencesRemoved = course.prereq.some(code => removed.has(code)) || course.coreq.some(code => removed.has(code))
-      if (!referencesRemoved) return course
-      return {
-        ...course,
-        prereq: course.prereq.filter(code => !removed.has(code)),
-        coreq: course.coreq.filter(code => !removed.has(code)),
-      }
+      if (!course.prereq.some(affectsRefs) && !course.coreq.some(affectsRefs)) return course
+      const fix = (codes: string[]) => codes.filter(code => !removed.has(code)).map(code => renamed.get(code) ?? code)
+      return { ...course, prereq: fix(course.prereq), coreq: fix(course.coreq) }
     })
 
-  return { courses: withoutRemovedRefs, skipped }
+  return { courses: withFixedRefs, skipped }
 }
 
-/** Modifica campos de un curso (oficial o agregado). Descarta los campos que vuelven al valor oficial. */
+/** Codigo oficial (clave en `edited`) del curso que hoy se muestra con `code`. */
+export function resolveOriginalCode(edits: CurriculumEdits, code: string): string {
+  for (const [originalCode, patch] of Object.entries(edits.edited)) {
+    if (patch.code === code) return originalCode
+  }
+  return code
+}
+
+/** Guarda el patch minimo de un curso oficial: descarta los campos iguales al valor oficial. */
+function withOfficialPatch(
+  edits: CurriculumEdits,
+  officialCourses: Course[],
+  originalCode: string,
+  patch: Partial<EditableCourseFields>,
+): CurriculumEdits {
+  const official = officialCourses.find(course => course.code === originalCode)
+  if (!official) return edits
+
+  const merged: Partial<EditableCourseFields> = { ...edits.edited[originalCode], ...patch }
+  const minimal: Partial<EditableCourseFields> = {}
+  for (const field of EDITABLE_COURSE_FIELDS) {
+    if (!(field in merged)) continue
+    const value = merged[field]
+    if (isSameFieldValue(field, value as never, official[field] as never)) continue
+    ;(minimal as Record<string, unknown>)[field] = value
+  }
+
+  const edited = { ...edits.edited }
+  if (Object.keys(minimal).length === 0) delete edited[originalCode]
+  else edited[originalCode] = minimal
+  return { ...edits, edited }
+}
+
+/**
+ * Reescribe las referencias (prereq/coreq) que el propio estudiante puso en cursos agregados y
+ * en patches. `mapRef` devuelve el codigo nuevo, o null para quitar la referencia. Las
+ * referencias del dataset oficial no se tocan aqui: las resuelve applyCurriculumEdits.
+ */
+function withMappedReferences(
+  edits: CurriculumEdits,
+  officialCourses: Course[],
+  mapRef: (code: string) => string | null,
+): CurriculumEdits {
+  const mapList = (codes: string[]) => codes.flatMap(code => {
+    const next = mapRef(code)
+    return next === null ? [] : [next]
+  })
+  const differs = (a: string[], b: string[]) => a.length !== b.length || a.some((code, index) => code !== b[index])
+
+  let next: CurriculumEdits = {
+    ...edits,
+    added: edits.added.map(course => {
+      const prereq = mapList(course.prereq)
+      const coreq = mapList(course.coreq)
+      return differs(prereq, course.prereq) || differs(coreq, course.coreq) ? { ...course, prereq, coreq } : course
+    }),
+  }
+
+  for (const [originalCode, patch] of Object.entries(edits.edited)) {
+    const refPatch: Partial<EditableCourseFields> = {}
+    if (patch.prereq) {
+      const prereq = mapList(patch.prereq)
+      if (differs(prereq, patch.prereq)) refPatch.prereq = prereq
+    }
+    if (patch.coreq) {
+      const coreq = mapList(patch.coreq)
+      if (differs(coreq, patch.coreq)) refPatch.coreq = coreq
+    }
+    if (Object.keys(refPatch).length > 0) next = withOfficialPatch(next, officialCourses, originalCode, refPatch)
+  }
+
+  return next
+}
+
+/**
+ * Modifica campos de un curso (oficial o agregado), identificado por su codigo ACTUAL. Descarta
+ * los campos que vuelven al valor oficial. Si cambia el codigo, actualiza las referencias.
+ */
 export function withCourseUpdate(
   edits: CurriculumEdits,
   officialCourses: Course[],
@@ -156,25 +235,21 @@ export function withCourseUpdate(
   if (addedIndex >= 0) {
     const added = [...edits.added]
     added[addedIndex] = { ...added[addedIndex], ...patch }
-    return { ...edits, added }
+    const next = { ...edits, added }
+    const newCode = patch.code
+    return newCode && newCode !== code
+      ? withMappedReferences(next, officialCourses, ref => (ref === code ? newCode : ref))
+      : next
   }
 
-  const official = officialCourses.find(course => course.code === code)
-  if (!official) return edits
+  const originalCode = resolveOriginalCode(edits, code)
+  if (!officialCourses.some(course => course.code === originalCode)) return edits
 
-  const merged: Partial<EditableCourseFields> = { ...edits.edited[code], ...patch }
-  const minimal: Partial<EditableCourseFields> = {}
-  for (const field of EDITABLE_COURSE_FIELDS) {
-    if (!(field in merged)) continue
-    const value = merged[field]
-    if (isSameFieldValue(field, value as never, official[field] as never)) continue
-    ;(minimal as Record<string, unknown>)[field] = value
-  }
-
-  const edited = { ...edits.edited }
-  if (Object.keys(minimal).length === 0) delete edited[code]
-  else edited[code] = minimal
-  return { ...edits, edited }
+  const next = withOfficialPatch(edits, officialCourses, originalCode, patch)
+  const newCode = next.edited[originalCode]?.code ?? originalCode
+  return newCode !== code
+    ? withMappedReferences(next, officialCourses, ref => (ref === code ? newCode : ref))
+    : next
 }
 
 export function withAddedCourse(edits: CurriculumEdits, course: Course): CurriculumEdits {
@@ -182,36 +257,29 @@ export function withAddedCourse(edits: CurriculumEdits, course: Course): Curricu
 }
 
 export function withRemovedCourse(edits: CurriculumEdits, officialCourses: Course[], code: string): CurriculumEdits {
-  const isAdded = edits.added.some(course => course.code === code)
-  if (isAdded) {
-    // Un curso agregado por el estudiante se borra del todo, incluidas las referencias a el que
-    // el mismo estudiante haya puesto en otros cursos.
-    const stripRef = (codes: string[] | undefined) => codes?.filter(ref => ref !== code)
-    const added = edits.added
-      .filter(course => course.code !== code)
-      .map(course => ({ ...course, prereq: stripRef(course.prereq) ?? [], coreq: stripRef(course.coreq) ?? [] }))
-    let next: CurriculumEdits = { ...edits, added }
-    for (const [editedCode, patch] of Object.entries(edits.edited)) {
-      if (!patch.prereq?.includes(code) && !patch.coreq?.includes(code)) continue
-      const refPatch: Partial<EditableCourseFields> = {}
-      if (patch.prereq) refPatch.prereq = stripRef(patch.prereq)
-      if (patch.coreq) refPatch.coreq = stripRef(patch.coreq)
-      next = withCourseUpdate(next, officialCourses, editedCode, refPatch)
-    }
-    return next
+  // Las referencias a este curso que el propio estudiante haya puesto en otros cursos se quitan.
+  const stripRefs = (next: CurriculumEdits) => withMappedReferences(next, officialCourses, ref => (ref === code ? null : ref))
+
+  if (edits.added.some(course => course.code === code)) {
+    return stripRefs({ ...edits, added: edits.added.filter(course => course.code !== code) })
   }
 
-  if (!officialCourses.some(course => course.code === code)) return edits
+  const originalCode = resolveOriginalCode(edits, code)
+  if (!officialCourses.some(course => course.code === originalCode)) return edits
   const edited = { ...edits.edited }
-  delete edited[code]
-  return { ...edits, edited, removed: Array.from(new Set([...edits.removed, code])) }
+  delete edited[originalCode]
+  return stripRefs({ ...edits, edited, removed: Array.from(new Set([...edits.removed, originalCode])) })
 }
 
-/** Devuelve un curso a su version oficial (o lo restaura si se habia eliminado). */
-export function withRevertedCourse(edits: CurriculumEdits, code: string): CurriculumEdits {
+/** Devuelve un curso (por su codigo actual) a su version oficial, o lo restaura si se habia eliminado. */
+export function withRevertedCourse(edits: CurriculumEdits, officialCourses: Course[], code: string): CurriculumEdits {
+  const originalCode = resolveOriginalCode(edits, code)
   const edited = { ...edits.edited }
-  delete edited[code]
-  return { ...edits, edited, removed: edits.removed.filter(removedCode => removedCode !== code) }
+  delete edited[originalCode]
+  const next = { ...edits, edited, removed: edits.removed.filter(removedCode => removedCode !== originalCode) }
+  return originalCode !== code
+    ? withMappedReferences(next, officialCourses, ref => (ref === code ? originalCode : ref))
+    : next
 }
 
 /** Calcula el patch minimo que transforma `original` en `edited`. */
@@ -244,6 +312,9 @@ export function diffCourses(original: Course[], edited: Course[], base: Curricul
 
 function fieldIssues(course: Course): CurriculumEditIssue[] {
   const issues: CurriculumEditIssue[] = []
+  if (!isValidCourseCode(course.code)) {
+    issues.push({ code: course.code, message: `${course.code || '(vacío)'}: el código debe tener letras mayúsculas, números y guiones, por ejemplo ISIS-1234.` })
+  }
   if (!course.name.trim()) issues.push({ code: course.code, message: `${course.code}: el nombre no puede estar vacío.` })
   if (!Number.isFinite(course.credits) || course.credits < 0 || course.credits > MAX_COURSE_CREDITS) {
     issues.push({ code: course.code, message: `${course.code}: los créditos deben estar entre 0 y ${MAX_COURSE_CREDITS}.` })
@@ -298,6 +369,7 @@ function formatValue(field: EditableCourseField, value: unknown): string {
 }
 
 const FIELD_LABELS: Record<EditableCourseField, string> = {
+  code: 'código',
   name: 'nombre',
   credits: 'créditos',
   prereq: 'prerrequisitos',
@@ -370,6 +442,7 @@ function sanitizePatch(value: unknown): Partial<EditableCourseFields> | null {
   if (!isRecord(value)) return null
   const patch: Partial<EditableCourseFields> = {}
 
+  if (typeof value.code === 'string' && isValidCourseCode(value.code)) patch.code = value.code
   if ('name' in value) {
     const name = sanitizeText(value.name, MAX_NAME_LENGTH)
     if (name !== null && name.trim()) patch.name = name

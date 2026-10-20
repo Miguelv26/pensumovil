@@ -4,7 +4,7 @@ import { useCallback, useMemo, useState } from 'react'
 import CourseMap from '@/components/CourseMap'
 import ProposeEditsModal from '@/components/course-map/ProposeEditsModal'
 import { buildIndexes } from '@/lib/graph'
-import { applyCurriculumEdits, findEditIssues, type CurriculumEdits, type CurriculumEditsBase } from '@/lib/curriculumEdits'
+import { applyCurriculumEdits, findEditIssues, resolveOriginalCode, type CurriculumEdits, type CurriculumEditsBase, type EditableCourseFields } from '@/lib/curriculumEdits'
 import { CurriculumEditsProvider, type CurriculumEditsContextValue } from '@/lib/curriculumEditsContext'
 import { useCurriculumEdits } from '@/lib/hooks/useCurriculumEdits'
 import type { CoursesDataset, CurriculumConfig, CurriculumRuleset } from '@/lib/types'
@@ -53,6 +53,7 @@ export default function CourseMapContainer({
   const { edits, ready, updateCourse, addCourse, removeCourse, revertCourse, resetAll } = useCurriculumEdits(storageKey ?? '', base, officialCourses)
   const [isEditing, setEditing] = useState(false)
   const [showProposal, setShowProposal] = useState(false)
+  const [lastRename, setLastRename] = useState<CurriculumEditsContextValue['lastRename']>(null)
 
   const { courses: editedCourses, skipped } = useMemo(() => applyCurriculumEdits(officialCourses, edits), [officialCourses, edits])
   const indexes = useMemo(() => (dataset ? buildIndexes(editedCourses) : null), [dataset, editedCourses])
@@ -62,6 +63,18 @@ export default function CourseMapContainer({
     [officialCourses],
   )
 
+  const notifyRename = useCallback((from: string, to: string) => {
+    if (from !== to) setLastRename(previous => ({ from, to, id: (previous?.id ?? 0) + 1 }))
+  }, [])
+  const updateCourseWithRename = useCallback((code: string, patch: Partial<EditableCourseFields>) => {
+    updateCourse(code, patch)
+    if (patch.code) notifyRename(code, patch.code)
+  }, [updateCourse, notifyRename])
+  const revertCourseWithRename = useCallback((code: string) => {
+    revertCourse(code)
+    notifyRename(code, resolveOriginalCode(edits, code))
+  }, [revertCourse, notifyRename, edits])
+
   const editsContextValue = useMemo<CurriculumEditsContextValue>(() => ({
     officialCourses,
     editedCourses,
@@ -70,13 +83,14 @@ export default function CourseMapContainer({
     isEditing,
     setEditing,
     previewIssues,
-    updateCourse,
+    updateCourse: updateCourseWithRename,
     addCourse,
     removeCourse,
-    revertCourse,
+    revertCourse: revertCourseWithRename,
     resetAll,
     openProposal: () => setShowProposal(true),
-  }), [officialCourses, editedCourses, edits, skipped, isEditing, previewIssues, updateCourse, addCourse, removeCourse, revertCourse, resetAll])
+    lastRename,
+  }), [officialCourses, editedCourses, edits, skipped, isEditing, previewIssues, updateCourseWithRename, addCourse, removeCourse, revertCourseWithRename, resetAll, lastRename])
 
   // Hasta leer las ediciones de localStorage no se monta el mapa: useCourseLayout limpia el layout
   // guardado contra los codigos presentes, y perderia las posiciones de los cursos agregados.

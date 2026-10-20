@@ -73,7 +73,10 @@ export function useCurriculumEdits(storageKey: string, base: CurriculumEditsBase
     (code: string) => commit(current => withRemovedCourse(current, officialCourses, code)),
     [commit, officialCourses],
   )
-  const revertCourse = useCallback((code: string) => commit(current => withRevertedCourse(current, code)), [commit])
+  const revertCourse = useCallback(
+    (code: string) => commit(current => withRevertedCourse(current, officialCourses, code)),
+    [commit, officialCourses],
+  )
   const resetAll = useCallback(() => commit(current => createEmptyEdits(current.base)), [commit])
 
   return { edits, ready, updateCourse, addCourse, removeCourse, revertCourse, resetAll }

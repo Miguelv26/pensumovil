@@ -5,7 +5,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['**/*.{test,spec}.{ts,tsx}'],
-    exclude: ['node_modules', '.next', 'out'],
+    // .claude/ puede contener worktrees de otras ramas (sesiones de Claude Code)
+    exclude: ['node_modules', '.next', 'out', '.claude/**'],
     clearMocks: true,
     setupFiles: ['./vitest.setup.ts'],
   },

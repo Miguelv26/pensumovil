@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, type ReactNode } from 'react'
-import type { CurriculumEdits, CurriculumEditIssue, EditableCourseFields } from '@/lib/curriculumEdits'
+import { resolveOriginalCode, type CurriculumEdits, type CurriculumEditIssue, type EditableCourseFields } from '@/lib/curriculumEdits'
 import type { Course } from '@/lib/types'
 
 export type CurriculumEditsContextValue = {
@@ -20,6 +20,9 @@ export type CurriculumEditsContextValue = {
   resetAll: () => void
   // Abre el modal de "proponer a todos" (lo monta CourseMapContainer).
   openProposal: () => void
+  // Ultimo cambio de codigo (renombrar o restaurar), para que CourseMap mantenga seleccionado el
+  // curso y migre su estado de completado al codigo nuevo. `id` cambia en cada evento.
+  lastRename: { from: string; to: string; id: number } | null
 }
 
 const CurriculumEditsContext = createContext<CurriculumEditsContextValue | null>(null)
@@ -38,7 +41,7 @@ export function useCourseEditMark(code: string): 'edited' | 'added' | null {
   const context = useContext(CurriculumEditsContext)
   if (!context) return null
   if (context.edits.added.some(course => course.code === code)) return 'added'
-  if (context.edits.edited[code]) return 'edited'
+  if (context.edits.edited[resolveOriginalCode(context.edits, code)]) return 'edited'
   return null
 }
 

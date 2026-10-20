@@ -3,7 +3,7 @@ import nextConfig from 'eslint-config-next'
 /** @type {import('eslint').Linter.Config[]} */
 const config = [
   {
-    ignores: ['.next/**', 'out/**', 'node_modules/**', 'coverage/**'],
+    ignores: ['.next/**', 'out/**', 'node_modules/**', 'coverage/**', '.claude/**'],
   },
   ...nextConfig,
   {
