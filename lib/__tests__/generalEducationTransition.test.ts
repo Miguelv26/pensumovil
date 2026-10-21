@@ -118,6 +118,7 @@ describe('quiz oficial: CBU + CLE adicional completan 14 créditos', () => {
     ['Escritura I y II', ESCRITURA, {}],
     ['Escritura I y Pensar, Comunicar y Colaborar', ['ESCR-1101'], {}],
     ['Escritura I y Escritura II en 2026-20', ['ESCR-1101'], { escritura2026: true }],
+    ['solo Pensar, Comunicar y Colaborar', [], {}],
   ] as const)('matches the quiz with %s', (_label, communication, choices) => {
     for (let n = 1; n <= OLD_CBUS.length; n += 1) {
       // Común de Colombia aprobado (CBCC-1177, 2 cr) o pendiente (se planea el de 3 cr).
@@ -130,9 +131,13 @@ describe('quiz oficial: CBU + CLE adicional completan 14 créditos', () => {
     }
   })
 
-  it('asks one more CLE credit than the quiz when only Pensar, Comunicar y Colaborar counts (3 + 14 < 18)', () => {
-    const { plan } = evaluate(['CBCC-1177', 'CBCA-XXXX', 'CBPC-XXXX'])
-    expect(plan.extraCleCredits).toBe(quiz(2, 2).cle + 1)
+  it('never asks for more than 2 extra CLE credits', () => {
+    for (let n = 0; n <= OLD_CBUS.length; n += 1) {
+      for (const colombia of [true, false]) {
+        const { plan } = evaluate([...OLD_CBUS.slice(0, n), ...(colombia ? ['CBCC-1177'] : [])])
+        expect(plan.extraCleCredits).toBeLessThanOrEqual(2)
+      }
+    }
   })
 })
 
@@ -142,37 +147,36 @@ describe('casos de comunicación', () => {
     expect(result.caseNumber).toBe(4)
     expect(result.cbuCase).toBe(1)
     expect(result.plan.communication).toBe('escritura-2-or-pcc')
-    // Se planea Pensar, Comunicar y Colaborar: 2 (Escritura I) + 3 = 5, pero para los 18 cuentan 4.
-    expect(result.plan.projectedCommunicationCredits).toBe(5)
+    // CBCC + 4 CBU nuevos = 14: no hace falta CLE adicional.
     expect(result.plan.projectedCbuCredits).toBe(14)
+    expect(result.plan.extraCleCredits).toBe(0)
     expect(result.plan.surplusCredits).toBe(0)
   })
 
-  it('case #4 with Escritura II in 2026-20 plans 2 credits', () => {
+  it('case #4 with Escritura II in 2026-20 plans Escritura II', () => {
     const result = evaluate(['ESCR-1101', 'CBCC-1177'], { escritura2026: true })
     expect(result.plan.communication).toBe('escritura-2')
-    expect(result.plan.projectedCommunicationCredits).toBe(4)
   })
 
   it('case #5: no Escritura approved, plans Pensar, Comunicar y Colaborar', () => {
     const result = evaluate(['CBCC-1177'])
     expect(result.caseNumber).toBe(5)
     expect(result.plan.communication).toBe('pcc')
-    // 3 (PCC) + 14 (CBCC + 4 nuevos) = 17 → 1 crédito de CLE extra.
-    expect(result.plan.extraCleCredits).toBe(1)
+    // CBCC + 4 nuevos = 14 entre CBU y CLE adicional, como en el quiz: no hace falta CLE extra.
+    expect(result.plan.extraCleCredits).toBe(0)
   })
 })
 
 describe('reglas generales', () => {
-  it('is complete with Escritura and the 7 old CBUs (4 + 14 = 18 credits)', () => {
+  it('is complete with Escritura and the 7 old CBUs (14 credits of CBU)', () => {
     const result = evaluate([...ESCRITURA, 'CBCC-1177', 'CBCO-XXXX', 'CBCA-XXXX', 'CBPC-XXXX', 'CBU1-XXXX', 'CBU2-XXXX', 'CBU3-XXXX'])
     expect(result.complete).toBe(true)
     expect(result.caseNumber).toBeNull()
     expect(describeTransitionSteps(result)).toEqual([])
   })
 
-  it('still needs extra CLE when the CBU rules are met but communication + CBU is under 18', () => {
-    // 6 CBU antiguos (12 créditos) + Escritura (4) = 16.
+  it('still needs extra CLE when the CBU rules are met but CBU is under 14 credits', () => {
+    // 6 CBU antiguos = 12 créditos.
     const result = evaluate([...ESCRITURA, 'CBCC-1177', 'CBCO-XXXX', 'CBCA-XXXX', 'CBPC-XXXX', 'CBU1-XXXX', 'CBU2-XXXX'])
     expect(result.cbuCase).toBeNull()
     expect(result.complete).toBe(false)
@@ -197,11 +201,11 @@ describe('reglas generales', () => {
   })
 
   it('counts the CLE adicional once it is approved', () => {
-    // 6 CBU antiguos + Escritura = 16: con 2 créditos de CLE adicional aprobados se cumple.
+    // 6 CBU antiguos = 12: con 2 créditos de CLE adicional aprobados se cumple.
     const completed = [...ESCRITURA, 'CBCC-1177', 'CBCO-XXXX', 'CBCA-XXXX', 'CBPC-XXXX', 'CBU1-XXXX', 'CBU2-XXXX']
     expect(evaluate(completed).complete).toBe(false)
     const result = evaluate([...completed, TRANSITION_CLE_CODE])
-    expect(result.rules.find(rule => rule.key === 'total-18')).toMatchObject({ met: true, completed: 18 })
+    expect(result.rules.find(rule => rule.key === 'cbu-plus-cle')).toMatchObject({ met: true, completed: 14 })
     expect(result.complete).toBe(true)
   })
 
@@ -216,9 +220,9 @@ describe('reglas generales', () => {
     const steps = describeTransitionSteps(result)
     expect(steps[0]).toContain('Escritura Universitaria II')
     expect(steps.some(step => step.includes('3 CBU nuevos') && step.includes('área que aún no tienes') && step.includes('CBUT'))).toBe(true)
-    // Escritura I (2) + Pensar, Comunicar y Colaborar (3) cuentan 4: 4 + 13 de CBU = 17 → 1 de CLE extra.
+    // 13 créditos de CBU (CBCC + CBCA + 3 nuevos) → 1 de CLE extra para llegar a 14.
     expect(steps.some(step => step.includes('1 crédito de CLE adicional'))).toBe(true)
-    expect(result.rules.find(rule => rule.key === 'total-18')?.detail).toContain('cuentan máximo 4')
+    expect(result.rules.find(rule => rule.key === 'cbu-plus-cle')?.detail).toContain('llegarías a 13')
 
     const withCle = describeTransitionSteps(evaluate([...ESCRITURA, 'CBCC-1177', 'CBCA-XXXX']))
     expect(withCle.some(step => step.includes('1 crédito de CLE adicional'))).toBe(true)
@@ -321,7 +325,7 @@ describe('capa del mapa', () => {
     expect(byCode.get('CBCC-1177')).toMatchObject({ credits: 2, transitionStatus: 'approved-old' })
     // No se agregan CBU virtuales si alcanzan los del pensum.
     expect(byCode.has('CBU-NUEVO-1')).toBe(false)
-    // 4 (Escritura) + 13 = 17 → CLE adicional de 1 crédito.
+    // 13 de CBU → CLE adicional de 1 crédito para llegar a 14.
     expect(byCode.get(TRANSITION_CLE_CODE)).toMatchObject({ credits: 1, generalEducationTag: 'cle', transitionStatus: 'added' })
   })
 

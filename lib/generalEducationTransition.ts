@@ -10,9 +10,10 @@
  *   3. Al menos 5 CBU, contando el comun de Colombia.
  *   4. Al menos 12 creditos de CBU, contando el comun de Colombia.
  *   5. CBU en al menos 2 areas distintas, sin contar el comun de Colombia.
- *   6. 1 o 2 creditos adicionales de CLE si con lo anterior no llega a 18 creditos entre el
- *      componente de comunicacion y los CBU (ademas del CLE del programa). De comunicacion cuentan
- *      maximo 4: el quiz siempre pide 14 creditos entre CBU y CLE adicional.
+ *   6. Al menos 14 creditos entre CBU y CLE adicional: si con los CBU no llega, 1 o 2 creditos
+ *      de CLE ademas del CLE del programa. Es el calculo del quiz oficial, que no depende del
+ *      curso de comunicacion (la infografia lo resume como 18 creditos entre comunicacion y CBU,
+ *      con los 4 de Escritura I y II).
  * Y si al iniciar 2026-20 tenia 100+ creditos aprobados, debe cumplir tipo E y Epsilon.
  *
  * Los CBU cambiaron con la reforma: hasta 2026-10 eran de 2 cr en 3 areas (CBCA Cultura, CBPC
@@ -39,15 +40,11 @@ export const TRANSITION_TERM = '2026-20'
 export const TRANSITION_MIN_CBU_COUNT = 5
 export const TRANSITION_MIN_CBU_CREDITS = 12
 export const TRANSITION_MIN_CBU_AREAS = 2
-export const TRANSITION_MIN_COMMUNICATION_PLUS_CBU_CREDITS = 18
-// El quiz oficial siempre completa 14 creditos entre CBU y CLE adicional, sin importar el curso de
-// comunicacion: por eso de comunicacion cuentan maximo 18 - 14 = 4 creditos para los 18.
+// El quiz oficial completa 14 creditos entre CBU y CLE adicional, sin importar el curso de comunicacion.
 export const TRANSITION_MIN_CBU_PLUS_CLE_CREDITS = 14
-export const TRANSITION_MAX_COUNTED_COMMUNICATION_CREDITS = TRANSITION_MIN_COMMUNICATION_PLUS_CBU_CREDITS - TRANSITION_MIN_CBU_PLUS_CLE_CREDITS
 export const TRANSITION_EPSILON_CREDIT_THRESHOLD = 100
 export const NEW_CBU_CREDITS = 3
 export const PCC_CREDITS = 3
-export const ESCRITURA_II_CREDITS = 2
 
 export const ESCRITURA_I_CODES = ['ESCR-1101']
 export const ESCRITURA_II_CODES = ['ESCR-1102']
@@ -182,7 +179,7 @@ export function isFreeChoiceCbu(course: Course): boolean {
 
 // ── Evaluacion ────────────────────────────────────────────────────────────────────────────
 
-export type TransitionRuleKey = 'communication' | 'colombia' | 'cbu-count' | 'cbu-credits' | 'cbu-areas' | 'total-18'
+export type TransitionRuleKey = 'communication' | 'colombia' | 'cbu-count' | 'cbu-credits' | 'cbu-areas' | 'cbu-plus-cle'
 
 export type TransitionRule = {
   key: TransitionRuleKey
@@ -206,11 +203,10 @@ export type TransitionPlan = {
   newAreasNeeded: number
   // Areas que ya tiene (sin contar el comun de Colombia), para sugerir las otras.
   coveredAreas: TransitionCbuArea[]
-  // Creditos de CLE adicionales a los del programa para llegar a 18.
+  // Creditos de CLE adicionales a los del programa para llegar a 14 con los CBU.
   extraCleCredits: number
-  // Creditos por encima de 18 que quedarian (p. ej. comun de Colombia de 3 cr): pueden usarse como CLE.
+  // Creditos de CBU por encima de 14 que quedarian (p. ej. comun de Colombia de 3 cr): pueden usarse como CLE.
   surplusCredits: number
-  projectedCommunicationCredits: number
   projectedCbuCount: number
   projectedCbuCredits: number
 }
@@ -346,10 +342,6 @@ export function evaluateReformTransition({ pensumCourses, completedCodes, choice
     if (escrituraI) communication = choices.escritura2026 ? 'escritura-2' : 'escritura-2-or-pcc'
     else communication = 'pcc'
   }
-  // Para proyectar creditos: si puede elegir, se planea Pensar, Comunicar y Colaborar (lo unico
-  // disponible despues de 2026-20).
-  const projectedCommunicationCredits = communicationCredits
-    + (communication === 'escritura-2' ? ESCRITURA_II_CREDITS : communication === 'none' ? 0 : PCC_CREDITS)
 
   // 2-5. CBU: cuantos CBU nuevos (3 cr) faltan para 5 cursos, 12 creditos y 2 areas.
   const needsColombia = !colombia
@@ -368,18 +360,14 @@ export function evaluateReformTransition({ pensumCourses, completedCodes, choice
     projectedCbuCredits += NEW_CBU_CREDITS
   }
 
-  // 6. 18 creditos entre comunicacion (maximo 4) y CBU
-  const countCommunication = (credits: number) => Math.min(credits, TRANSITION_MAX_COUNTED_COMMUNICATION_CREDITS)
-  const projectedTotal = countCommunication(projectedCommunicationCredits) + projectedCbuCredits
-  const extraCleCredits = Math.max(0, TRANSITION_MIN_COMMUNICATION_PLUS_CBU_CREDITS - projectedTotal)
-  const surplusCredits = Math.max(0, projectedTotal - TRANSITION_MIN_COMMUNICATION_PLUS_CBU_CREDITS)
-  const communicationCapNote = projectedCommunicationCredits > TRANSITION_MAX_COUNTED_COMMUNICATION_CREDITS
-    ? ` De comunicación cuentan máximo ${TRANSITION_MAX_COUNTED_COMMUNICATION_CREDITS} créditos.`
-    : ''
+  // 6. 14 creditos entre CBU y CLE adicional (como el quiz: el CBU proyectado ya tiene 12 o mas,
+  // asi que el CLE adicional es de 0, 1 o 2 creditos).
+  const extraCleCredits = Math.max(0, TRANSITION_MIN_CBU_PLUS_CLE_CREDITS - projectedCbuCredits)
+  const surplusCredits = Math.max(0, projectedCbuCredits - TRANSITION_MIN_CBU_PLUS_CLE_CREDITS)
 
-  // El CLE adicional aprobado (el curso que agrega la capa del mapa) completa los 18.
+  // El CLE adicional aprobado (el curso que agrega la capa del mapa) completa los 14.
   const approvedExtraCle = completedCodes.has(TRANSITION_CLE_CODE) ? extraCleCredits : 0
-  const approvedTotal = countCommunication(communicationCredits) + cbuCredits + approvedExtraCle
+  const approvedCbuPlusCle = cbuCredits + approvedExtraCle
   const rules: TransitionRule[] = [
     {
       key: 'communication',
@@ -425,14 +413,14 @@ export function evaluateReformTransition({ pensumCourses, completedCodes, choice
         : undefined,
     },
     {
-      key: 'total-18',
-      label: `${TRANSITION_MIN_COMMUNICATION_PLUS_CBU_CREDITS} créditos entre comunicación y CBU`,
-      met: approvedTotal >= TRANSITION_MIN_COMMUNICATION_PLUS_CBU_CREDITS,
-      completed: approvedTotal,
-      required: TRANSITION_MIN_COMMUNICATION_PLUS_CBU_CREDITS,
+      key: 'cbu-plus-cle',
+      label: `${TRANSITION_MIN_CBU_PLUS_CLE_CREDITS} créditos entre CBU y CLE adicional`,
+      met: approvedCbuPlusCle >= TRANSITION_MIN_CBU_PLUS_CLE_CREDITS,
+      completed: approvedCbuPlusCle,
+      required: TRANSITION_MIN_CBU_PLUS_CLE_CREDITS,
       detail: extraCleCredits > 0
-        ? `Con lo que te falta llegarías a ${projectedTotal}: necesitas ${extraCleCredits} crédito${extraCleCredits === 1 ? '' : 's'} de CLE adicional${extraCleCredits === 1 ? '' : 'es'}.${communicationCapNote}`
-        : communicationCapNote.trim() || undefined,
+        ? `Con los CBU que te faltan llegarías a ${projectedCbuCredits}: necesitas ${extraCleCredits} crédito${extraCleCredits === 1 ? '' : 's'} de CLE adicional${extraCleCredits === 1 ? '' : 'es'}.`
+        : undefined,
     },
   ]
 
@@ -459,7 +447,6 @@ export function evaluateReformTransition({ pensumCourses, completedCodes, choice
       coveredAreas: Array.from(areas),
       extraCleCredits,
       surplusCredits,
-      projectedCommunicationCredits,
       projectedCbuCount,
       projectedCbuCredits,
     },
@@ -581,7 +568,7 @@ export function withTransitionCandidates(pensumCourses: Course[]): Course[] {
  *     "No necesario" (0 cr). No se quitan, para no perder su lugar en el layout.
  *   - Escritura pendiente: si toca Pensar, Comunicar y Colaborar, queda "No necesario", se agrega
  *     CCOM-1100 y los prerrequisitos que la pedian pasan a CCOM-1100.
- *   - CLE adicional: un curso con los creditos que falten para llegar a 18.
+ *   - CLE adicional: un curso con los creditos que falten para llegar a 14 con los CBU.
  * `candidatesPensum` es el resultado de withTransitionCandidates (el mismo que se evaluo).
  */
 export function applyReformTransitionLayer(
@@ -723,7 +710,7 @@ export function applyReformTransitionLayer(
         Math.max(plan.extraCleCredits, 1),
         'cle',
         lastSemester,
-        'Créditos de CLE que pide la transición 2026-20 para llegar a 18 entre comunicación (máximo 4) y CBU, además del CLE de tu programa.',
+        'Créditos de CLE que pide la transición 2026-20 para llegar a 14 entre CBU y CLE adicional, además del CLE de tu programa.',
       ),
       transitionStatus: 'added',
     })

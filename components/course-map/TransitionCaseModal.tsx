@@ -2,8 +2,7 @@
 
 import {
   NEW_CBU_CREDITS,
-  TRANSITION_MAX_COUNTED_COMMUNICATION_CREDITS,
-  TRANSITION_MIN_COMMUNICATION_PLUS_CBU_CREDITS,
+  TRANSITION_MIN_CBU_PLUS_CLE_CREDITS,
   TRANSITION_OFFICIAL_URL,
   TRANSITION_QUIZ_URL,
   type TransitionEvaluation,
@@ -81,8 +80,8 @@ export default function TransitionCaseModal({ evaluation, steps, onClose, theme 
         <p className={`mb-3 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
           Si iniciaste tu carrera antes de la reforma (2026-20), para graduarte necesitas el componente de comunicación, el
           curso común de Colombia, al menos 5 CBU con 12 créditos en 2 áreas distintas (sin contar el común de Colombia), y{' '}
-          {TRANSITION_MIN_COMMUNICATION_PLUS_CBU_CREDITS} créditos entre comunicación (cuentan máximo{' '}
-          {TRANSITION_MAX_COUNTED_COMMUNICATION_CREDITS}) y CBU; si no los alcanzas, 1 o 2 créditos adicionales de CLE.
+          {TRANSITION_MIN_CBU_PLUS_CLE_CREDITS} créditos entre CBU y CLE adicional: si con los CBU no llegas, 1 o 2 créditos
+          adicionales de CLE.
         </p>
         <p className={`mb-3 text-[13px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
           Los CBU antiguos (2 créditos) son CBCA, CBPC o CBCO; los nuevos (3 créditos, desde 2026-20) son CBUH (Culturas, Artes y
@@ -171,7 +170,8 @@ export default function TransitionCaseModal({ evaluation, steps, onClose, theme 
 
         <p className={`mt-3 text-[11px] ${muted}`}>
           Notas oficiales: en todos los casos se deben aprobar CBU en mínimo dos áreas, y todos deben aprobar mínimo 18 créditos
-          entre CBU y el curso de comunicación. Esta guía es informativa; la verificación oficial la hace Registro.{' '}
+          entre CBU y el curso de comunicación. Este cálculo sigue el quiz oficial, que pide 14 entre CBU y CLE adicional sin
+          importar el curso de comunicación. Esta guía es informativa; la verificación oficial la hace Registro.{' '}
           <a href={TRANSITION_OFFICIAL_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">
             Ver la transición en Educación General
           </a>
