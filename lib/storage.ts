@@ -1,4 +1,5 @@
 import { createEmptyTransitionChoices, hasTransitionChoices, sanitizeTransitionChoices, type TransitionChoices } from '@/lib/generalEducationTransition'
+import { hasManualChecks, sanitizeManualChecks, type ManualChecks } from '@/lib/manualRequirements'
 
 function getStorageKey(storageKey: string): string {
   return `prereq-radar-completed-courses-${storageKey}`
@@ -406,6 +407,32 @@ export function saveTransitionChoices(choices: TransitionChoices, storageKey: st
   try {
     if (hasTransitionChoices(choices)) localStorage.setItem(getTransitionChoicesKey(storageKey), JSON.stringify(choices))
     else localStorage.removeItem(getTransitionChoicesKey(storageKey))
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+// ── Requisitos que el estudiante marca a mano (pensums antiguos) ─────────────────────────
+
+function getManualChecksKey(storageKey: string): string {
+  return `prereq-radar-manual-requirements-${storageKey}`
+}
+
+export function getManualChecks(storageKey: string): ManualChecks {
+  if (typeof window === 'undefined') return {}
+  try {
+    const raw = localStorage.getItem(getManualChecksKey(storageKey))
+    return sanitizeManualChecks(raw ? JSON.parse(raw) as unknown : null)
+  } catch {
+    return {}
+  }
+}
+
+export function saveManualChecks(checks: ManualChecks, storageKey: string): void {
+  if (typeof window === 'undefined') return
+  try {
+    if (hasManualChecks(checks)) localStorage.setItem(getManualChecksKey(storageKey), JSON.stringify(checks))
+    else localStorage.removeItem(getManualChecksKey(storageKey))
   } catch {
     // Ignore storage errors
   }

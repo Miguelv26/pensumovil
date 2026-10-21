@@ -8,6 +8,8 @@ import {
   importPersistedState,
   getTransitionChoices,
   saveTransitionChoices,
+  getManualChecks,
+  saveManualChecks,
   isRecord,
   sanitizeStringArray,
   sanitizeOptionalChoicesArray,
@@ -19,6 +21,7 @@ import { readLayout, writeStoredLayout, type StoredLayout } from '@/lib/useCours
 import { hasEdits, sanitizeCurriculumEdits, type CurriculumEdits } from '@/lib/curriculumEdits'
 import { readCurriculumEdits, writeCurriculumEdits } from '@/lib/hooks/useCurriculumEdits'
 import { hasTransitionChoices, sanitizeTransitionChoices, type TransitionChoices } from '@/lib/generalEducationTransition'
+import { hasManualChecks, sanitizeManualChecks, type ManualChecks } from '@/lib/manualRequirements'
 
 const PLAN_SHARE_VERSION = 1 as const
 const HASH_KEY = 'plan'
@@ -44,6 +47,8 @@ export type SharedPlanPayload = {
   edits?: CurriculumEdits
   // Elecciones de la transicion 2026-20 (solo pensums antiguos; opcional).
   transition?: TransitionChoices
+  // Requisitos marcados a mano: Prueba de Logro de Español, tipo E y Epsilon (opcional).
+  manualChecks?: ManualChecks
 }
 
 function isStoredLayoutShape(value: unknown): value is StoredLayout {
@@ -64,6 +69,7 @@ export function collectCurrentPlanPayload(storageKey: string): SharedPlanPayload
   const layout = readLayout(storageKey) ?? undefined
   const edits = readCurriculumEdits(storageKey)
   const transition = getTransitionChoices(storageKey)
+  const manualChecks = getManualChecks(storageKey)
 
   return {
     v: PLAN_SHARE_VERSION,
@@ -79,6 +85,7 @@ export function collectCurrentPlanPayload(storageKey: string): SharedPlanPayload
     layout,
     ...(hasEdits(edits) ? { edits } : {}),
     ...(hasTransitionChoices(transition) ? { transition } : {}),
+    ...(hasManualChecks(manualChecks) ? { manualChecks } : {}),
   }
 }
 
@@ -102,6 +109,10 @@ export function applySharedPlanPayload(payload: SharedPlanPayload): void {
 
   if (payload.transition) {
     saveTransitionChoices(payload.transition, payload.storageKey)
+  }
+
+  if (payload.manualChecks) {
+    saveManualChecks(payload.manualChecks, payload.storageKey)
   }
 }
 
@@ -129,6 +140,7 @@ export function decodeSharedPlan(encoded: string): SharedPlanPayload | null {
     const layout = isStoredLayoutShape(parsed.layout) ? (parsed.layout as StoredLayout) : undefined
     const edits = parsed.edits === undefined ? null : sanitizeCurriculumEdits(parsed.edits)
     const transition = parsed.transition === undefined ? null : sanitizeTransitionChoices(parsed.transition)
+    const manualChecks = sanitizeManualChecks(parsed.manualChecks)
 
     return {
       v: PLAN_SHARE_VERSION,
@@ -141,6 +153,7 @@ export function decodeSharedPlan(encoded: string): SharedPlanPayload | null {
       layout,
       ...(hasEdits(edits) ? { edits } : {}),
       ...(transition && hasTransitionChoices(transition) ? { transition } : {}),
+      ...(hasManualChecks(manualChecks) ? { manualChecks } : {}),
     }
   } catch {
     return null

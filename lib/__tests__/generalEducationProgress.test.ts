@@ -28,21 +28,19 @@ function buildCourse(code: string, metadata?: Partial<Course>): Course {
 }
 
 describe('computeGeneralEducationProgress', () => {
-  it('sin cursos aprobados deja los 5 requisitos pendientes, en orden fijo', () => {
+  it('sin cursos aprobados deja los 3 requisitos pendientes, en orden fijo', () => {
     const progress = computeGeneralEducationProgress(isis2026, [], { cbuModel: 'new-2026-2' })
 
-    expect(progress.map(item => item.requirement)).toEqual([
-      'cbu', 'constitucion', 'idioma-lectura', 'idioma-dominio', 'cle',
-    ])
+    expect(progress.map(item => item.requirement)).toEqual(['cbu', 'constitucion', 'cle'])
     expect(progress.every(item => item.status === 'pending')).toBe(true)
 
     const items = byRequirement(progress)
     expect(items.cbu).toMatchObject({ unit: 'credits', completed: 0, required: 15 })
     expect(items.cle).toMatchObject({ unit: 'credits', completed: 0, required: 6 })
-    expect(items['idioma-lectura']).toMatchObject({ unit: 'courses', completed: 0, required: 1 })
+    expect(items.constitucion).toMatchObject({ unit: 'courses', completed: 0, required: 1 })
   })
 
-  it('con todo el pensum aprobado cumple los 5 requisitos (nuevo 2026-2 y antiguo)', () => {
+  it('con todo el pensum aprobado cumple los 3 requisitos (nuevo 2026-2 y antiguo)', () => {
     const cases: Array<[Course[], 'new-2026-2' | 'legacy-pre-2026-2']> = [
       [isis2026, 'new-2026-2'],
       [isis2025, 'legacy-pre-2026-2'],
@@ -60,12 +58,11 @@ describe('computeGeneralEducationProgress', () => {
     expect(cle).toMatchObject({ status: 'pending', completed: 3, required: 6 })
   })
 
-  it('los marcadores de idioma de 0 créditos cuentan al aprobarse', () => {
-    const completed = pick(isis2026, ['RLEC'])
-    const items = byRequirement(computeGeneralEducationProgress(isis2026, completed, { cbuModel: 'new-2026-2' }))
-
-    expect(items['idioma-lectura'].status).toBe('met')
-    expect(items['idioma-dominio'].status).toBe('pending')
+  it('no incluye los requisitos de idioma: sus marcadores ya están en el mapa', () => {
+    const progress = computeGeneralEducationProgress(isis2026, pick(isis2026, ['RLEC']), { cbuModel: 'new-2026-2' })
+    const requirements: string[] = progress.map(item => item.requirement)
+    expect(requirements).not.toContain('idioma-lectura')
+    expect(requirements).not.toContain('idioma-dominio')
   })
 
   it('no incluye Español: Escritura y CCOM-1100 no cumplen ese requisito (es la Prueba de Logro)', () => {
@@ -80,16 +77,16 @@ describe('computeGeneralEducationProgress', () => {
 
   it('exige aprobar todos los cursos del pensum con la etiqueta del requisito', () => {
     const pensum = [
-      buildCourse('MARCADOR-1', { credits: 0, generalEducationTag: 'idioma-dominio' }),
-      buildCourse('MARCADOR-2', { credits: 0, generalEducationTag: 'idioma-dominio' }),
+      buildCourse('CONS-1', { credits: 0, generalEducationTag: 'constitucion-democracia' }),
+      buildCourse('CONS-2', { credits: 0, generalEducationTag: 'constitucion-democracia' }),
     ]
     const options = { cbuModel: 'new-2026-2' as const }
 
     const one = byRequirement(computeGeneralEducationProgress(pensum, pensum.slice(0, 1), options))
-    expect(one['idioma-dominio']).toMatchObject({ status: 'pending', completed: 1, required: 2 })
+    expect(one.constitucion).toMatchObject({ status: 'pending', completed: 1, required: 2 })
 
     const both = byRequirement(computeGeneralEducationProgress(pensum, pensum, options))
-    expect(both['idioma-dominio']).toMatchObject({ status: 'met', completed: 2, required: 2 })
+    expect(both.constitucion).toMatchObject({ status: 'met', completed: 2, required: 2 })
   })
 
   it('CBU sigue pendiente si alcanza los créditos pero falta un área obligatoria', () => {

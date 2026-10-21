@@ -144,7 +144,7 @@ const tipoEpsilonWithoutImportant: TipoEpsilonSection = {
     'Obligatorio: Mínimo 2 créditos en curso(s) tipo Épsilon',
   ],
   requirementNote:
-    'Referencia informativa: este módulo no calcula automáticamente el cumplimiento de Tipo E/Épsilon.',
+    'El planificador no puede verificarlos con el mapa: si te aplican, los marcas tú con las casillas de Requisitos de grado.',
   tipoEDescription:
     'Cursos que incorporan la producción de textos en los objetivos pedagógicos. Los textos forman parte explícita de la metodología y son el centro del proceso de evaluación. Su objetivo es que mejores tus competencias analítica, reflexiva, argumentativa y de pensamiento crítico.',
   tipoEExample:

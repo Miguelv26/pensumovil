@@ -8,6 +8,7 @@ import { AREA_ACCENTS, formatAreaLabel, resolveAreaAccentKey, hexToRgba } from '
 import { useCurriculumEditsContext } from '@/lib/curriculumEditsContext'
 import { useTheme } from '@/lib/themeContext'
 import type { GeneralEducationProgress } from '@/lib/generaleducationrequirements'
+import type { ManualCheckId, ManualRequirement } from '@/lib/manualRequirements'
 import GeneralEducationChecklist from './GeneralEducationChecklist'
 import type { TransitionChecklistData } from './TransitionChecklistSection'
 import CourseSearch, { SearchIcon, type CourseSearchItem } from './CourseSearch'
@@ -267,7 +268,8 @@ type ProgressBarProps = Pick<
   // Avance en requisitos de grado; null si el ruleset no esta registrado en
   // CAREER_GENERAL_EDUCATION_COMPLIANCE (lib/generaleducationrequirements.ts).
   generalEducationProgress?: GeneralEducationProgress[] | null
-  generalEducationInfoTopics?: string[]
+  generalEducationManualItems?: ManualRequirement[]
+  onToggleGeneralEducationManualCheck?: (id: ManualCheckId) => void
   onOpenGeneralEducationInfo?: () => void
   generalEducationTransition?: TransitionChecklistData | null
 }
@@ -279,7 +281,8 @@ function ProgressBar({
   progressCareerLabel,
   theme,
   generalEducationProgress,
-  generalEducationInfoTopics = [],
+  generalEducationManualItems = [],
+  onToggleGeneralEducationManualCheck,
   onOpenGeneralEducationInfo,
   generalEducationTransition,
 }: Readonly<ProgressBarProps>) {
@@ -307,7 +310,8 @@ function ProgressBar({
       {generalEducationProgress && generalEducationProgress.length > 0 && (
         <GeneralEducationChecklist
           items={generalEducationProgress}
-          infoTopics={generalEducationInfoTopics}
+          manualItems={generalEducationManualItems}
+          onToggleManualCheck={onToggleGeneralEducationManualCheck}
           onOpenInfo={onOpenGeneralEducationInfo}
           theme={theme}
           transition={generalEducationTransition}

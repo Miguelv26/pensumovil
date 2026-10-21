@@ -14,9 +14,12 @@
  *
  * Formacion Etica (tipo Epsilon), Tipo E, y Prueba de Logro de Español NO estan aqui: no son
  * cursos de malla, se cumplen con cualquier curso de la oferta semestral marcado como tal (o
- * son un tramite), y por lo tanto no son verificables contra el pensum estatico. Su contenido
- * informativo vive en lib/electivesInfoRegistry.ts (ver tipoEpsilon / pruebaLogroEspanol),
- * mostrado en el modal de ayuda de la UI, sin auditoria automatica.
+ * son un tramite), y por lo tanto no son verificables contra el pensum estatico. El estudiante
+ * los marca a mano (lib/manualRequirements.ts) y su contenido informativo vive en
+ * lib/electivesInfoRegistry.ts (ver tipoEpsilon / pruebaLogroEspanol).
+ *
+ * Los de idioma (4 y 5) se auditan en el pensum, pero no salen en el avance del estudiante: sus
+ * marcadores (RLEC/LENG-) ya se ven y se marcan como cursos en el mapa.
  *
  * Fuente: https://registroapps.uniandes.edu.co/RequisitosPregrado/Inicio.php
  * (consultar tambien https://educaciongeneral.uniandes.edu.co para el detalle del CBU).
@@ -57,14 +60,13 @@ export type GeneralEducationIssue = {
 }
 
 // Requisitos que muestra el avance del estudiante. Sin 'espanol': Escritura y CCOM-1100 no cumplen
-// el requisito de Español (es la Prueba de Logro, un tramite que no se verifica contra el pensum).
-export type GeneralEducationProgressRequirement = Exclude<GeneralEducationRequirement, 'espanol'>
+// el requisito de Español (es la Prueba de Logro, que el estudiante marca a mano: ver
+// lib/manualRequirements.ts). Sin los de idioma: sus marcadores ya se ven como cursos en el mapa.
+export type GeneralEducationProgressRequirement = Exclude<GeneralEducationRequirement, 'espanol' | 'idioma-lectura' | 'idioma-dominio'>
 
 export const GENERAL_EDUCATION_REQUIREMENT_LABELS: Record<GeneralEducationProgressRequirement, string> = {
   cbu: 'CBU',
   constitucion: 'Constitución y Democracia',
-  'idioma-lectura': 'Lectura en inglés',
-  'idioma-dominio': 'Dominio de lengua extranjera',
   cle: 'CLE',
 }
 
@@ -219,8 +221,8 @@ export type GeneralEducationProgress = {
 /**
  * Avance de un estudiante en los requisitos verificables, a partir de los cursos que ya aprobo.
  * A diferencia de la auditoria (que valida que el pensum ofrezca cada requisito), aqui se cuenta
- * lo aprobado: CBU y CLE por creditos minimos, y los demas exigen aprobar todos los cursos del
- * pensum con esa etiqueta. Español no esta: ver GeneralEducationProgressRequirement.
+ * lo aprobado: CBU y CLE por creditos minimos, y Constitucion exige aprobar todos los cursos del
+ * pensum con esa etiqueta. Español e idiomas no estan: ver GeneralEducationProgressRequirement.
  *
  * `completedCourses` debe traer los creditos y etiquetas con los que ya cuenta cada curso
  * (homologaciones y elecciones de cursos optativos resueltas): ver resolveCountedCompletedCourses
@@ -236,7 +238,7 @@ export function computeGeneralEducationProgress(
   const missingAreas = missingCbuAreaTags(completedCourses, options.cbuModel).map(tag => CBU_AREA_LABELS[tag] ?? tag)
   const cleCompleted = creditsByTag(completedCourses, 'cle')
 
-  const byCourses = (requirement: Exclude<CourseRequirement, 'espanol'>): GeneralEducationProgress => {
+  const byCourses = (requirement: Extract<CourseRequirement, GeneralEducationProgressRequirement>): GeneralEducationProgress => {
     const tag = REQUIREMENT_TAG[requirement]
     // Si el pensum no trae el curso, igual se exige uno: queda pendiente.
     const required = Math.max(1, countByTag(pensumCourses, tag))
@@ -273,8 +275,6 @@ export function computeGeneralEducationProgress(
       missingAreas,
     },
     constitucion,
-    byCourses('idioma-lectura'),
-    byCourses('idioma-dominio'),
     {
       requirement: 'cle',
       label: GENERAL_EDUCATION_REQUIREMENT_LABELS.cle,

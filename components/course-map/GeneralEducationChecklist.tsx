@@ -2,12 +2,14 @@
 
 import { useId, useState } from 'react'
 import type { GeneralEducationProgress } from '@/lib/generaleducationrequirements'
+import type { ManualCheckId, ManualRequirement } from '@/lib/manualRequirements'
 import TransitionChecklistSection, { type TransitionChecklistData } from './TransitionChecklistSection'
 
 type GeneralEducationChecklistProps = {
   items: GeneralEducationProgress[]
-  // Titulos de los requisitos que no se pueden verificar contra el pensum (ver electivesInfoRegistry).
-  infoTopics: string[]
+  // Requisitos que no se pueden verificar contra el pensum y el estudiante marca a mano.
+  manualItems?: ManualRequirement[]
+  onToggleManualCheck?: (id: ManualCheckId) => void
   onOpenInfo?: () => void
   theme: 'dark' | 'light'
   // Solo pensums anteriores a 2026-20: reemplaza el item de CBU por la transicion.
@@ -22,8 +24,8 @@ function describeProgress(item: GeneralEducationProgress): string {
   return 'Pendiente'
 }
 
-function StatusIcon({ item, isDark }: { item: GeneralEducationProgress; isDark: boolean }) {
-  if (item.status === 'met') {
+function StatusIcon({ status, started, isDark }: { status: GeneralEducationProgress['status']; started: boolean; isDark: boolean }) {
+  if (status === 'met') {
     return (
       <span className="mt-px flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-emerald-500" aria-hidden="true">
         <svg className="h-2.5 w-2.5 text-white" viewBox="0 0 20 20" fill="currentColor">
@@ -32,14 +34,13 @@ function StatusIcon({ item, isDark }: { item: GeneralEducationProgress; isDark: 
       </span>
     )
   }
-  if (item.status === 'exempt') {
+  if (status === 'exempt') {
     return (
       <span className={`mt-px flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full ${isDark ? 'bg-slate-700' : 'bg-slate-300'}`} aria-hidden="true">
         <span className={`h-0.5 w-2 rounded-full ${isDark ? 'bg-slate-300' : 'bg-white'}`} />
       </span>
     )
   }
-  const started = item.completed > 0
   return (
     <span
       className={`mt-px h-4 w-4 flex-shrink-0 rounded-full border-2 ${
@@ -75,18 +76,19 @@ const STATUS_TEXT: Record<GeneralEducationProgress['status'], string> = {
   exempt: 'exento',
 }
 
-export default function GeneralEducationChecklist({ items, infoTopics, onOpenInfo, theme, transition }: Readonly<GeneralEducationChecklistProps>) {
+export default function GeneralEducationChecklist({ items, manualItems = [], onToggleManualCheck, onOpenInfo, theme, transition }: Readonly<GeneralEducationChecklistProps>) {
   const isDark = theme === 'dark'
   const listId = useId()
   // Plegada por defecto: abierta, la tarjeta queda mas alta que la barra de herramientas y empuja
   // el mapa hacia abajo. El resumen de pendientes queda visible igual.
   const [open, setOpen] = useState(readOpenPreference)
   const transitionMet = transition ? transition.evaluation.complete : null
-  const metCount = items.filter(item => item.status !== 'pending').length + (transitionMet ? 1 : 0)
-  const totalCount = items.length + (transition ? 1 : 0)
+  const metCount = items.filter(item => item.status !== 'pending').length + (transitionMet ? 1 : 0) + manualItems.filter(item => item.met).length
+  const totalCount = items.length + (transition ? 1 : 0) + manualItems.length
   const pendingLabels = [
     ...(transition && !transitionMet ? ['Transición CBU'] : []),
     ...items.filter(item => item.status === 'pending').map(item => item.label),
+    ...manualItems.filter(item => !item.met).map(item => item.label),
   ]
   const muted = isDark ? 'text-slate-400' : 'text-slate-500'
 
@@ -138,7 +140,7 @@ export default function GeneralEducationChecklist({ items, infoTopics, onOpenInf
 
             return (
               <li key={item.requirement} className="flex items-start gap-2">
-                <StatusIcon item={item} isDark={isDark} />
+                <StatusIcon status={item.status} started={item.completed > 0} isDark={isDark} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-2 text-xs leading-4">
                     <span className={`truncate font-medium ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>
@@ -174,9 +176,39 @@ export default function GeneralEducationChecklist({ items, infoTopics, onOpenInf
           })}
         </ul>
 
-        {infoTopics.length > 0 && (
+        {manualItems.length > 0 && (
+          <ul className="mt-1.5 space-y-1.5" data-testid="manual-requirements">
+            {manualItems.map(item => (
+              <li key={item.key} className="flex items-start gap-2">
+                <StatusIcon status={item.met ? 'met' : 'pending'} started={item.checks.some(check => check.checked)} isDark={isDark} />
+                <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs leading-4">
+                  <span className={`font-medium ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>
+                    <span className="sr-only">{item.met ? 'cumplido' : 'pendiente'}: </span>
+                    {item.label}
+                  </span>
+                  <span className="flex flex-shrink-0 items-center gap-2">
+                    {item.checks.map(check => (
+                      <label key={check.id} className={`flex cursor-pointer items-center gap-1 text-[11px] ${check.checked ? (isDark ? 'text-emerald-300' : 'text-emerald-700') : muted}`}>
+                        <input
+                          type="checkbox"
+                          className="h-3.5 w-3.5 cursor-pointer accent-emerald-500"
+                          checked={check.checked}
+                          onChange={() => onToggleManualCheck?.(check.id)}
+                          aria-label={item.checks.length > 1 ? `${item.label}: ${check.label} curso` : item.label}
+                        />
+                        {check.label}
+                      </label>
+                    ))}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {manualItems.length > 0 && (
           <p className={`mt-2.5 rounded-lg px-2 py-1.5 text-[11px] leading-snug ${isDark ? 'bg-slate-900 text-slate-400' : 'bg-white text-slate-500'}`}>
-            No se verifican en el mapa: {infoTopics.join(' · ')}.
+            Los que tienen casilla los marcas tú: no se pueden verificar con el mapa.
             {onOpenInfo && (
               <>
                 {' '}

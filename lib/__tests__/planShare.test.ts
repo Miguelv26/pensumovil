@@ -196,3 +196,17 @@ describe('transition choices in shared plans', () => {
     expect(decodeSharedPlan(encodeSharedPlan(corrupt as unknown as SharedPlanPayload))?.transition).toBeUndefined()
   })
 })
+
+describe('manual requirement checks in shared plans', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
+  it('round-trips the checked boxes and drops unknown ones', () => {
+    const manualChecks = { 'prueba-espanol': true as const, 'tipo-e-1': true as const }
+    expect(decodeSharedPlan(encodeSharedPlan(buildPayload({ manualChecks })))?.manualChecks).toEqual(manualChecks)
+
+    const corrupt = { ...buildPayload(), manualChecks: { 'tipo-e-1': 'si', otro: true } }
+    expect(decodeSharedPlan(encodeSharedPlan(corrupt as unknown as SharedPlanPayload))?.manualChecks).toBeUndefined()
+  })
+})

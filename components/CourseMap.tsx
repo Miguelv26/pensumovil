@@ -21,7 +21,10 @@ import {
   hasExistingProgress,
   getTransitionChoices,
   saveTransitionChoices,
+  getManualChecks,
+  saveManualChecks,
 } from '@/lib/storage'
+import { buildManualRequirements, toggleManualCheck, type ManualCheckId, type ManualChecks } from '@/lib/manualRequirements'
 import {
   collectCurrentPlanPayload,
   buildShareHash,
@@ -181,6 +184,7 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
   const transitionColombiaCode = useMemo(() => (transitionActive ? findColombiaCommonCode(transitionCandidates) : null), [transitionActive, transitionCandidates])
   const [showTransitionCase, setShowTransitionCase] = useState(false)
   const [transitionCbuCourse, setTransitionCbuCourse] = useState<{ course: Course; role: 'cbu' | 'colombia-comun' } | null>(null)
+  const [manualChecks, setManualChecks] = useState<ManualChecks>({})
 
   const {
     showAreasPanel,
@@ -214,6 +218,7 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
     setCompletedCourses(mergedCompleted)
     setOptionalChoices(getOptionalChoices(storageKey))
     setTransitionChoices(getTransitionChoices(storageKey))
+    setManualChecks(getManualChecks(storageKey))
     loadHomologations()
   }, [storageKey, otherVersionKey, loadHomologations])
 
@@ -969,13 +974,21 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
       })
   }, [transitionEvaluation, generalEducationOptions, completedCourses, indexes.courseMap, optionalChoices, replacedByMap, homologations, inverseHomologations, courses])
 
-  // Formacion Etica (Tipo E / Epsilon) y Prueba de Logro de Español (solo pensums anteriores a
-  // 2026-20) no se verifican contra el pensum: se listan como informativos y su detalle vive en el
-  // modal de informacion.
-  const generalEducationInfoTopics = useMemo(() => {
-    const content = getElectivesInfoContent(curriculumConfig?.ruleset)
-    return [content.pruebaLogroEspanol?.title, content.tipoEpsilon?.title].filter((title): title is string => Boolean(title))
-  }, [curriculumConfig?.ruleset])
+  // Prueba de Logro de Español (pensums antiguos) y tipo E / Epsilon (pensums antiguos con 100+
+  // creditos al iniciar 2026-20) no se verifican contra el pensum: el estudiante los marca a mano.
+  const generalEducationManualItems = useMemo(() => {
+    if (!generalEducationOptions) return []
+    const pruebaEspanol = Boolean(getElectivesInfoContent(curriculumConfig?.ruleset).pruebaLogroEspanol)
+    const tipoEpsilon = Boolean(transitionEvaluation?.epsilon.applies)
+    return buildManualRequirements({ pruebaEspanol, tipoEpsilon }, manualChecks)
+  }, [generalEducationOptions, curriculumConfig?.ruleset, transitionEvaluation, manualChecks])
+  const handleToggleManualCheck = useCallback((id: ManualCheckId) => {
+    setManualChecks(current => {
+      const next = toggleManualCheck(current, id)
+      saveManualChecks(next, storageKey)
+      return next
+    })
+  }, [storageKey])
 
   const totalCredits = useMemo(() => {
     const configured = getCurriculumTotalCredits(courses, curriculumConfig)
@@ -1424,7 +1437,8 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
                 progressCareerLabel={progressCareerLabel}
                 theme={theme}
                 generalEducationProgress={generalEducationProgress}
-                generalEducationInfoTopics={generalEducationInfoTopics}
+                generalEducationManualItems={generalEducationManualItems}
+                onToggleGeneralEducationManualCheck={handleToggleManualCheck}
                 onOpenGeneralEducationInfo={() => setShowElectivasInfo(true)}
                 generalEducationTransition={transitionChecklist}
               />
