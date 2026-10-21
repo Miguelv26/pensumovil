@@ -1,5 +1,6 @@
 import type { CurriculumRuleset } from '@/lib/types'
 import { getGeneralEducationComplianceOptions } from '@/lib/generaleducationrequirements'
+import { TRANSITION_OFFICIAL_URL } from '@/lib/generalEducationTransition'
 
 type LinkContent = {
   label: string
@@ -158,23 +159,22 @@ const tipoEpsilonWithoutImportant: TipoEpsilonSection = {
   },
 }
 
-const TRANSITION_URL = 'https://registro.uniandes.edu.co/index.php/reglamentos-cursos/transicion-de-la-reforma-de-educacion-general'
-
 // Transicion 2026-20 para pensums anteriores (las mismas reglas que calcula
 // lib/generalEducationTransition.ts y muestra la seccion "Transicion 2026-20" del progreso).
 const transitionCbuCommunication: CbuCommunicationSection = {
   title: 'Transición 2026-20: CBU y comunicación',
   paragraphs: [
     'Si iniciaste antes de 2026-20, para graduarte necesitas: (1) Escritura Universitaria I y II, o el nuevo curso Pensar, Comunicar y Colaborar (3 créditos); (2) el curso común de Colombia, en su versión de 2 o 3 créditos; (3) al menos 5 CBU, contando el común de Colombia; (4) al menos 12 créditos en CBU, contando el común de Colombia; y (5) CBU en al menos 2 áreas diferentes, sin contar el común de Colombia.',
-    'Además debes sumar al menos 18 créditos entre el componente de comunicación y los CBU. Si con lo anterior no llegas, completas 1 o 2 créditos adicionales de CLE, aparte de los CLE de tu programa.',
-    'Escritura Universitaria II y el CBU común de Colombia de 2 créditos solo se pueden ver en 2026-19 o 2026-20; después se cumplen con Pensar, Comunicar y Colaborar y con el común de Colombia de 3 créditos. Los CBU nuevos son de 3 créditos.',
-    'En este planificador, la sección "Transición 2026-20" de Requisitos de grado calcula tu caso con lo que marcas, y el mapa ajusta los CBU, la escritura y el CLE adicional que te faltan.',
+    'Además debes sumar al menos 18 créditos entre el componente de comunicación (cuentan máximo 4) y los CBU, es decir, al menos 14 entre CBU y CLE adicional. Si con lo anterior no llegas, completas 1 o 2 créditos adicionales de CLE, aparte de los CLE de tu programa.',
+    'Las áreas cambiaron: los CBU antiguos (2 créditos, hasta 2026-10) son de Cultura, Artes y Humanidades (CBCA), Pensamiento Científico (CBPC) o Colombia (CBCO); los nuevos (3 créditos, desde 2026-20) son de Culturas, Artes y Humanidades (CBUH) o Ciencia, Tecnología y Sociedad (CBUT), y Colombia deja de ser un área.',
+    'Escritura Universitaria II y el común de Colombia de 2 créditos (CBCC-1177) solo se pueden ver en 2026-19 o 2026-20; después se cumplen con Pensar, Comunicar y Colaborar y con el nuevo común de Colombia de 3 créditos (desde 2027-10).',
+    'En este planificador, al marcar un CBU indicas con qué curso lo cumpliste; la sección "Transición 2026-20" de Requisitos de grado calcula tu caso, y el mapa ajusta los CBU, la escritura y el CLE adicional que te faltan.',
   ],
   note:
     'Nota: esta guía es informativa y puede tener excepciones por programa. La verificación oficial la hace Registro con la normativa institucional.',
   link: {
-    label: 'Ver reglamentación oficial de transición',
-    url: TRANSITION_URL,
+    label: 'Ver la transición en Educación General',
+    url: TRANSITION_OFFICIAL_URL,
   },
 }
 
@@ -194,8 +194,8 @@ const transitionTipoEpsilon: TipoEpsilonSection = {
   importantNote:
     'Solo te aplica si tenías al menos 100 créditos aprobados al iniciar 2026-20. Puedes indicarlo en la sección "Transición 2026-20" de Requisitos de grado.',
   link: {
-    label: 'Ver reglamentación oficial de transición',
-    url: TRANSITION_URL,
+    label: 'Ver la transición en Educación General',
+    url: TRANSITION_OFFICIAL_URL,
   },
 }
 

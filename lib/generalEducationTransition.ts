@@ -1,8 +1,8 @@
 /**
  * Transicion de la reforma de Educacion General (2026-20) para estudiantes de pensums anteriores.
  *
- * Fuente: infografias "Conoce la transicion" de Uniandes (casos #1-#5 y tablas 1-3) y
- * https://registro.uniandes.edu.co/index.php/reglamentos-cursos/transicion-de-la-reforma-de-educacion-general
+ * Fuentes: infografias "Conoce la transicion" de Uniandes (casos #1-#5 y tablas 1-3), el quiz
+ * oficial (TRANSITION_QUIZ_URL) y TRANSITION_OFFICIAL_URL.
  *
  * Quien inicio antes de 2026-20, para graduarse debe tener aprobado:
  *   1. Comunicacion: Escritura Universitaria I y II, o Pensar, Comunicar y Colaborar (3 cr).
@@ -11,28 +11,39 @@
  *   4. Al menos 12 creditos de CBU, contando el comun de Colombia.
  *   5. CBU en al menos 2 areas distintas, sin contar el comun de Colombia.
  *   6. 1 o 2 creditos adicionales de CLE si con lo anterior no llega a 18 creditos entre el
- *      componente de comunicacion y los CBU (ademas del CLE del programa).
+ *      componente de comunicacion y los CBU (ademas del CLE del programa). De comunicacion cuentan
+ *      maximo 4: el quiz siempre pide 14 creditos entre CBU y CLE adicional.
  * Y si al iniciar 2026-20 tenia 100+ creditos aprobados, debe cumplir tipo E y Epsilon.
+ *
+ * Los CBU cambiaron con la reforma: hasta 2026-10 eran de 2 cr en 3 areas (CBCA Cultura, CBPC
+ * Pensamiento Cientifico, CBCO Colombia); desde 2026-20 son de 3 cr en 2 areas (CBUH Culturas,
+ * CBUT Ciencia, Tecnologia y Sociedad) y Colombia deja de ser area. El estudiante dice con cual
+ * curso cumplio cada cupo (TransitionCbuCourseType); sin respuesta, cuenta como CBU antiguo.
  *
  * Aplica a todo ruleset con el modelo de CBU anterior ('legacy-pre-2026-2' en
  * CAREER_GENERAL_EDUCATION_COMPLIANCE): una carrera nueva con pensum antiguo queda cubierta solo
  * con registrarse con ese modelo.
  *
- * Supuestos (decididos con el dueño del proyecto):
- *   - Lo aprobado en el pensum antiguo cuenta como visto antes de 2026-20 (CBU de 2 cr) salvo que
- *     el estudiante lo marque como CBU nuevo (3 cr). Lo pendiente se planea con cursos nuevos.
- *   - Escritura I aprobada suma a los 18 creditos aunque luego se curse Pensar, Comunicar y
- *     Colaborar: es un curso aprobado del componente de comunicacion.
+ * Supuesto: Pensamiento Cientifico y Ciencia, Tecnologia y Sociedad cuentan como la misma area
+ * (AREA_BY_TAG). Es el lado seguro: si fueran distintas, el estudiante solo habria elegido un CBUH
+ * en vez de otro CBUT.
  */
 
 import type { Course, GeneralEducationTag } from '@/lib/types'
 import type { GeneralEducationComplianceOptions } from '@/lib/generaleducationrequirements'
+
+export const TRANSITION_OFFICIAL_URL = 'https://educaciongeneral.uniandes.edu.co/transicion-de-cbu/'
+export const TRANSITION_QUIZ_URL = 'https://noestassolo.virtual.uniandes.edu.co/quiz-educacion-general'
 
 export const TRANSITION_TERM = '2026-20'
 export const TRANSITION_MIN_CBU_COUNT = 5
 export const TRANSITION_MIN_CBU_CREDITS = 12
 export const TRANSITION_MIN_CBU_AREAS = 2
 export const TRANSITION_MIN_COMMUNICATION_PLUS_CBU_CREDITS = 18
+// El quiz oficial siempre completa 14 creditos entre CBU y CLE adicional, sin importar el curso de
+// comunicacion: por eso de comunicacion cuentan maximo 18 - 14 = 4 creditos para los 18.
+export const TRANSITION_MIN_CBU_PLUS_CLE_CREDITS = 14
+export const TRANSITION_MAX_COUNTED_COMMUNICATION_CREDITS = TRANSITION_MIN_COMMUNICATION_PLUS_CBU_CREDITS - TRANSITION_MIN_CBU_PLUS_CLE_CREDITS
 export const TRANSITION_EPSILON_CREDIT_THRESHOLD = 100
 export const NEW_CBU_CREDITS = 3
 export const PCC_CREDITS = 3
@@ -43,8 +54,12 @@ export const ESCRITURA_II_CODES = ['ESCR-1102']
 export const PCC_CODE = 'CCOM-1100'
 const COLOMBIA_COMMON_PREFIXES = ['CBCC-', 'CBUC-']
 
-// Pensamiento Cientifico (antes de 2026-20) y Ciencia, Tecnologia y Sociedad (desde 2026-20)
-// cuentan como la misma area.
+export const TRANSITION_CLE_CODE = 'CLE-TRANSICION'
+const TRANSITION_NEW_CBU_CODES = ['CBU-NUEVO-1', 'CBU-NUEVO-2', 'CBU-NUEVO-3']
+
+// Areas para la regla de 2 areas. Cultura agrupa CBCA y CBUH; ciencia agrupa Pensamiento
+// Cientifico (CBPC) y Ciencia, Tecnologia y Sociedad (CBUT); Colombia solo existe en los CBU
+// antiguos (CBCO).
 export type TransitionCbuArea = 'colombia' | 'cultura-artes-humanidades' | 'ciencia'
 
 export const TRANSITION_CBU_AREA_LABELS: Record<TransitionCbuArea, string> = {
@@ -53,11 +68,29 @@ export const TRANSITION_CBU_AREA_LABELS: Record<TransitionCbuArea, string> = {
   ciencia: 'Pensamiento Científico / Ciencia, Tecnología y Sociedad',
 }
 
+// Areas que puede tener un CBU nuevo (desde 2026-20), con el nombre y prefijo nuevos.
+const NEW_CBU_AREAS: TransitionCbuArea[] = ['cultura-artes-humanidades', 'ciencia']
+const NEW_CBU_AREA_LABELS: Partial<Record<TransitionCbuArea, string>> = {
+  'cultura-artes-humanidades': 'Culturas, Artes y Humanidades (CBUH)',
+  ciencia: 'Ciencia, Tecnología y Sociedad (CBUT)',
+}
+
 const AREA_BY_TAG: Partial<Record<GeneralEducationTag, TransitionCbuArea>> = {
   'cbu-colombia': 'colombia',
   'cbu-cultura-artes-humanidades': 'cultura-artes-humanidades',
   'cbu-pensamiento-cientifico': 'ciencia',
   'cbu-ciencia-tecnologia-sociedad': 'ciencia',
+}
+
+/** Curso con el que se cumplio un cupo de CBU, por el prefijo de su codigo en el historial. */
+export type TransitionCbuCourseType = 'CBCA' | 'CBPC' | 'CBCO' | 'CBUH' | 'CBUT'
+
+export const TRANSITION_CBU_COURSE_TYPES: Record<TransitionCbuCourseType, { kind: 'antiguo' | 'nuevo'; area: TransitionCbuArea; label: string }> = {
+  CBCA: { kind: 'antiguo', area: 'cultura-artes-humanidades', label: 'Cultura, Artes y Humanidades' },
+  CBPC: { kind: 'antiguo', area: 'ciencia', label: 'Pensamiento Científico' },
+  CBCO: { kind: 'antiguo', area: 'colombia', label: 'Colombia' },
+  CBUH: { kind: 'nuevo', area: 'cultura-artes-humanidades', label: 'Culturas, Artes y Humanidades' },
+  CBUT: { kind: 'nuevo', area: 'ciencia', label: 'Ciencia, Tecnología y Sociedad' },
 }
 
 const CBU_TAGS: GeneralEducationTag[] = [
@@ -71,7 +104,7 @@ const CBU_TAGS: GeneralEducationTag[] = [
 export type TransitionChoices = {
   // CBU (o comun de Colombia) aprobados que el estudiante vio desde 2026-20: cuentan 3 creditos.
   cbuKind: Record<string, 'antiguo' | 'nuevo'>
-  // Area elegida para un CBU de libre eleccion aprobado.
+  // Area del curso con el que cumplio un cupo de CBU (obligatoria en los de libre eleccion).
   cbuArea: Record<string, TransitionCbuArea>
   // Vio (o esta viendo) Escritura Universitaria II en 2026-19 o 2026-20.
   escritura2026: boolean
@@ -214,14 +247,65 @@ export type EvaluateTransitionParams = {
   approvedCredits: number
 }
 
+/** Un CBU (o el comun de Colombia) aprobado es nuevo si se vio desde 2026-20 (3 creditos). */
+export function isNewCbu(course: Course, choices: TransitionChoices): boolean {
+  return choices.cbuKind[course.code] === 'nuevo' || TRANSITION_NEW_CBU_CODES.includes(course.code)
+}
+
 /** Creditos con los que cuenta un CBU (o el comun de Colombia) aprobado. */
 export function approvedCbuCredits(course: Course, choices: TransitionChoices): number {
-  return choices.cbuKind[course.code] === 'nuevo' ? NEW_CBU_CREDITS : course.credits
+  return isNewCbu(course, choices) ? NEW_CBU_CREDITS : course.credits
 }
 
 export function resolveCbuArea(course: Course, choices: TransitionChoices): TransitionCbuArea | null {
-  if (isFreeChoiceCbu(course)) return choices.cbuArea[course.code] ?? null
+  const area = choices.cbuArea[course.code] ?? (isFreeChoiceCbu(course) ? null : slotArea(course))
+  // Desde 2026-20 Colombia ya no es un area de CBU: un CBU nuevo es CBUH o CBUT.
+  if (area === 'colombia' && isNewCbu(course, choices)) return null
+  return area
+}
+
+function slotArea(course: Course): TransitionCbuArea | null {
   return course.generalEducationTag ? AREA_BY_TAG[course.generalEducationTag] ?? null : null
+}
+
+// Area que tendria el cupo si se cumple con un CBU nuevo (null: cualquiera de las dos).
+function slotNewArea(course: Course): TransitionCbuArea | null {
+  const area = isFreeChoiceCbu(course) ? null : slotArea(course)
+  return area && NEW_CBU_AREAS.includes(area) ? area : null
+}
+
+/** Cursos con los que se puede haber cumplido un cupo de CBU (antiguos primero). */
+export function cbuCourseTypeOptions(course: Course): TransitionCbuCourseType[] {
+  if (TRANSITION_NEW_CBU_CODES.includes(course.code)) return ['CBUH', 'CBUT']
+  switch (course.generalEducationTag) {
+    case 'cbu-cultura-artes-humanidades': return ['CBCA', 'CBUH']
+    case 'cbu-pensamiento-cientifico':
+    case 'cbu-ciencia-tecnologia-sociedad': return ['CBPC', 'CBUT']
+    case 'cbu-colombia': return ['CBCO', 'CBUH', 'CBUT']
+    default: return ['CBCA', 'CBPC', 'CBCO', 'CBUH', 'CBUT']
+  }
+}
+
+/** Curso con el que el estudiante cumplio el cupo segun sus elecciones (null si falta el area). */
+export function currentCbuCourseType(course: Course, choices: TransitionChoices): TransitionCbuCourseType | null {
+  const kind = isNewCbu(course, choices) ? 'nuevo' : 'antiguo'
+  const area = resolveCbuArea(course, choices)
+  const type = (Object.keys(TRANSITION_CBU_COURSE_TYPES) as TransitionCbuCourseType[])
+    .find(key => TRANSITION_CBU_COURSE_TYPES[key].kind === kind && TRANSITION_CBU_COURSE_TYPES[key].area === area)
+  return type && cbuCourseTypeOptions(course).includes(type) ? type : null
+}
+
+export function withCbuKind(choices: TransitionChoices, code: string, kind: 'antiguo' | 'nuevo'): TransitionChoices {
+  const cbuKind = { ...choices.cbuKind }
+  if (kind === 'antiguo') delete cbuKind[code]
+  else cbuKind[code] = kind
+  return { ...choices, cbuKind }
+}
+
+export function withCbuCourseType(choices: TransitionChoices, code: string, type: TransitionCbuCourseType): TransitionChoices {
+  const { kind, area } = TRANSITION_CBU_COURSE_TYPES[type]
+  const next = withCbuKind(choices, code, kind)
+  return { ...next, cbuArea: { ...next.cbuArea, [code]: area } }
 }
 
 export function evaluateReformTransition({ pensumCourses, completedCodes, choices, approvedCredits }: EvaluateTransitionParams): TransitionEvaluation {
@@ -284,12 +368,18 @@ export function evaluateReformTransition({ pensumCourses, completedCodes, choice
     projectedCbuCredits += NEW_CBU_CREDITS
   }
 
-  // 6. 18 creditos entre comunicacion y CBU
-  const projectedTotal = projectedCommunicationCredits + projectedCbuCredits
+  // 6. 18 creditos entre comunicacion (maximo 4) y CBU
+  const countCommunication = (credits: number) => Math.min(credits, TRANSITION_MAX_COUNTED_COMMUNICATION_CREDITS)
+  const projectedTotal = countCommunication(projectedCommunicationCredits) + projectedCbuCredits
   const extraCleCredits = Math.max(0, TRANSITION_MIN_COMMUNICATION_PLUS_CBU_CREDITS - projectedTotal)
   const surplusCredits = Math.max(0, projectedTotal - TRANSITION_MIN_COMMUNICATION_PLUS_CBU_CREDITS)
+  const communicationCapNote = projectedCommunicationCredits > TRANSITION_MAX_COUNTED_COMMUNICATION_CREDITS
+    ? ` De comunicación cuentan máximo ${TRANSITION_MAX_COUNTED_COMMUNICATION_CREDITS} créditos.`
+    : ''
 
-  const approvedTotal = communicationCredits + cbuCredits
+  // El CLE adicional aprobado (el curso que agrega la capa del mapa) completa los 18.
+  const approvedExtraCle = completedCodes.has(TRANSITION_CLE_CODE) ? extraCleCredits : 0
+  const approvedTotal = countCommunication(communicationCredits) + cbuCredits + approvedExtraCle
   const rules: TransitionRule[] = [
     {
       key: 'communication',
@@ -341,8 +431,8 @@ export function evaluateReformTransition({ pensumCourses, completedCodes, choice
       completed: approvedTotal,
       required: TRANSITION_MIN_COMMUNICATION_PLUS_CBU_CREDITS,
       detail: extraCleCredits > 0
-        ? `Con lo que te falta llegarías a ${projectedTotal}: necesitas ${extraCleCredits} crédito${extraCleCredits === 1 ? '' : 's'} de CLE adicional${extraCleCredits === 1 ? '' : 'es'}.`
-        : undefined,
+        ? `Con lo que te falta llegarías a ${projectedTotal}: necesitas ${extraCleCredits} crédito${extraCleCredits === 1 ? '' : 's'} de CLE adicional${extraCleCredits === 1 ? '' : 'es'}.${communicationCapNote}`
+        : communicationCapNote.trim() || undefined,
     },
   ]
 
@@ -389,6 +479,15 @@ export function evaluateReformTransition({ pensumCourses, completedCodes, choice
   }
 }
 
+// Areas que un CBU nuevo puede sumar (Colombia ya no es area desde 2026-20).
+function missingNewCbuAreas(plan: TransitionPlan): TransitionCbuArea[] {
+  return NEW_CBU_AREAS.filter(area => !plan.coveredAreas.includes(area))
+}
+
+function missingNewCbuAreaLabels(plan: TransitionPlan): string[] {
+  return missingNewCbuAreas(plan).map(area => NEW_CBU_AREA_LABELS[area] ?? TRANSITION_CBU_AREA_LABELS[area])
+}
+
 /** Pasos pendientes en lenguaje del estudiante, en el orden de la infografia. */
 export function describeTransitionSteps(evaluation: TransitionEvaluation): string[] {
   const { plan } = evaluation
@@ -400,14 +499,14 @@ export function describeTransitionSteps(evaluation: TransitionEvaluation): strin
   } else if (plan.communication === 'pcc') {
     steps.push('Aprobar Pensar, Comunicar y Colaborar (3 créditos).')
   }
-  if (plan.needsColombia) steps.push('Aprobar el CBU común de Colombia (3 créditos desde 2027; en 2026-20 aún existe la versión de 2).')
+  if (plan.needsColombia) steps.push('Aprobar el curso común de Colombia: CBCC-1177 (2 créditos) en 2026-19 o 2026-20 más 1 crédito de CLE adicional, o el nuevo de 3 créditos desde 2027-10.')
   if (plan.newCbus > 0) {
-    const missingAreas = (Object.keys(TRANSITION_CBU_AREA_LABELS) as TransitionCbuArea[])
-      .filter(area => !plan.coveredAreas.includes(area))
-      .map(area => TRANSITION_CBU_AREA_LABELS[area])
-    const areaNote = plan.newAreasNeeded > 0
-      ? ` (${plan.newAreasNeeded === 1 ? 'uno' : plan.newAreasNeeded} en un área que aún no tienes: ${missingAreas.join(' o ')})`
-      : ''
+    const missingAreas = missingNewCbuAreaLabels(plan)
+    const areaNote = plan.newAreasNeeded === 0
+      ? ''
+      : plan.newAreasNeeded === 1
+        ? ` (uno en un área que aún no tienes: ${missingAreas.join(' o ')})`
+        : ` (uno en cada área que aún no tienes: ${missingAreas.join(' y ')})`
     steps.push(`Aprobar ${plan.newCbus} CBU nuevo${plan.newCbus === 1 ? '' : 's'} de 3 créditos${areaNote}.`)
   }
   if (plan.extraCleCredits > 0) {
@@ -421,27 +520,25 @@ export function describeTransitionSteps(evaluation: TransitionEvaluation): strin
 
 // ── Capa del mapa (pensums antiguos) ──────────────────────────────────────────────────────
 
-export const TRANSITION_CLE_CODE = 'CLE-TRANSICION'
-const TRANSITION_NEW_CBU_CODES = ['CBU-NUEVO-1', 'CBU-NUEVO-2', 'CBU-NUEVO-3']
-
 /**
  * Codigos que la capa puede agregar o quitar segun el plan. useCourseLayout los conserva en el
  * layout guardado aunque en un momento no esten, para no perder donde los ubico el estudiante.
  */
 export const TRANSITION_VIRTUAL_CODES = [PCC_CODE, TRANSITION_CLE_CODE, ...TRANSITION_NEW_CBU_CODES]
 
-// Nombre de un CBU pendiente que pasa a CBU nuevo, conservando su area (Pensamiento Cientifico
-// pasa a ser Ciencia, Tecnologia y Sociedad desde 2026-20).
-const NEW_CBU_AREA_NAMES: Partial<Record<GeneralEducationTag, string>> = {
-  'cbu-colombia': 'Colombia',
-  'cbu-cultura-artes-humanidades': 'Cultura, Artes y Humanidades',
-  'cbu-pensamiento-cientifico': 'Ciencia, Tecnología y Sociedad',
-  'cbu-ciencia-tecnologia-sociedad': 'Ciencia, Tecnología y Sociedad',
+const NEW_CBU_AREA_NAMES: Partial<Record<TransitionCbuArea, string>> = {
+  'cultura-artes-humanidades': 'Culturas, Artes y Humanidades',
+  ciencia: 'Ciencia, Tecnología y Sociedad',
 }
 
-function newCbuName(course: Course): string {
-  const area = course.generalEducationTag ? NEW_CBU_AREA_NAMES[course.generalEducationTag] : undefined
-  return area ? `CBU nuevo: ${area} (3 cr)` : 'CBU nuevo de libre elección (3 cr)'
+// Nombre de un CBU pendiente que pasa a CBU nuevo: con el area que debe tener, o la de su cupo
+// (Pensamiento Cientifico pasa a ser Ciencia, Tecnologia y Sociedad). Un cupo de Colombia (CBCO)
+// pasa a libre eleccion, porque desde 2026-20 Colombia ya no es area de CBU.
+function newCbuName(course: Course, area: TransitionCbuArea | null, isVirtual: boolean): string {
+  const target = area ?? slotNewArea(course)
+  const name = target ? NEW_CBU_AREA_NAMES[target] : undefined
+  if (name) return `CBU nuevo: ${name} (3 cr)`
+  return isVirtual ? course.name : 'CBU nuevo de libre elección (3 cr)'
 }
 
 const virtualCourse = (code: string, name: string, credits: number, tag: GeneralEducationTag, semester: number | null, description: string): Course => ({
@@ -496,9 +593,6 @@ export function applyReformTransitionLayer(
   const { plan } = evaluation
   const colombiaCode = findColombiaCommonCode(candidatesPensum)
   const virtualCodes = new Set(TRANSITION_VIRTUAL_CODES)
-  const missingAreaLabels = (Object.keys(TRANSITION_CBU_AREA_LABELS) as TransitionCbuArea[])
-    .filter(area => !plan.coveredAreas.includes(area))
-    .map(area => TRANSITION_CBU_AREA_LABELS[area])
 
   // CBU pendientes en orden de semestre: los del pensum primero, los virtuales al final.
   const order = new Map(candidatesPensum.map((course, index) => [course.code, index]))
@@ -510,20 +604,35 @@ export function applyReformTransitionLayer(
       const semesterDiff = (a.semester ?? 99) - (b.semester ?? 99)
       return semesterDiff !== 0 ? semesterDiff : (order.get(a.code) ?? 0) - (order.get(b.code) ?? 0)
     })
-  const kept = pendingCbus.slice(0, plan.newCbus)
-  const keptCbus = new Set(kept.map(course => course.code))
-  // La marca de "area nueva" va primero en CBU de un area que falta, luego en los de libre eleccion.
-  const missingAreas = (Object.keys(TRANSITION_CBU_AREA_LABELS) as TransitionCbuArea[]).filter(area => !plan.coveredAreas.includes(area))
-  const areaPriority = (course: Course) => {
-    const area = course.generalEducationTag ? AREA_BY_TAG[course.generalEducationTag] : undefined
-    if (area && missingAreas.includes(area)) return 0
-    return isFreeChoiceCbu(course) ? 1 : 2
+
+  // Si faltan areas, primero se usan los cupos cuya area falta (un cupo de Cultura o de Ciencia);
+  // el resto de CBU nuevos sale de los primeros cupos pendientes.
+  const missingAreas = missingNewCbuAreas(plan)
+  const openingCbus: Course[] = []
+  for (const course of pendingCbus) {
+    if (openingCbus.length >= plan.newAreasNeeded) break
+    const area = slotNewArea(course)
+    if (area && missingAreas.includes(area) && !openingCbus.some(opening => slotNewArea(opening) === area)) openingCbus.push(course)
   }
-  const areaCbus = new Set([...kept]
-    .sort((a, b) => areaPriority(a) - areaPriority(b))
-    .slice(0, Math.min(plan.newCbus, plan.newAreasNeeded))
-    .filter(course => areaPriority(course) < 2)
-    .map(course => course.code))
+  const kept = [...openingCbus, ...pendingCbus.filter(course => !openingCbus.includes(course))].slice(0, plan.newCbus)
+  const keptCbus = new Set(kept.map(course => course.code))
+
+  // Las areas que aun faltan van a cupos sin area propia (libre eleccion, Colombia, virtuales). Si
+  // hay que cubrirlas todas, cada cupo recibe una; si basta una de dos, el cupo dice "A o B".
+  const openedAreas = new Set(openingCbus.map(course => slotNewArea(course)))
+  const remainingAreas = missingAreas.filter(area => !openedAreas.has(area))
+  const remainingNeeded = Math.max(0, plan.newAreasNeeded - openingCbus.length)
+  const flexibleCbus = kept
+    .filter(course => !openingCbus.includes(course))
+    .sort((a, b) => Number(slotNewArea(a) !== null) - Number(slotNewArea(b) !== null))
+    .slice(0, remainingNeeded)
+  const assignedArea = new Map<string, TransitionCbuArea>()
+  const openChoiceCbus = new Set<string>()
+  flexibleCbus.forEach((course, index) => {
+    if (remainingAreas.length <= remainingNeeded && remainingAreas[index]) assignedArea.set(course.code, remainingAreas[index])
+    else openChoiceCbus.add(course.code)
+  })
+  const openChoiceLabels = remainingAreas.map(area => NEW_CBU_AREA_LABELS[area] ?? TRANSITION_CBU_AREA_LABELS[area])
 
   const usesPcc = plan.communication === 'pcc' || plan.communication === 'escritura-2-or-pcc'
   const replacedEscritura = new Set<string>()
@@ -536,11 +645,10 @@ export function applyReformTransitionLayer(
 
     if (role === 'cbu' || role === 'colombia-comun') {
       if (completed) {
-        const isNew = choices.cbuKind[course.code] === 'nuevo' || (isVirtual && role === 'cbu')
         result.push({
           ...course,
           credits: approvedCbuCredits(course, choices),
-          transitionStatus: isNew ? 'approved-new' : 'approved-old',
+          transitionStatus: isNewCbu(course, choices) ? 'approved-new' : 'approved-old',
         })
         continue
       }
@@ -550,20 +658,22 @@ export function applyReformTransitionLayer(
           name: 'Colombia: espacio, tiempo, diferencia (3 cr)',
           credits: NEW_CBU_CREDITS,
           transitionStatus: 'planned-new',
-          transitionNote: 'Desde 2027 el curso común de Colombia es de 3 créditos (en 2026-20 aún existe la versión de 2).',
+          transitionNote: 'En 2026-19 o 2026-20 aún puedes ver CBCC-1177 (2 cr) más 1 crédito de CLE adicional; desde 2027-10 está el nuevo de 3 créditos.',
         })
         continue
       }
       if (keptCbus.has(course.code)) {
-        const needsArea = areaCbus.has(course.code)
+        const area = assignedArea.get(course.code) ?? null
+        let transitionNote = 'Desde 2026-20 los CBU son de 3 créditos.'
+        if (area) transitionNote = `Debe ser de ${NEW_CBU_AREA_LABELS[area]}, un área que aún no tienes.`
+        else if (openChoiceCbus.has(course.code)) transitionNote = `Debe ser de un área que aún no tienes: ${openChoiceLabels.join(' o ')}.`
+        else if (openingCbus.includes(course)) transitionNote = 'Con este CBU sumas un área que aún no tienes.'
         result.push({
           ...course,
-          name: isVirtual ? course.name : newCbuName(course),
+          name: newCbuName(course, area, isVirtual),
           credits: NEW_CBU_CREDITS,
           transitionStatus: isVirtual ? 'added' : 'planned-new',
-          transitionNote: needsArea && missingAreaLabels.length > 0
-            ? `Debe ser de un área que aún no tienes: ${missingAreaLabels.join(' o ')}.`
-            : 'Desde 2026-20 los CBU son de 3 créditos.',
+          transitionNote,
         })
         continue
       }
@@ -613,7 +723,7 @@ export function applyReformTransitionLayer(
         Math.max(plan.extraCleCredits, 1),
         'cle',
         lastSemester,
-        'Créditos de CLE que pide la transición 2026-20 para llegar a 18 entre comunicación y CBU, además del CLE de tu programa.',
+        'Créditos de CLE que pide la transición 2026-20 para llegar a 18 entre comunicación (máximo 4) y CBU, además del CLE de tu programa.',
       ),
       transitionStatus: 'added',
     })

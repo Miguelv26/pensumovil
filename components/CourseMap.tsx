@@ -77,16 +77,14 @@ import {
   describeTransitionSteps,
   evaluateReformTransition,
   findColombiaCommonCode,
-  isFreeChoiceCbu,
   isTransitionApplicable,
   resolveTransitionRole,
   TRANSITION_VIRTUAL_CODES,
   withTransitionCandidates,
-  type TransitionCbuArea,
   type TransitionChoices,
 } from '@/lib/generalEducationTransition'
 import TransitionCaseModal from '@/components/course-map/TransitionCaseModal'
-import TransitionCourseControls, { TransitionAreaModal } from '@/components/course-map/TransitionCourseControls'
+import TransitionCourseControls, { TransitionCbuTypeModal } from '@/components/course-map/TransitionCourseControls'
 import { defaultTour } from '@/lib/tours/defaultTour'
 import { mobileTour } from '@/lib/tours/mobileTour'
 import { useGuidedTour } from '@/lib/hooks/useGuidedTour'
@@ -182,7 +180,7 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
   const indexes = useMemo(() => (courses === baseCourses ? baseIndexes : buildIndexes(courses)), [courses, baseCourses, baseIndexes])
   const transitionColombiaCode = useMemo(() => (transitionActive ? findColombiaCommonCode(transitionCandidates) : null), [transitionActive, transitionCandidates])
   const [showTransitionCase, setShowTransitionCase] = useState(false)
-  const [transitionAreaCourse, setTransitionAreaCourse] = useState<Course | null>(null)
+  const [transitionCbuCourse, setTransitionCbuCourse] = useState<{ course: Course; role: 'cbu' | 'colombia-comun' } | null>(null)
 
   const {
     showAreasPanel,
@@ -791,14 +789,13 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
     if (!canToggleCourse(course.code)) return
     const willComplete = !completedCourses.has(course.code)
     handleCourseToggle(course.code)
-    // Transicion: un CBU de libre eleccion necesita su area para la regla de 2 areas.
-    if (
-      transitionActive && willComplete && isFreeChoiceCbu(course) &&
-      resolveTransitionRole(course, transitionColombiaCode) === 'cbu' && !transitionChoices.cbuArea[course.code]
-    ) {
-      setTransitionAreaCourse(course)
+    // Transicion: al aprobar un CBU se pregunta con que curso fue (antiguo de 2 cr o nuevo de 3 cr,
+    // y su area), y del comun de Colombia, que version.
+    if (transitionActive && willComplete) {
+      const role = resolveTransitionRole(course, transitionColombiaCode)
+      if (role === 'cbu' || role === 'colombia-comun') setTransitionCbuCourse({ course, role })
     }
-  }, [canToggleCourse, handleCourseToggle, completedCourses, transitionActive, transitionColombiaCode, transitionChoices])
+  }, [canToggleCourse, handleCourseToggle, completedCourses, transitionActive, transitionColombiaCode])
 
   const handleOptionalChoice = useCallback((courseCode: string, countAs: 'regular' | 'electiva-prof' | 'cle', replacesCourse?: string) => {
     const newChoices = new Map(optionalChoices)
@@ -1357,7 +1354,6 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
           course={selectedCourse}
           completed={completedCourses.has(selectedCourse.code)}
           role={controlRole}
-          freeChoice={isFreeChoiceCbu(selectedCourse)}
           choices={transitionChoices}
           onChange={updateTransitionChoices}
           theme={theme}
@@ -1605,15 +1601,16 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
         />
       )}
 
-      {transitionAreaCourse && (
-        <TransitionAreaModal
-          course={transitionAreaCourse}
+      {transitionCbuCourse && (
+        <TransitionCbuTypeModal
+          course={transitionCbuCourse.course}
+          role={transitionCbuCourse.role}
+          choices={transitionChoices}
           theme={theme}
-          onClose={() => setTransitionAreaCourse(null)}
-          onChoose={(area: TransitionCbuArea) => {
-            const code = transitionAreaCourse.code
-            updateTransitionChoices(current => ({ ...current, cbuArea: { ...current.cbuArea, [code]: area } }))
-            setTransitionAreaCourse(null)
+          onClose={() => setTransitionCbuCourse(null)}
+          onChoose={(update) => {
+            updateTransitionChoices(update)
+            setTransitionCbuCourse(null)
           }}
         />
       )}

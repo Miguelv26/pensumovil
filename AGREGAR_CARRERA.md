@@ -88,7 +88,10 @@ I/II), regístralo con `cbuModel: 'legacy-pre-2026-2'`. Con eso queda cubierto p
 2026-20 (`lib/generalEducationTransition.ts`): la app calcula el caso del estudiante (#1–#5), ajusta
 los CBU pendientes a 3 créditos, reemplaza Escritura por Pensar, Comunicar y Colaborar cuando toca y
 agrega el CLE adicional. Para que funcione, el dataset debe traer `ESCR-1101`, `ESCR-1102` y un curso
-común de Colombia reconocible (código `CBCC-…`/`CBUC-…`, o un único curso `cbu-colombia`). Agrega
+común de Colombia reconocible (código `CBCC-…`/`CBUC-…`, o un único curso `cbu-colombia`), y cada
+cupo de CBU con su área (`cbu-cultura-artes-humanidades`, `cbu-pensamiento-cientifico`,
+`cbu-colombia` o `cbu-libre`): al marcarlo, la app pregunta con qué curso se cumplió (CBCA/CBPC/CBCO
+de 2 créditos o CBUH/CBUT de 3) y de ahí saca sus créditos y su área. Agrega
 también el dataset a `DATASET_RULESETS` en `lib/__tests__/generalEducationTransition.test.ts`; ese
 test falla si un ruleset antiguo no se puede evaluar.
 

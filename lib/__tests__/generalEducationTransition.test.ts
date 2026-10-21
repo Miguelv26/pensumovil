@@ -2,8 +2,11 @@ import { describe, expect, it } from 'vitest'
 
 import {
   applyReformTransitionLayer,
+  cbuCourseTypeOptions,
   createEmptyTransitionChoices,
+  currentCbuCourseType,
   TRANSITION_CLE_CODE,
+  withCbuCourseType,
   withTransitionCandidates,
   describeTransitionSteps,
   evaluateReformTransition,
@@ -100,14 +103,49 @@ describe('Tabla 3: 5 CBU aprobados pero sin 12 créditos o sin 2 áreas', () => 
   })
 })
 
+describe('quiz oficial: CBU + CLE adicional completan 14 créditos', () => {
+  // Formula del quiz (noestassolo.virtual.uniandes.edu.co/quiz-educacion-general): con n CBU antiguos
+  // de 2 cr y el común de Colombia de A créditos, faltan D = 14 - 2n - A: floor(D/3) CBU nuevos de
+  // 3 cr y el resto en CLE. No depende del curso de comunicación.
+  const OLD_CBUS = ['CBCA-XXXX', 'CBPC-XXXX', 'CBCO-XXXX', 'CBU1-XXXX', 'CBU2-XXXX']
+  const quiz = (n: number, colombiaCredits: number) => {
+    const missing = 14 - 2 * n - colombiaCredits
+    const newCbus = Math.max(Math.floor(missing / 3), 0)
+    return { newCbus, cle: Math.max(0, missing - 3 * newCbus) }
+  }
+
+  it.each([
+    ['Escritura I y II', ESCRITURA, {}],
+    ['Escritura I y Pensar, Comunicar y Colaborar', ['ESCR-1101'], {}],
+    ['Escritura I y Escritura II en 2026-20', ['ESCR-1101'], { escritura2026: true }],
+  ] as const)('matches the quiz with %s', (_label, communication, choices) => {
+    for (let n = 1; n <= OLD_CBUS.length; n += 1) {
+      // Común de Colombia aprobado (CBCC-1177, 2 cr) o pendiente (se planea el de 3 cr).
+      for (const colombia of [true, false]) {
+        const completed = [...communication, ...OLD_CBUS.slice(0, n), ...(colombia ? ['CBCC-1177'] : [])]
+        const { plan } = evaluate(completed, choices)
+        const expected = quiz(n, colombia ? 2 : 3)
+        expect({ n, colombia, newCbus: plan.newCbus, cle: plan.extraCleCredits }).toEqual({ n, colombia, newCbus: expected.newCbus, cle: expected.cle })
+      }
+    }
+  })
+
+  it('asks one more CLE credit than the quiz when only Pensar, Comunicar y Colaborar counts (3 + 14 < 18)', () => {
+    const { plan } = evaluate(['CBCC-1177', 'CBCA-XXXX', 'CBPC-XXXX'])
+    expect(plan.extraCleCredits).toBe(quiz(2, 2).cle + 1)
+  })
+})
+
 describe('casos de comunicación', () => {
   it('case #4: Escritura I approved, II pending', () => {
     const result = evaluate(['ESCR-1101', 'CBCC-1177'])
     expect(result.caseNumber).toBe(4)
     expect(result.cbuCase).toBe(1)
     expect(result.plan.communication).toBe('escritura-2-or-pcc')
-    // Se planea Pensar, Comunicar y Colaborar: 2 (Escritura I) + 3 = 5.
+    // Se planea Pensar, Comunicar y Colaborar: 2 (Escritura I) + 3 = 5, pero para los 18 cuentan 4.
     expect(result.plan.projectedCommunicationCredits).toBe(5)
+    expect(result.plan.projectedCbuCredits).toBe(14)
+    expect(result.plan.surplusCredits).toBe(0)
   })
 
   it('case #4 with Escritura II in 2026-20 plans 2 credits', () => {
@@ -152,6 +190,19 @@ describe('reglas generales', () => {
     expect(result.approved.areas).toEqual(['ciencia'])
     expect(result.approved.cbusWithoutArea).toEqual(['CBU1-XXXX'])
     expect(result.rules.find(rule => rule.key === 'cbu-areas')?.detail).toContain('CBU1-XXXX')
+
+    const withCts = evaluate([...ESCRITURA, 'CBCC-1177', 'CBPC-XXXX', 'CBU1-XXXX'], withCbuCourseType(createEmptyTransitionChoices(), 'CBU1-XXXX', 'CBUT'))
+    expect(withCts.approved.areas).toEqual(['ciencia'])
+    expect(withCts.approved.cbuCredits).toBe(2 + 2 + 3)
+  })
+
+  it('counts the CLE adicional once it is approved', () => {
+    // 6 CBU antiguos + Escritura = 16: con 2 créditos de CLE adicional aprobados se cumple.
+    const completed = [...ESCRITURA, 'CBCC-1177', 'CBCO-XXXX', 'CBCA-XXXX', 'CBPC-XXXX', 'CBU1-XXXX', 'CBU2-XXXX']
+    expect(evaluate(completed).complete).toBe(false)
+    const result = evaluate([...completed, TRANSITION_CLE_CODE])
+    expect(result.rules.find(rule => rule.key === 'total-18')).toMatchObject({ met: true, completed: 18 })
+    expect(result.complete).toBe(true)
   })
 
   it('decides tipo E / Épsilon from the answer, or from approved credits until answered', () => {
@@ -161,14 +212,59 @@ describe('reglas generales', () => {
   })
 
   it('describes the pending steps', () => {
-    const steps = describeTransitionSteps(evaluate(['ESCR-1101', 'CBCC-1177', 'CBCA-XXXX']))
+    const result = evaluate(['ESCR-1101', 'CBCC-1177', 'CBCA-XXXX'])
+    const steps = describeTransitionSteps(result)
     expect(steps[0]).toContain('Escritura Universitaria II')
-    expect(steps.some(step => step.includes('3 CBU nuevos') && step.includes('área que aún no tienes'))).toBe(true)
-    // Escritura I (2) + Pensar, Comunicar y Colaborar (3) + 13 de CBU = 18: no hace falta CLE extra.
-    expect(steps.some(step => step.includes('CLE adicional'))).toBe(false)
+    expect(steps.some(step => step.includes('3 CBU nuevos') && step.includes('área que aún no tienes') && step.includes('CBUT'))).toBe(true)
+    // Escritura I (2) + Pensar, Comunicar y Colaborar (3) cuentan 4: 4 + 13 de CBU = 17 → 1 de CLE extra.
+    expect(steps.some(step => step.includes('1 crédito de CLE adicional'))).toBe(true)
+    expect(result.rules.find(rule => rule.key === 'total-18')?.detail).toContain('cuentan máximo 4')
 
     const withCle = describeTransitionSteps(evaluate([...ESCRITURA, 'CBCC-1177', 'CBCA-XXXX']))
     expect(withCle.some(step => step.includes('1 crédito de CLE adicional'))).toBe(true)
+  })
+
+  it('never offers Colombia as the area of a new CBU', () => {
+    // Solo tiene el área Colombia (CBCO): el CBU nuevo puede ser CBUH o CBUT.
+    const steps = describeTransitionSteps(evaluate([...ESCRITURA, 'CBCC-1177', 'CBCO-XXXX']))
+    const cbuStep = steps.find(step => step.includes('CBU nuevo'))
+    expect(cbuStep).toContain('CBUH')
+    expect(cbuStep).toContain('CBUT')
+    expect(cbuStep).not.toContain('Colombia')
+  })
+})
+
+describe('curso con el que se cumplió un CBU', () => {
+  const course = (code: string) => LEGACY.find(item => item.code === code) as Course
+
+  it('offers the old and new courses that fit each slot', () => {
+    expect(cbuCourseTypeOptions(course('CBCA-XXXX'))).toEqual(['CBCA', 'CBUH'])
+    expect(cbuCourseTypeOptions(course('CBPC-XXXX'))).toEqual(['CBPC', 'CBUT'])
+    expect(cbuCourseTypeOptions(course('CBCO-XXXX'))).toEqual(['CBCO', 'CBUH', 'CBUT'])
+    expect(cbuCourseTypeOptions(course('CBU1-XXXX'))).toEqual(['CBCA', 'CBPC', 'CBCO', 'CBUH', 'CBUT'])
+    const virtualCbu = withTransitionCandidates(LEGACY).find(item => item.code === 'CBU-NUEVO-1') as Course
+    expect(cbuCourseTypeOptions(virtualCbu)).toEqual(['CBUH', 'CBUT'])
+  })
+
+  it('sets credits and area from the course type', () => {
+    const choices = withCbuCourseType(createEmptyTransitionChoices(), 'CBCO-XXXX', 'CBUH')
+    expect(choices.cbuKind['CBCO-XXXX']).toBe('nuevo')
+    expect(currentCbuCourseType(course('CBCO-XXXX'), choices)).toBe('CBUH')
+    const result = evaluate([...ESCRITURA, 'CBCC-1177', 'CBCO-XXXX'], choices)
+    expect(result.approved.cbuCredits).toBe(2 + 3)
+    expect(result.approved.areas).toEqual(['cultura-artes-humanidades'])
+
+    // Volver al antiguo deja el cupo como CBCO de 2 créditos.
+    const back = withCbuCourseType(choices, 'CBCO-XXXX', 'CBCO')
+    expect(back.cbuKind['CBCO-XXXX']).toBeUndefined()
+    expect(currentCbuCourseType(course('CBCO-XXXX'), back)).toBe('CBCO')
+  })
+
+  it('does not count Colombia as the area of a new CBU', () => {
+    const result = evaluate([...ESCRITURA, 'CBCC-1177', 'CBCO-XXXX'], { cbuKind: { 'CBCO-XXXX': 'nuevo' } })
+    expect(result.approved.areas).toEqual([])
+    expect(result.approved.cbusWithoutArea).toEqual(['CBCO-XXXX'])
+    expect(currentCbuCourseType(course('CBCO-XXXX'), { ...createEmptyTransitionChoices(), cbuKind: { 'CBCO-XXXX': 'nuevo' } })).toBeNull()
   })
 })
 
@@ -258,5 +354,56 @@ describe('capa del mapa', () => {
   it('counts an approved CBU marked as new with 3 credits', () => {
     const { byCode } = layer([...ESCRITURA, 'CBCC-1177', 'CBCA-XXXX'], { cbuKind: { 'CBCA-XXXX': 'nuevo' } })
     expect(byCode.get('CBCA-XXXX')).toMatchObject({ credits: 3, transitionStatus: 'approved-new' })
+  })
+
+  it('never plans a new Colombia-area CBU: a pending CBCO slot becomes free choice', () => {
+    // Tiene Cultura; faltan 3 CBU nuevos y uno debe ser de Ciencia, Tecnología y Sociedad.
+    const { byCode, courses } = layer([...ESCRITURA, 'CBCC-1177', 'CBCA-XXXX'])
+    expect(byCode.get('CBCO-XXXX')).toMatchObject({ name: 'CBU nuevo de libre elección (3 cr)', transitionStatus: 'planned-new' })
+    expect(byCode.get('CBPC-XXXX')).toMatchObject({ name: 'CBU nuevo: Ciencia, Tecnología y Sociedad (3 cr)', transitionStatus: 'planned-new' })
+    const planned = courses.filter(course => course.transitionStatus === 'planned-new' && course.code !== 'CBCC-1177')
+    expect(planned.some(course => course.name.includes('Colombia') || course.transitionNote?.includes('Colombia'))).toBe(false)
+  })
+
+  it('prefers the slot that opens the missing area over earlier pending slots', () => {
+    // Tiene solo Cultura (CBCA + 3 libres de Cultura): falta 1 CBU nuevo y debe ser CBUT.
+    const cultura = ['CBU1-XXXX', 'CBU2-XXXX', 'CBU3-XXXX'].reduce(
+      (choices, code) => withCbuCourseType(choices, code, 'CBCA'),
+      createEmptyTransitionChoices(),
+    )
+    const { evaluation, byCode } = layer([...ESCRITURA, 'CBCC-1177', 'CBCA-XXXX', 'CBU1-XXXX', 'CBU2-XXXX', 'CBU3-XXXX'], cultura)
+    expect(evaluation.plan.newCbus).toBe(1)
+    // El cupo de Pensamiento Científico pendiente es el que abre el área (no el de Colombia).
+    expect(byCode.get('CBPC-XXXX')).toMatchObject({ name: 'CBU nuevo: Ciencia, Tecnología y Sociedad (3 cr)', transitionStatus: 'planned-new' })
+    expect(byCode.get('CBCO-XXXX')?.transitionStatus).toBe('not-needed')
+  })
+
+  describe('pensum con solo cupos libres', () => {
+    const FREE_PENSUM: Course[] = [
+      ge('ESCR-1101', 2, 'espanol-escritura'), ge('ESCR-1102', 2, 'espanol-escritura'), ge('CBCC-1177', 2, 'cbu-colombia'),
+      ge('CBU1-XXXX', 2, 'cbu-libre'), ge('CBU2-XXXX', 2, 'cbu-libre'), ge('CBU3-XXXX', 2, 'cbu-libre'), ge('CBU4-XXXX', 2, 'cbu-libre'),
+    ]
+    function freeLayer(firstCbu: 'CBCA' | 'CBCO') {
+      const candidates = withTransitionCandidates(FREE_PENSUM)
+      const choices = withCbuCourseType(createEmptyTransitionChoices(), 'CBU1-XXXX', firstCbu)
+      const completed = new Set([...ESCRITURA, 'CBCC-1177', 'CBU1-XXXX'])
+      const evaluation = evaluateReformTransition({ pensumCourses: candidates, completedCodes: completed, choices, approvedCredits: 0 })
+      return new Map(applyReformTransitionLayer(candidates, evaluation, completed, choices).map(course => [course.code, course]))
+    }
+
+    it('names the only area a new CBU can open', () => {
+      const byCode = freeLayer('CBCA')
+      expect(byCode.get('CBU2-XXXX')).toMatchObject({ name: 'CBU nuevo: Ciencia, Tecnología y Sociedad (3 cr)' })
+      expect(byCode.get('CBU2-XXXX')?.transitionNote).toContain('CBUT')
+      expect(byCode.get('CBU3-XXXX')?.name).toBe('CBU nuevo de libre elección (3 cr)')
+    })
+
+    it('offers CBUH or CBUT when the student only has the Colombia area', () => {
+      const byCode = freeLayer('CBCO')
+      expect(byCode.get('CBU2-XXXX')?.name).toBe('CBU nuevo de libre elección (3 cr)')
+      expect(byCode.get('CBU2-XXXX')?.transitionNote).toBe(
+        'Debe ser de un área que aún no tienes: Culturas, Artes y Humanidades (CBUH) o Ciencia, Tecnología y Sociedad (CBUT).',
+      )
+    })
   })
 })
