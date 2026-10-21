@@ -1,4 +1,5 @@
 import type { CurriculumRuleset } from '@/lib/types'
+import { getGeneralEducationComplianceOptions } from '@/lib/generaleducationrequirements'
 
 type LinkContent = {
   label: string
@@ -108,7 +109,7 @@ const baseContent = {
     oldRule:
       'Programas no reformados: Estos topes normativos de 16/18/21 no aplican; para Ingeniería de Sistemas antiguo se usa un tope de 20 créditos por defecto, y hasta 25 solo con condición de promedio habilitada.',
     note:
-      'Nota: Este planificador no calcula promedio real ni validaciones académicas oficiales. Cuando el promedio no está disponible, la opción de 21 se maneja como aprobación manual explícita.',
+      'En el planificador: el límite al mover materias es el máximo con extracreditación (21 en programas reformados, 25 en no reformados), y un semestre que pasa el tope normal muestra un aviso de que solo es válido si estás extracreditado. No calcula tu promedio ni hace validaciones oficiales.',
   },
   intersemestral: {
     title: 'Intersemestrales',
@@ -157,208 +158,75 @@ const tipoEpsilonWithoutImportant: TipoEpsilonSection = {
   },
 }
 
-const electivesInfoRegistry: Record<string, ElectivesInfoContent> = {
-  'isis-2025': {
-    ...baseContent,
-    pruebaLogroEspanol,
-    cbuCommunication: {
-      title: 'Transición CBU para cohortes anteriores a 2026-20',
-      paragraphs: [
-        'Si iniciaste antes de 2026-20, desde 2026-20 aplica la transición de Educación General para el componente CBU.',
-        'Debes completar: (1) requisito de comunicación (Escritura I y II o curso nuevo de Pensar, Comunicar y Colaborar), (2) curso común de Colombia, y (3) al menos 5 CBU.',
-        'Los CBU deben sumar al menos 12 créditos y cubrir mínimo 2 áreas diferentes, sin contar el curso común de Colombia.',
-        'Si con lo anterior no alcanzas 18 créditos entre comunicación y CBU, debes completar créditos adicionales de CLE para llegar a 18.',
-        'Regla especial de transición: si al iniciar 2026-20 ya tienes al menos 100 créditos aprobados, aplican requisitos tipo E y Épsilon definidos para esa transición.',
-      ],
-      note:
-        'Nota: esta sección es informativa y puede tener excepciones por programa. La verificación oficial se realiza con normativa institucional y revisión académica.',
-      link: {
-        label: 'Ver reglamentación oficial de transición',
-        url: 'https://registro.uniandes.edu.co/index.php/reglamentos-cursos/transicion-de-la-reforma-de-educacion-general',
-      },
-    },
-    tipoEpsilon: {
-      ...tipoEpsilonWithoutImportant,
-      importantNote:
-        'Aplica sin condición: ingresaste antes de 2026-20, así que este requisito te aplica completo (2 cursos tipo E y 2 créditos tipo Épsilon).',
-    },
-  },
-  'isis-2026-2': {
-    ...baseContent,
-    cbuCommunication: {
-      title: 'CBU y requisito de comunicación',
-      paragraphs: [
-        'Regla 2026-2 (CBU): mínimo 5 cursos, 12 créditos y 2 áreas.',
-        'Para este plan, Pensamiento Científico y Ciencia, Tecnología y Sociedad se consideran áreas equivalentes para el conteo por áreas.',
-        'Comunicación en 2026-2: se modela con el curso CCOM-1100 (Pensar, Comunicar y Colaborar) en prerrequisitos/correquisitos del mapa.',
-      ],
-      note:
-        'Nota de transparencia: este modal explica reglas del pensum activo; las validaciones oficiales siempre dependen de la normativa y revisión académica institucional.',
-    },
-    tipoEpsilon: {
-      ...tipoEpsilonWithoutImportant,
-      importantNote:
-        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
-    },
-  },
-  'isis-old': {
-    ...baseContent,
-    pruebaLogroEspanol,
-    cbuCommunication: {
-      title: 'Transición CBU para cohortes anteriores a 2026-20',
-      paragraphs: [
-        'Si iniciaste antes de 2026-20, desde 2026-20 aplica la transición de Educación General para el componente CBU.',
-        'Debes completar: (1) requisito de comunicación (Escritura I y II o curso nuevo de Pensar, Comunicar y Colaborar), (2) curso común de Colombia, y (3) al menos 5 CBU.',
-        'Los CBU deben sumar al menos 12 créditos y cubrir mínimo 2 áreas diferentes, sin contar el curso común de Colombia.',
-        'Si con lo anterior no alcanzas 18 créditos entre comunicación y CBU, debes completar créditos adicionales de CLE para llegar a 18.'
-      ],
-      note:
-        'Nota: esta sección es informativa y puede tener excepciones por programa. La verificación oficial se realiza con normativa institucional y revisión académica.',
-      link: {
-        label: 'Ver reglamentación oficial de transición',
-        url: 'https://registro.uniandes.edu.co/index.php/reglamentos-cursos/transicion-de-la-reforma-de-educacion-general',
-      },
-    },
-    tipoEpsilon: {
-      ...tipoEpsilonWithoutImportant,
-      importantNote:
-        'Si tienes al menos 100 créditos aprobados al momento de iniciar el semestre 2026-2, debes cumplir esta regla. Si no alcanzas 100 créditos aprobados, no te aplica.',
-    },
-  },
-  'legacy-default': {
-    ...baseContent,
-    pruebaLogroEspanol,
-    cbuCommunication: {
-      title: 'Transición CBU para cohortes anteriores a 2026-20',
-      paragraphs: [
-        'Si iniciaste antes de 2026-20, desde 2026-20 aplica la transición de Educación General para el componente CBU.',
-        'Debes completar: (1) requisito de comunicación (Escritura I y II o curso nuevo de Pensar, Comunicar y Colaborar), (2) curso común de Colombia, y (3) al menos 5 CBU.',
-        'Los CBU deben sumar al menos 12 créditos y cubrir mínimo 2 áreas diferentes, sin contar el curso común de Colombia.',
-        'Si con lo anterior no alcanzas 18 créditos entre comunicación y CBU, debes completar créditos adicionales de CLE para llegar a 18.',
-      ],
-      note:
-        'Nota: esta sección es informativa y puede tener excepciones por programa. La verificación oficial se realiza con normativa institucional y revisión académica.',
-      link: {
-        label: 'Ver reglamentación oficial de transición',
-        url: 'https://registro.uniandes.edu.co/index.php/reglamentos-cursos/transicion-de-la-reforma-de-educacion-general',
-      },
-    },
-    tipoEpsilon: tipoEpsilonWithoutImportant,
-  },
-  // IQUI legacy (pre-2026-2): mismo tratamiento que isis-2025 -- aplica sin condicion, porque
-  // todo estudiante de estos rulesets ingreso antes de 2026-20.
-  'iqui-2021': {
-    ...baseContent,
-    pruebaLogroEspanol,
-    tipoEpsilon: {
-      ...tipoEpsilonWithoutImportant,
-      importantNote:
-        'Aplica sin condición: ingresaste antes de 2026-20, así que este requisito te aplica completo (2 cursos tipo E y 2 créditos tipo Épsilon).',
-    },
-  },
-  'iqui-2025-diferencial': {
-    ...baseContent,
-    pruebaLogroEspanol,
-    tipoEpsilon: {
-      ...tipoEpsilonWithoutImportant,
-      importantNote:
-        'Aplica sin condición: ingresaste antes de 2026-20, así que este requisito te aplica completo (2 cursos tipo E y 2 créditos tipo Épsilon).',
-    },
-  },
-  'iqui-2025-precalculo': {
-    ...baseContent,
-    pruebaLogroEspanol,
-    tipoEpsilon: {
-      ...tipoEpsilonWithoutImportant,
-      importantNote:
-        'Aplica sin condición: ingresaste antes de 2026-20, así que este requisito te aplica completo (2 cursos tipo E y 2 créditos tipo Épsilon).',
-    },
-  },
-  // IQUI nuevo (2026-2 en adelante): mismo tratamiento que isis-2026-2 -- no aplica a quien
-  // ingresa directo en 2026-20, solo a transicion con >=100 creditos aprobados.
-  'iqui-2026-diferencial': {
-    ...baseContent,
-    tipoEpsilon: {
-      ...tipoEpsilonWithoutImportant,
-      importantNote:
-        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
-    },
-  },
-  'iqui-2026-precalculo': {
-    ...baseContent,
-    tipoEpsilon: {
-      ...tipoEpsilonWithoutImportant,
-      importantNote:
-        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
-    },
-  },
-  'civil-2026': {
-    ...baseContent,
-    tipoEpsilon: {
-      ...tipoEpsilonWithoutImportant,
-      importantNote:
-        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
-    },
-  },
-  'ambiental-2026': {
-    ...baseContent,
-    tipoEpsilon: {
-      ...tipoEpsilonWithoutImportant,
-      importantNote:
-        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
-    },
-  },
-  'iind-2026': {
-    ...baseContent,
-    tipoEpsilon: {
-      ...tipoEpsilonWithoutImportant,
-      importantNote:
-        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
-    },
-  },
-  'ibio-2026': {
-    ...baseContent,
-    tipoEpsilon: {
-      ...tipoEpsilonWithoutImportant,
-      importantNote:
-        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
-    },
-  },  
-    'iele-2026': {
-    ...baseContent,
-    tipoEpsilon: {
-      ...tipoEpsilonWithoutImportant,
-      importantNote:
-        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
-    },
-  },
-    'ielc-2026': {
-    ...baseContent,
-    tipoEpsilon: {
-      ...tipoEpsilonWithoutImportant,
-      importantNote:
-        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
-    },
-  },
-    'imec-2026': {
-    ...baseContent,
-    tipoEpsilon: {
-      ...tipoEpsilonWithoutImportant,
-      importantNote:
-        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
-    },
-  },
-    'imec-2026-precalculo': {
-    ...baseContent,
-    tipoEpsilon: {
-      ...tipoEpsilonWithoutImportant,
-      importantNote:
-        'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
-    },
+const TRANSITION_URL = 'https://registro.uniandes.edu.co/index.php/reglamentos-cursos/transicion-de-la-reforma-de-educacion-general'
+
+// Transicion 2026-20 para pensums anteriores (las mismas reglas que calcula
+// lib/generalEducationTransition.ts y muestra la seccion "Transicion 2026-20" del progreso).
+const transitionCbuCommunication: CbuCommunicationSection = {
+  title: 'Transición 2026-20: CBU y comunicación',
+  paragraphs: [
+    'Si iniciaste antes de 2026-20, para graduarte necesitas: (1) Escritura Universitaria I y II, o el nuevo curso Pensar, Comunicar y Colaborar (3 créditos); (2) el curso común de Colombia, en su versión de 2 o 3 créditos; (3) al menos 5 CBU, contando el común de Colombia; (4) al menos 12 créditos en CBU, contando el común de Colombia; y (5) CBU en al menos 2 áreas diferentes, sin contar el común de Colombia.',
+    'Además debes sumar al menos 18 créditos entre el componente de comunicación y los CBU. Si con lo anterior no llegas, completas 1 o 2 créditos adicionales de CLE, aparte de los CLE de tu programa.',
+    'Escritura Universitaria II y el CBU común de Colombia de 2 créditos solo se pueden ver en 2026-19 o 2026-20; después se cumplen con Pensar, Comunicar y Colaborar y con el común de Colombia de 3 créditos. Los CBU nuevos son de 3 créditos.',
+    'En este planificador, la sección "Transición 2026-20" de Requisitos de grado calcula tu caso con lo que marcas, y el mapa ajusta los CBU, la escritura y el CLE adicional que te faltan.',
+  ],
+  note:
+    'Nota: esta guía es informativa y puede tener excepciones por programa. La verificación oficial la hace Registro con la normativa institucional.',
+  link: {
+    label: 'Ver reglamentación oficial de transición',
+    url: TRANSITION_URL,
   },
 }
 
+const newCbuCommunication: CbuCommunicationSection = {
+  title: 'CBU y requisito de comunicación',
+  paragraphs: [
+    'Desde 2026-20 el CBU son 5 cursos de 3 créditos (15 créditos): el común de Colombia, uno de Cultura, Artes y Humanidades, uno de Ciencia, Tecnología y Sociedad y dos de libre elección.',
+    'El requisito de comunicación se cumple con Pensar, Comunicar y Colaborar (CCOM-1100), que aparece en los prerrequisitos del mapa.',
+  ],
+  note:
+    'Nota: esta guía es informativa; las validaciones oficiales dependen de la normativa y la revisión académica institucional.',
+}
+
+// Pensums anteriores a 2026-20: tipo E y Epsilon solo si tenia 100+ creditos al iniciar 2026-20.
+const transitionTipoEpsilon: TipoEpsilonSection = {
+  ...tipoEpsilonWithoutImportant,
+  importantNote:
+    'Solo te aplica si tenías al menos 100 créditos aprobados al iniciar 2026-20. Puedes indicarlo en la sección "Transición 2026-20" de Requisitos de grado.',
+  link: {
+    label: 'Ver reglamentación oficial de transición',
+    url: TRANSITION_URL,
+  },
+}
+
+const newTipoEpsilon: TipoEpsilonSection = {
+  ...tipoEpsilonWithoutImportant,
+  importantNote:
+    'Si ingresaste directamente en 2026-20, este requisito NO te aplica. Solo aplica si transicionaste desde un pénsum anterior y tenías al menos 100 créditos aprobados al iniciar 2026-20.',
+}
+
+// Contenido por modelo de CBU: todo ruleset queda cubierto con solo registrarse en
+// CAREER_GENERAL_EDUCATION_COMPLIANCE (lib/generaleducationrequirements.ts).
+const legacyContent: ElectivesInfoContent = {
+  ...baseContent,
+  pruebaLogroEspanol,
+  cbuCommunication: transitionCbuCommunication,
+  tipoEpsilon: transitionTipoEpsilon,
+}
+
+const newContent: ElectivesInfoContent = {
+  ...baseContent,
+  cbuCommunication: newCbuCommunication,
+  tipoEpsilon: newTipoEpsilon,
+}
+
+// Ajustes propios de un ruleset sobre el contenido de su modelo (vacio por ahora).
+const rulesetOverrides: Record<string, Partial<ElectivesInfoContent>> = {}
+
 export function getElectivesInfoContent(ruleset: CurriculumRuleset | undefined): ElectivesInfoContent {
-  if (!ruleset) return electivesInfoRegistry['legacy-default']
-  return electivesInfoRegistry[ruleset] ?? electivesInfoRegistry['legacy-default']
+  const options = getGeneralEducationComplianceOptions(ruleset)
+  // Sin registro (ruleset desconocido) se asume pensum antiguo, como antes.
+  const base = !options || options.cbuModel === 'legacy-pre-2026-2' ? legacyContent : newContent
+  const overrides = ruleset ? rulesetOverrides[ruleset] : undefined
+  return overrides ? { ...base, ...overrides } : base
 }

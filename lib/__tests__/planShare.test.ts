@@ -182,3 +182,17 @@ describe('curriculum edits in shared plans', () => {
     expect(readCurriculumEdits(storageKey)).toEqual(SAMPLE_EDITS)
   })
 })
+
+describe('transition choices in shared plans', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
+  it('round-trips the 2026-20 transition choices and drops invalid ones', () => {
+    const transition = { cbuKind: { 'CBCA-XXXX': 'nuevo' as const }, cbuArea: { 'CBU1-XXXX': 'colombia' as const }, escritura2026: true, had100Credits: false }
+    expect(decodeSharedPlan(encodeSharedPlan(buildPayload({ transition })))?.transition).toEqual(transition)
+
+    const corrupt = { ...buildPayload(), transition: { cbuKind: { 'CBCA-XXXX': 'raro' }, cbuArea: { 'CBU1-XXXX': 'marte' }, had100Credits: 'si' } }
+    expect(decodeSharedPlan(encodeSharedPlan(corrupt as unknown as SharedPlanPayload))?.transition).toBeUndefined()
+  })
+})

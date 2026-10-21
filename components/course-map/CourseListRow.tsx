@@ -3,6 +3,7 @@
 import { memo } from 'react'
 import type { Course, CourseStatus } from '@/lib/types'
 import { CourseEditMarkBadge, useCourseEditMark } from '@/lib/curriculumEditsContext'
+import { transitionBadgeLabel } from '@/lib/generalEducationTransition'
 
 const STATUS_COLORS: Record<CourseStatus, { bg: string; border: string; text: string }> = {
   completed: {
@@ -111,7 +112,7 @@ function CourseListRow({
       role="button"
       tabIndex={0}
       title="Toca para marcar/desmarcar como completada"
-      className={`relative flex w-full items-center gap-2 rounded-xl border py-2 pl-3 pr-2 text-left transition-all ${
+      className={`relative flex w-full items-center gap-2 rounded-xl border py-2 pl-3 pr-2 text-left transition-all ${course.transitionStatus === 'not-needed' ? 'opacity-55' : ''} ${
         detailVisible ? 'ring-2 ring-sky-400' : ''
       } ${isDimmed ? 'opacity-45' : ''} ${isDark ? 'border-slate-800' : 'border-slate-200'}`}
       style={{ background: colors.bg }}
@@ -162,8 +163,16 @@ function CourseListRow({
       <div className="flex flex-shrink-0 flex-col items-end gap-1">
         <div className="text-right">
           <p className="text-sm font-bold leading-none" style={{ color: colors.text }}>
-            {creditLabel} cr
+            {course.transitionStatus === 'not-needed' ? '—' : `${creditLabel} cr`}
           </p>
+          {transitionBadgeLabel(course) && (
+            <p
+              className={`mb-0.5 inline-block rounded px-1 text-[9px] font-bold uppercase ${course.transitionStatus === 'not-needed' ? 'bg-slate-500/20' : 'bg-indigo-500 text-white'}`}
+              title={course.transitionNote}
+            >
+              {transitionBadgeLabel(course)}
+            </p>
+          )}
           <p className="text-[9px] font-semibold uppercase tracking-wide leading-tight" style={{ color: colors.text, opacity: 0.75 }}>
             {STATUS_LABELS[status]}
           </p>

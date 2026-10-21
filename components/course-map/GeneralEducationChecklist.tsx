@@ -2,6 +2,7 @@
 
 import { useId, useState } from 'react'
 import type { GeneralEducationProgress } from '@/lib/generaleducationrequirements'
+import TransitionChecklistSection, { type TransitionChecklistData } from './TransitionChecklistSection'
 
 type GeneralEducationChecklistProps = {
   items: GeneralEducationProgress[]
@@ -9,6 +10,8 @@ type GeneralEducationChecklistProps = {
   infoTopics: string[]
   onOpenInfo?: () => void
   theme: 'dark' | 'light'
+  // Solo pensums anteriores a 2026-20: reemplaza el item de CBU por la transicion.
+  transition?: TransitionChecklistData | null
 }
 
 function describeProgress(item: GeneralEducationProgress): string {
@@ -72,14 +75,19 @@ const STATUS_TEXT: Record<GeneralEducationProgress['status'], string> = {
   exempt: 'exento',
 }
 
-export default function GeneralEducationChecklist({ items, infoTopics, onOpenInfo, theme }: Readonly<GeneralEducationChecklistProps>) {
+export default function GeneralEducationChecklist({ items, infoTopics, onOpenInfo, theme, transition }: Readonly<GeneralEducationChecklistProps>) {
   const isDark = theme === 'dark'
   const listId = useId()
   // Plegada por defecto: abierta, la tarjeta queda mas alta que la barra de herramientas y empuja
   // el mapa hacia abajo. El resumen de pendientes queda visible igual.
   const [open, setOpen] = useState(readOpenPreference)
-  const metCount = items.filter(item => item.status !== 'pending').length
-  const pendingLabels = items.filter(item => item.status === 'pending').map(item => item.label)
+  const transitionMet = transition ? transition.evaluation.complete : null
+  const metCount = items.filter(item => item.status !== 'pending').length + (transitionMet ? 1 : 0)
+  const totalCount = items.length + (transition ? 1 : 0)
+  const pendingLabels = [
+    ...(transition && !transitionMet ? ['Transición CBU'] : []),
+    ...items.filter(item => item.status === 'pending').map(item => item.label),
+  ]
   const muted = isDark ? 'text-slate-400' : 'text-slate-500'
 
   const toggleOpen = () => {
@@ -101,7 +109,7 @@ export default function GeneralEducationChecklist({ items, infoTopics, onOpenInf
         <span className="flex items-center justify-between gap-2">
           <span className={`text-xs font-bold ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>Requisitos de grado</span>
           <span className={`flex items-center gap-1.5 text-xs font-semibold tabular-nums ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-            {metCount} de {items.length} cumplidos
+            {metCount} de {totalCount} cumplidos
             <svg
               className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`}
               viewBox="0 0 20 20"
@@ -120,6 +128,7 @@ export default function GeneralEducationChecklist({ items, infoTopics, onOpenInf
       </button>
 
       <div id={listId} hidden={!open}>
+        {transition && <TransitionChecklistSection data={transition} theme={theme} />}
         <ul className="mt-1 space-y-1.5">
           {items.map(item => {
             const detail = describeProgress(item)

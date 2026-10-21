@@ -9,6 +9,7 @@ import { useCurriculumEditsContext } from '@/lib/curriculumEditsContext'
 import { useTheme } from '@/lib/themeContext'
 import type { GeneralEducationProgress } from '@/lib/generaleducationrequirements'
 import GeneralEducationChecklist from './GeneralEducationChecklist'
+import type { TransitionChecklistData } from './TransitionChecklistSection'
 import CourseSearch, { SearchIcon, type CourseSearchItem } from './CourseSearch'
 
 // ── Tipos ─────────────────────────────────────────────────────────────────────
@@ -268,6 +269,7 @@ type ProgressBarProps = Pick<
   generalEducationProgress?: GeneralEducationProgress[] | null
   generalEducationInfoTopics?: string[]
   onOpenGeneralEducationInfo?: () => void
+  generalEducationTransition?: TransitionChecklistData | null
 }
 
 function ProgressBar({
@@ -279,6 +281,7 @@ function ProgressBar({
   generalEducationProgress,
   generalEducationInfoTopics = [],
   onOpenGeneralEducationInfo,
+  generalEducationTransition,
 }: Readonly<ProgressBarProps>) {
   const isDark = theme === 'dark'
 
@@ -307,6 +310,7 @@ function ProgressBar({
           infoTopics={generalEducationInfoTopics}
           onOpenInfo={onOpenGeneralEducationInfo}
           theme={theme}
+          transition={generalEducationTransition}
         />
       )}
     </div>

@@ -1,5 +1,6 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import type { Course, Indexes, CourseStatus } from '@/lib/types'
 import type { CourseAccent } from '@/lib/courseAccents'
@@ -55,6 +56,8 @@ export type CourseDetailPanelProps = {
   onToggleCourse: (course: Course) => void
   onClose: () => void
   onRequestMove?: (course: Course) => void
+  // Contenido adicional bajo el encabezado (p. ej. controles de la transicion 2026-20).
+  extraContent?: ReactNode
 }
 
 // ── Sub-bloque: badge de estado ───────────────────────────────────────────────
@@ -262,6 +265,7 @@ export function CourseDetailMobilePanel(props: Readonly<CourseDetailPanelProps>)
       </div>
 
       <EditFormSlot course={selectedCourse} theme={theme} className="mb-3" />
+      {props.extraContent && <div className="mb-3">{props.extraContent}</div>}
 
       <div className="mb-2 flex flex-wrap items-center gap-2 text-[11px]">
         <span className={`rounded px-2 py-0.5 font-semibold ${isDark ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-700'}`}>
@@ -425,6 +429,7 @@ export function CourseDetailDesktopPanel(props: Readonly<CourseDetailPanelProps>
       </div>
 
       <EditFormSlot course={selectedCourse} theme={theme} className="mt-4" />
+      {props.extraContent && <div className="mt-4">{props.extraContent}</div>}
 
       {/* Body */}
       <div className="mt-4 space-y-4 text-sm">

@@ -6,6 +6,7 @@ import { CSS } from '@dnd-kit/utilities'
 import { Course, CourseStatus, CurriculumConfig } from '@/lib/types'
 import { isElectiveLikeCourse } from '@/lib/services/optionalCoursesService'
 import { CourseEditMarkBadge, useCourseEditMark, useCurriculumEditsContext } from '@/lib/curriculumEditsContext'
+import { transitionBadgeLabel } from '@/lib/generalEducationTransition'
 
 const STATUS_COLORS: Record<CourseStatus, { bg: string; border: string; text: string }> = {
   completed: {
@@ -129,7 +130,7 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
     <div
       ref={setNodeRef}
       style={style}
-      className={`course-node relative flex ${compactMode ? compactClass : 'h-[104px] p-2 sm:h-[98px] sm:p-1.5'} ${isOverlay ? 'w-[138px] sm:w-[156px]' : 'w-full'} flex-shrink-0 flex-col gap-1 overflow-hidden rounded-md transition-all ${
+      className={`course-node relative flex ${course.transitionStatus === 'not-needed' ? 'opacity-55' : ''} ${compactMode ? compactClass : 'h-[104px] p-2 sm:h-[98px] sm:p-1.5'} ${isOverlay ? 'w-[138px] sm:w-[156px]' : 'w-full'} flex-shrink-0 flex-col gap-1 overflow-hidden rounded-md transition-all ${
         isDragging ? 'z-10 border-dashed opacity-50 scale-95 ring-2 ring-blue-500' : ''
       } ${isOver ? 'ring-1 ring-indigo-400' : ''} ${selectedRingClass} cursor-pointer`}
       onClick={handleClick}
@@ -233,7 +234,17 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
         </p>
         {/* Creditos, check y boton de detalle en una sola fila: deja espacio al nombre para 2 lineas. */}
         <div className="flex items-center justify-between gap-1 text-[11px] font-semibold sm:text-[11px]" style={{ color: colors.text }}>
-          <span>{specialCount === 'electiva-prof' ? '2' : (creditDisplay ?? `${course.credits}`)} cr</span>
+          <span className="flex min-w-0 items-center gap-1">
+            {course.transitionStatus !== 'not-needed' && <span>{specialCount === 'electiva-prof' ? '2' : (creditDisplay ?? `${course.credits}`)} cr</span>}
+            {transitionBadgeLabel(course) && (
+              <span
+                className={`truncate rounded px-1 py-px text-[9px] font-bold uppercase ${course.transitionStatus === 'not-needed' ? 'bg-slate-500/20' : 'bg-indigo-500 text-white'}`}
+                title={course.transitionNote}
+              >
+                {transitionBadgeLabel(course)}
+              </span>
+            )}
+          </span>
           <span className="flex items-center gap-1">
             {status === 'completed' && (
               <span className="text-sm font-bold leading-none" style={{ color: colors.text }}>✓</span>

@@ -435,6 +435,11 @@ export function isFlexibleCourse(course: Course, curriculumConfig?: CurriculumCo
   return shouldIncludeCourseWhenMarkingSemesterComplete(course, curriculumConfig)
 }
 
+/** Los cursos que la transicion 2026-20 deja como "No necesario" no cuentan para completar un semestre. */
+export function countsForSemesterCompletion(course: Course): boolean {
+  return course.transitionStatus !== 'not-needed'
+}
+
 /**
  * Cursos que impiden marcar un semestre como completo: se marcarian con el boton del semestre
  * pero siguen bloqueados (les faltan prerrequisitos). Igual que al hacer clic en una tarjeta,
@@ -448,6 +453,7 @@ export function findSemesterCompletionBlockers(
   isHomologated: (code: string) => boolean = () => false,
 ): Course[] {
   return semesterCourses.filter(course =>
+    countsForSemesterCompletion(course) &&
     shouldIncludeCourseWhenMarkingSemesterComplete(course, curriculumConfig) &&
     !completedCourses.has(course.code) &&
     (courseStatuses.get(course.code) ?? 'locked') === 'locked' &&

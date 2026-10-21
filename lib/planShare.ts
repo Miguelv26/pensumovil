@@ -6,6 +6,8 @@ import {
   getExtraCreditApproval,
   getNonReformedHighLoadApproval,
   importPersistedState,
+  getTransitionChoices,
+  saveTransitionChoices,
   isRecord,
   sanitizeStringArray,
   sanitizeOptionalChoicesArray,
@@ -16,6 +18,7 @@ import {
 import { readLayout, writeStoredLayout, type StoredLayout } from '@/lib/useCourseLayout'
 import { hasEdits, sanitizeCurriculumEdits, type CurriculumEdits } from '@/lib/curriculumEdits'
 import { readCurriculumEdits, writeCurriculumEdits } from '@/lib/hooks/useCurriculumEdits'
+import { hasTransitionChoices, sanitizeTransitionChoices, type TransitionChoices } from '@/lib/generalEducationTransition'
 
 const PLAN_SHARE_VERSION = 1 as const
 const HASH_KEY = 'plan'
@@ -39,6 +42,8 @@ export type SharedPlanPayload = {
   layout?: StoredLayout
   // Ediciones personales del pensum (opcional: los enlaces anteriores no lo traen).
   edits?: CurriculumEdits
+  // Elecciones de la transicion 2026-20 (solo pensums antiguos; opcional).
+  transition?: TransitionChoices
 }
 
 function isStoredLayoutShape(value: unknown): value is StoredLayout {
@@ -58,6 +63,7 @@ function isStoredLayoutShape(value: unknown): value is StoredLayout {
 export function collectCurrentPlanPayload(storageKey: string): SharedPlanPayload {
   const layout = readLayout(storageKey) ?? undefined
   const edits = readCurriculumEdits(storageKey)
+  const transition = getTransitionChoices(storageKey)
 
   return {
     v: PLAN_SHARE_VERSION,
@@ -72,6 +78,7 @@ export function collectCurrentPlanPayload(storageKey: string): SharedPlanPayload
     nonReformedHighLoadApproval: getNonReformedHighLoadApproval(storageKey),
     layout,
     ...(hasEdits(edits) ? { edits } : {}),
+    ...(hasTransitionChoices(transition) ? { transition } : {}),
   }
 }
 
@@ -91,6 +98,10 @@ export function applySharedPlanPayload(payload: SharedPlanPayload): void {
 
   if (payload.edits) {
     writeCurriculumEdits(payload.storageKey, payload.edits)
+  }
+
+  if (payload.transition) {
+    saveTransitionChoices(payload.transition, payload.storageKey)
   }
 }
 
@@ -117,6 +128,7 @@ export function decodeSharedPlan(encoded: string): SharedPlanPayload | null {
 
     const layout = isStoredLayoutShape(parsed.layout) ? (parsed.layout as StoredLayout) : undefined
     const edits = parsed.edits === undefined ? null : sanitizeCurriculumEdits(parsed.edits)
+    const transition = parsed.transition === undefined ? null : sanitizeTransitionChoices(parsed.transition)
 
     return {
       v: PLAN_SHARE_VERSION,
@@ -128,6 +140,7 @@ export function decodeSharedPlan(encoded: string): SharedPlanPayload | null {
       nonReformedHighLoadApproval: typeof parsed.nonReformedHighLoadApproval === 'boolean' ? parsed.nonReformedHighLoadApproval : undefined,
       layout,
       ...(hasEdits(edits) ? { edits } : {}),
+      ...(transition && hasTransitionChoices(transition) ? { transition } : {}),
     }
   } catch {
     return null

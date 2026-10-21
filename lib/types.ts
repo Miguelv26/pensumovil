@@ -17,7 +17,17 @@ export type Course = {
   // cumple uno de los 7 requisitos de grado transversales (ver lib/generalEducationRequirements.ts).
   // Es la fuente de verdad para la auditoria automatica; cbuArea/category son solo para UI.
   generalEducationTag?: GeneralEducationTag
+  // Solo lo asigna la capa de transicion 2026-20 (lib/generalEducationTransition.ts) en pensums
+  // antiguos; nunca viene en los datos.
+  transitionStatus?: TransitionCourseStatus
+  transitionNote?: string
 }
+
+// planned-new: pendiente, se planea como curso nuevo (CBU de 3 cr, Colombia de 3 cr).
+// not-needed: pendiente que ya no hace falta por la transicion (0 creditos, atenuado).
+// approved-old / approved-new: CBU aprobado antes de 2026-20 (2 cr) o desde 2026-20 (3 cr).
+// added: curso que agrega la transicion (Pensar, Comunicar y Colaborar, CBU extra, CLE adicional).
+export type TransitionCourseStatus = 'planned-new' | 'not-needed' | 'approved-old' | 'approved-new' | 'added'
 
 // Vocabulario canonico de los 7 requisitos de grado que aplican a TODO estudiante de
 // pregrado en Uniandes (https://registroapps.uniandes.edu.co/RequisitosPregrado/Inicio.php),

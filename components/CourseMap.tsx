@@ -10,7 +10,7 @@ import {
 } from '@dnd-kit/core'
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { Course, Indexes, CurriculumConfig, CurriculumRuleset } from '@/lib/types'
-import { calculateCourseStatuses, buildSubgraph } from '@/lib/graph'
+import { calculateCourseStatuses, buildSubgraph, buildIndexes } from '@/lib/graph'
 import {
   getCompletedCourses,
   toggleCourseCompletion,
@@ -19,6 +19,8 @@ import {
   saveOptionalChoices,
   OptionalCourseChoice,
   hasExistingProgress,
+  getTransitionChoices,
+  saveTransitionChoices,
 } from '@/lib/storage'
 import {
   collectCurrentPlanPayload,
@@ -39,6 +41,7 @@ import {
   getCounterpartStorageKey,
   getCurriculumTotalCredits,
   findSemesterCompletionBlockers,
+  countsForSemesterCompletion,
   isFlexibleCourse,
   resolveSemesterCreditLimits,
   type SemesterCreditWarning,
@@ -68,6 +71,22 @@ import {
   getGeneralEducationComplianceOptions,
 } from '@/lib/generaleducationrequirements'
 import { getElectivesInfoContent } from '@/lib/electivesInfoRegistry'
+import {
+  applyReformTransitionLayer,
+  createEmptyTransitionChoices,
+  describeTransitionSteps,
+  evaluateReformTransition,
+  findColombiaCommonCode,
+  isFreeChoiceCbu,
+  isTransitionApplicable,
+  resolveTransitionRole,
+  TRANSITION_VIRTUAL_CODES,
+  withTransitionCandidates,
+  type TransitionCbuArea,
+  type TransitionChoices,
+} from '@/lib/generalEducationTransition'
+import TransitionCaseModal from '@/components/course-map/TransitionCaseModal'
+import TransitionCourseControls, { TransitionAreaModal } from '@/components/course-map/TransitionCourseControls'
 import { defaultTour } from '@/lib/tours/defaultTour'
 import { mobileTour } from '@/lib/tours/mobileTour'
 import { useGuidedTour } from '@/lib/hooks/useGuidedTour'
@@ -111,7 +130,7 @@ import { useCurriculumEditsContext } from "@/lib/curriculumEditsContext"
 import CurriculumEditsBanner from "@/components/course-map/CurriculumEditsBanner"
 import CreditLimitToast, { type CreditLimitRejection } from "@/components/course-map/CreditLimitToast"
 
-export default function CourseMap({ indexes, storageKey, curriculumConfig, helpPanelId, helpPanelRuleset, isOldCurriculum: isOldCurriculumProp, courses, scienceElectivesData, engineeringElectivesData, homologationsData: homologationsDataProp, referenceNewCurriculumCourses, careerLabel, viewLabel, onBack }: Readonly<CourseMapProps>) {
+export default function CourseMap({ indexes: baseIndexes, storageKey, curriculumConfig, helpPanelId, helpPanelRuleset, isOldCurriculum: isOldCurriculumProp, courses: baseCourses, scienceElectivesData, engineeringElectivesData, homologationsData: homologationsDataProp, referenceNewCurriculumCourses, careerLabel, viewLabel, onBack }: Readonly<CourseMapProps>) {
   // Fallback temporal de compatibilidad cuando el padre aun no provee datasets.
   const homologationsData: Homologations = homologationsDataProp ?? { newToOld: {}, oldToNew: {} }
   const newCurriculumCourses = referenceNewCurriculumCourses ?? []
@@ -133,6 +152,37 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const [isDragEnabled, setIsDragEnabled] = useState(false)
   const [selectedCourseCode, setSelectedCourseCode] = useState<string | null>(null)
   const [moveSheetCourse, setMoveSheetCourse] = useState<Course | null>(null)
+
+  // Transicion de la reforma 2026-20 (solo pensums antiguos): evalua el caso del estudiante y
+  // ajusta el pensum (CBU de 3 cr, Pensar-Comunicar-Colaborar, CLE adicional). De aqui en adelante
+  // `courses` e `indexes` ya traen ese ajuste. Ver lib/generalEducationTransition.ts.
+  const generalEducationOptions = useMemo(() => getGeneralEducationComplianceOptions(curriculumConfig?.ruleset), [curriculumConfig?.ruleset])
+  const transitionActive = isTransitionApplicable(generalEducationOptions)
+  const [transitionChoices, setTransitionChoices] = useState<TransitionChoices>(createEmptyTransitionChoices)
+  const updateTransitionChoices = useCallback((update: (current: TransitionChoices) => TransitionChoices) => {
+    setTransitionChoices(current => {
+      const next = update(current)
+      saveTransitionChoices(next, storageKey)
+      return next
+    })
+  }, [storageKey])
+  const transitionCandidates = useMemo(
+    () => (transitionActive ? withTransitionCandidates(baseCourses) : baseCourses),
+    [transitionActive, baseCourses]
+  )
+  const transitionEvaluation = useMemo(() => {
+    if (!transitionActive) return null
+    const approvedCredits = transitionCandidates.reduce((sum, course) => (completedCourses.has(course.code) ? sum + (course.credits || 0) : sum), 0)
+    return evaluateReformTransition({ pensumCourses: transitionCandidates, completedCodes: completedCourses, choices: transitionChoices, approvedCredits })
+  }, [transitionActive, transitionCandidates, completedCourses, transitionChoices])
+  const courses = useMemo(
+    () => (transitionEvaluation ? applyReformTransitionLayer(transitionCandidates, transitionEvaluation, completedCourses, transitionChoices) : baseCourses),
+    [transitionEvaluation, transitionCandidates, completedCourses, transitionChoices, baseCourses]
+  )
+  const indexes = useMemo(() => (courses === baseCourses ? baseIndexes : buildIndexes(courses)), [courses, baseCourses, baseIndexes])
+  const transitionColombiaCode = useMemo(() => (transitionActive ? findColombiaCommonCode(transitionCandidates) : null), [transitionActive, transitionCandidates])
+  const [showTransitionCase, setShowTransitionCase] = useState(false)
+  const [transitionAreaCourse, setTransitionAreaCourse] = useState<Course | null>(null)
 
   const {
     showAreasPanel,
@@ -165,6 +215,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     
     setCompletedCourses(mergedCompleted)
     setOptionalChoices(getOptionalChoices(storageKey))
+    setTransitionChoices(getTransitionChoices(storageKey))
     loadHomologations()
   }, [storageKey, otherVersionKey, loadHomologations])
 
@@ -264,7 +315,8 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     curriculumConfig ? resolveCreditCapByContext : maxCreditsPerSemester,
     curriculumConfig ? shouldCountCourseTowardCap : undefined,
     canIgnorePrerequisitesForMovement,
-    handleMoveRejectedByCreditLimit
+    handleMoveRejectedByCreditLimit,
+    transitionActive ? TRANSITION_VIRTUAL_CODES : undefined
   )
 
   const baseSemesters = useMemo(() => {
@@ -717,12 +769,12 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   const handleMarkSemesterComplete = useCallback((semester: number) => {
     const semesterCourses = laidOutCoursesBySemester[semester] ?? []
     const newCompleted = new Set(completedCourses)
-    const isCurrentlyComplete = semesterCourses.every(course => completedCourses.has(course.code))
+    const isCurrentlyComplete = semesterCourses.filter(countsForSemesterCompletion).every(course => completedCourses.has(course.code))
     // Marcar solo si todo lo que se marcaria esta desbloqueado; desmarcar siempre se permite.
     if (!isCurrentlyComplete && semesterCompletionBlockers.has(semester)) return
     
     semesterCourses.forEach(course => {
-      if (isFlexibleCourse(course, curriculumConfig)) {
+      if (isFlexibleCourse(course, curriculumConfig) && countsForSemesterCompletion(course)) {
         if (isCurrentlyComplete) {
           newCompleted.delete(course.code)
         } else {
@@ -736,8 +788,17 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   }, [laidOutCoursesBySemester, completedCourses, storageKey, curriculumConfig, semesterCompletionBlockers])
 
   const handleCourseCardClick = useCallback((course: Course) => {
-    if (canToggleCourse(course.code)) handleCourseToggle(course.code)
-  }, [canToggleCourse, handleCourseToggle])
+    if (!canToggleCourse(course.code)) return
+    const willComplete = !completedCourses.has(course.code)
+    handleCourseToggle(course.code)
+    // Transicion: un CBU de libre eleccion necesita su area para la regla de 2 areas.
+    if (
+      transitionActive && willComplete && isFreeChoiceCbu(course) &&
+      resolveTransitionRole(course, transitionColombiaCode) === 'cbu' && !transitionChoices.cbuArea[course.code]
+    ) {
+      setTransitionAreaCourse(course)
+    }
+  }, [canToggleCourse, handleCourseToggle, completedCourses, transitionActive, transitionColombiaCode, transitionChoices])
 
   const handleOptionalChoice = useCallback((courseCode: string, countAs: 'regular' | 'electiva-prof' | 'cle', replacesCourse?: string) => {
     const newChoices = new Map(optionalChoices)
@@ -888,7 +949,6 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
 
   // Avance en los requisitos de grado de educacion general, con los mismos creditos que cuenta
   // el progreso (homologaciones y cursos optativos que reemplazan un CLE ya resueltos).
-  const generalEducationOptions = getGeneralEducationComplianceOptions(curriculumConfig?.ruleset)
   const generalEducationProgress = useMemo(() => {
     if (!generalEducationOptions) return null
     const countedCourses = resolveCountedCompletedCourses({
@@ -899,8 +959,18 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
       homologations,
       inverseHomologations,
     })
-    return computeGeneralEducationProgress(courses, countedCourses, generalEducationOptions)
-  }, [generalEducationOptions, completedCourses, indexes.courseMap, optionalChoices, replacedByMap, homologations, inverseHomologations, courses])
+    const progress = computeGeneralEducationProgress(courses, countedCourses, generalEducationOptions)
+    if (!transitionEvaluation) return progress
+    // Transicion: el CBU se evalua en su propia seccion, y el CLE suma los creditos adicionales.
+    const extraCle = transitionEvaluation.plan.extraCleCredits
+    return progress
+      .filter(item => item.requirement !== 'cbu')
+      .map(item => {
+        if (item.requirement !== 'cle' || extraCle === 0) return item
+        const required = item.required + extraCle
+        return { ...item, required, status: item.completed >= required ? 'met' as const : 'pending' as const }
+      })
+  }, [transitionEvaluation, generalEducationOptions, completedCourses, indexes.courseMap, optionalChoices, replacedByMap, homologations, inverseHomologations, courses])
 
   // Formacion Etica (Tipo E / Epsilon) y Prueba de Logro de Español (solo pensums anteriores a
   // 2026-20) no se verifican contra el pensum: se listan como informativos y su detalle vive en el
@@ -910,7 +980,22 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     return [content.pruebaLogroEspanol?.title, content.tipoEpsilon?.title].filter((title): title is string => Boolean(title))
   }, [curriculumConfig?.ruleset])
 
-  const totalCredits = useMemo(() => getCurriculumTotalCredits(courses, curriculumConfig), [courses, curriculumConfig])
+  const totalCredits = useMemo(() => {
+    const configured = getCurriculumTotalCredits(courses, curriculumConfig)
+    // Con total fijo en la configuracion, la transicion lo ajusta con la diferencia de creditos
+    // que produce (CBU de 3 cr, Pensar-Comunicar-Colaborar, CLE adicional, CBU no necesarios).
+    if (!transitionEvaluation || !curriculumConfig?.academicBehavior?.totalCredits) return configured
+    const sum = (list: Course[]) => list.reduce((total, course) => total + (course.credits || 0), 0)
+    return configured + sum(courses) - sum(baseCourses)
+  }, [courses, curriculumConfig, transitionEvaluation, baseCourses])
+
+  const transitionSteps = useMemo(() => (transitionEvaluation ? describeTransitionSteps(transitionEvaluation) : []), [transitionEvaluation])
+  const transitionChecklist = useMemo(() => (transitionEvaluation ? {
+    evaluation: transitionEvaluation,
+    steps: transitionSteps,
+    onToggleHad100: (value: boolean) => updateTransitionChoices(current => ({ ...current, had100Credits: value })),
+    onOpenCase: () => setShowTransitionCase(true),
+  } : null), [transitionEvaluation, transitionSteps, updateTransitionChoices])
   const progressPercent = totalCredits > 0 ? Math.min(100, Math.round((completedCredits / totalCredits) * 100)) : 0
   const reformStatusLabel = curriculumConfig?.reformStatus === 'reformed' ? 'Plan reformado' : 'Plan no reformado'
   const progressCareerLabel = useMemo(() => {
@@ -1263,6 +1348,22 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
     onToggleCourse: handleCourseCardClick,
     onClose: () => setInfoPanelCollapsed(true),
     onRequestMove: setMoveSheetCourse,
+    extraContent: transitionActive && selectedCourse ? (() => {
+      const role = resolveTransitionRole(selectedCourse, transitionColombiaCode)
+      const controlRole = role === 'cbu' || role === 'colombia-comun' || role === 'escritura-2' ? role : null
+      if (!controlRole && !selectedCourse.transitionNote) return null
+      return (
+        <TransitionCourseControls
+          course={selectedCourse}
+          completed={completedCourses.has(selectedCourse.code)}
+          role={controlRole}
+          freeChoice={isFreeChoiceCbu(selectedCourse)}
+          choices={transitionChoices}
+          onChange={updateTransitionChoices}
+          theme={theme}
+        />
+      )
+    })() : null,
   }
 
   const moveSheetCurrentSemester = moveSheetCourse ? semesterByCourse.get(moveSheetCourse.code) : undefined
@@ -1329,6 +1430,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                 generalEducationProgress={generalEducationProgress}
                 generalEducationInfoTopics={generalEducationInfoTopics}
                 onOpenGeneralEducationInfo={() => setShowElectivasInfo(true)}
+                generalEducationTransition={transitionChecklist}
               />
             </div>
           </div>
@@ -1491,6 +1593,28 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
           displayLabelBySemester={displayLabelBySemester}
           onClose={() => setCreditRejection(null)}
           theme={theme}
+        />
+      )}
+
+      {showTransitionCase && transitionEvaluation && (
+        <TransitionCaseModal
+          evaluation={transitionEvaluation}
+          steps={transitionSteps}
+          onClose={() => setShowTransitionCase(false)}
+          theme={theme}
+        />
+      )}
+
+      {transitionAreaCourse && (
+        <TransitionAreaModal
+          course={transitionAreaCourse}
+          theme={theme}
+          onClose={() => setTransitionAreaCourse(null)}
+          onChoose={(area: TransitionCbuArea) => {
+            const code = transitionAreaCourse.code
+            updateTransitionChoices(current => ({ ...current, cbuArea: { ...current.cbuArea, [code]: area } }))
+            setTransitionAreaCourse(null)
+          }}
         />
       )}
 

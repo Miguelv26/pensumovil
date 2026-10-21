@@ -6,7 +6,7 @@ import CourseNode from '@/components/CourseNode'
 import PrereqPathOverlay, { type PrereqPathEdge } from './PrereqPathOverlay'
 import { resolveAreaAccentKey, type CourseAccent } from '@/lib/courseAccents'
 import type { Course, CourseStatus, CurriculumConfig, Indexes } from '@/lib/types'
-import type { SemesterCreditWarning } from '@/lib/curriculumConfig'
+import { countsForSemesterCompletion, type SemesterCreditWarning } from '@/lib/curriculumConfig'
 import type { CreditLimitRejection } from './CreditLimitToast'
 import type { OptionalCourseChoice } from '@/lib/storage'
 
@@ -208,7 +208,7 @@ export default function SemesterColumnsGrid({
               return areas.some(k => selectedAreas.has(k))
             })
             const courseCodes = semesterCourses.map(course => course.code)
-            const isComplete = semesterCourses.every(course => completedCourses.has(course.code))
+            const isComplete = semesterCourses.filter(countsForSemesterCompletion).every(course => completedCourses.has(course.code))
             const isCustom = !baseSemesters.includes(semester) && customSemesters.includes(semester)
             const isInter = Array.isArray(intersemestrals) && intersemestrals.includes(semester)
             const nextSemester = semesterOrder[index + 1]

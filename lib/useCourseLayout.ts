@@ -289,10 +289,17 @@ export function useCourseLayout(
   shouldIgnorePrereqOrdering?: ShouldIgnorePrereqOrdering,
   // Si se pasa, recibe los semestres que quedarian sobre el maximo (para mostrar el aviso en la
   // UI); si no, se usa alert() como antes.
-  onMoveRejectedByCreditLimit?: OnMoveRejectedByCreditLimit
+  onMoveRejectedByCreditLimit?: OnMoveRejectedByCreditLimit,
+  // Codigos que pueden aparecer o desaparecer segun el estado (cursos que agrega la transicion
+  // 2026-20): su posicion guardada se conserva aunque en este momento no esten.
+  persistentCodes?: readonly string[]
 ) {
   const defaults = useMemo(() => buildDefaultIndex(courses), [courses])
-  const allowedCodes = useMemo(() => new Set(defaults.semesterByCourse.keys()), [defaults])
+  const persistentKey = persistentCodes?.join('|') ?? ''
+  const allowedCodes = useMemo(
+    () => new Set([...defaults.semesterByCourse.keys(), ...(persistentKey ? persistentKey.split('|') : [])]),
+    [defaults, persistentKey]
+  )
 
   const [layout, setLayout] = useState<LayoutState>(() => ({}))
   const [historyEntries, setHistoryEntries] = useState<HistoryEntry[]>([])
@@ -463,7 +470,11 @@ export function useCourseLayout(
       })
       setFutureEntries([])
 
-      setLayout(rebuildLayout(enforcedResult.orders, defaults))
+      // Conserva la posicion de los codigos persistentes que ahora no estan en el mapa.
+      const absentPersistent = Object.fromEntries(
+        Object.entries(layout).filter(([code]) => allowedCodes.has(code) && !courseByCode.has(code))
+      )
+      setLayout({ ...absentPersistent, ...rebuildLayout(enforcedResult.orders, defaults) })
     },
     [layout, allowedCodes, courses, defaults, creditCapInput, intersemestrals, shouldCountCourseTowardCap, shouldIgnorePrereqOrdering, onMoveRejectedByCreditLimit]
   )

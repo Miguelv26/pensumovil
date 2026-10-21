@@ -81,6 +81,17 @@ Registra tu ruleset en `lib/generaleducationrequirements.ts`:
 'derecho-2026': { cbuModel: 'new-2026-2', constitucionExempt: true }
 ```
 
+### Pensums anteriores a 2026-20: transición automática
+
+Si el pensum que agregas es **anterior a la reforma** (CBU de 7 cursos de 2 créditos y Escritura
+I/II), regístralo con `cbuModel: 'legacy-pre-2026-2'`. Con eso queda cubierto por la transición
+2026-20 (`lib/generalEducationTransition.ts`): la app calcula el caso del estudiante (#1–#5), ajusta
+los CBU pendientes a 3 créditos, reemplaza Escritura por Pensar, Comunicar y Colaborar cuando toca y
+agrega el CLE adicional. Para que funcione, el dataset debe traer `ESCR-1101`, `ESCR-1102` y un curso
+común de Colombia reconocible (código `CBCC-…`/`CBUC-…`, o un único curso `cbu-colombia`). Agrega
+también el dataset a `DATASET_RULESETS` en `lib/__tests__/generalEducationTransition.test.ts`; ese
+test falla si un ruleset antiguo no se puede evaluar.
+
 Y en `lib/__tests__/generaleducationcompliance.test.ts`, añade tu dataset a `DATASET_TO_RULESET`:
 
 ```ts

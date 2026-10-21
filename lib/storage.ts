@@ -1,3 +1,5 @@
+import { createEmptyTransitionChoices, hasTransitionChoices, sanitizeTransitionChoices, type TransitionChoices } from '@/lib/generalEducationTransition'
+
 function getStorageKey(storageKey: string): string {
   return `prereq-radar-completed-courses-${storageKey}`
 }
@@ -383,3 +385,28 @@ export function saveNonReformedHighLoadApproval(approved: boolean, storageKey: s
   }
 }
 
+// ── Elecciones de la transicion 2026-20 (pensums antiguos) ───────────────────────────────
+
+function getTransitionChoicesKey(storageKey: string): string {
+  return `prereq-radar-transition-${storageKey}`
+}
+
+export function getTransitionChoices(storageKey: string): TransitionChoices {
+  if (typeof window === 'undefined') return createEmptyTransitionChoices()
+  try {
+    const raw = localStorage.getItem(getTransitionChoicesKey(storageKey))
+    return sanitizeTransitionChoices(raw ? JSON.parse(raw) as unknown : null)
+  } catch {
+    return createEmptyTransitionChoices()
+  }
+}
+
+export function saveTransitionChoices(choices: TransitionChoices, storageKey: string): void {
+  if (typeof window === 'undefined') return
+  try {
+    if (hasTransitionChoices(choices)) localStorage.setItem(getTransitionChoicesKey(storageKey), JSON.stringify(choices))
+    else localStorage.removeItem(getTransitionChoicesKey(storageKey))
+  } catch {
+    // Ignore storage errors
+  }
+}

@@ -7,7 +7,7 @@ import type { CreditLimitRejection } from './CreditLimitToast'
 import { resolveAreaAccentKey } from '@/lib/courseAccents'
 import type { Course } from '@/lib/types'
 import { semesterCompleteTitle } from '@/components/SemesterColumn'
-import { semesterCreditWarningText, type SemesterCreditWarning } from '@/lib/curriculumConfig'
+import { countsForSemesterCompletion, semesterCreditWarningText, type SemesterCreditWarning } from '@/lib/curriculumConfig'
 
 export type MobileSemesterListProps = {
   className?: string
@@ -74,7 +74,8 @@ export default function MobileSemesterList({
           if (!areas || areas.length === 0) return true
           return areas.some(k => selectedAreas.has(k))
         })
-        const isComplete = semesterCourses.length > 0 && semesterCourses.every(course => completedCourses.has(course.code))
+        const countedCourses = semesterCourses.filter(countsForSemesterCompletion)
+        const isComplete = countedCourses.length > 0 && countedCourses.every(course => completedCourses.has(course.code))
         const blockers = semesterCompletionBlockers?.get(semester) ?? []
         const creditWarning = semesterCreditWarnings?.get(semester)
         const isCustom = !baseSemesters.includes(semester) && customSemesters.includes(semester)
