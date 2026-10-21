@@ -835,3 +835,9 @@ h4 {
     display: none !important;
   }
 }
+
+/* En el mapa de cursos el tema se cambia desde su propio encabezado o menu "⋮"; el boton
+   flotante tapaba el boton "Cerrar" del panel de detalle. */
+body:has([data-testid="course-map-interactive"]) .theme-toggle-floating {
+  display: none;
+}

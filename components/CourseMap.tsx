@@ -115,7 +115,7 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
   // Fallback temporal de compatibilidad cuando el padre aun no provee datasets.
   const homologationsData: Homologations = homologationsDataProp ?? { newToOld: {}, oldToNew: {} }
   const newCurriculumCourses = referenceNewCurriculumCourses ?? []
-  const { theme } = useTheme();
+  const { theme, toggleTheme } = useTheme();
   const editsContext = useCurriculumEditsContext()
   const isEditing = editsContext?.isEditing ?? false
   const lastRename = editsContext?.lastRename ?? null
@@ -1294,6 +1294,28 @@ export default function CourseMap({ indexes, storageKey, curriculumConfig, helpP
                 theme={theme}
                 className="ml-1 w-72 lg:w-80"
               />
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label="Cambiar tema"
+                title={theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+                className={`ml-auto inline-flex h-8 w-8 items-center justify-center rounded-full border transition ${
+                  theme === 'dark'
+                    ? 'border-slate-700 bg-slate-900 text-slate-100 hover:bg-slate-800'
+                    : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                {theme === 'dark' ? (
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.36 6.36-1.42-1.42M8.05 8.05 6.64 6.64m10.72 0-1.41 1.41M8.05 15.95 6.64 17.36" />
+                  </svg>
+                ) : (
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                  </svg>
+                )}
+              </button>
             </div>
 
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
