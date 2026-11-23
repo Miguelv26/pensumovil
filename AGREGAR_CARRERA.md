@@ -401,7 +401,6 @@ El build fallará si el `ruleset` de una vista no está registrado en `careerRul
 - El `ruleset` de cada vista debe existir tanto en `index.json["rulesets"]` como en `careerRulesetConfigRegistry`. Si falta en uno de los dos, habrá errores en runtime.
 - La carpeta del dataset (`data/faculties/{facultad}/{career.id}/`) es siempre **plana**, un nivel por carrera — el resolver arma la ruta como `data/faculties/${faculty}/${career}/${archivo}` y ese `${career}` es exactamente `career.id`, usado también en la URL y en las storage keys del navegador. No se puede anidar por departamento (ej. `icya/civil`) sin un refactor de rutas de Next.js; si dos carreras comparten departamento (Civil y Ambiental comparten ICYA), lo que se comparte es el `careerPrefix` en `rulesets` y el prefijo de los códigos de curso — no la carpeta.
 - `description` en cada curso es opcional pero mejora la UI del panel de detalle.
-- Marca la carrera con `(Alpha)` en su nombre hasta verificarla contra el pensum oficial.
 - Si tu pensum tiene casillas de electiva (`ELEC-…`, `EP-…`, bolsas), puedes decir qué cursos sirven
   en cada una agregando la carrera a `data/referencias/reglas-electivas.json` (ver sección 6.6 de
   `Estructura_11_07_2026.md`).

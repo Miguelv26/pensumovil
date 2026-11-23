@@ -65,7 +65,7 @@
         },
         {
           "id": "iqui",
-          "name": "Ingeniería Química (IQUI) (Alpha)",
+          "name": "Ingeniería Química (IQUI)",
           "views": [
             {
               "id": "2026-diferencial",
@@ -117,7 +117,7 @@
         },
         {
           "id": "civil",
-          "name": "Ingeniería Civil (ICYA) (Alpha)",
+          "name": "Ingeniería Civil (ICYA)",
           "views": [
             {
               "id": "2026",
@@ -133,7 +133,7 @@
         },
         {
           "id": "ambiental",
-          "name": "Ingeniería Ambiental (ICYA) (Alpha)",
+          "name": "Ingeniería Ambiental (ICYA)",
           "views": [
             {
               "id": "2026",
@@ -149,7 +149,7 @@
         },
         {
           "id": "iind",
-          "name": "Ingeniería Industrial (IIND) (Alpha)",
+          "name": "Ingeniería Industrial (IIND)",
           "views": [
             {
               "id": "2026",
@@ -165,7 +165,7 @@
         },
         {
           "id": "ibio",
-          "name": "Ingeniería Biomédica (IBIO) (Alpha)",
+          "name": "Ingeniería Biomédica (IBIO)",
           "views": [
             {
               "id": "2026",
@@ -181,7 +181,7 @@
         },
         {
           "id": "ielc",
-          "name": "Ingeniería Electrónica (IELC) (Alpha)",
+          "name": "Ingeniería Electrónica (IELC)",
           "views": [
             {
               "id": "2026",
@@ -206,7 +206,7 @@
         },
         {
           "id": "iele",
-          "name": "Ingeniería Eléctrica (IELE) (Alpha)",
+          "name": "Ingeniería Eléctrica (IELE)",
           "views": [
             {
               "id": "2026",
@@ -240,7 +240,7 @@
         },
         {
           "id": "imec",
-          "name": "Ingeniería Mecánica (IMEC) (Alpha)",
+          "name": "Ingeniería Mecánica (IMEC)",
           "views": [
             {
               "id": "2026-precalculo",
@@ -271,7 +271,7 @@
       "careers": [
         {
           "id": "administracion",
-          "name": "Administración de Empresas (ADMI) (Alpha)",
+          "name": "Administración de Empresas (ADMI)",
           "views": [
             {
               "id": "2026",
@@ -293,7 +293,7 @@
       "careers": [
         {
           "id": "economia",
-          "name": "Economía (ECON) (Alpha)",
+          "name": "Economía (ECON)",
           "views": [
             {
               "id": "2026-alt1",
@@ -324,7 +324,7 @@
       "careers": [
         {
           "id": "biologia",
-          "name": "Biología (BIOL) (Alpha)",
+          "name": "Biología (BIOL)",
           "views": [
             {
               "id": "2026",
@@ -340,7 +340,7 @@
         },
         {
           "id": "fisica",
-          "name": "Física (FISI) (Alpha)",
+          "name": "Física (FISI)",
           "views": [
             {
               "id": "2026",
@@ -356,7 +356,7 @@
         },
         {
           "id": "geociencias",
-          "name": "Geociencias (GEOC) (Alpha)",
+          "name": "Geociencias (GEOC)",
           "views": [
             {
               "id": "2026",
@@ -372,7 +372,7 @@
         },
         {
           "id": "matematicas",
-          "name": "Matemáticas (MATE) (Alpha)",
+          "name": "Matemáticas (MATE)",
           "views": [
             {
               "id": "2026",
@@ -388,7 +388,7 @@
         },
         {
           "id": "microbiologia",
-          "name": "Microbiología (MICR) (Alpha)",
+          "name": "Microbiología (MICR)",
           "views": [
             {
               "id": "2026",
@@ -404,7 +404,7 @@
         },
         {
           "id": "quimica",
-          "name": "Química (QUIM) (Alpha)",
+          "name": "Química (QUIM)",
           "views": [
             {
               "id": "2026",
@@ -426,7 +426,7 @@
       "careers": [
         {
           "id": "medicina",
-          "name": "Medicina (MEDI) (Alpha)",
+          "name": "Medicina (MEDI)",
           "views": [
             {
               "id": "2026",
@@ -448,7 +448,7 @@
       "careers": [
         {
           "id": "arquitectura",
-          "name": "Arquitectura (ARQU) (Alpha)",
+          "name": "Arquitectura (ARQU)",
           "views": [
             {
               "id": "2026",
@@ -464,7 +464,7 @@
         },
         {
           "id": "diseno",
-          "name": "Diseño (DISO) (Alpha)",
+          "name": "Diseño (DISO)",
           "views": [
             {
               "id": "2026",
@@ -486,7 +486,7 @@
       "careers": [
         {
           "id": "arte",
-          "name": "Arte (ARTE) (Alpha)",
+          "name": "Arte (ARTE)",
           "views": [
             {
               "id": "2026",
@@ -502,7 +502,7 @@
         },
         {
           "id": "historia-del-arte",
-          "name": "Historia del Arte (HART) (Alpha)",
+          "name": "Historia del Arte (HART)",
           "views": [
             {
               "id": "2026",
@@ -518,7 +518,7 @@
         },
         {
           "id": "literatura",
-          "name": "Literatura (LITE) (Alpha)",
+          "name": "Literatura (LITE)",
           "views": [
             {
               "id": "2026",
@@ -534,7 +534,7 @@
         },
         {
           "id": "musica",
-          "name": "Música (MUSI) (Alpha)",
+          "name": "Música (MUSI)",
           "views": [
             {
               "id": "general",
@@ -703,7 +703,7 @@
         },
         {
           "id": "narrativas-digitales",
-          "name": "Narrativas Digitales (NADI) (Alpha)",
+          "name": "Narrativas Digitales (NADI)",
           "views": [
             {
               "id": "2026",
@@ -725,7 +725,7 @@
       "careers": [
         {
           "id": "data",
-          "name": "Ciencia de Datos (interdisciplinar) (DATA) (Alpha)",
+          "name": "Ciencia de Datos (DATA)",
           "views": [
             {
               "id": "2026",
@@ -747,7 +747,7 @@
       "careers": [
         {
           "id": "derecho",
-          "name": "Derecho (DERE) (Alpha)",
+          "name": "Derecho (DERE)",
           "views": [
             {
               "id": "2026",
@@ -769,7 +769,7 @@
       "careers": [
         {
           "id": "antropologia",
-          "name": "Antropología (ANTR) (Alpha)",
+          "name": "Antropología (ANTR)",
           "views": [
             {
               "id": "2026",
@@ -785,7 +785,7 @@
         },
         {
           "id": "ciencia-politica",
-          "name": "Ciencia Política (CPOL) (Alpha)",
+          "name": "Ciencia Política (CPOL)",
           "views": [
             {
               "id": "2026",
@@ -801,7 +801,7 @@
         },
         {
           "id": "estudios-globales",
-          "name": "Estudios Globales (GLOB) (Alpha)",
+          "name": "Estudios Globales (GLOB)",
           "views": [
             {
               "id": "2026",
@@ -817,7 +817,7 @@
         },
         {
           "id": "filosofia",
-          "name": "Filosofía (FILO) (Alpha)",
+          "name": "Filosofía (FILO)",
           "views": [
             {
               "id": "2026",
@@ -833,7 +833,7 @@
         },
         {
           "id": "historia",
-          "name": "Historia (HIST) (Alpha)",
+          "name": "Historia (HIST)",
           "views": [
             {
               "id": "2026",
@@ -849,7 +849,7 @@
         },
         {
           "id": "lenguas-y-cultura",
-          "name": "Lenguas y Cultura (LCUL) (Alpha)",
+          "name": "Lenguas y Cultura (LCUL)",
           "views": [
             {
               "id": "frances-estudios-culturales",
@@ -910,7 +910,7 @@
         },
         {
           "id": "psicologia",
-          "name": "Psicología (PSIC) (Alpha)",
+          "name": "Psicología (PSIC)",
           "views": [
             {
               "id": "2026",
@@ -932,7 +932,7 @@
       "careers": [
         {
           "id": "licenciatura-artes",
-          "name": "Licenciatura en Artes (LART) (Alpha)",
+          "name": "Licenciatura en Artes (LART)",
           "views": [
             {
               "id": "2026",
@@ -948,7 +948,7 @@
         },
         {
           "id": "licenciatura-biologia",
-          "name": "Licenciatura en Biología (LBIO) (Alpha)",
+          "name": "Licenciatura en Biología (LBIO)",
           "views": [
             {
               "id": "2026",
@@ -964,7 +964,7 @@
         },
         {
           "id": "licenciatura-educacion-infantil",
-          "name": "Licenciatura en Educación Infantil (LEIN) (Alpha)",
+          "name": "Licenciatura en Educación Infantil (LEIN)",
           "views": [
             {
               "id": "2026",
@@ -980,7 +980,7 @@
         },
         {
           "id": "licenciatura-espanol-filologia",
-          "name": "Licenciatura en Español y Filología (LEFI) (Alpha)",
+          "name": "Licenciatura en Español y Filología (LEFI)",
           "views": [
             {
               "id": "2026",
@@ -996,7 +996,7 @@
         },
         {
           "id": "licenciatura-filosofia",
-          "name": "Licenciatura en Filosofía (LFLS) (Alpha)",
+          "name": "Licenciatura en Filosofía (LFLS)",
           "views": [
             {
               "id": "2026",
@@ -1012,7 +1012,7 @@
         },
         {
           "id": "licenciatura-fisica",
-          "name": "Licenciatura en Física (LFIS) (Alpha)",
+          "name": "Licenciatura en Física (LFIS)",
           "views": [
             {
               "id": "2026",
@@ -1028,7 +1028,7 @@
         },
         {
           "id": "licenciatura-historia",
-          "name": "Licenciatura en Historia (LHIS) (Alpha)",
+          "name": "Licenciatura en Historia (LHIS)",
           "views": [
             {
               "id": "2026",
@@ -1044,7 +1044,7 @@
         },
         {
           "id": "licenciatura-matematicas",
-          "name": "Licenciatura en Matemáticas (LMAT) (Alpha)",
+          "name": "Licenciatura en Matemáticas (LMAT)",
           "views": [
             {
               "id": "2026",
@@ -1060,7 +1060,7 @@
         },
         {
           "id": "licenciatura-quimica",
-          "name": "Licenciatura en Química (LQUI) (Alpha)",
+          "name": "Licenciatura en Química (LQUI)",
           "views": [
             {
               "id": "2026",

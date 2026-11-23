@@ -696,7 +696,7 @@ export default function CourseMapToolbar({
           <button
             type="button"
             onClick={onGenerateShareLink}
-            title="Compartir enlace (beta): genera un enlace con tu progreso actual; guárdalo o compártelo para no perderlo"
+            title="Compartir enlace: genera un enlace con tu progreso actual; guárdalo o compártelo para no perderlo"
             className={`${btnBar} ${btnPrimary}`}
           >
             <span aria-hidden="true">↗</span> Compartir
@@ -827,7 +827,7 @@ export default function CourseMapToolbar({
                   ⎙ Exportar PDF
                 </button>
                 <button onClick={() => { onGenerateShareLink(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
-                  ↗ Compartir enlace (beta)
+                  ↗ Compartir enlace
                 </button>
                 <button
                   onClick={() => { onClearAll(); setShowMoreSheet(false) }}

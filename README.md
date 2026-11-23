@@ -41,7 +41,7 @@ Vistas de Ingeniería:
 - `ingenieria/iele`: `2026` (diferencial), `2026-precalculo`, `2026-doble` (doble titulación IELE + IELC)
 - `ingenieria/imec`: `2026-precalculo`, `2026-diferencial`
 
-Las carreras marcadas `(Alpha)` todavía no se han verificado contra el pensum oficial.
+Las carreras fuera de Ingeniería todavía no se han verificado contra el pensum oficial.
 
 Fuente de verdad: `data/faculties/index.json` (esta lista puede quedar desactualizada; ese archivo nunca miente).
 
