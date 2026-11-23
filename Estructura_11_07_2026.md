@@ -55,8 +55,12 @@ pensumovil/
 │   ├── HomologationsViewer.tsx       # Vista comparativa antiguo/nuevo
 │   ├── ElectivasInfoModal.tsx        # Contenido informativo de electivas por ruleset
 │   ├── course-map/                   # Subcomponentes extraídos de CourseMap
-│   │   ├── CourseDetailPanel.tsx     # Panel de detalle (desktop aside + mobile)
-│   │   ├── CourseMapToolbar.tsx      # Barra de herramientas, áreas, historial
+│   │   ├── CourseDetailPanel.tsx     # Detalle de materia (pestaña Detalle del panel lateral + hoja en celular)
+│   │   ├── CourseMapToolbar.tsx      # Barra superior de una fila, selector de versión, filtro de áreas, menú Más
+│   │   ├── SidePanel.tsx             # Panel lateral con pestañas Progreso/Detalle/Historial (≥1024 px) y su hoja (<1024 px)
+│   │   ├── ProgressPanel.tsx         # Pestaña Progreso: avance total, requisitos de grado, avance por área
+│   │   ├── HistoryPanel.tsx          # Pestaña Historial: movimientos de cursos entre semestres
+│   │   ├── SemesterMenu.tsx          # Menú ⋮ de cada semestre (intersemestral, mover, eliminar)
 │   │   ├── ElectiveSelectorPanel.tsx # Selector de electivas (science/engineering)
 │   │   ├── SemesterColumnsGrid.tsx   # DndContext + grid de columnas + DragOverlay
 │   │   ├── PlanPrintView.tsx         # Vista de solo lectura para exportar/imprimir el plan (window.print())
@@ -154,12 +158,21 @@ CourseMap.tsx  (orquestador: estado + handlers + layout)
   ├── useCourseDragAndDrop()     → valida orden de prerrequisitos al arrastrar
   ├── useAreaFilter()            → filtro de áreas curriculares
   ├── useCourseNodeRenderer()    → arma cada tarjeta de curso (agrupadas CLE, pareadas electiva-prof)
-  ├── <CourseMapToolbar />       → botones, áreas, progreso
-  ├── <SemesterColumnsGrid />    → DndContext + columnas droppables + DragOverlay
-  │   └── <SemesterColumn />     → columna droppable con SortableContext
-  │       └── <CourseNode />     → tarjeta individual de materia
-  ├── <CourseDetailMobilePanel /> → detalle inline (< lg)
-  └── <CourseDetailDesktopPanel /> → aside fijo (≥ lg)
+  ├── <CourseMapToolbar />       → barra superior: volver, carrera y versión, buscador, resumen del progreso, herramientas
+  ├── <CurriculumEditsBanner />  → franja del modo "Editar pensum"
+  ├── <SemesterColumnsGrid />    → DndContext + columnas droppables (ancho flexible) + DragOverlay  (≥ sm)
+  │   └── <SemesterColumn />     → columna droppable con SortableContext y menú ⋮
+  │       └── <CourseNode />     → tarjeta compacta de materia (clic = marcar; (i) = detalle)
+  ├── <MobileSemesterList />     → lista por semestre con barra de saltos S1…Sn  (< sm)
+  ├── <SidePanel />              → panel lateral con pestañas Progreso / Detalle / Historial  (≥ lg)
+  ├── <SidePanelSheet />         → Progreso / Historial como hoja  (< lg)
+  └── <CourseDetailMobilePanel /> → detalle como hoja inferior  (< lg)
+
+La página ocupa exactamente el alto de la pantalla: la barra arriba y, debajo, el mapa (con su
+propio scroll) junto al panel lateral. El detalle de un curso abierto manda sobre la pestaña del
+panel (`effectivePanelTab` en `CourseMap.tsx`); abrir un detalle muestra el panel aunque estuviera
+cerrado, y cerrarlo vuelve a Progreso. Si el panel quedó abierto o cerrado se guarda en
+`localStorage` (`prereq-radar-side-panel-open`).
 ```
 
 ---
@@ -281,16 +294,24 @@ PensumShell          → decide modo (coursemap / homologations)
 
 ### 5.3 `CourseMapToolbar`
 
-Stateless. Recibe 40 props agrupables en categorías:
+Barra superior. En escritorio es una sola fila; en celular, un encabezado compacto con chips. Sus
+props se agrupan en:
 
-- Layout: `onAddSemester`, `onFormat`, `onResetLayout`
+- Pensum: `careerLabel`, `viewLabel`, `viewOptions` (selector de versión con enlaces normales, para
+  no depender del router de Next)
+- Layout: `onFormat`, `onResetLayout`
 - Drag: `isDragEnabled`, `onToggleDrag`
-- Undo: `canUndo`, `onUndoLastMove`
-- Historial: `showHistoryPanel`, `historyActions`, `onClearHistory`, …
-- Áreas: `areaKeys`, `selectedAreas`, `onToggleArea`, …
-- Extracreditación: `extraCreditApproved`, `onToggleExtraCreditApproval`, …
+- Undo: `canUndo`, `onUndoLastMove`, `canRedo`, `onRedoLastMove`
+- Historial: `onOpenHistory` (abre la pestaña Historial del panel o la hoja)
+- Áreas: `areaKeys`, `selectedAreas`, `onToggleArea`, … (franja de filtro bajo la barra)
 - Exportar / compartir: `onExportPdf`, `onGenerateShareLink`
-- Progreso (via `<ProgressBar />`): `progressPercent`, `completedCredits`, `totalCredits`
+- Progreso: `progressPercent`, `completedCredits`, `totalCredits`, `requirementsSummary`,
+  `onOpenProgress` (el detalle vive en `ProgressPanel`)
+- Panel lateral: `isSidePanelOpen`, `onToggleSidePanel`
+
+Las etiquetas de algunos botones se ocultan en pantallas angostas (queda el ícono y un texto para
+lectores de pantalla); los nombres accesibles que usan las pruebas ("Exportar PDF", "Compartir",
+"Más") no cambian.
 
 ### 5.4 `ElectiveSelectorPanel`
 
@@ -300,8 +321,8 @@ Maneja su propio estado de búsqueda (`useState` interno). Recibe `kind: 'scienc
 
 Exporta **dos componentes nombrados**, no uno con `variant`:
 
-- `CourseDetailMobilePanel` — va **dentro** de `<section>`, visible `< lg`
-- `CourseDetailDesktopPanel` — va **fuera** de `<section>` como `<aside>` hermano, visible `≥ lg`
+- `CourseDetailMobilePanel` — hoja inferior, visible `< lg`
+- `CourseDetailDesktopPanel` — con `embedded`, dentro de la pestaña Detalle del panel lateral (`≥ lg`)
 
 Se usa un objeto `detailPanelProps: CourseDetailPanelProps` en `CourseMap` para construir las props una sola vez y hacer spread en ambos.
 

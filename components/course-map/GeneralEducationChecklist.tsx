@@ -14,6 +14,25 @@ type GeneralEducationChecklistProps = {
   theme: 'dark' | 'light'
   // Solo pensums anteriores a 2026-20: reemplaza el item de CBU por la transicion.
   transition?: TransitionChecklistData | null
+  // Abierta si el estudiante nunca la ha abierto ni cerrado (en el panel lateral hay espacio).
+  defaultOpen?: boolean
+}
+
+/** Cuantos requisitos de grado se cumplen y cuales faltan (para el resumen y la barra superior). */
+export function summarizeGeneralEducation(
+  items: GeneralEducationProgress[],
+  manualItems: ManualRequirement[] = [],
+  transition?: TransitionChecklistData | null
+) {
+  const transitionMet = transition ? transition.evaluation.complete : null
+  const metCount = items.filter(item => item.status !== 'pending').length + (transitionMet ? 1 : 0) + manualItems.filter(item => item.met).length
+  const totalCount = items.length + (transition ? 1 : 0) + manualItems.length
+  const pendingLabels = [
+    ...(transition && !transitionMet ? ['Transición CBU'] : []),
+    ...items.filter(item => item.status === 'pending').map(item => item.label),
+    ...manualItems.filter(item => !item.met).map(item => item.label),
+  ]
+  return { metCount, totalCount, pendingLabels }
 }
 
 function describeProgress(item: GeneralEducationProgress): string {
@@ -54,11 +73,12 @@ function StatusIcon({ status, started, isDark }: { status: GeneralEducationProgr
 // Preferencia de este navegador: si el estudiante dejo la lista abierta, se abre igual la proxima vez.
 const OPEN_STORAGE_KEY = 'prereq-radar-general-education-open'
 
-function readOpenPreference(): boolean {
+function readOpenPreference(defaultOpen: boolean): boolean {
   try {
-    return window.localStorage.getItem(OPEN_STORAGE_KEY) === '1'
+    const stored = window.localStorage.getItem(OPEN_STORAGE_KEY)
+    return stored === null ? defaultOpen : stored === '1'
   } catch {
-    return false
+    return defaultOpen
   }
 }
 
@@ -76,20 +96,13 @@ const STATUS_TEXT: Record<GeneralEducationProgress['status'], string> = {
   exempt: 'exento',
 }
 
-export default function GeneralEducationChecklist({ items, manualItems = [], onToggleManualCheck, onOpenInfo, theme, transition }: Readonly<GeneralEducationChecklistProps>) {
+export default function GeneralEducationChecklist({ items, manualItems = [], onToggleManualCheck, onOpenInfo, theme, transition, defaultOpen = false }: Readonly<GeneralEducationChecklistProps>) {
   const isDark = theme === 'dark'
   const listId = useId()
   // Plegada por defecto: abierta, la tarjeta queda mas alta que la barra de herramientas y empuja
   // el mapa hacia abajo. El resumen de pendientes queda visible igual.
-  const [open, setOpen] = useState(readOpenPreference)
-  const transitionMet = transition ? transition.evaluation.complete : null
-  const metCount = items.filter(item => item.status !== 'pending').length + (transitionMet ? 1 : 0) + manualItems.filter(item => item.met).length
-  const totalCount = items.length + (transition ? 1 : 0) + manualItems.length
-  const pendingLabels = [
-    ...(transition && !transitionMet ? ['Transición CBU'] : []),
-    ...items.filter(item => item.status === 'pending').map(item => item.label),
-    ...manualItems.filter(item => !item.met).map(item => item.label),
-  ]
+  const [open, setOpen] = useState(() => readOpenPreference(defaultOpen))
+  const { metCount, totalCount, pendingLabels } = summarizeGeneralEducation(items, manualItems, transition)
   const muted = isDark ? 'text-slate-400' : 'text-slate-500'
 
   const toggleOpen = () => {

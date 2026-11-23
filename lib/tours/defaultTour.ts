@@ -18,7 +18,7 @@ export const defaultTour: TourStep[] = [
     element: '[data-tour="tour-change-plan"]',
     popover: {
       title: 'Cambia de pensum',
-      description: 'Desde aquí vuelves a elegir otra versión del pensum si necesitas comparar tu plan.',
+      description: 'Desde aquí vuelves a la lista de versiones del pensum. También puedes cambiar de versión con el menú bajo el nombre de la carrera.',
       side: 'bottom',
     },
   },
@@ -58,7 +58,7 @@ export const defaultTour: TourStep[] = [
     element: '[data-tour="tour-progress"]',
     popover: {
       title: 'Sigue tu progreso',
-      description: 'Aquí ves el porcentaje y los créditos completados sobre el total de la carrera, y cuáles requisitos de grado (CBU, CLE, idiomas…) ya cumples.',
+      description: 'Aquí ves el porcentaje y los créditos completados. Haz clic para abrir el panel de Progreso: requisitos de grado (CBU, CLE, idiomas…) y avance por área.',
       side: 'left',
     },
   },
@@ -66,7 +66,7 @@ export const defaultTour: TourStep[] = [
     element: '[data-tour="tour-course-detail"]',
     popover: {
       title: 'Ve el detalle de una materia',
-      description: 'Abre información completa del curso: descripción, prerrequisitos, correquisitos y, si aplica, opciones de homologación.',
+      description: 'El botón (i) de cada curso abre su detalle en el panel lateral: prerrequisitos, regla oficial, equivalencias y, si aplica, homologación o electivas.',
       side: 'top',
     },
   },
@@ -74,7 +74,7 @@ export const defaultTour: TourStep[] = [
     element: '[data-tour="tour-add-semester"]',
     popover: {
       title: 'Agrega semestres si los necesitas',
-      description: 'Pasa el mouse al final de la fila de semestres (o entre dos semestres) para revelar un botón "+" y agregar uno donde lo necesites.',
+      description: 'Usa el "+" entre dos semestres o al final de la fila para agregar uno donde lo necesites. El menú ⋮ de cada semestre lo marca como intersemestral, lo mueve o lo elimina.',
       side: 'left',
     },
   },
@@ -82,7 +82,7 @@ export const defaultTour: TourStep[] = [
     element: '[data-tour="tour-more-menu"]',
     popover: {
       title: 'Más opciones',
-      description: 'En este menú están la información del pensum (reglas de electivas, CLE y extracreditación), el historial de cambios, formatear o restablecer el orden, limpiar todo y este mismo tutorial.',
+      description: 'En este menú están la información del pensum (reglas de electivas, CLE y extracreditación), el historial de cambios, formatear o restablecer el orden, el tema claro u oscuro, limpiar todo y este mismo tutorial.',
       side: 'bottom',
     },
   },

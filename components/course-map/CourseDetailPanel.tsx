@@ -64,6 +64,8 @@ export type CourseDetailPanelProps = {
   // Facultad y carrera, para las reglas de que cursos sirven en cada casilla de electiva.
   faculty?: string
   career?: string
+  // Dentro del panel lateral (pestaña Detalle): sin borde propio y con el boton fijo abajo.
+  embedded?: boolean
 }
 
 // ── Sub-bloque: badge de estado ───────────────────────────────────────────────
@@ -418,7 +420,9 @@ export function CourseDetailDesktopPanel(props: Readonly<CourseDetailPanelProps>
   return (
     <aside
       data-course-detail-panel="true"
-      className={`hidden rounded-2xl border p-4 lg:flex lg:flex-col ${isDark ? 'border-slate-800 bg-slate-900/85 text-slate-100' : 'border-slate-300 bg-white text-slate-900'}`}
+      className={props.embedded
+        ? 'flex min-h-full flex-col'
+        : `hidden rounded-2xl border p-4 lg:flex lg:flex-col ${isDark ? 'border-slate-800 bg-slate-900/85 text-slate-100' : 'border-slate-300 bg-white text-slate-900'}`}
     >
       {/* Header */}
       <div className="space-y-2 border-b pb-3">
@@ -434,7 +438,7 @@ export function CourseDetailDesktopPanel(props: Readonly<CourseDetailPanelProps>
             Cerrar
           </button>
         </div>
-        <h3 className="text-2xl font-bold leading-tight">
+        <h3 className={`${props.embedded ? 'text-xl' : 'text-2xl'} font-bold leading-tight`}>
           {selectedCourse?.name ?? 'Sin materia seleccionada'}
         </h3>
         <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -552,7 +556,7 @@ export function CourseDetailDesktopPanel(props: Readonly<CourseDetailPanelProps>
         type="button"
         disabled={!selectedCourse || !selectedCanToggle}
         onClick={() => { if (selectedCourse) onToggleCourse(selectedCourse) }}
-        className={`mt-auto rounded-xl px-4 py-3 text-sm font-semibold transition ${
+        className={`mt-auto rounded-xl px-4 py-3 text-sm font-semibold transition ${props.embedded ? `sticky bottom-0 mt-4 shadow-[0_-8px_16px_-8px] ${isDark ? 'shadow-slate-950' : 'shadow-white'}` : ''} ${
           selectedCourse && selectedCanToggle
             ? 'bg-indigo-600 text-white hover:bg-indigo-700'
             : (isDark ? 'bg-slate-800 text-slate-300 cursor-not-allowed' : 'bg-slate-300 text-black cursor-not-allowed')

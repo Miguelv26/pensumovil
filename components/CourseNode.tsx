@@ -98,10 +98,16 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
 
   const selectedRingClass = showSelectionAura ? 'ring-0' : ''
   const compactMode = compact && !isOverlay
-  const compactClass = compactVariant === 'slightly-larger'
-    ? 'h-[47px] sm:h-[49px] p-1.5'
-    : 'h-[43px] sm:h-[45px] p-1'
-  const replacementCountedCredits = specialCount === 'electiva-prof' ? 2 : course.credits
+  // Alto segun el contenido (codigo + nombre + insignias si las hay): antes era fijo (~100 px) y
+  // dejaba aire vacio en casi todas las tarjetas.
+  const sizeClass = compactMode
+    ? (compactVariant === 'slightly-larger' ? 'min-h-[34px] px-1.5 py-1' : 'min-h-[30px] px-1.5 py-1')
+    : 'min-h-[54px] px-1.5 py-1'
+  const creditsLabel = course.transitionStatus === 'not-needed'
+    ? null
+    : `${specialCount === 'electiva-prof' ? '2' : (creditDisplay ?? `${course.credits}`)} cr`
+  const transitionLabel = transitionBadgeLabel(course)
+  const hasBadges = Boolean(transitionLabel || homologatedBy || scienceHomologatedBy || replacedBy || (dependencyKind === 'coreq' && dependencyAccent))
 
   const handleClick = (e: React.MouseEvent) => {
     // Solo abrir modal si no está dragging
@@ -130,7 +136,7 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
     <div
       ref={setNodeRef}
       style={style}
-      className={`course-node relative flex ${course.transitionStatus === 'not-needed' ? 'opacity-55' : ''} ${compactMode ? compactClass : 'h-[104px] p-2 sm:h-[98px] sm:p-1.5'} ${isOverlay ? 'w-[138px] sm:w-[156px]' : 'w-full'} flex-shrink-0 flex-col gap-1 overflow-hidden rounded-md transition-all ${
+      className={`course-node relative flex ${course.transitionStatus === 'not-needed' ? 'opacity-55' : ''} ${sizeClass} ${isOverlay ? 'w-[160px]' : 'w-full'} flex-shrink-0 flex-col gap-0.5 overflow-hidden rounded-md transition-all ${
         isDragging ? 'z-10 border-dashed opacity-50 scale-95 ring-2 ring-blue-500' : ''
       } ${isOver ? 'ring-1 ring-indigo-400' : ''} ${selectedRingClass} cursor-pointer`}
       onClick={handleClick}
@@ -150,22 +156,10 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
         </span>
       )}
 
-      {specialCount && (
-        <span
-          className={`absolute -top-1 -left-1 rounded px-1 py-0.5 text-[10px] font-bold text-white shadow-sm ${
-            specialCount === 'cle' ? 'bg-purple-600' : 'bg-green-600'
-          }`}
-          title={specialCount === 'cle' ? 'Contado como CLE' : 'Contado como Electiva Profesional'}
-        >
-          {specialCount === 'cle' ? 'CLE' : 'ELEC'}
-        </span>
-      )}
-
       {(() => {
         // El prerrequisito y la materia que se desbloquea ya se distinguen con el ring de card
         // completa (ver pathRingColor arriba) + las flechas del overlay de ruta, asi que no
-        // necesitan ademas este stripe delgado ni el badge de abajo — solo el correquisito
-        // directo los sigue usando.
+        // necesitan ademas este stripe delgado: solo el correquisito directo lo sigue usando.
         const hasCoreqAccent = Boolean(dependencyKind === 'coreq' && dependencyAccent)
         const hasAreaAccent = Boolean(areaAccent)
         const showStripe = hasCoreqAccent || (hasAreaAccent && (!infoPanelOpen || Boolean(dependencyKind)))
@@ -178,96 +172,95 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
         ) : null
       })()}
 
-      {dependencyKind === 'coreq' && dependencyAccent && (
-        <span
-          className="absolute bottom-1 left-2 z-40 flex h-5 w-5 items-center justify-center rounded text-[7px] font-bold uppercase text-white shadow-md"
-          style={{ backgroundColor: dependencyAccent }}
-          title="Es correquisito de la materia seleccionada"
-        >
-          Co
-        </span>
-      )}
-
-      {homologatedBy && (
-        <span
-          className="absolute bottom-1 left-10 z-40 inline-flex min-h-[22px] w-[80px] max-w-[80px] items-center justify-center rounded-sm bg-blue-600 px-1 py-0.5 text-center text-[9px] font-bold leading-[1] text-white shadow-sm whitespace-normal break-words"
-          title={`Homologado con ${homologatedBy}`}
-        >
-          <span>{homologatedBy}</span>
-        </span>
-      )}
-
-      {!homologatedBy && scienceHomologatedBy && (
-        <span
-          className="absolute bottom-1 left-10 z-40 inline-flex min-h-[22px] w-[80px] max-w-[80px] items-center justify-center rounded-sm bg-orange-500 px-1 py-0.5 text-center text-[9px] font-bold leading-[1] text-white shadow-sm whitespace-normal break-words"
-          title={`Electiva homologada con ${scienceHomologatedBy}`}
-        >
-          <span>{scienceHomologatedBy}</span>
-        </span>
-      )}
-
-      {!homologatedBy && !scienceHomologatedBy && replacedBy && (
-        <span
-          className="absolute bottom-1 left-10 z-40 inline-flex min-h-[22px] w-[80px] max-w-[80px] items-center justify-center rounded-sm bg-orange-600 px-1 py-0.5 text-center text-[9px] font-bold leading-[1] text-white shadow-sm whitespace-normal break-words"
-          title={`Reemplazado por ${replacedBy}`}
-        >
-          <span>
-            {replacedBy}
-            <br />
-            (3/{`${course.credits}`} cr)
+      {/* Fila 1: estado + codigo, creditos y boton de detalle. */}
+      <div className="flex min-w-0 items-center gap-1 pl-1 text-[11px] font-semibold leading-tight" style={{ color: colors.text }}>
+        {status === 'locked' && (
+          <svg className="h-3 w-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-label="Bloqueada">
+            <rect x="4" y="11" width="16" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+        )}
+        {status === 'completed' && (
+          <svg className="h-3 w-3 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-label="Completada">
+            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+          </svg>
+        )}
+        {specialCount && (
+          <span
+            className={`flex-shrink-0 rounded px-1 text-[9px] font-bold leading-[14px] text-white ${specialCount === 'cle' ? 'bg-purple-600' : 'bg-green-600'}`}
+            title={specialCount === 'cle' ? 'Contado como CLE' : 'Contado como Electiva Profesional'}
+          >
+            {specialCount === 'cle' ? 'CLE' : 'ELEC'}
           </span>
-        </span>
-      )}
-
-      <div className={`grid h-full pl-1 ${compactMode ? 'grid-rows-[auto_auto]' : 'grid-rows-[auto_minmax(0,1fr)_auto]'} gap-0.5 text-[11px] leading-[1.1] sm:text-[11px]`} style={{ color: colors.text }}>
-        <p className="flex items-center gap-1 truncate text-[11px] font-bold leading-tight sm:text-[11px]" style={{ color: colors.text }}>
-          {status === 'locked' && (
-            <svg className="h-3 w-3 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-label="Bloqueada">
-              <rect x="4" y="11" width="16" height="10" rx="2" />
-              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        )}
+        <span className="min-w-0 flex-1 truncate font-bold tracking-tight">{course.code}</span>
+        {creditsLabel && <span className="flex-shrink-0 tabular-nums opacity-80">{creditsLabel}</span>}
+        {!compactMode && onDetailClick && (
+          <button
+            type="button"
+            onClick={handleDetailClick}
+            data-tour="tour-course-detail"
+            aria-label={detailVisible ? 'Ocultar detalle de materia' : 'Detalle de materia'}
+            aria-pressed={detailVisible}
+            title={detailVisible ? 'Ocultar detalle de materia' : 'Ver detalle de materia'}
+            className={`-my-0.5 -mr-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border transition ${
+              detailVisible
+                ? 'border-sky-500 bg-sky-500 text-white'
+                : (theme === 'dark' ? 'border-current/40 bg-slate-950/30 hover:bg-slate-950/60' : 'border-current/30 bg-white/70 hover:bg-white')
+            }`}
+          >
+            <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 16v-4M12 8h.01" />
             </svg>
-          )}
-          <span className="truncate">{course.code}</span>
-        </p>
-        <p className={`${compactMode ? 'hidden' : 'line-clamp-2'} overflow-hidden text-[12px] font-semibold leading-tight`} style={{ color: colors.text }}>
+          </button>
+        )}
+      </div>
+
+      {/* Fila 2: nombre (dos lineas). En las tarjetas agrupadas (CLE, electivas en pareja) basta el codigo. */}
+      {!compactMode && (
+        <p className="line-clamp-2 pl-1 text-[12px] font-semibold leading-[1.2]" style={{ color: colors.text }}>
           {course.name}
         </p>
-        {/* Creditos, check y boton de detalle en una sola fila: deja espacio al nombre para 2 lineas. */}
-        <div className="flex items-center justify-between gap-1 text-[11px] font-semibold sm:text-[11px]" style={{ color: colors.text }}>
-          <span className="flex min-w-0 items-center gap-1">
-            {course.transitionStatus !== 'not-needed' && <span>{specialCount === 'electiva-prof' ? '2' : (creditDisplay ?? `${course.credits}`)} cr</span>}
-            {transitionBadgeLabel(course) && (
-              <span
-                className={`truncate rounded px-1 py-px text-[9px] font-bold uppercase ${course.transitionStatus === 'not-needed' ? 'bg-slate-500/20' : 'bg-indigo-500 text-white'}`}
-                title={course.transitionNote}
-              >
-                {transitionBadgeLabel(course)}
-              </span>
-            )}
-          </span>
-          <span className="flex items-center gap-1">
-            {status === 'completed' && (
-              <span className="text-sm font-bold leading-none" style={{ color: colors.text }}>✓</span>
-            )}
-            {!compactMode && (
-              <button
-                type="button"
-                onClick={handleDetailClick}
-                data-tour="tour-course-detail"
-                className="min-h-[34px] rounded-md border px-3 py-2 text-[11px] font-semibold leading-tight shadow-sm sm:min-h-0 sm:px-1.5 sm:py-0.5 sm:text-[9px]"
-                style={{
-                  borderColor: detailVisible ? 'rgba(14, 165, 233, 0.95)' : 'rgba(148, 163, 184, 0.9)',
-                  background: detailVisible ? 'linear-gradient(180deg, rgba(14, 165, 233, 0.95) 0%, rgba(2, 132, 199, 0.95) 100%)' : 'rgba(226, 232, 240, 0.92)',
-                  color: detailVisible ? 'rgb(248, 250, 252)' : 'rgb(15, 23, 42)',
-                }}
-                title={detailVisible ? 'Ocultar detalle de materia' : 'Ver detalle de materia'}
-              >
-                {detailVisible ? 'Ocultar' : 'Detalle'}
-              </button>
-            )}
-          </span>
+      )}
+
+      {/* Fila 3: insignias, solo si hay alguna. */}
+      {hasBadges && (
+        <div className="flex flex-wrap items-center gap-1 pl-1 pt-0.5">
+          {dependencyKind === 'coreq' && dependencyAccent && (
+            <span
+              className="rounded px-1 text-[9px] font-bold uppercase leading-[14px] text-white"
+              style={{ backgroundColor: dependencyAccent }}
+              title="Es correquisito de la materia seleccionada"
+            >
+              Correq.
+            </span>
+          )}
+          {transitionLabel && (
+            <span
+              className={`max-w-full truncate rounded px-1 text-[9px] font-bold uppercase leading-[14px] ${course.transitionStatus === 'not-needed' ? 'bg-slate-500/20' : 'bg-indigo-500 text-white'}`}
+              style={course.transitionStatus === 'not-needed' ? { color: colors.text } : undefined}
+              title={course.transitionNote}
+            >
+              {transitionLabel}
+            </span>
+          )}
+          {homologatedBy && (
+            <span className="max-w-full truncate rounded bg-blue-600 px-1 text-[9px] font-bold leading-[14px] text-white" title={`Homologado con ${homologatedBy}`}>
+              ↔ {homologatedBy}
+            </span>
+          )}
+          {!homologatedBy && scienceHomologatedBy && (
+            <span className="max-w-full truncate rounded bg-orange-500 px-1 text-[9px] font-bold leading-[14px] text-white" title={`Electiva homologada con ${scienceHomologatedBy}`}>
+              ↔ {scienceHomologatedBy}
+            </span>
+          )}
+          {!homologatedBy && !scienceHomologatedBy && replacedBy && (
+            <span className="max-w-full truncate rounded bg-orange-600 px-1 text-[9px] font-bold leading-[14px] text-white" title={`Reemplazado por ${replacedBy} (3/${course.credits} cr)`}>
+              → {replacedBy} (3/{course.credits} cr)
+            </span>
+          )}
         </div>
-      </div>
+      )}
     </div>
   )
 }

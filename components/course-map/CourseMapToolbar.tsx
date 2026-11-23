@@ -7,26 +7,9 @@ import type { CourseAccent } from '@/lib/courseAccents'
 import { AREA_ACCENTS, formatAreaLabel, resolveAreaAccentKey, hexToRgba } from '@/lib/courseAccents'
 import { useCurriculumEditsContext } from '@/lib/curriculumEditsContext'
 import { useTheme } from '@/lib/themeContext'
-import type { GeneralEducationProgress } from '@/lib/generaleducationrequirements'
-import type { ManualCheckId, ManualRequirement } from '@/lib/manualRequirements'
-import GeneralEducationChecklist from './GeneralEducationChecklist'
-import AreaProgressSection from './AreaProgressSection'
-import type { AreaProgress } from '@/lib/areaProgress'
-import type { TransitionChecklistData } from './TransitionChecklistSection'
 import CourseSearch, { SearchIcon, type CourseSearchItem } from './CourseSearch'
 
 // ── Tipos ─────────────────────────────────────────────────────────────────────
-
-type HistoryMove = {
-  code: string
-  from: number
-  to: number
-}
-
-type HistoryRecord = {
-  timestamp: number
-  moves: HistoryMove[]
-}
 
 export type CourseMapToolbarProps = {
   // Metadatos del pensum
@@ -35,6 +18,8 @@ export type CourseMapToolbarProps = {
   onBack?: () => void
   careerLabel?: string
   viewLabel?: string
+  // Otras versiones del pensum de la misma carrera (selector bajo el nombre).
+  viewOptions?: ViewOption[]
 
   // Acciones de layout
   onFormat: () => void
@@ -50,13 +35,8 @@ export type CourseMapToolbarProps = {
   canRedo: boolean
   onRedoLastMove: () => void
 
-  // Historial
-  showHistoryPanel: boolean
-  onToggleHistoryPanel: () => void
-  historyActions: HistoryRecord[]
-  onClearHistory: () => void
-  displayLabelBySemester: Map<number, string>
-  resolveCourseDisplayNameByCode: (code?: string) => string | undefined
+  // Historial (se muestra en el panel lateral o en la hoja de progreso)
+  onOpenHistory: () => void
 
   // Áreas
   isAreaApplicable: boolean
@@ -84,15 +64,20 @@ export type CourseMapToolbarProps = {
   // Limpiar
   onClearAll: () => void
 
-  // Buscador de cursos del encabezado de celular (sin onSelectSearchResult no se muestra)
+  // Buscador de cursos (sin onSelectSearchResult no se muestra)
   searchEntries?: CourseSearchItem[]
   onSelectSearchResult?: (code: string) => void
 
-  // Progreso
+  // Resumen del progreso: abre el detalle en el panel lateral o en la hoja de progreso
   progressPercent: number
   completedCredits: number
   totalCredits: number
-  progressCareerLabel: string
+  requirementsSummary?: { metCount: number; totalCount: number; pendingLabels: string[] } | null
+  onOpenProgress: () => void
+
+  // Panel lateral (escritorio)
+  isSidePanelOpen: boolean
+  onToggleSidePanel: () => void
 
   theme: 'dark' | 'light'
 }
@@ -189,142 +174,6 @@ function AreasPanel({
           )
         })}
       </div>
-    </div>
-  )
-}
-
-// ── Panel de historial ────────────────────────────────────────────────────────
-
-function HistoryPanel({
-  historyActions,
-  onClearHistory,
-  onClose,
-  displayLabelBySemester,
-  resolveCourseDisplayNameByCode,
-  theme,
-}: {
-  historyActions: HistoryRecord[]
-  onClearHistory: () => void
-  onClose: () => void
-  displayLabelBySemester: Map<number, string>
-  resolveCourseDisplayNameByCode: (code?: string) => string | undefined
-  theme: 'dark' | 'light'
-}) {
-  const isDark = theme === 'dark'
-
-  return (
-    <div className={`mt-2 rounded-md border p-3 ${isDark ? 'border-slate-800 bg-slate-900' : 'border-slate-200 bg-white'}`}>
-      <div className="mb-2 flex items-center justify-between">
-        <strong className={`text-sm ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>
-          Historial de cambios
-        </strong>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => { onClearHistory(); onClose() }}
-            className="text-xs text-rose-600"
-          >
-            Limpiar historial
-          </button>
-          <button onClick={onClose} className="text-xs text-slate-500">
-            Cerrar
-          </button>
-        </div>
-      </div>
-      <div className="max-h-48 space-y-2 overflow-auto text-xs">
-        {historyActions.length > 0 ? (
-          [...historyActions].reverse().map((rec, idx) => (
-            <div
-              key={`${rec.timestamp}-${idx}`}
-              className="rounded p-2"
-              style={{ background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)' }}
-            >
-              <div className="text-[11px] font-semibold">
-                {new Date(rec.timestamp).toLocaleString()}
-              </div>
-              <div className="mt-1 text-[12px]">
-                {rec.moves
-                  .map(m => {
-                    const name = resolveCourseDisplayNameByCode(m.code) ?? m.code
-                    const fromLabel = displayLabelBySemester.get(m.from) ?? `Sem ${m.from}`
-                    const toLabel   = displayLabelBySemester.get(m.to)   ?? `Sem ${m.to}`
-                    return `${m.code} — ${name}: ${fromLabel} → ${toLabel}`
-                  })
-                  .join(' · ')}
-              </div>
-            </div>
-          ))
-        ) : (
-          <div className="text-slate-500">Sin cambios recientes</div>
-        )}
-      </div>
-    </div>
-  )
-}
-
-// ── Barra de progreso ─────────────────────────────────────────────────────────
-
-type ProgressBarProps = Pick<
-  CourseMapToolbarProps,
-  'progressPercent' | 'completedCredits' | 'totalCredits' | 'progressCareerLabel' | 'theme'
-> & {
-  // Avance en requisitos de grado; null si el ruleset no esta registrado en
-  // CAREER_GENERAL_EDUCATION_COMPLIANCE (lib/generaleducationrequirements.ts).
-  generalEducationProgress?: GeneralEducationProgress[] | null
-  generalEducationManualItems?: ManualRequirement[]
-  onToggleGeneralEducationManualCheck?: (id: ManualCheckId) => void
-  onOpenGeneralEducationInfo?: () => void
-  generalEducationTransition?: TransitionChecklistData | null
-  // Avance por area del pensum (lib/areaProgress.ts) y colores del panel de "Áreas".
-  areaProgress?: AreaProgress[]
-  areaAccents?: Record<string, CourseAccent>
-}
-
-function ProgressBar({
-  progressPercent,
-  completedCredits,
-  totalCredits,
-  progressCareerLabel,
-  theme,
-  generalEducationProgress,
-  generalEducationManualItems = [],
-  onToggleGeneralEducationManualCheck,
-  onOpenGeneralEducationInfo,
-  generalEducationTransition,
-  areaProgress = [],
-  areaAccents,
-}: Readonly<ProgressBarProps>) {
-  const isDark = theme === 'dark'
-
-  return (
-    <div data-tour="tour-progress" className={`w-full rounded-xl border px-3 py-2.5 ${isDark ? 'border-slate-800 bg-slate-950/60' : 'border-slate-200 bg-slate-50'}`}>
-      <div className="mb-2 flex items-end justify-between">
-        <p className="text-2xl font-extrabold leading-none text-amber-500">{progressPercent}%</p>
-        <div className="text-right">
-          <p className={`text-xs font-semibold ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-            {completedCredits} de {totalCredits} créditos
-          </p>
-          <p className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-            De {progressCareerLabel}
-          </p>
-        </div>
-      </div>
-      <div className={`h-2 rounded-full ${isDark ? 'bg-slate-800' : 'bg-slate-200'}`}>
-        <div
-          className="h-2 rounded-full bg-amber-400 transition-all"
-          style={{ width: `${progressPercent}%` }}
-        />
-      </div>
-      {generalEducationProgress && generalEducationProgress.length > 0 && (
-        <GeneralEducationChecklist
-          items={generalEducationProgress}
-          manualItems={generalEducationManualItems}
-          onToggleManualCheck={onToggleGeneralEducationManualCheck}
-          onOpenInfo={onOpenGeneralEducationInfo}
-          theme={theme}
-          transition={generalEducationTransition}
-        />
-      )}
-      <AreaProgressSection areas={areaProgress} areaAccents={areaAccents} theme={theme} />
     </div>
   )
 }
@@ -470,14 +319,113 @@ function MoreMenu({
   )
 }
 
+// ── Selector de version del pensum ────────────────────────────────────────────
+
+export type ViewOption = {
+  id: string
+  label: string
+  href: string
+}
+
+// Enlaces normales (no el router de Next): el sitio es estatico y asi el selector funciona igual
+// fuera del App Router (por ejemplo en las pruebas).
+function ViewSwitcher({
+  viewLabel,
+  currentViewId,
+  options,
+  theme,
+}: {
+  viewLabel: string
+  currentViewId?: string
+  options: ViewOption[]
+  theme: 'dark' | 'light'
+}) {
+  const isDark = theme === 'dark'
+  const [open, setOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const listId = useId()
+
+  useEffect(() => {
+    if (!open) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
+    }
+    const onKeyDown = (event: globalThis.KeyboardEvent) => { if (event.key === 'Escape') setOpen(false) }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open])
+
+  const muted = isDark ? 'text-slate-400' : 'text-slate-500'
+  if (options.length < 2) {
+    return <p className={`truncate text-xs ${muted}`} title={viewLabel}>{viewLabel}</p>
+  }
+
+  return (
+    <div ref={rootRef} className="relative min-w-0">
+      <button
+        type="button"
+        onClick={() => setOpen(value => !value)}
+        aria-expanded={open}
+        aria-controls={open ? listId : undefined}
+        title="Cambiar de versión del pensum"
+        className={`flex max-w-full items-center gap-1 rounded text-left text-xs transition ${muted} ${isDark ? 'hover:text-slate-100' : 'hover:text-slate-900'}`}
+      >
+        <span className="truncate">{viewLabel}</span>
+        <svg className={`h-3.5 w-3.5 flex-shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+        </svg>
+      </button>
+      {open && (
+        <ul
+          id={listId}
+          className={`absolute left-0 top-full z-50 mt-1.5 max-h-[60vh] w-80 overflow-y-auto rounded-xl border p-1 shadow-lg ${
+            isDark ? 'border-slate-700 bg-slate-900 text-slate-100 shadow-black/40' : 'border-slate-200 bg-white text-slate-800 shadow-slate-900/10'
+          }`}
+        >
+          {options.map(option => {
+            const current = option.id === currentViewId
+            return (
+              <li key={option.id}>
+                <a
+                  href={option.href}
+                  aria-current={current ? 'page' : undefined}
+                  className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-[13px] transition ${
+                    current
+                      ? (isDark ? 'bg-indigo-950/60 font-semibold text-indigo-200' : 'bg-indigo-50 font-semibold text-indigo-800')
+                      : (isDark ? 'hover:bg-slate-800' : 'hover:bg-slate-100')
+                  }`}
+                >
+                  <span>{option.label}</span>
+                  {current && <span aria-hidden="true">✓</span>}
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </div>
+  )
+}
+
 // ── Componente principal ──────────────────────────────────────────────────────
 
+/**
+ * Barra superior del mapa: una sola fila en escritorio (volver, carrera y version, buscador,
+ * resumen del progreso y herramientas) y un encabezado compacto con chips en celular. Los
+ * detalles del progreso y el historial viven en el panel lateral (o en una hoja en pantallas
+ * angostas); esta barra solo los abre.
+ */
 export default function CourseMapToolbar({
   curriculumConfig,
   reformStatusLabel,
   onBack,
   careerLabel,
   viewLabel,
+  viewOptions = [],
   onFormat,
   onResetLayout,
   isDragEnabled,
@@ -486,12 +434,7 @@ export default function CourseMapToolbar({
   onUndoLastMove,
   canRedo,
   onRedoLastMove,
-  showHistoryPanel,
-  onToggleHistoryPanel,
-  historyActions,
-  onClearHistory,
-  displayLabelBySemester,
-  resolveCourseDisplayNameByCode,
+  onOpenHistory,
   isAreaApplicable,
   showAreasPanel,
   onToggleAreasPanel,
@@ -514,7 +457,10 @@ export default function CourseMapToolbar({
   progressPercent,
   completedCredits,
   totalCredits,
-  progressCareerLabel,
+  requirementsSummary,
+  onOpenProgress,
+  isSidePanelOpen,
+  onToggleSidePanel,
   theme,
 }: Readonly<CourseMapToolbarProps>) {
   const isDark = theme === 'dark'
@@ -525,8 +471,8 @@ export default function CourseMapToolbar({
   const btnIdle  = isDark ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
   const btnEditing = isDark ? 'border-amber-400/50 bg-amber-500/20 text-amber-200 ring-1 ring-amber-400/50' : 'border-amber-300 bg-amber-100 text-amber-900 ring-1 ring-amber-300'
 
-  // Barra de escritorio: botones de una sola altura (h-8) para que todo quepa en una fila.
-  const btnBar     = 'inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/70'
+  // Botones de una sola altura (h-8) para que todo quepa en una fila.
+  const btnBar     = 'inline-flex h-8 flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2 text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/70'
   const btnOutline = isDark ? 'border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
   const btnActive  = isDark ? 'border-sky-700/70 bg-sky-950/60 text-sky-100' : 'border-sky-300 bg-sky-50 text-sky-900'
   const btnDragOn  = isDark ? 'border-emerald-700/60 bg-emerald-950/50 text-emerald-100' : 'border-emerald-300 bg-emerald-50 text-emerald-900'
@@ -535,82 +481,147 @@ export default function CourseMapToolbar({
   const btnIconIdle     = isDark ? 'bg-slate-900 text-slate-200 hover:bg-slate-800' : 'bg-white text-slate-700 hover:bg-slate-100'
   // `!` en los colores de texto: globals.css fuerza `.theme-dark button { color }` por fuera de las capas de Tailwind.
   const btnIconDisabled = isDark ? 'cursor-not-allowed bg-slate-900/40 text-slate-600!' : 'cursor-not-allowed bg-slate-50 text-slate-300'
+  const chip = `h-8 flex-shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold transition ${btnOutline}`
+  const muted = isDark ? 'text-slate-400' : 'text-slate-500'
   const { toggleTheme } = useTheme()
   const editsContext = useCurriculumEditsContext()
   const isEditing = editsContext?.isEditing ?? false
   const toggleEditing = () => editsContext?.setEditing(!isEditing)
+  const resolvedViewLabel = viewLabel ?? `Vista ${curriculumConfig?.viewId ?? 'principal'}`
+  const requirementsTitle = requirementsSummary && requirementsSummary.pendingLabels.length > 0
+    ? `Requisitos de grado pendientes: ${requirementsSummary.pendingLabels.join(', ')}`
+    : 'Requisitos de grado'
+
+  const progressBarMini = (
+    <span className={`h-1.5 w-12 overflow-hidden rounded-full ${isDark ? 'bg-slate-700' : 'bg-slate-200'}`} aria-hidden="true">
+      <span className="block h-1.5 rounded-full bg-amber-400" style={{ width: `${progressPercent}%` }} />
+    </span>
+  )
 
   return (
-    <div className={`@container rounded-xl border p-3 ${isDark ? 'border-slate-800 bg-slate-950/55' : 'border-slate-200 bg-slate-50/90'}`}>
+    <header className={`relative z-30 flex-shrink-0 border-b ${isDark ? 'border-slate-800 bg-slate-950/95 text-slate-100' : 'border-slate-200 bg-white text-slate-900'}`}>
 
-      {/* Header compacto móvil: volver + título + menú "Más" */}
-      <div className="flex sm:hidden items-center gap-2">
+      {/* ── Celular: volver + titulo + buscar + menu, y debajo los chips del progreso ── */}
+      <div className="sm:hidden">
+        <div className="flex items-center gap-2 px-2.5 pt-2">
+          {onBack && (
+            <button
+              onClick={onBack}
+              data-tour="tour-change-plan"
+              title="Cambiar pensum"
+              aria-label="Cambiar pensum"
+              className={`flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-base ${btnIdle}`}
+            >
+              ←
+            </button>
+          )}
+
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate text-sm font-bold leading-tight">{careerLabel ?? 'Planificador de pensum'}</h2>
+            <ViewSwitcher viewLabel={resolvedViewLabel} currentViewId={curriculumConfig?.viewId} options={viewOptions} theme={theme} />
+          </div>
+
+          {onSelectSearchResult && (
+            <button
+              ref={mobileSearchTriggerRef}
+              type="button"
+              onClick={() => setMobileSearchOpen(open => !open)}
+              aria-expanded={mobileSearchOpen}
+              aria-label={mobileSearchOpen ? 'Cerrar buscador de cursos' : 'Buscar curso'}
+              title="Buscar curso"
+              className={`flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg ${mobileSearchOpen ? `border ${btnActive}` : btnIdle}`}
+            >
+              <SearchIcon className="h-[18px] w-[18px]" />
+            </button>
+          )}
+
+          <button
+            onClick={() => setShowMoreSheet(true)}
+            data-tour="tour-mobile-menu"
+            title="Más opciones"
+            aria-label="Más opciones"
+            className={`flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-lg font-semibold ${btnIdle}`}
+          >
+            ⋮
+          </button>
+        </div>
+
+        {onSelectSearchResult && mobileSearchOpen && (
+          <div className={`mx-2.5 mt-2 rounded-xl border p-1.5 ${isDark ? 'border-slate-700 bg-slate-900 text-slate-100' : 'border-slate-200 bg-white text-slate-800'}`}>
+            <CourseSearch
+              variant="panel"
+              entries={searchEntries}
+              theme={theme}
+              onSelect={code => { setMobileSearchOpen(false); onSelectSearchResult(code) }}
+              onDismiss={() => { setMobileSearchOpen(false); mobileSearchTriggerRef.current?.focus() }}
+            />
+          </div>
+        )}
+
+        <div className="flex gap-1.5 overflow-x-auto px-2.5 pb-2 pt-2" data-tour="tour-progress">
+          <button type="button" onClick={onOpenProgress} className={`inline-flex ${chip}`} title="Ver progreso">
+            <span className="text-amber-500">{progressPercent}%</span>
+            <span className={muted}>{completedCredits}/{totalCredits} cr</span>
+          </button>
+          {requirementsSummary && requirementsSummary.totalCount > 0 && (
+            <button type="button" onClick={onOpenProgress} className={`inline-flex ${chip}`} title={requirementsTitle}>
+              Req. {requirementsSummary.metCount}/{requirementsSummary.totalCount}
+            </button>
+          )}
+          {isAreaApplicable && (
+            <button type="button" onClick={onToggleAreasPanel} aria-pressed={showAreasPanel} className={`inline-flex ${chip} ${showAreasPanel ? btnActive : ''}`}>
+              ⚑ Áreas
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* ── Escritorio y tableta: una sola fila ── */}
+      <div className="hidden items-center gap-2 px-3 py-2 sm:flex">
         {onBack && (
           <button
             onClick={onBack}
             data-tour="tour-change-plan"
             title="Cambiar pensum"
-            className={`flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-base ${btnIdle}`}
+            className="inline-flex h-8 flex-shrink-0 items-center gap-1 rounded-lg bg-blue-600 px-2.5 text-xs font-semibold text-white hover:bg-blue-700"
           >
-            ←
+            ←<span className="hidden xl:inline">Volver</span>
           </button>
         )}
 
-        <div className="min-w-0 flex-1">
-          <h2 className="truncate text-sm font-bold leading-tight">{careerLabel ?? 'Planificador de pensum'}</h2>
-          <p className={`truncate text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-            {viewLabel ?? `Vista ${curriculumConfig?.viewId ?? 'principal'}`}
-          </p>
+        <div className="min-w-[140px] max-w-[340px] flex-1" title={reformStatusLabel}>
+          <h2 className="truncate text-sm font-bold leading-tight">{careerLabel ?? 'Pensum'}</h2>
+          <ViewSwitcher viewLabel={resolvedViewLabel} currentViewId={curriculumConfig?.viewId} options={viewOptions} theme={theme} />
         </div>
 
         {onSelectSearchResult && (
-          <button
-            ref={mobileSearchTriggerRef}
-            type="button"
-            onClick={() => setMobileSearchOpen(open => !open)}
-            aria-expanded={mobileSearchOpen}
-            aria-label={mobileSearchOpen ? 'Cerrar buscador de cursos' : 'Buscar curso'}
-            title="Buscar curso"
-            className={`flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg ${mobileSearchOpen ? `border ${btnActive}` : btnIdle}`}
-          >
-            <SearchIcon className="h-[18px] w-[18px]" />
-          </button>
+          <CourseSearch
+            entries={searchEntries}
+            onSelect={onSelectSearchResult}
+            theme={theme}
+            className="w-40 flex-shrink-0 lg:w-48 xl:w-64"
+          />
         )}
 
         <button
-          onClick={() => setShowMoreSheet(true)}
-          data-tour="tour-mobile-menu"
-          title="Más opciones"
-          className={`flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-lg font-semibold ${btnIdle}`}
+          type="button"
+          onClick={onOpenProgress}
+          data-tour="tour-progress"
+          title={`Progreso: ${completedCredits} de ${totalCredits} créditos`}
+          className={`inline-flex ${chip}`}
         >
-          ⋮
+          <span className="text-amber-500">{progressPercent}%</span>
+          <span className="hidden md:inline-flex">{progressBarMini}</span>
+          <span className={`hidden xl:inline ${muted}`}>{completedCredits}/{totalCredits} cr</span>
         </button>
-      </div>
 
-      {/* Buscador de celular: se abre con la lupa del encabezado. En escritorio el campo vive en
-          la fila de "Volver" (CourseMap.tsx) para no sumar ancho a esta barra de una sola fila. */}
-      {onSelectSearchResult && mobileSearchOpen && (
-        <div className={`mt-2 rounded-xl border p-1.5 sm:hidden ${isDark ? 'border-slate-700 bg-slate-900 text-slate-100' : 'border-slate-200 bg-white text-slate-800'}`}>
-          <CourseSearch
-            variant="panel"
-            entries={searchEntries}
-            theme={theme}
-            onSelect={code => { setMobileSearchOpen(false); onSelectSearchResult(code) }}
-            onDismiss={() => { setMobileSearchOpen(false); mobileSearchTriggerRef.current?.focus() }}
-          />
-        </div>
-      )}
+        {requirementsSummary && requirementsSummary.totalCount > 0 && (
+          <button type="button" onClick={onOpenProgress} title={requirementsTitle} className={`hidden lg:inline-flex ${chip}`}>
+            Req. {requirementsSummary.metCount}/{requirementsSummary.totalCount}
+          </button>
+        )}
 
-      {/* Barra de escritorio: titulo + una sola fila de acciones. Las secundarias viven en "Más". */}
-      <div className="hidden flex-wrap items-center justify-between gap-x-4 gap-y-2.5 sm:flex">
-        <div className="min-w-0">
-          <h2 className="truncate text-base font-bold leading-tight">{careerLabel ?? 'Pensum'}</h2>
-          <p className={`truncate text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-            {viewLabel ?? `Vista ${curriculumConfig?.viewId ?? 'principal'}`}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="ml-auto flex flex-shrink-0 items-center gap-1">
           <button
             type="button"
             onClick={onToggleDrag}
@@ -627,10 +638,11 @@ export default function CourseMapToolbar({
             >
               <span className={`absolute top-0.5 h-3 w-3 rounded-full bg-white shadow transition-all ${isDragEnabled ? 'left-3.5' : 'left-0.5'}`} />
             </span>
-            Movimientos
+            <span className="hidden 2xl:inline">Movimientos</span>
+            <span className="sr-only 2xl:hidden">Movimientos</span>
           </button>
 
-          <div className={`inline-flex h-8 overflow-hidden rounded-lg border ${isDark ? 'border-slate-700' : 'border-slate-200'}`}>
+          <div className={`inline-flex h-8 flex-shrink-0 overflow-hidden rounded-lg border ${isDark ? 'border-slate-700' : 'border-slate-200'}`}>
             <button
               type="button"
               onClick={onUndoLastMove}
@@ -659,10 +671,11 @@ export default function CourseMapToolbar({
               type="button"
               onClick={onToggleAreasPanel}
               aria-pressed={showAreasPanel}
-              title={showAreasPanel ? 'Ocultar panel de Áreas' : 'Mostrar panel de Áreas'}
+              title={showAreasPanel ? 'Ocultar filtro de áreas' : 'Filtrar por áreas'}
               className={`${btnBar} ${showAreasPanel ? btnActive : btnOutline}`}
             >
-              <span aria-hidden="true">⚑</span> Áreas
+              <span aria-hidden="true">⚑</span><span className="hidden 2xl:inline">Áreas</span>
+              <span className="sr-only 2xl:hidden">Áreas</span>
             </button>
           )}
 
@@ -675,10 +688,7 @@ export default function CourseMapToolbar({
               className={`${btnBar} ${isEditing ? btnEditing : btnOutline}`}
             >
               <span aria-hidden="true">✎</span>
-              <span>
-                {isEditing ? 'Terminar' : 'Editar'}
-                <span className="hidden @3xl:inline"> {isEditing ? 'edición' : 'pensum'}</span>
-              </span>
+              <span className={isEditing ? '' : 'hidden lg:inline'}>{isEditing ? 'Terminar' : 'Editar'}</span>
             </button>
           )}
 
@@ -690,7 +700,7 @@ export default function CourseMapToolbar({
             className={`${btnBar} ${btnOutline}`}
           >
             <span aria-hidden="true">⎙</span>
-            <span><span className="hidden @3xl:inline">Exportar </span>PDF</span>
+            <span className="hidden xl:inline">PDF</span>
           </button>
 
           <button
@@ -708,9 +718,10 @@ export default function CourseMapToolbar({
             items={[
               { key: 'format', icon: '▦', label: 'Formatear', onSelect: onFormat },
               { key: 'reset', icon: '↻', label: 'Restablecer orden', onSelect: onResetLayout },
-              { key: 'history', icon: '☰', label: showHistoryPanel ? 'Ocultar historial' : 'Historial de cambios', onSelect: onToggleHistoryPanel },
+              { key: 'history', icon: '☰', label: 'Historial de cambios', onSelect: onOpenHistory },
               { key: 'info', icon: 'ⓘ', label: 'Información sobre el pensum', onSelect: onOpenElectivasInfo, dataTour: 'tour-electivas-info' },
               ...(hasTour ? [{ key: 'tour', icon: '🧭', label: 'Tutorial', onSelect: onStartTour, dataTour: 'tour-trigger' }] : []),
+              { key: 'theme', icon: isDark ? '☀' : '☾', label: isDark ? 'Tema claro' : 'Tema oscuro', onSelect: toggleTheme },
               {
                 key: 'feedback',
                 icon: '✉',
@@ -721,38 +732,42 @@ export default function CourseMapToolbar({
               { key: 'clear', icon: '∅', label: 'Limpiar todos', onSelect: onClearAll, destructive: true, title: 'Desmarca todos los cursos completados' },
             ]}
           />
+
+          <button
+            type="button"
+            onClick={onToggleSidePanel}
+            aria-pressed={isSidePanelOpen}
+            aria-label={isSidePanelOpen ? 'Ocultar panel lateral' : 'Mostrar panel lateral'}
+            title={isSidePanelOpen ? 'Ocultar panel lateral' : 'Mostrar panel lateral'}
+            className={`${btnBar.replace('inline-flex ', '')} hidden lg:inline-flex ${isSidePanelOpen ? btnActive : btnOutline}`}
+          >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M15 4v16" />
+            </svg>
+          </button>
         </div>
       </div>
 
-      {/* Panel de áreas */}
+      {/* Filtro de areas: franja bajo la barra */}
       {showAreasPanel && (
-        <AreasPanel
-          areaKeys={areaKeys}
-          areaSource={areaSource}
-          areaLabels={areaLabels}
-          areaCourseCounts={areaCourseCounts}
-          selectedAreas={selectedAreas}
-          onToggleArea={onToggleArea}
-          onSelectAllAreas={onSelectAllAreas}
-          onClearAllAreas={onClearAllAreas}
-          theme={theme}
-        />
+        <div className="px-3 pb-2">
+          <AreasPanel
+            areaKeys={areaKeys}
+            areaSource={areaSource}
+            areaLabels={areaLabels}
+            areaCourseCounts={areaCourseCounts}
+            selectedAreas={selectedAreas}
+            onToggleArea={onToggleArea}
+            onSelectAllAreas={onSelectAllAreas}
+            onClearAllAreas={onClearAllAreas}
+            theme={theme}
+          />
+        </div>
       )}
 
-      {/* Panel de historial */}
-      {showHistoryPanel && (
-        <HistoryPanel
-          historyActions={historyActions}
-          onClearHistory={onClearHistory}
-          onClose={onToggleHistoryPanel}
-          displayLabelBySemester={displayLabelBySemester}
-          resolveCourseDisplayNameByCode={resolveCourseDisplayNameByCode}
-          theme={theme}
-        />
-      )}
-
-      {/* Sheet móvil "Más": agrupa las acciones secundarias fuera de la barra primaria.
-          Sin AnimatePresence a propósito: con un hijo directo que no es el propio
+      {/* Sheet movil "Mas": agrupa las acciones secundarias fuera de la barra primaria.
+          Sin AnimatePresence a proposito: con un hijo directo que no es el propio
           componente motion, el exit no siempre dispara el desmontaje y el backdrop
           fixed queda bloqueando toda la pantalla. Solo se anima la entrada. */}
       {showMoreSheet && (
@@ -802,12 +817,12 @@ export default function CourseMapToolbar({
                 <button onClick={() => { onResetLayout(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
                   ↻ Restablecer orden
                 </button>
-                <button onClick={() => { onToggleHistoryPanel(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
+                <button onClick={() => { onOpenHistory(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
                   ☰ Historial
                 </button>
                 {isAreaApplicable && (
                   <button onClick={() => { onToggleAreasPanel(); setShowMoreSheet(false) }} className={`min-h-[44px] w-full rounded-lg px-3 text-left text-sm ${btnIdle}`}>
-                    ⚑ Áreas
+                    ⚑ Filtrar por áreas
                   </button>
                 )}
                 {hasTour && (
@@ -848,9 +863,6 @@ export default function CourseMapToolbar({
             </motion.div>
           </div>
       )}
-    </div>
+    </header>
   )
 }
-
-// ── Re-export de sub-componentes para tests ───────────────────────────────────
-export { ProgressBar }

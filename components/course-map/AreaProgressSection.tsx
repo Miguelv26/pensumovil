@@ -10,16 +10,19 @@ type Props = {
   // color propio, la barra usa el color del progreso general.
   areaAccents?: Record<string, CourseAccent>
   theme: 'dark' | 'light'
+  // Abierta si el estudiante nunca la ha abierto ni cerrado (en el panel lateral hay espacio).
+  defaultOpen?: boolean
 }
 
 // Preferencia de este navegador: si el estudiante dejo la seccion abierta, se abre igual la proxima vez.
 const OPEN_STORAGE_KEY = 'prereq-radar-area-progress-open'
 
-function readOpenPreference(): boolean {
+function readOpenPreference(defaultOpen: boolean): boolean {
   try {
-    return window.localStorage.getItem(OPEN_STORAGE_KEY) === '1'
+    const stored = window.localStorage.getItem(OPEN_STORAGE_KEY)
+    return stored === null ? defaultOpen : stored === '1'
   } catch {
-    return false
+    return defaultOpen
   }
 }
 
@@ -31,10 +34,10 @@ function saveOpenPreference(open: boolean) {
   }
 }
 
-export default function AreaProgressSection({ areas, areaAccents, theme }: Readonly<Props>) {
+export default function AreaProgressSection({ areas, areaAccents, theme, defaultOpen = false }: Readonly<Props>) {
   const isDark = theme === 'dark'
   const listId = useId()
-  const [open, setOpen] = useState(readOpenPreference)
+  const [open, setOpen] = useState(() => readOpenPreference(defaultOpen))
   if (areas.length === 0) return null
 
   const completeCount = areas.filter(area => area.completedCredits >= area.totalCredits).length

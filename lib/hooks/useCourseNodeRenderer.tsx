@@ -347,24 +347,16 @@ export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
               <div className="space-y-0.5">
                 {cleGroup.map(groupCourse => renderCourseNode(groupCourse, true, undefined, undefined, cleGroupCodes))}
               </div>
-              <div className="mt-1 flex justify-end">
-                <button
-                  type="button"
-                  onClick={(event) => {
-                    event.stopPropagation()
+              <div className="mt-0.5 flex justify-end">
+                <GroupDetailButton
+                  active={isGroupSelected && !deps.infoPanelCollapsed}
+                  label="CLE agrupadas"
+                  theme={theme}
+                  onClick={() => {
                     deps.setSelectedCourseCode(detailTargetCode)
                     deps.setInfoPanelCollapsed(isGroupSelected ? !deps.infoPanelCollapsed : false)
                   }}
-                  className="rounded-md border px-1.5 py-0.5 text-[8.5px] font-semibold leading-tight shadow-sm"
-                  style={{
-                    borderColor: isGroupSelected && !deps.infoPanelCollapsed ? 'rgba(14, 165, 233, 0.95)' : 'rgba(148, 163, 184, 0.9)',
-                    background: isGroupSelected && !deps.infoPanelCollapsed ? 'linear-gradient(180deg, rgba(14, 165, 233, 0.95) 0%, rgba(2, 132, 199, 0.95) 100%)' : 'rgba(226, 232, 240, 0.92)',
-                    color: isGroupSelected && !deps.infoPanelCollapsed ? 'rgb(248, 250, 252)' : 'rgb(15, 23, 42)',
-                  }}
-                  title={isGroupSelected && !deps.infoPanelCollapsed ? 'Ocultar detalle de CLE agrupadas' : 'Ver detalle de CLE agrupadas'}
-                >
-                  {isGroupSelected && !deps.infoPanelCollapsed ? 'Ocultar' : 'Detalle'}
-                </button>
+                />
               </div>
             </div>
           )
@@ -410,24 +402,16 @@ export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
                 </span>
               </div>
             )}
-            <div className="mt-1 flex justify-end">
-              <button
-                type="button"
-                onClick={(event) => {
-                  event.stopPropagation()
+            <div className="mt-0.5 flex justify-end">
+              <GroupDetailButton
+                active={isPairSelected && !deps.infoPanelCollapsed}
+                label="electivas profesionales"
+                theme={theme}
+                onClick={() => {
                   deps.setSelectedCourseCode(detailTargetCode)
                   deps.setInfoPanelCollapsed(isPairSelected ? !deps.infoPanelCollapsed : false)
                 }}
-                className="rounded-md border px-1.5 py-0.5 text-[8.5px] font-semibold leading-tight shadow-sm"
-                style={{
-                  borderColor: isPairSelected && !deps.infoPanelCollapsed ? 'rgba(14, 165, 233, 0.95)' : 'rgba(148, 163, 184, 0.9)',
-                  background: isPairSelected && !deps.infoPanelCollapsed ? 'linear-gradient(180deg, rgba(14, 165, 233, 0.95) 0%, rgba(2, 132, 199, 0.95) 100%)' : 'rgba(226, 232, 240, 0.92)',
-                  color: isPairSelected && !deps.infoPanelCollapsed ? 'rgb(248, 250, 252)' : 'rgb(15, 23, 42)',
-                }}
-                title={isPairSelected && !deps.infoPanelCollapsed ? 'Ocultar detalle de electivas profesionales' : 'Ver detalle de electivas profesionales'}
-              >
-                {isPairSelected && !deps.infoPanelCollapsed ? 'Ocultar' : 'Detalle'}
-              </button>
+              />
             </div>
           </div>
         )
@@ -492,4 +476,26 @@ export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
   }, [deps, theme, renderCourseRow])
 
   return { renderSemesterCourses, renderSemesterCourseRows }
+}
+
+/** Boton pequeño (i) para ver u ocultar el detalle de un grupo de tarjetas (CLE, electivas en pareja). */
+function GroupDetailButton({ active, label, theme, onClick }: { active: boolean; label: string; theme: 'light' | 'dark'; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={(event) => { event.stopPropagation(); onClick() }}
+      aria-label={active ? `Ocultar detalle de ${label}` : `Detalle de ${label}`}
+      aria-pressed={active}
+      title={active ? `Ocultar detalle de ${label}` : `Ver detalle de ${label}`}
+      className={`flex h-5 w-5 items-center justify-center rounded-full border transition ${
+        active
+          ? 'border-sky-500 bg-sky-500 text-white'
+          : (theme === 'dark' ? 'border-slate-500 bg-slate-900/60 text-slate-200 hover:bg-slate-800' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50')
+      }`}
+    >
+      <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 16v-4M12 8h.01" />
+      </svg>
+    </button>
+  )
 }

@@ -25,7 +25,7 @@ export const mobileTour: TourStep[] = [
     element: '[data-tour="tour-change-plan"]',
     popover: {
       title: 'Cambia de pensum',
-      description: 'Desde aquí vuelves a elegir otra versión del pensum si necesitas comparar tu plan.',
+      description: 'Desde aquí vuelves a la lista de versiones del pensum. También puedes cambiar de versión tocando el nombre de la versión, bajo la carrera.',
       side: 'bottom',
     },
   },
@@ -49,7 +49,7 @@ export const mobileTour: TourStep[] = [
     element: '[data-tour="tour-course-detail"]',
     popover: {
       title: 'Ve el detalle y mueve una materia',
-      description: 'Toca "Detalle" para ver prerrequisitos, correquisitos y, si aplica, homologación o electivas. Ahí también encuentras "Mover a otro semestre" para reubicar el curso — si el movimiento rompe un prerrequisito o el tope de créditos, verás una alerta explicando por qué.',
+      description: 'Toca el botón (i) para ver prerrequisitos, correquisitos y, si aplica, homologación o electivas. Ahí también encuentras "Mover a otro semestre" para reubicar el curso — si el movimiento rompe un prerrequisito o el tope de créditos, verás una alerta explicando por qué.',
       side: 'top',
     },
   },
@@ -57,7 +57,7 @@ export const mobileTour: TourStep[] = [
     element: '[data-tour="tour-progress"]',
     popover: {
       title: 'Sigue tu progreso',
-      description: 'Aquí ves el porcentaje y los créditos completados sobre el total de la carrera. Toca "Requisitos de grado" para ver cuáles ya cumples (CBU, CLE, idiomas…).',
+      description: 'Aquí ves el porcentaje y los créditos completados. Tócalo para ver los requisitos de grado que ya cumples (CBU, CLE, idiomas…) y tu avance por área.',
       side: 'bottom',
     },
   },
@@ -73,7 +73,7 @@ export const mobileTour: TourStep[] = [
     element: '[data-tour="tour-add-semester"]',
     popover: {
       title: 'Agrega semestres si los necesitas',
-      description: 'Al final de la lista puedes agregar un semestre adicional cuando lo necesites.',
+      description: 'Al final de la lista, o con "Agregar semestre aquí" entre dos semestres, agregas uno donde lo necesites. El menú ⋮ de cada semestre lo marca como intersemestral, lo mueve o lo elimina.',
       side: 'top',
     },
   },

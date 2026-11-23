@@ -112,34 +112,35 @@ function CourseListRow({
       role="button"
       tabIndex={0}
       title="Toca para marcar/desmarcar como completada"
-      className={`relative flex w-full items-center gap-2 rounded-xl border py-2 pl-3 pr-2 text-left transition-all ${course.transitionStatus === 'not-needed' ? 'opacity-55' : ''} ${
+      className={`relative flex w-full items-center gap-2.5 rounded-lg border py-1.5 pl-2.5 pr-1 text-left transition-all ${course.transitionStatus === 'not-needed' ? 'opacity-55' : ''} ${
         detailVisible ? 'ring-2 ring-sky-400' : ''
       } ${isDimmed ? 'opacity-45' : ''} ${isDark ? 'border-slate-800' : 'border-slate-200'}`}
       style={{ background: colors.bg }}
     >
       {leftAccent && (
         <span
-          className="absolute inset-y-1 left-0 w-1 rounded-l-xl"
+          className="absolute inset-y-1 left-0 w-1 rounded-l-lg"
           style={{ backgroundColor: leftAccent }}
           aria-hidden="true"
         />
       )}
 
       <span
-        className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold"
+        className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold"
         style={{ background: colors.border, color: '#fff' }}
         aria-hidden="true"
       >
         {STATUS_ICONS[status]}
       </span>
+      <span className="sr-only">{STATUS_LABELS[status]}:</span>
 
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
-          <span className="truncate text-[10px] font-semibold uppercase tracking-wide" style={{ color: colors.text, opacity: 0.75 }}>
+          <span className="truncate text-[11px] font-semibold tracking-wide" style={{ color: colors.text, opacity: 0.8 }}>
             {course.code}
           </span>
           {specialCount && (
-            <span className={`rounded px-1 py-0.5 text-[9px] font-bold text-white ${specialCount === 'cle' ? 'bg-purple-600' : 'bg-green-600'}`}>
+            <span className={`rounded px-1 text-[9px] font-bold leading-[14px] text-white ${specialCount === 'cle' ? 'bg-purple-600' : 'bg-green-600'}`}>
               {specialCount === 'cle' ? 'CLE' : 'ELEC'}
             </span>
           )}
@@ -150,46 +151,56 @@ function CourseListRow({
             </span>
           )}
         </div>
-        <p className="line-clamp-2 text-sm font-bold leading-tight" style={{ color: colors.text }}>
+        <p className="line-clamp-2 text-[13px] font-bold leading-tight" style={{ color: colors.text }}>
           {course.name}
         </p>
-        {badgeText && (
-          <p className="truncate text-[10px]" style={{ color: colors.text, opacity: 0.75 }}>
-            → {badgeText}
-          </p>
+        {(badgeText || transitionBadgeLabel(course)) && (
+          <div className="mt-0.5 flex flex-wrap items-center gap-1">
+            {transitionBadgeLabel(course) && (
+              <span
+                className={`rounded px-1 text-[9px] font-bold uppercase leading-[14px] ${course.transitionStatus === 'not-needed' ? 'bg-slate-500/20' : 'bg-indigo-500 text-white'}`}
+                style={course.transitionStatus === 'not-needed' ? { color: colors.text } : undefined}
+                title={course.transitionNote}
+              >
+                {transitionBadgeLabel(course)}
+              </span>
+            )}
+            {badgeText && (
+              <span className="truncate text-[10px]" style={{ color: colors.text, opacity: 0.8 }}>
+                → {badgeText}
+              </span>
+            )}
+          </div>
         )}
       </div>
 
-      <div className="flex flex-shrink-0 flex-col items-end gap-1">
-        <div className="text-right">
-          <p className="text-sm font-bold leading-none" style={{ color: colors.text }}>
-            {course.transitionStatus === 'not-needed' ? '—' : `${creditLabel} cr`}
-          </p>
-          {transitionBadgeLabel(course) && (
-            <p
-              className={`mb-0.5 inline-block rounded px-1 text-[9px] font-bold uppercase ${course.transitionStatus === 'not-needed' ? 'bg-slate-500/20' : 'bg-indigo-500 text-white'}`}
-              title={course.transitionNote}
-            >
-              {transitionBadgeLabel(course)}
-            </p>
-          )}
-          <p className="text-[9px] font-semibold uppercase tracking-wide leading-tight" style={{ color: colors.text, opacity: 0.75 }}>
-            {STATUS_LABELS[status]}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={handleDetailClick}
-          data-tour="tour-course-detail"
-          className={`min-h-[30px] rounded-md border px-2 py-1 text-[10px] font-semibold shadow-sm ${
+      <span className="flex-shrink-0 text-[13px] font-bold tabular-nums" style={{ color: colors.text }}>
+        {course.transitionStatus === 'not-needed' ? '—' : `${creditLabel} cr`}
+      </span>
+
+      {/* Area tactil de 32 px con un circulo visible mas pequeño. */}
+      <button
+        type="button"
+        onClick={handleDetailClick}
+        data-tour="tour-course-detail"
+        aria-label={detailVisible ? 'Ocultar detalle de materia' : 'Detalle de materia'}
+        aria-pressed={detailVisible}
+        title={detailVisible ? 'Ocultar detalle de materia' : 'Ver detalle de materia'}
+        className="flex h-8 w-8 flex-shrink-0 items-center justify-center"
+      >
+        <span
+          className={`flex h-6 w-6 items-center justify-center rounded-full border ${
             detailVisible
               ? 'border-sky-400 bg-sky-500 text-white'
               : (isDark ? 'border-slate-600 bg-slate-800 text-slate-200' : 'border-slate-300 bg-white text-slate-700')
           }`}
+          aria-hidden="true"
         >
-          {detailVisible ? 'Ocultar' : 'Detalle'}
-        </button>
-      </div>
+          <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 16v-4M12 8h.01" />
+          </svg>
+        </span>
+      </button>
     </div>
   )
 }

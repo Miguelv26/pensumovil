@@ -73,6 +73,9 @@ export type SemesterColumnsGridProps = {
   infoPanelCollapsed: boolean
 }
 
+// Ancho minimo de cada semestre (columna + espacio para el "+" de insertar).
+const COLUMN_MIN_WIDTH = 168
+
 /**
  * El DndContext, el grid horizontal de columnas de semestre, y el DragOverlay (la
  * tarjeta que sigue al cursor mientras se arrastra un curso). Extraido de
@@ -197,7 +200,17 @@ export default function SemesterColumnsGrid({
       onDragEnd={onDragEnd}
       onDragCancel={onDragCancel}
     >
-      <div ref={rowRef} className="relative flex min-w-max snap-x snap-mandatory touch-pan-x items-start px-1 pb-2">
+      {/* Columnas de al menos COLUMN_MIN_WIDTH que se reparten el ancho disponible: en pantallas
+          anchas caben todos los semestres sin scroll; si no caben, la fila mide lo minimo y se
+          desplaza horizontalmente. */}
+      <div
+        ref={rowRef}
+        className="relative grid items-start px-1 pb-3"
+        style={{
+          gridTemplateColumns: `repeat(${semesterOrder.length}, minmax(${COLUMN_MIN_WIDTH}px, 1fr)) auto`,
+          minWidth: semesterOrder.length * COLUMN_MIN_WIDTH + 40,
+        }}
+      >
         <AnimatePresence initial={false} mode="popLayout">
           {semesterOrder.map((semester, index) => {
             const semesterCoursesAll = laidOutCoursesBySemester[semester] ?? []
@@ -217,13 +230,13 @@ export default function SemesterColumnsGrid({
               <motion.div
                 key={semester}
                 layout
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: 'auto' }}
-                exit={{ opacity: 0, width: 0 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-                className="flex flex-shrink-0 snap-start items-start overflow-visible"
+                className="flex min-w-0 items-start overflow-visible"
               >
-                <div className={`${isCustom ? 'w-[84vw] max-w-[320px] sm:w-[280px] sm:max-w-none' : 'w-[78vw] max-w-[300px] sm:w-[220px] sm:max-w-none'}`}>
+                <div className="min-w-0 flex-1">
                   <SemesterColumn
                     semester={semester}
                     credits={semesterCredits.get(semester) ?? 0}
@@ -249,10 +262,13 @@ export default function SemesterColumnsGrid({
                   </SemesterColumn>
                 </div>
 
-                {nextSemester !== undefined && (
+                {nextSemester !== undefined ? (
                   <SemesterInsertGap
                     onInsert={() => onInsertSemesterBetween(semester, nextSemester)}
+                    theme={theme}
                   />
+                ) : (
+                  <div className="w-1.5 flex-shrink-0" aria-hidden="true" />
                 )}
               </motion.div>
             )
@@ -263,6 +279,8 @@ export default function SemesterColumnsGrid({
           onInsert={onAppendSemester}
           title="Añadir semestre al final"
           dataTour="tour-add-semester"
+          theme={theme}
+          isAppend
         />
 
         {prereqPathEdges.length > 0 && <PrereqPathOverlay rowRef={rowRef} edges={prereqPathEdges} />}
@@ -276,25 +294,39 @@ export default function SemesterColumnsGrid({
 }
 
 /**
- * Zona angosta entre dos columnas de semestre. Oculta por defecto (solo un separador fino);
- * al pasar el mouse se ensancha y revela un boton "+" para insertar un semestre nuevo justo
- * ahi. Puramente CSS (sin framer-motion) para que el boton exista siempre en el DOM y sea
- * testeable sin simular :hover; framer-motion solo anima el reacomodo de las columnas.
+ * Zona angosta entre dos columnas de semestre con un "+" para insertar un semestre nuevo justo
+ * ahi. Se ve tenue siempre (para que se descubra) y se resalta al pasar el mouse o con el foco.
+ * Puramente CSS: el boton existe siempre en el DOM y se puede probar sin simular :hover.
  */
 function SemesterInsertGap({
   onInsert,
   title = 'Insertar semestre aquí',
   dataTour,
-}: Readonly<{ onInsert: () => void; title?: string; dataTour?: string }>) {
+  theme,
+  isAppend = false,
+}: Readonly<{ onInsert: () => void; title?: string; dataTour?: string; theme: 'light' | 'dark'; isAppend?: boolean }>) {
+  const isDark = theme === 'dark'
   return (
-    <div className="group relative flex w-3 flex-shrink-0 items-start justify-center self-stretch transition-all duration-200 ease-out hover:w-10">
+    <div className={`group relative flex flex-shrink-0 justify-center self-stretch ${isAppend ? 'w-9 pl-1' : 'w-3'}`}>
+      {!isAppend && (
+        <span
+          className={`absolute inset-y-8 left-1/2 w-px -translate-x-1/2 border-l border-dashed opacity-0 transition-opacity group-hover:opacity-100 ${isDark ? 'border-indigo-400/50' : 'border-indigo-300'}`}
+          aria-hidden="true"
+        />
+      )}
       <button
         type="button"
         onClick={onInsert}
         title={title}
         aria-label={title}
         data-tour={dataTour}
-        className="mt-1 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md border border-emerald-500 bg-emerald-500 text-sm font-bold text-white opacity-0 shadow-sm transition-opacity duration-200 ease-out group-hover:opacity-100"
+        className={`relative z-10 mt-1.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-dashed text-sm font-bold leading-none transition ${
+          isAppend ? 'opacity-80' : 'opacity-35 group-hover:opacity-100 focus-visible:opacity-100'
+        } ${
+          isDark
+            ? 'border-indigo-400/70 bg-slate-900 text-indigo-200 hover:border-solid hover:bg-indigo-600 hover:text-white'
+            : 'border-indigo-300 bg-white text-indigo-600 hover:border-solid hover:border-indigo-600 hover:bg-indigo-600 hover:text-white'
+        }`}
       >
         +
       </button>
