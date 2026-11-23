@@ -45,7 +45,7 @@ const KNOWN_PENDING_MIGRATION = new Set([
 // Música (las 18 vistas de concentración): el plan oficial dibuja sus casillas de libre elección
 // (CLE-1, CLE-2) con 0 créditos, así que no llega al mínimo de 6 créditos de CLE. Además la vista de
 // Instrumento clásico trae un solo CBU libre (12 de 15 créditos de CBU; las demás vistas traen dos).
-// Ambas cosas vienen así de la fuente importada: confirmar con el plan oficial antes de corregirlas.
+// Confirmar con el plan oficial antes de corregirlas.
 const KNOWN_PENDING_MIGRATION_PREFIXES = ['artehum/musica/']
 
 function isKnownPendingMigration(datasetKey: string): boolean {

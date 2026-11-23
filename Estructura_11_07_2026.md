@@ -24,7 +24,7 @@
 
 ## 1. Visión general
 
-PensuMovil es una aplicación Next.js que permite a estudiantes de la Universidad de los Andes visualizar y planificar su pensum académico. Hoy soporta 43 carreras (73 vistas de pensum) en 11 facultades. Las 9 de Ingeniería — **ISIS** (Sistemas), **IQUI** (Química), **Civil**, **Ambiental**, **IIND** (Industrial), **IBIO** (Biomédica), **IELC** (Electrónica), **IELE** (Eléctrica) e **IMEC** (Mecánica) — son datos propios del proyecto. Las otras 34 (Administración, Economía, Ciencias, Medicina, Arquitectura y Diseño, Artes y Humanidades, Interdisciplinares, Derecho, Ciencias Sociales y Educación) se importaron de un producto de datos externo y están en Alpha: ver [`DATOS_IMPORTADOS.md`](./DATOS_IMPORTADOS.md). Ver `data/faculties/index.json` para la lista siempre actualizada.
+PensuMovil es una aplicación Next.js que permite a estudiantes de la Universidad de los Andes visualizar y planificar su pensum académico. Hoy soporta 43 carreras (73 vistas de pensum) en 11 facultades. Las 9 de Ingeniería — **ISIS** (Sistemas), **IQUI** (Química), **Civil**, **Ambiental**, **IIND** (Industrial), **IBIO** (Biomédica), **IELC** (Electrónica), **IELE** (Eléctrica) e **IMEC** (Mecánica). Las otras 34 (Administración, Economía, Ciencias, Medicina, Arquitectura y Diseño, Artes y Humanidades, Interdisciplinares, Derecho, Ciencias Sociales y Educación) están en Alpha: sus datos no se han verificado todavía contra el pensum oficial. Ver `data/faculties/index.json` para la lista siempre actualizada.
 
 **Principio de diseño central:** `data/faculties/index.json` es la única fuente de verdad sobre qué carreras, versiones y archivos existen. Todos los demás sistemas derivan de ahí — no hay listas hardcodeadas en TypeScript.
 
@@ -59,20 +59,23 @@ pensumovil/
 │   │   ├── CourseMapToolbar.tsx      # Barra de herramientas, áreas, historial
 │   │   ├── ElectiveSelectorPanel.tsx # Selector de electivas (science/engineering)
 │   │   ├── SemesterColumnsGrid.tsx   # DndContext + grid de columnas + DragOverlay
-│   │   └── PlanPrintView.tsx         # Vista de solo lectura para exportar/imprimir el plan (window.print())
+│   │   ├── PlanPrintView.tsx         # Vista de solo lectura para exportar/imprimir el plan (window.print())
+│   │   ├── AreaProgressSection.tsx   # "Avance por área" en la tarjeta de progreso
+│   │   └── OfficialPrerequisiteRule.tsx # Regla oficial de prerrequisitos en el detalle del curso
 │
 ├── data/
-│   └── faculties/
-│       ├── index.json                # ← FUENTE DE VERDAD del catálogo
-│       ├── ingenieria/
-│       │   ├── isis/                 # JSON de cursos, homologaciones, electivas ISIS
-│       │   ├── iqui/                 # JSON de cursos IQUI (5 vistas: 2021 a 2026)
-│       │   └── civil/, ambiental/, iind/, ibio/, ielc/, iele/, imec/
-│       │                             # JSON de cursos (una vista 2026 cada una, imec tiene 2)
-│       └── administracion/, economia/, ciencias/, medicina/, arqdis/, artehum/,
-│           interdisciplinar/, derecho/, ciencias-sociales/, educacion/
-│                                     # Carreras importadas: {facultad}/{carrera}/courses-{carrera}-{vista}.json
-│                                     # (ver DATOS_IMPORTADOS.md)
+│   ├── faculties/
+│   │   ├── index.json                # ← FUENTE DE VERDAD del catálogo
+│   │   ├── ingenieria/
+│   │   │   ├── isis/                 # JSON de cursos, homologaciones, electivas ISIS
+│   │   │   ├── iqui/                 # JSON de cursos IQUI (5 vistas: 2021 a 2026)
+│   │   │   └── civil/, ambiental/, iind/, ibio/, ielc/, iele/, imec/
+│   │   │                             # JSON de cursos (una vista 2026 cada una, imec tiene 2)
+│   │   └── administracion/, economia/, ciencias/, medicina/, arqdis/, artehum/,
+│   │       interdisciplinar/, derecho/, ciencias-sociales/, educacion/
+│   │                                 # {facultad}/{carrera}/courses-{carrera}-{vista}.json
+│   └── referencias/
+│       └── prerrequisitos-oficiales.json  # Reglas oficiales de prerrequisitos (Y/O), ver sección 6.4
 │
 └── lib/
     ├── catalog.ts                    # Funciones tipadas sobre index.json
@@ -88,6 +91,8 @@ pensumovil/
     ├── careerRulesetConfigRegistry.ts # Políticas declarativas por ruleset
     ├── viewRegistry.ts               # Resuelve views del catálogo a tipos tipados
     ├── graph.ts                      # Cálculo de prerrequisitos y estado de cursos
+    ├── officialPrerequisites.ts      # Reglas oficiales de prerrequisitos: parser Y/O y evaluación (ruta alternativa de desbloqueo)
+    ├── areaProgress.ts               # Créditos aprobados vs. créditos del plan por área (categoría) del pensum
     ├── useCourseLayout.ts            # Hook: layout de semestres, drag & drop, historial
     ├── storage.ts                    # Persistencia en localStorage
     ├── planShare.ts                  # Codifica/decodifica el plan (localStorage + layout) en un hash de URL compartible (usa `lz-string`)
@@ -323,7 +328,7 @@ La función `createCurriculumConfig()` recibe un objeto con estos campos y const
 
 Registro declarativo de políticas por ruleset. Agregar un nuevo ruleset aquí (junto con su entrada en `index.json`) es suficiente para que la app lo soporte.
 
-Las carreras importadas comparten la misma configuración a través del helper `importedCareerRuleset(totalCredits, creditCapPolicy?)`: tope normativo 16/18/18 y códigos de marcador unificados, cambiando solo el total de créditos. Medicina le pasa un tope propio de 27 créditos porque su plan oficial sugiere semestres más cargados.
+Las carreras fuera de Ingeniería comparten la misma configuración a través del helper `standardCareerRuleset(totalCredits, creditCapPolicy?)`: tope normativo 16/18/18 y códigos de marcador unificados, cambiando solo el total de créditos. Medicina le pasa un tope propio de 27 créditos porque su plan oficial sugiere semestres más cargados.
 
 ### 6.3 `generaleducationrequirements.ts`
 
@@ -341,6 +346,30 @@ vive en `electivesInfoRegistry.ts`:
 6. CLE (Cursos de Libre Elección), mínimo 6 créditos
 
 El test `generaleducationcompliance.test.ts` valida automáticamente todos los datasets activos contra estos requisitos usando `loadAllCoursesFromCatalog()`. El ruleset de cada dataset lo lee de `data/faculties/index.json`, así que no hay una lista manual que mantener. Los datasets con incumplimientos conocidos y documentados (IQUI 2025 precálculo y las 18 vistas de Música) están en `KNOWN_PENDING_MIGRATION` / `KNOWN_PENDING_MIGRATION_PREFIXES`.
+
+### 6.4 Prerrequisitos oficiales (`officialPrerequisites.ts`)
+
+`data/referencias/prerrequisitos-oficiales.json` trae la regla oficial de prerrequisitos de Registro
+de 517 cursos, como texto con `Y`, `O`, paréntesis y `*` (correquisito permitido), por ejemplo
+`(MATE 1203 O MATE 1204) Y FISI 1518 Y (LENG 1156 O ENGL7)`. `lib/officialPrerequisites.ts` la
+interpreta y la evalúa:
+
+- **Detalle del curso:** `OfficialPrerequisiteRule.tsx` muestra la regla y marca lo que ya cumple
+  el estudiante; los cursos que no están en el pensum salen punteados.
+- **Desbloqueo:** la regla es una **ruta alternativa**, no reemplaza la lista `prereq` del pensum.
+  Un curso queda disponible si se cumple su lista **o** su regla oficial (`calculateCourseStatuses`
+  en `lib/graph.ts`). Nunca vuelve nada más estricto, y arregla bloqueos falsos cuando el
+  estudiante aprobó otra opción de un grupo `O`.
+- Al evaluar: un curso con `*` cuenta si ya está aprobado o si se puede inscribir ahora; las
+  secciones complementarias (`MATE-1207C*`) se dan por cumplidas; los exámenes de inglés (`ENGL`,
+  `RLEC`, `INLE`, `INGL`, `RLEN`) se cumplen con la casilla `idioma-lectura-ingles` y `RDOM`
+  con `idioma-dominio`; los demás exámenes y cursos fuera del pensum no se cumplen desde el mapa.
+
+No se usa la regla oficial en lugar de la lista del pensum porque muchas reglas piden códigos
+viejos, cursos de otros programas o exámenes que no se pueden marcar en el mapa; aplicarlas de forma
+estricta bloquearía cursos que el estudiante sí puede inscribir. Límites: arrastrar cursos y el
+reordenamiento automático usan solo la lista del pensum, y la regla oficial también aplica a cursos
+cuyos prerrequisitos el estudiante editó con **Editar pensum**.
 
 ---
 
@@ -420,6 +449,8 @@ La mayoría de los tests viven en `lib/__tests__/` y corren con Vitest; `CourseM
 | `homologations.test.ts` | Carga de homologaciones y cálculo de créditos homologados |
 | `homologationService.test.ts` | `mergeHomologationMappings`, `buildInverseHomologationMap`, etc. |
 | `graph.test.ts` | `buildSubgraph` (prerrequisitos/dependientes, profundidad, ciclos) |
+| `areaProgress.test.ts` | Avance por área: suma por categoría, cursos adicionales, optativos que reemplazan una casilla y tope por área |
+| `officialPrerequisites.test.ts` | Parser de las reglas oficiales (Y/O, paréntesis, `*`, exámenes), que todas las reglas del archivo se interpreten, y que la regla oficial desbloquee alternativas sin volver nada más estricto |
 | `catalog.test.ts` | `getFaculties`, `getCareer`, rutas estáticas |
 | `electives.test.ts` | Carga y resolución de electivas científicas/de ingeniería |
 | `optionalCoursesService.test.ts` | Servicio de cursos optativos |
@@ -467,7 +498,7 @@ fueron eliminados — si ves referencias a ellos en documentación antigua, est�
 |---|---|---|
 | Strings mágicos legacy | `lib/curriculumConfig.ts` | Fallbacks que inspeccionan `viewId === 'antiguo'` o `storageKey.includes('2025')`. Se mantienen por retrocompatibilidad con localStorage existente de usuarios |
 | Tests de componentes/hooks extraídos | `lib/__tests__/`, `components/` | `CourseMap`, `OptionalCourseModal` y `ReverseHomologationModal` ya tienen tests. Siguen sin tests propios: `CourseDetailPanel`, `CourseMapToolbar`, `ElectiveSelectorPanel`, `SemesterColumn`, `SemesterColumnsGrid`, `HomologationModal`, `ElectivasInfoModal`, y los hooks `useHomologationSync`, `useCourseDragAndDrop`, `useCourseMapModals`, `useCourseNodeRenderer`, `useAreaFilter` |
-| Datos de carreras importadas sin verificar | `data/faculties/*` (fuera de `ingenieria`) | Las 34 carreras importadas están en Alpha. Música dibuja su CLE con 0 créditos e Instrumento clásico trae un CBU de menos; el tope de Medicina (27) está dimensionado a su plan. Detalle en `DATOS_IMPORTADOS.md` |
+| Datos de carreras sin verificar | `data/faculties/*` (fuera de `ingenieria`) | Las 34 carreras fuera de Ingeniería están en Alpha. Música dibuja su CLE con 0 créditos (excepción documentada en `generaleducationcompliance.test.ts`) e Instrumento clásico trae un CBU de menos; el tope de Medicina (27) está dimensionado a su plan y falta confirmar el real |
 | Scraper de electivas sin alertas | `Scripts/update-electivas-reguladas.mjs` | Sí tiene manejo de errores real (valida `res.ok`, falla si no extrae ninguna sección de electivas), pero si el HTML de origen cambia sutilmente y el scraping "funciona" con datos parciales o vacíos, no hay notificación de fallo en el workflow de GitHub Actions |
 
 ### Backlog de producto

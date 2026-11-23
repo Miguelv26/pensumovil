@@ -11,6 +11,10 @@
 7. Alternar tema visual.
 8. Exportar o compartir el plan.
 9. Buscar un curso del mapa por código o nombre y saltar a él (`components/course-map/CourseSearch.tsx`).
+10. Elegir entre 43 carreras de 11 facultades.
+11. Ver la regla oficial de prerrequisitos de un curso y desbloquearlo con cualquier alternativa
+    que acepte Registro (`lib/officialPrerequisites.ts`).
+12. Ver cuántos créditos lleva en cada área del pensum (`lib/areaProgress.ts`).
 
 ## Pendiente / mejoras
 

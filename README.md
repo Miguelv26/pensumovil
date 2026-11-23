@@ -39,8 +39,7 @@ Vistas de Ingeniería:
 - `ingenieria/civil`, `ambiental`, `iind`, `ibio`, `ielc`, `iele`: `2026`
 - `ingenieria/imec`: `2026-precalculo`, `2026-diferencial`
 
-Las carreras fuera de Ingeniería se importaron de un producto de datos externo y están en Alpha;
-origen, conversión y datos pendientes de confirmar en `DATOS_IMPORTADOS.md`.
+Las carreras marcadas `(Alpha)` todavía no se han verificado contra el pensum oficial.
 
 Fuente de verdad: `data/faculties/index.json` (esta lista puede quedar desactualizada; ese archivo nunca miente).
 
@@ -51,6 +50,9 @@ Fuente de verdad: `data/faculties/index.json` (esta lista puede quedar desactual
 - Carga de cursos: `lib/curriculum.ts`
 - Carga de homologaciones: `lib/homologations.ts`
 - Configuración curricular: `lib/curriculumConfig.ts`
+- Prerrequisitos oficiales de Registro (con alternativas `O`): `lib/officialPrerequisites.ts` +
+  `data/referencias/prerrequisitos-oficiales.json`
+- Avance por área de la tarjeta de progreso: `lib/areaProgress.ts`
 - UI principal: `components/PensumShell.tsx`, `components/CourseMap.tsx`
 
 ## Desarrollo
@@ -131,11 +133,9 @@ El workflow quedó configurado para:
 ## Agregar o editar una carrera
 
 - Guía operativa: `AGREGAR_CARRERA.md`
-- Carreras importadas (origen y datos pendientes): `DATOS_IMPORTADOS.md`
 
 ## Documentos útiles
 
 - Inicio rápido: `QUICK_START.md`
 - Estructura actual: `Estructura_11_07_2026.md`
-- Carreras importadas: `DATOS_IMPORTADOS.md`
 - Detalle del scraper de electivas: `GUIA_SUCCION_ELECTIVAS_REGULADAS.md`

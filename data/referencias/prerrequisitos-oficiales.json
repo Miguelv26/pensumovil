@@ -1,0 +1,3106 @@
+{
+  "cursos": {
+    "CBCC-1177": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ESCR 1101 O LENG 1511 O LITE 1621 O LENG 1501 O LITE 1611",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "GEOC-2305": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " GEOC 1006 Y (QUIM 1103 O (QUIM 1101 Y QUIM 1102)   )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "ICYA-2021": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1203 O MATE 1204) Y (FISI 1009 O FISI 1018 O FISI 1518) Y ICYA 1110 Y (LENG 1512 O LITE 1622 O ESCR 1102* O ESPA 2999*)",
+      "correquisito_codigo": "ICYA-2021T",
+      "creditos_oficiales": 3
+    },
+    "ECON-1501": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "ECON-1501C",
+      "creditos_oficiales": 3
+    },
+    "MEDI-3440": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3114 Y MEDI 3423 Y MEDI 3424 Y MEDI 3425 Y MEDI 3426 Y MEDI 3427 Y MEDI 3430 Y DERE 1300 Y (LENG 3999 O LENG 1106 O LENG 1161 O LENG 1162 O LENG 2118 O LENG 2176 O RDOM1 ) Y MEDI 3443",
+      "correquisito_codigo": "MEDI-3437",
+      "creditos_oficiales": 4
+    },
+    "QUIM-3607": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 2622",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "ADMI-3110": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ADMI 1590 O ADMI 1591 O ADMI 1592",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "GEOC-3606": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1538 O FISI 1038) Y (FISI 2528 O FISI 2028 O GEOC 3910) Y GEOC 3603",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "ADMI-1190": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ISIS-3007": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ISIS 3204 O ISIS 2311) Y (ISIS 2007 O IIND 3312) Y (ISIS 2203 O ISIS 1311) Y ISIS 2503 Y ISIS 2403 Y (ISIS 2304 O ISIS 1511) Y (ISIS 1105 O ISIS 2112) Y (ISIS 1106 O ISIS 2111) Y MATE 1207 Y (IIND 2106 O (MATE 2510 Y MATE 3520) O (MATE 1252 Y MATE 1506)   ) Y (IIND 2401 O ADMI 2204) Y FISI 1528 Y (LENG 1156 O LENG 3001 O RLEC1  O RLEN1  O INGL4  O ENGL7 ) Y (ESCR 1102 O LITE 1622 O LENG 1512)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IIND-2111": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ISIS 1221",
+      "correquisito_codigo": "IIND-2111T",
+      "creditos_oficiales": 3
+    },
+    "LENG-3057": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 2235 Y LENG 3055*) O (FRLE6  Y LENG 3055*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ESCR-1102": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ESCR 1101*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "ICYA-3401": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ICYA 2401 Y ICYA 2001 Y IIND 2106 Y (LENG 1156 O ENGL7  O RLEC1 ) Y (LITE 1622 O ESCR 1102 O ESPA 2999)",
+      "correquisito_codigo": "ICYA-3401T",
+      "creditos_oficiales": 3
+    },
+    "ECON-1701": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "ECON-1701C",
+      "creditos_oficiales": 3
+    },
+    "DECA-1001": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "MUSI-3375": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "ECON-3501": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ECON 3311 O ECON 3321 O ECON 2301) Y (ECON 2112 O ECON 2122 O ECON 2106 O ECON 2101) Y (ECON 2211 O ECON 2221 O ECON 2203) Y ECON 1501",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MATE-1252": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1203 O MATE 1204 O MATE 1212)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-3042": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 2175 Y LENG 3040*) O (INLE6  Y LENG 3040*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MUSI-1306": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MUS070.0  O MUSI 1000",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IMEC-3714": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IMEC 1503 O IMEC 1004 O IMEC 1505) Y IMEC 2700 Y (IMEC 2522 O IMEC 2520 O ICYA 1117) Y (IMEC 2202 O IMEC 2320 O (IQUI 2101 Y IQUI 2102)   ) Y IMEC 2540 Y IMEC 1410 Y IIND 2106 Y MATE 2301 Y (   (IIND 2401 Y IELE 2300*) O (IIND 2401* Y IELE 2300)   ) Y (   (IMEC 2203 Y (IMEC 2543* O IMEC 2411* O IMEC 3345* O IMEC 3532* O (IMEC 3461* O IMEC 3460*)   )   ) O (IMEC 2543 Y (IMEC 2203* O IMEC 2411* O IMEC 3345* O IMEC 3532* O (IMEC 3461* O IMEC 3460*)   )   ) O (IMEC 2411 Y (IMEC 2203* O IMEC 2543* O IMEC 3345* O IMEC 3532* O (IMEC 3461* O IMEC 3460*)   )   ) O (IMEC 3345 Y (IMEC 2203* O IMEC 2543* O IMEC 2411* O IMEC 3532* O (IMEC 3461* O IMEC 3460*)   )   ) O (IMEC 3532 Y (IMEC 2203* O IMEC 2543* O IMEC 2411* O IMEC 3345* O (IMEC 3461* O IMEC 3460*)   )   ) O (   (IMEC 3461 O IMEC 3460) Y (IMEC 2203* O IMEC 2543* O IMEC 2411* O IMEC 3345* O IMEC 3532*)   )   )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "DCHO-1208": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "MEDI-3439": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3114 Y MEDI 3423 Y MEDI 3424 Y MEDI 3425 Y MEDI 3426 Y MEDI 3427 Y MEDI 3430 Y DERE 1300 Y (LENG 3999 O LENG 1106 O LENG 1161 O LENG 1162 O LENG 2118 O LENG 2176 O RDOM1 ) Y MEDI 3443",
+      "correquisito_codigo": "MEDI-3437",
+      "creditos_oficiales": 4
+    },
+    "LENG-2235": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 2232 Y LENG 2234) O FRLE5 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "BIOL-1327": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "BIOL-1327C",
+      "creditos_oficiales": 3
+    },
+    "MEDI-3425": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3416 Y MEDI 3417 Y MEDI 3446 Y MEDI 3447 Y (MEDI 3500 O MEDI 3501 O MEDI 3502 O MEDI 3503 O MEDI 3504)",
+      "correquisito_codigo": "MEDI-3423",
+      "creditos_oficiales": 1
+    },
+    "DCHO-1206": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "DCHO-1210": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ADMI-3107": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ADMI 1603 O ADMI 2606) Y ADMI 2302 Y (ADMI 2403 O IIND 2203 O IIND 2206 O IIND 3221) Y (ADMI 2204 O IIND 2401) Y (ADMI 3502 O IIND 3311)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IIND-2112": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IIND 2106 Y MATE 1207",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ADMI-1592": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "DCHO-1101": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-1104": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "QUIM-1103",
+      "creditos_oficiales": 0
+    },
+    "DISO-1000": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 0
+    },
+    "ISIS-1226": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ISIS 1225",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-2305": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 2304 Y LENG 2306) O ALLE4 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-2310": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1022 O FISI 1028) Y (FISI 1023 O FISI 1029) Y (MEDI 1105 O MEDI 1205) Y (MEDI 1106 O MEDI 1202) Y MEDI 1210 Y MEDI 1212 Y MEDI 1216 Y (MEDI 1214 O MEDI 1307 O MBIO 2502 O MBIO 3502) Y MEDI 2111*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "MATE-1102": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IELE-2100": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IELE 1002 O IELE 1006 O IELE 1010) Y (MATE 2210* O MATE 2211*) Y (FISI 1028 O FISI 1528*) Y (ESCR 1102 O LENG 1512)",
+      "correquisito_codigo": "IELE-2100L",
+      "creditos_oficiales": 3
+    },
+    "MEDI-3423": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3416 Y MEDI 3417 Y MEDI 3446 Y MEDI 3447 Y (MEDI 3500 O MEDI 3501 O MEDI 3502 O MEDI 3503 O MEDI 3504)",
+      "correquisito_codigo": "MEDI-3424",
+      "creditos_oficiales": 1
+    },
+    "ARTE-1161": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "MUSI-1026": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "DATA-1002": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (   (MATE 1201 O MATE1  O MATS1 ) Y DATA 1001 Y ISIS 1221   )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ADMI-2204": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ADMI 1203",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ARQT-2602": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ARQT 2101 O ARQU 2110) Y (ARQT 2102 O ARQU 2111) Y (ARQT 2103 O ARQU 2112) Y (ARQT 2104 O ARQU 2113)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "DCHO-1203": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ADMI-1606": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "ADMI-1203": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " CONT 1412 O ADMI 1412",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IELE-2500": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1207* O MATE 1208* O MATE 1257*",
+      "correquisito_codigo": "IELE-2500L",
+      "creditos_oficiales": 3
+    },
+    "ADMI-2403": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IIND 2107 O MATE 1506 O IIND 2112 O ECON 2301 O MATE 1509 O ECON 3311 O ECON 3321",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ADMI-1412": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-2022": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " LENG 1907",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ISIS-1221": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-3447": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3410 Y MEDI 3411 Y MEDI 3412 Y MEDI 3413 Y MEDI 3448",
+      "correquisito_codigo": "MEDI-3416",
+      "creditos_oficiales": 1
+    },
+    "IIND-2206": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IIND 2201 O (IIND 2205 Y (IIND 2103 O IIND 2501)   )",
+      "correquisito_codigo": "IIND-2206T",
+      "creditos_oficiales": 3
+    },
+    "ADMI-1403": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ADMI 1301 O ISIS 1221",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "DCHO-1209": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "MEDI-2300": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MBIO 1100 O MBIO 2104) Y MBIO 2310",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-3418": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3410 Y MEDI 3411 Y MEDI 3412 Y MEDI 3413 Y MEDI 3448",
+      "correquisito_codigo": "MEDI-3416",
+      "creditos_oficiales": 1
+    },
+    "ISIS-1611": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ISIS 1225 Y (MATE 1203 O MATE 1204) Y (ESCR 1102* O CCOM 1000*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IIND-2304": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (   (MATE 1214 O MATE 1215) Y (MATE 1105 O MATE 1106) Y (IIND 1000 O ISIS 1001 O ICYA 1001 O ICYA 1113 O ICYA 1114 O IMEC 1000 O IQYA 1031 O IBIO 1010 O IALI 1031 O IQUI 1031 O IELE 1218 O IELE 1000 O IELE 1118)   ) O (EGOB 1601 Y MATE 1254)",
+      "correquisito_codigo": "IIND-2304T",
+      "creditos_oficiales": 3
+    },
+    "IQYA-2031": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IQUI 2102 O IQYA 2111 O IQYA 2120) Y (IQYA 2121* O IQYA 2110) Y (ESCR 1102 O LENG 1512 O LENG 1501 O LITE 1622 O LITE 1611) Y (IQYA 2021 O IQUI 2021)",
+      "correquisito_codigo": "IQYA-2031T",
+      "creditos_oficiales": 3
+    },
+    "MEDI-3442": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3114 Y MEDI 3423 Y MEDI 3424 Y MEDI 3425 Y MEDI 3426 Y MEDI 3427 Y MEDI 3430 Y DERE 1300 Y (LENG 3999 O LENG 1106 O LENG 1161 O LENG 1162 O LENG 2118 O LENG 2176 O RDOM1 ) Y MEDI 3443",
+      "correquisito_codigo": "MEDI-3437",
+      "creditos_oficiales": 4
+    },
+    "NADI-2401": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (NADI 1401 O CPER 1402 O CPER 1401)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-3113": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3112",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "MATE-3420": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 2201 Y (LENG 2999 O LENG 1103 O LENG 1156 O LENG 3001 O INGL4  O ENGL7  O INLE4  O INLE5  O RLEC1  O RLEN1 )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IMEC-1410": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "IMEC-1410L",
+      "creditos_oficiales": 3
+    },
+    "IBIO-3670": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IBIO 2240 O IBIO 2340) Y (LENG 1156 O LENG 2999 O INGL4  O ENGL7  O RLEC1  O RLEN1 )",
+      "correquisito_codigo": "IBIO-3670L",
+      "creditos_oficiales": 3
+    },
+    "ECON-1307": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ISIS 1221",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "IELE-3106": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IELE 2100 Y (LENG 2999 O LENG 1156 O ENGL7  O RLEC1 ) Y (MATE 1207 O MATE 1208 O MATE 1257) Y (FISI 1029 O FISI 1528)",
+      "correquisito_codigo": "IELE-3106L",
+      "creditos_oficiales": 2
+    },
+    "CCDE-1101": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MATE-2303": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1207 O MATE 1208",
+      "correquisito_codigo": "MATE-2303C",
+      "creditos_oficiales": 3
+    },
+    "DCHO-1102": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " DCHO 1101",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "ARTE-1164": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ARTE 1000 O DISO 1000",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "ARTE-3607": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 2999 O LENG 1103 O LENG 1156 O LENG 3001 O INGL4  O ENGL7  O INLE4  O INLE5  O RLEC1  O RLEN1 ) Y DERE 1300 Y ARTE 3130",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "LENG-2109": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 1172 Y LENG 2107*) O (INLE3  Y LENG 2107*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "BIOL-2204": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MBIO 1100 Y (BIOL 1300 O MBIO 1102)",
+      "correquisito_codigo": "BIOL-2204L",
+      "creditos_oficiales": 3
+    },
+    "MEDI-3412": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3406 Y MEDI 3407",
+      "correquisito_codigo": "MEDI-3411",
+      "creditos_oficiales": 1
+    },
+    "MEDI-3424": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3416 Y MEDI 3417 Y MEDI 3446 Y MEDI 3447 Y (MEDI 3500 O MEDI 3501 O MEDI 3502 O MEDI 3503 O MEDI 3504)",
+      "correquisito_codigo": "MEDI-3292",
+      "creditos_oficiales": 2
+    },
+    "MBIO-2310": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "MBIO-2310P",
+      "creditos_oficiales": 3
+    },
+    "LENG-2933": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " LENG 1906",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "HART-1109": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "DISO-3199": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (DISE 1000 O DISO 1000 O ARQU 1000 O ARQT 1000) Y (LENG 1156 O ENGL7  O RLEC1  O RLEN1 ) Y (DISO 3111 O DISO 3112 O DISO 3113 O DISO 3114 O DISO 3115 O DISO 3116 O DISO 3117 O DISO 3118 O DISO 3119 O DISO 3120 O DISO 3121 O DISO 3190 O DISO 3211 O DISO 3221 O DISO 3231 O DISO 3232 O MDIS 4105)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "ADMI-2801": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ADMI 2207 O ADMI 1190 O BIOL 1327",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ADMI-3122": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ADMI 1603 O ADMI 2606) Y ADMI 2302 Y (ADMI 2403 O IIND 2203 O IIND 2206 O IIND 3221) Y (ADMI 2204 O IIND 2401) Y (ADMI 3502 O IIND 3311)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "FISI-1518": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1100 Y (MATE 1203* O MATE 1204*)   ) O (FISI 1502* Y (MATE 1203* O MATE 1204*)   ) O MATE 1203 O MATE 1204",
+      "correquisito_codigo": "FISI-1518P",
+      "creditos_oficiales": 3
+    },
+    "MATE-1203": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1201 O MATE1  O MATS1 ) Y MATE 1203C*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MATE-1254": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1201 O MATE1  O MATS1 )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ECON-1502": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IELE-3102": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IELE 2100 Y (MATE 1207 O MATE 1208 O MATE 1257) Y (MATE 2210 O MATE 2211)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ISIS-2112": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IIND 2106 O (MATE 2510 Y MATE 3520) O (MATE 1252 Y MATE 1506) O (MATE 1252 Y MATE 2509)   ) Y ISIS 1226 Y (ISIS 1107 O ISIS 1104 O MATE 1102)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-3438": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3114 Y MEDI 3423 Y MEDI 3424 Y MEDI 3425 Y MEDI 3426 Y MEDI 3427 Y MEDI 3430 Y DERE 1300 Y (LENG 3999 O LENG 1106 O LENG 1161 O LENG 1162 O LENG 2118 O LENG 2176 O RDOM1 ) Y MEDI 3443",
+      "correquisito_codigo": "MEDI-3437",
+      "creditos_oficiales": 4
+    },
+    "ECON-2221": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "ECON-2221C",
+      "creditos_oficiales": 3
+    },
+    "ISIS-2211": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ISIS 1226 Y (ISIS 2304 O ISIS 1511)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MATE-3101": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 2101",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IMEC-1543": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1201 O MATE1  O MATS1 ",
+      "correquisito_codigo": "IMEC-1543L",
+      "creditos_oficiales": 3
+    },
+    "ECON-3322": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ECON 3311 O ECON 3321 O ECON 2301",
+      "correquisito_codigo": "ECON-3322C",
+      "creditos_oficiales": 3
+    },
+    "QUIM-1511": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 1510 Y QUIM 1112",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "NADI-1201": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (NADI 1100 O CPER 1100)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "CPOL-1100": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MUSI-2305": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MUSI 2304 O MUSI 1204",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ADMI-2302": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IIND 2107 O MATE 1506 O IIND 2112 O ECON 2301 O MATE 1509 O ECON 3311 O ECON 3321) Y ADMI 2301",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "DCHO-2102": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " DCHO 2101",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "ADMI-3502": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ADMI 2501",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MATE-1207": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (   (   (MATE 1214 O MATE 1215) Y (MATE 1105 O MATE 1106)   ) O (MATE 1253 Y MATE 2711 Y MATE 1252)   ) Y MATE 1207C*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "DCHO-1205": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IIND-2502": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IIND 2106 Y MATE 1207 Y ISIS 1221 Y ESCR 1102 Y (LENG 2999 O LENG 1156 O ENGL7  O INLE4  O RLEC1  O RLEN1 )",
+      "correquisito_codigo": "IIND-2502T",
+      "creditos_oficiales": 3
+    },
+    "DCHO-1103": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " DCHO 1102",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "MEDI-1227": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 1222 Y MEDI 1209 Y MEDI 1101 Y MEDI 1208",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-2240": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 2232 Y LENG 2235*) O (FRLE5  Y LENG 2235*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "DCHO-1201": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-3410": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3406 Y MEDI 3407",
+      "correquisito_codigo": "MEDI-3411",
+      "creditos_oficiales": 1
+    },
+    "BIOL-2205": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ISIS 1221",
+      "correquisito_codigo": "BIOL-2205L",
+      "creditos_oficiales": 4
+    },
+    "LENG-3056": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 3055 Y LENG 3057) O FRLE7 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-3448": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3406 Y MEDI 3407",
+      "correquisito_codigo": "MEDI-3411",
+      "creditos_oficiales": 1
+    },
+    "MATE-2210": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1207* O MATE 1208*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "ADMI-2604": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "IIND-3010": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IIND 2001 O IIND 2201) Y IIND 2401 Y (IIND 2501 O IIND 2103) Y (IIND 2304 O IIND 2301) Y (IIND 2112 O IIND 2107) Y (IIND 2205 O IIND 2202) Y (LENG 2999 O LENG 1156 O ENGL7  O RLEC1 )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-2518": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 1618",
+      "correquisito_codigo": "QUIM-2519",
+      "creditos_oficiales": 2
+    },
+    "IIND-2501": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1105 Y (IIND 2109 O IIND 2111)",
+      "correquisito_codigo": "IIND-2501T",
+      "creditos_oficiales": 3
+    },
+    "ISIS-1225": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ISIS 1221 O ISIS 1222) Y (MATE 1201 O MATE1  O MATS1 )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "FISI-1558": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1214 O MATE 1215) Y ISIS 1221",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IMEC-1505": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "IMEC-1505L",
+      "creditos_oficiales": 3
+    },
+    "MEDI-3441": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3114 Y MEDI 3423 Y MEDI 3424 Y MEDI 3425 Y MEDI 3426 Y MEDI 3427 Y MEDI 3430 Y DERE 1300 Y (LENG 3999 O LENG 1106 O LENG 1161 O LENG 1162 O LENG 2118 O LENG 2176 O RDOM1 ) Y MEDI 3443",
+      "correquisito_codigo": "MEDI-3437",
+      "creditos_oficiales": 4
+    },
+    "ADMI-2501": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ARQT-3101": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (   (ARQT 2201 Y ARQT 2202 Y ARQT 2203 Y ARQT 2204) O (ARQT 2205 Y ARQT 2202 Y ARQT 2203 Y ARQU 2204) O (ARQT 2201 Y ARQT 2205 Y ARQT 2203 Y ARQT 2204) O (ARQT 2201 Y ARQT 2202 Y ARQT 2205 Y ARQT 2204) O (ARQT 2201 Y ARQT 2202 Y ARQT 2203 Y ARQT 2205)   ) Y (LENG 2999 O LENG 1103 O LENG 1156 O LENG 3001 O INGL4  O ENGL7  O INLE4  O INLE5  O RLEC1  O RLEN1 )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 6
+    },
+    "IIND-2401": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1203 O MATE 1204) Y (   (   (IIND 2400 O IIND 2405) Y (ECON 2106 O ECON 2108)   ) O ICYA 1113 O ISIS 1001 O IELE 1000 O IGEN 1001 O IMEC 1000 O IQUI 1001 O ICYA 1114 O ICYA 1001 O IBIO 1000 O IBIO 1010 O IBIO 1100 O IALI 1031 O IQUI 1031 O IQYA 1031 O IELE 1218 O IELE 1118)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ADMI-2554": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1509 O MATE 1506 O ECON 3321 O IIND 2112 O IIND 2107",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "DCHO-1207": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-3112": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3111",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "ADMI-1602": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "IIND-2106": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1214 O MATE 1215) Y (MATE 1105 O MATE 1106)",
+      "correquisito_codigo": "IIND-2106T",
+      "creditos_oficiales": 3
+    },
+    "FISI-1528": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " FISI 1518 O (FISI 1018 Y FISI 1019) O (FISI 1012 Y FISI 1013)",
+      "correquisito_codigo": "FISI-1528P",
+      "creditos_oficiales": 3
+    },
+    "MEDI-3446": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3410 Y MEDI 3411 Y MEDI 3412 Y MEDI 3413 Y MEDI 3448",
+      "correquisito_codigo": "MEDI-3416",
+      "creditos_oficiales": 1
+    },
+    "MATE-1214": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1203 O MATE 1204 O MATE 1212) Y MATE 1214C*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "FISI-2526": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ISIS 1221 Y (MATE 1105 O MATE 1106)",
+      "correquisito_codigo": "FISI-2526C",
+      "creditos_oficiales": 3
+    },
+    "IIND-1000": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MATE-1253": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1203 O MATE 1204 O MATE 1212 O MATE 1214* O MATE 1254) Y MATE 1253C*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "BIOL-2308": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " BIOL 1300",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-2107": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1022 O FISI 1028) Y (FISI 1023 O FISI 1029) Y MEDI 1105",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "MEDI-3416": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3410 Y MEDI 3411 Y MEDI 3412 Y MEDI 3413 Y MEDI 3448 Y (MEDI 3416S* O MEDI 3416B* O MEDI 3416I*) Y (MEDI 3416P* O MEDI 3416O* O MEDI 3416C*)",
+      "correquisito_codigo": "MEDI-3416F",
+      "creditos_oficiales": 6
+    },
+    "IELE-3200": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IELE 2206",
+      "correquisito_codigo": "IELE-3200L",
+      "creditos_oficiales": 3
+    },
+    "LITE-2104": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " LITE 2102",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-3430": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3422",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "ISIS-1001": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ICYA-1025": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1203 O MATE 1204",
+      "correquisito_codigo": "ICYA-1025L",
+      "creditos_oficiales": 3
+    },
+    "IBIO-2099": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "IBIO-2099L",
+      "creditos_oficiales": 3
+    },
+    "ICYA-2002": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " FISI 1018 O FISI 1518",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IIND-2205": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1201 O MATE1  O MATS1 ) Y (IIND 2111 O IIND 2109)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MATE-2711": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1209 O MATE 1207 O MATE 1208 O MATE 1257 O MATE 1253) Y (MATE 1214 O MATE 1215 O MATE 1252)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ECON-2107": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "ECON-2107C",
+      "creditos_oficiales": 3
+    },
+    "MUSI-2306": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MUSI 1307 O MUSI 1206",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ARTE-1508": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ARTE 1000",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "ISIS-1311": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ISIS 1226",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "EDUC-2011": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " EDUC 2007 Y EDUC 2201",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IELE-2002": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IELE 1002 O IELE 1006 O IELE 1010) Y (MATE 1207 O MATE 1208 O MATE 1257) Y (MATE 2210* O MATE 2211*) Y (FISI 1028 O FISI 1528)",
+      "correquisito_codigo": "IELE-2002L",
+      "creditos_oficiales": 3
+    },
+    "QUIM-1103": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "QUIM-1103C",
+      "creditos_oficiales": 3
+    },
+    "ARQT-2601": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ARQT 2101 O ARQU 2110) Y (ARQT 2102 O ARQU 2111) Y (ARQT 2103 O ARQU 2112) Y (ARQT 2104 O ARQU 2113)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IELE-2202": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IELE 1200",
+      "correquisito_codigo": "IELE-2202L",
+      "creditos_oficiales": 2
+    },
+    "IBIO-3580": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IBIO 2670 O IELE 1010 O FISI 1860 O FISI 2560 O (IELE 1002 Y IELE 3206) O IELE 1006) Y (MATE 2303 O MATE 2301) Y (IBIO 2340 O IBIO 2240) Y (IBIO 2102 O MEDI 1211) Y (LENG 2999 O LENG 1156 O ENGL7  O INLE4  O RLEC1  O RLEN1 )",
+      "correquisito_codigo": "IBIO-3580L",
+      "creditos_oficiales": 3
+    },
+    "ADMI-2555": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ADMI 1301 O ISIS 1221) Y (ADMI 1402 O ADMI 1403 O IIND 2111 O IIND 2109)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "ISIS-3311": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ISIS 3204 O ISIS 2311) Y (ISIS 2503 O ISIS 2212) Y (ISIS 2304 O ISIS 1511) Y (LENG 1156 O LENG 3001 O RLEC1  O RLEN1  O INLE4  O INLE5  O INGL4  O ENGL7 ) Y (ESCR 1102 O LITE 1622 O LENG 1512)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MUSI-1020": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "ADMI-3701": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "DCHO-1202": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-2313": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 2108 Y MEDI 2301",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "MATE-3804": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 3906 O (MATE 3904 Y MATE 3905 Y MATE 3801) O (MATE 3904 Y MATE 3905) O (MATE 3904 Y MATE 3801) O MATE 3904",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IELE-1218": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "IELE-1218L",
+      "creditos_oficiales": 3
+    },
+    "MEDI-2304": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 2301 Y MEDI 2108",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "FISI-2560": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " FISI 1049 O FISI 1549",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ARQT-3910": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ARQT 3921* Y (LENG 2999 O LENG 1103 O LENG 1156 O LENG 3001 O INGL4  O ENGL7  O INLE4  O INLE5  O RLEC1  O RLEN1 ) Y UNIT1 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 6
+    },
+    "QUIM-1311": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 1112 Y QUIM 1310",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "MATE-2301": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1207 O MATE 1208)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-2311": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 2108 Y MEDI 2301",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "FISI-3152": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " FISI 3010 O FISI 3515",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "FISI-1548": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1528 O (FISI 1028 Y FISI 1029)   ) Y (MATE 1214 O MATE 1215)",
+      "correquisito_codigo": "FISI-1548C",
+      "creditos_oficiales": 3
+    },
+    "MATE-1105": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1203 O MATE 1204 O MATE 1212) Y MATE 1105C*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "NADI-2706": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "CPOL-2602": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "MEDI-3426": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3410 Y MEDI 3411 Y MEDI 3412 Y MEDI 3413 Y MEDI 3448",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "MATE-2509": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (   (MATE 2510 O IIND 2106) Y (MATE 1207 O MATE 1208)   ) O (MATE 1252 Y (   (   (MATE 1105 O MATE 1106) Y MATE 1207) O MATE 1253)   )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "ADMI-2301": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MUSI-1307": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MUSI 1306 O MUSI 1205",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ECON-2108": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "ECON-2108C",
+      "creditos_oficiales": 3
+    },
+    "MEDI-3437": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3114 Y MEDI 3423 Y MEDI 3424 Y MEDI 3425 Y MEDI 3426 Y MEDI 3427 Y MEDI 3430 Y DERE 1300 Y (LENG 3999 O LENG 1106 O LENG 1161 O LENG 1162 O LENG 2118 O LENG 2176 O RDOM1 ) Y MEDI 3443",
+      "correquisito_codigo": "MEDI-3438",
+      "creditos_oficiales": 4
+    },
+    "MATE-3410": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 2201",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "EDUC-2202": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " EDUC 2201",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "QUIM-1110": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "QUIM-1110C",
+      "creditos_oficiales": 3
+    },
+    "ICYA-2026": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ICYA 2101 O ICYA 2021) Y (ICYA 2401 O ICYA 2412)",
+      "correquisito_codigo": "ICYA-2026L",
+      "creditos_oficiales": 3
+    },
+    "MEDI-3407": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 2303 Y MEDI 2304 Y MEDI 2305 Y MEDI 2306 Y MEDI 2307 Y MEDI 2308 Y MEDI 2309 Y MEDI 2310 Y (MEDI 2110 O MEDI 2112) Y MEDI 2311* Y MEDI 2312* Y MEDI 2313*",
+      "correquisito_codigo": "MEDI-3406",
+      "creditos_oficiales": 6
+    },
+    "IMEC-2522": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IMEC 1543 O ICYA 1116) Y (MATE 1203 O MATE 1204) Y (MATE 1215* O MATE 1214*)",
+      "correquisito_codigo": "IMEC-2522L",
+      "creditos_oficiales": 3
+    },
+    "MEDI-3422": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3112",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "ICYA-3003": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IIND 2401 Y (MATE 1207 O MATE 1208) Y (LENG 1156 O ENGL7  O RLEC1 )",
+      "correquisito_codigo": "ICYA-3003T",
+      "creditos_oficiales": 3
+    },
+    "ECON-3223": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ECON 3212 O ECON 3222 O ECON 2201) Y (ECON 3311 O ECON 3321 O ECON 2301)",
+      "correquisito_codigo": "ECON-3223C",
+      "creditos_oficiales": 3
+    },
+    "FISI-1211": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " FISI 1210*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "IMEC-1000": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "IMEC-1000T",
+      "creditos_oficiales": 3
+    },
+    "ECON-1006": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "ECON-1006C",
+      "creditos_oficiales": 3
+    },
+    "ADMI-1301": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "DERE-1202": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "EDUC-2007": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "ISIS-2411": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IIND 2401 O ADMI 2204) Y (ISIS 1221 O ISIS 1222)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-2312": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 2108 Y MEDI 2301",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "FISI-2632": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1528 O (FISI 1028 Y FISI 1029)   ) Y (FISI 2007 O FISI 2507)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ECON-1001": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "ECON-1001C",
+      "creditos_oficiales": 3
+    },
+    "ICYA-2401": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 1156 O ENGL7  O RLEC1 ) Y (MATE 1214 O MATE 1215) Y (FISI 1018 O FISI 1518)",
+      "correquisito_codigo": "ICYA-2401L",
+      "creditos_oficiales": 3
+    },
+    "IELE-1081": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "ADMI-2559": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ADMI 1301 O ISIS 1221) Y (ADMI 1402 O ADMI 1403 O IIND 2111 O IIND 2109)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "NADI-2704": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "QUIM-1618": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 1301 O QUIM 1303 O QUIM 1105",
+      "correquisito_codigo": "QUIM-1618C",
+      "creditos_oficiales": 3
+    },
+    "MEDI-3411": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3406 Y MEDI 3407",
+      "correquisito_codigo": "MEDI-3410",
+      "creditos_oficiales": 6
+    },
+    "IQYA-1031": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "IQYA-1031L",
+      "creditos_oficiales": 3
+    },
+    "ISIS-2111": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ISIS 1226 Y (ISIS 1107 O ISIS 1104 O MATE 1102)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ADMI-3405": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "NADI-1608": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "IELE-2009": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ISIS 1221 Y MATE 1207",
+      "correquisito_codigo": "IELE-2009L",
+      "creditos_oficiales": 3
+    },
+    "HIST-1110": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "NADI-3991": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "LENG-2175": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 2108 Y LENG 2110) O INLE5 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ISIS-2611": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IIND 2106 O (MATE 2510 Y MATE 3520) O (MATE 1252 Y MATE 1506)   ) Y (ISIS 2304 O ISIS 1511)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "CPOL-1000": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IELE-1002": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1203 O MATE 1204",
+      "correquisito_codigo": "IELE-1002L",
+      "creditos_oficiales": 3
+    },
+    "ISIS-2212": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ISIS 2603 O ISIS 2211) Y (ISIS 2304 O ISIS 1511)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IELE-3018": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IELE 2218",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MATE-2211": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1207 O MATE 1208",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-3427": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3416 Y MEDI 3417 Y MEDI 3446 Y MEDI 3447 Y (MEDI 3500 O MEDI 3501 O MEDI 3502 O MEDI 3503 O MEDI 3504)",
+      "correquisito_codigo": "MEDI-3424",
+      "creditos_oficiales": 1
+    },
+    "CPOL-1500": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IQYA-2120": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1208* O MATE 1257* O MATE 1207*) Y (IQYA 2020 O IQUI 2020) Y (IQYA 2010 O (IQYA 2011 Y IQYA 2012) O (IQUI 2011 Y IQUI 2012) O IQUI 2010)",
+      "correquisito_codigo": "IQYA-2120L",
+      "creditos_oficiales": 3
+    },
+    "IQYA-2010": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "IQYA-2010T",
+      "creditos_oficiales": 3
+    },
+    "IMEC-3710": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IMEC 2202 O IMEC 2320 O (IQUI 2101 Y IQUI 2102)   ) Y IMEC 3709 Y (IMEC 2520 O ICYA 1117 O IMEC 2522) Y IMEC 1410 Y (IMEC 1004 O IMEC 1505 O IMEC 1503) Y IMEC 2540 Y IIND 2106 Y IIND 2401* Y IELE 2300 Y (MATE 2301 O MATE 2303) Y (   (IMEC 2203 Y (IMEC 2543 O IMEC 2411 O IMEC 3345 O IMEC 3532 O (IMEC 3461 O IMEC 3460)   )   ) O (IMEC 2543 Y (IMEC 2203 O IMEC 2411 O IMEC 3345 O IMEC 3532 O (IMEC 3461 O IMEC 3460)   )   ) O (IMEC 2411 Y (IMEC 2203 O IMEC 2543 O IMEC 3345 O IMEC 3532 O (IMEC 3461 O IMEC 3460)   )   ) O (IMEC 3345 Y (IMEC 2203 O IMEC 2543 O IMEC 2411 O IMEC 3532 O (IMEC 3461 O IMEC 3460)   )   ) O (IMEC 3532 Y (IMEC 2203 O IMEC 2543 O IMEC 2411 O IMEC 3345 O (IMEC 3461 O IMEC 3460)   )   ) O (   (IMEC 3461 O IMEC 3460) Y (IMEC 2203 O IMEC 2543 O IMEC 2411 O IMEC 3345 O IMEC 3532)   )   )",
+      "correquisito_codigo": "IMEC-3710T",
+      "creditos_oficiales": 4
+    },
+    "MBIO-2502L": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MBIO 2310",
+      "correquisito_codigo": "MBIO-2502",
+      "creditos_oficiales": 0
+    },
+    "IIND-2305": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IIND 2106 Y (IIND 2304 O IIND 2301)   ) O EGOB 1601",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-2307": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 2301 Y MEDI 2108",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "IELE-2010": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1214 O MATE 1215) Y (FISI 1028 O FISI 1528)",
+      "correquisito_codigo": "IELE-2010L",
+      "creditos_oficiales": 3
+    },
+    "ARTE-3609": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ARTE 3607",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 8
+    },
+    "GEOC-3910": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " GEOC 1002 Y (FISI 2526 O FISI 2028) Y MATE 2301*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "ARQT-3920": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 2999 O LENG 1103 O LENG 1156 O LENG 3001 O INGL4  O ENGL7  O INLE4  O INLE5  O RLEC1  O RLEN1 ) Y UNIT1 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "FISI-2605": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1538 O (FISI 1038 Y FISI 1039)   ) Y (MATE 2301 O MATE 2302) Y (LENG 2999 O LENG 1103 O LENG 1156 O LENG 3001 O INGL4  O ENGL7  O INLE4  O INLE5  O RLEC1  O RLEN1 )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ISIS-1107": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ISIS 1221 O ISIS 1222) Y (MATE 1201 O MATE1  O MATS1 )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ADMI-2558": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1509 O MATE 1506 O ECON 3321 O IIND 2112 O IIND 2107",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "MATE-1509": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1207 O MATE 1208 O MATE 1253",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "FISI-1538": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1528 O (FISI 1028 Y FISI 1029)   ) Y (MATE 1214 O MATE 1215)",
+      "correquisito_codigo": "FISI-1538P",
+      "creditos_oficiales": 3
+    },
+    "QUIM-1112": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 1103",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "IQYA-2400": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IQYA 2021 O IQUI 2021) Y (IQYA 2010 O IQYA 2012 O IQUI 2012 O IQUI 2010 O ICYA 2101) Y (MATE 1207* O MATE 1208* O MATE 1257*) Y (ISIS 1221 O ISIS 1204) Y (ESCR 1102 O LENG 1512 O LENG 1501 O LITE 1622 O LITE 1611) Y (LENG 2999* O LENG 1156* O ENGL7  O RLEC1  O RLEN1 )",
+      "correquisito_codigo": "IQYA-2400T",
+      "creditos_oficiales": 3
+    },
+    "MEDI-3443": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3418",
+      "correquisito_codigo": "MEDI-3424",
+      "creditos_oficiales": 1
+    },
+    "ARTE-3605": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ARTE 1161 O ARTE 1140 O ARTE 1116 Y (ARTE 1255 O ARTE 1242 O ARTE 1215) Y (ARTE 1506 O ARTE 1505) Y (ARTE 1164 O ARTE 1143) Y (ARTE 1508 O ARTE 1505) Y (ARTE 1253 O ARTE 1240) Y (ARTE 1162 O ARTE 1141 O ARTE 1105) Y (ARTE 1252 O ARTE 1241) Y (ARTE 1163 O ARTE 1142 O ARTE 1116) Y (ARTE 1254 O ARTE 1243)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "MEDI-3406": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 2303 Y MEDI 2304 Y MEDI 2305 Y MEDI 2306 Y MEDI 2307 Y MEDI 2308 Y MEDI 2309 Y MEDI 2310 Y (MEDI 2110 O MEDI 2112) Y MEDI 2311* Y MEDI 2312* Y MEDI 2313*",
+      "correquisito_codigo": "MEDI-3406C",
+      "creditos_oficiales": 6
+    },
+    "ECON-3321": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 2509 O IIND 2107 O IIND 2112 O MATE 3520",
+      "correquisito_codigo": "ECON-3321C",
+      "creditos_oficiales": 3
+    },
+    "MBIO-2104": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "MBIO-2104L",
+      "creditos_oficiales": 3
+    },
+    "IELE-1082": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IELE 1081",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "MEDI-3114": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3111",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "IQYA-3046": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IQUI 3043 O IQYA 3043*) Y (LENG 1156 O ENGL7  O RLEC1 )",
+      "correquisito_codigo": "IQYA-3046L",
+      "creditos_oficiales": 3
+    },
+    "MEDI-1106": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 1102 Y MEDI 1103 Y MEDI 1104",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "ADMI-2106": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ADMI 2801 O ADMI 2801B O IIND 3301) O (EGOB 1112 Y EGOB 1104) O (EGOB 1601 Y EGOB 1606)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-2305": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1022 O FISI 1028) Y (FISI 1023 O FISI 1029) Y MEDI 1105 Y MEDI 1106 Y MEDI 1210 Y MEDI 1212 Y MEDI 1216 Y (MEDI 1214 O MEDI 1307 O MBIO 2502 O MBIO 3502) Y MEDI 2111*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "IQYA-2020": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1202 O MATE 1204* O MATE 1203*",
+      "correquisito_codigo": "IQYA-2020T",
+      "creditos_oficiales": 3
+    },
+    "ECON-2105": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ECON 2112 O ECON 2122 O ECON 2106 O ECON 2101) Y (MATE 2509 O IIND 2107 O IIND 2112 O MATE 3520)",
+      "correquisito_codigo": "ECON-2105C",
+      "creditos_oficiales": 3
+    },
+    "MUSI-2307": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MUSI 2306 O MUSI 1207",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IIND-2001": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IIND 2109 O IIND 2111) Y ESCR 1102 Y (IIND 1000 O ICYA 1001 O ICYA 1113 O ICYA 1114 O IMEC 1000 O IQYA 1031 O IBIO 1010 O IELE 1118 O IELE 1218 O ISIS 1001)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MATE-2201": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1102 Y (MATE 1214 O MATE 1215) Y (MATE 1105 O MATE 1106)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IBIO-3270": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IIND 2106 O (MATE 2510 Y MATE 3520)   ) Y (MATE 1207 O MATE 1208 O MATE 1257) Y (IBIO 2240 O IBIO 2340) Y (LENG 1156 O LENG 2999 O LENG 1103 O LENG 3001 O INGL4  O ENGL7  O INLE4  O INLE5  O RLEC1  O RLEN1 )",
+      "correquisito_codigo": "IBIO-3271",
+      "creditos_oficiales": 3
+    },
+    "LENG-3070": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 2326 Y LENG 2318) O ALLE6 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ICYA-3016": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IIND 2106 Y (ICYA 1125 O ICYA 1025)",
+      "correquisito_codigo": "ICYA-3016L",
+      "creditos_oficiales": 3
+    },
+    "QUIM-1512": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IQUI 2501 O QUIM 1510",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MATE-1107": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1106 O (MATE 1105 Y MATE 1102) O (MATE 1105 Y (FISI 2007 O FISI 2507)   )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-1210": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 1110",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IQYA-2042": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IIND 2106 Y (ESCR 1102 O LENG 1512 O LENG 1501 O LITE 1622 O LITE 1611 O ESPA 2999 O HUMA 1300)",
+      "correquisito_codigo": "IQYA-2042T",
+      "creditos_oficiales": 2
+    },
+    "ECON-2205": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ECON 1006 O ISIS 1221 O MATE 1102) Y (ECON 2107 O ECON 2106) Y (ECON 2221 O ECON 2211 O ECON 2203) Y ECON 1501 Y ECON 1502 Y (MATE 2509 O IIND 2107 O IIND 2112 O MATE 3520) Y ECON 1001",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "FISI-3999": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 3980 O FISI 3985) Y (FISI 3632* Y FISI 3520* Y (FISI 3152* O FISI 3760*)   )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-1302": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "QUIM-1301",
+      "creditos_oficiales": 1
+    },
+    "EDUC-2103": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " EDUC 2201",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ADMI-1101": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ISIS-2311": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ISIS 1304 O ISIS 1311)",
+      "correquisito_codigo": "ISIS-2311L",
+      "creditos_oficiales": 3
+    },
+    "MBIO-1100": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "MBIO-1100C",
+      "creditos_oficiales": 3
+    },
+    "MEDI-1101": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "FISI-2551": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (   (FISI 1860 O FISI 2560) O (IELE 1400 Y IELE 1006 Y IELE 2500)   ) Y FISI 1548",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MUSI-1022": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "MATE-3520": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 2510 O IIND 2101) Y MATE 2201",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IIND-2405": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ISIS 1221 Y (ISIS 1001 O ICYA 1001 O ICYA 1113 O ICYA 1114 O IMEC 1000 O IQYA 1031 O IBIO 1010 O IELE 1218 O IELE 1118 O (IIND 1000 Y (ECON 2108 O ECON 2106)   )   )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ISIS-1511": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ISIS 1225",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ICYA-1001": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "ICYA-1001T",
+      "creditos_oficiales": 3
+    },
+    "BIOL-1300": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "HIST-2020": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "EGOB-2605": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "EGOB-2605C",
+      "creditos_oficiales": 3
+    },
+    "LENG-2307": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 2304 Y LENG 2305*) O (ALLE3  Y LENG 2305*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "CPOL-1300": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ICYA-2203": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ICYA 1117 O ICYA 1017 O IMEC 1520 O IMEC 2520",
+      "correquisito_codigo": "ICYA-2203L",
+      "creditos_oficiales": 3
+    },
+    "ARQT-1101": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ARQT 1000* O DISO 1000* O DISE 1000*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 6
+    },
+    "IQYA-2021": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IQUI 2020 O IQYA 2020) Y (ESCR 1102 O LENG 1512 O LENG 1501 O LITE 1622 O LITE 1611 O ESPA 2999 O HUMA 1300)",
+      "correquisito_codigo": "IQYA-2021L",
+      "creditos_oficiales": 3
+    },
+    "ADMI-2606": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ADMI 1606* Y ADMI 2604*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "NADI-2301": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (NADI 1301 O CPER 1301)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "EDUC-1103": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "HIST-2741": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IBIO-2340": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ISIS 1204 O ISIS 1207 O ISIS 1221 O ISIS 1222 O ADMI 1301) Y (MATE 1105 O MATE 1106 O MATE 1253) Y ESCR 1102",
+      "correquisito_codigo": "IBIO-2340L",
+      "creditos_oficiales": 3
+    },
+    "EDUC-2104": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IMEC-1201": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1203 O MATE 1204) Y (IMEC 1000 O IQYA 1031 O ISIS 1001 O IIND 1000 O IELE 1118 O IELE 1000 O ICYA 1113 O ICYA 1114 O IBIO 1010)",
+      "correquisito_codigo": "IMEC-1201L",
+      "creditos_oficiales": 3
+    },
+    "MUSI-1304": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MUS070.0  O MUSI 1021",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ICYA-2001": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1207* O MATE 1208*) Y (ISIS 1221 O ISIS 1204 O ISIS 1207) Y (ICYA 1001 O ICYA 1113 O ICYA 1114 O IIND 1000 O IQUI 1001 O IALI 1031 O IQYA 1031 O ISIS 1001 O IMEC 1000 O IBIO 1010 O IBIO 1000 O IELE 1000 O IELE 1118 O IELE 1218 O IGEN 1001)",
+      "correquisito_codigo": "ICYA-2001T",
+      "creditos_oficiales": 3
+    },
+    "FISI-1210": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1721 O MATE 1741*) Y FISI 1211*",
+      "correquisito_codigo": "FISI-1210C",
+      "creditos_oficiales": 3
+    },
+    "LENG-2023": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " LENG 2022",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ICYA-3305": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ICYA 2304 Y (LENG 1156 O ENGL7  O RLEC1 ) Y (LITE 1622 O ESCR 1102 O ESPA 2999)",
+      "correquisito_codigo": "ICYA-3305L",
+      "creditos_oficiales": 3
+    },
+    "ECON-2122": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ECON 2107 Y (MATE 1252 O MATE 1214 O MATE 1215) Y (MATE 1253 O MATE 1207 O MATE 1208)",
+      "correquisito_codigo": "ECON-2122C",
+      "creditos_oficiales": 3
+    },
+    "QUIM-1213": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 1210 Y QUIM 1211 Y (QUIM 1212 O QUIM 1216)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "ICYA-3601": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IIND 2401 Y (ICYA 2101 O ICYA 2021) Y (LENG 1156 O ENGL7  O RLEC1 ) Y (LITE 1622 O ESCR 1102 O ESPA 2999)",
+      "correquisito_codigo": "ICYA-3601L",
+      "creditos_oficiales": 3
+    },
+    "LENG-1232": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " LENG 1231 O FRLE2 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "NADI-2702": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "CPOL-2503": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1501 Y CPOL 1500",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MUSI-1305": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MUSI 1304 O MUSI 1202",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MBIO-2502": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MBIO 2310",
+      "correquisito_codigo": "MBIO-2502L",
+      "creditos_oficiales": 2
+    },
+    "NADI-1401": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "DATA-1001": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "DATA-1001T",
+      "creditos_oficiales": 3
+    },
+    "FISI-2528": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " FISI 2526 Y (MATE 2301 O MATE 2302)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "MATE-3120": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 2101",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-1303": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 1103",
+      "correquisito_codigo": "QUIM-1303C",
+      "creditos_oficiales": 3
+    },
+    "MATE-3902": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 3906 O MATE 3905 O (MATE 3905 Y MATE 3801 Y MATE 3804) O (MATE 3905 Y MATE 3804 Y MATE 3907) O (MATE 3904 Y MATE 3802) O (MATE 3904 Y MATE 3801 Y MATE 3804) O (MATE 3904 Y MATE 3804 Y MATE 3907) O (MATE 3801 Y MATE 3906) O (MATE 3802 Y MATE 3907)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-1301": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 1103 Y QUIM 1302*",
+      "correquisito_codigo": "QUIM-1301C",
+      "creditos_oficiales": 3
+    },
+    "MBIO-1103": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "MBIO-1103L",
+      "creditos_oficiales": 2
+    },
+    "LENG-3041": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 3040 Y LENG 3042) O INLE7 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-3900": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "FISI-2540": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1528 O (FISI 1028 Y FISI 1029)   ) Y (MATE 1207 O MATE 1208)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "GLOB-1200": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ECON-3222": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ECON 2211 O ECON 2221 O ECON 2203) Y (MATE 2509 O IIND 2107 O IIND 2112 O MATE 3520) Y MATE 2711",
+      "correquisito_codigo": "ECON-3222C",
+      "creditos_oficiales": 3
+    },
+    "MEDI-1228": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MEDI 1225 O MEDI 1211) Y (MEDI 1226 O MEDI 1218) Y (MEDI 1227 O MEDI 1200) Y MEDI 1221",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 5
+    },
+    "IQYA-3050": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IQUI 2042 O IQUI 2200 O IQYA 2042 O IMEC 3600 O IBIO 3270) Y (IQUI 2112 O IQUI 2102 O IQYA 2112 O IQYA 2122*) Y (IQUI 2300 O IQYA 2300) Y (IQUI 2400 O IQYA 2400) Y (LENG 1156 O ENGL7  O RLEC1  O RLEN1 ) Y (FISI 1528 O FISI 1028) Y (QUIM 1618 O QUIM 2620) Y (MATE 1207 O MATE 1208)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "IELE-3402": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IELE 2402",
+      "correquisito_codigo": "IELE-3403",
+      "creditos_oficiales": 3
+    },
+    "IQYA-3013": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IQUI 2042 O IQUI 2200 O IQYA 2042*) Y (LENG 1156 O ENGL7  O RLEC1 )",
+      "correquisito_codigo": "IQYA-3013L",
+      "creditos_oficiales": 3
+    },
+    "IQYA-3014": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IQUI 2032 O IQYA 2032 O IQYA 2031 O IQUI 3010) Y (IQUI 2112 O IQUI 2102 O IQYA 2112 O IQYA 2122) Y (IQUI 2400 O IQYA 2400 O IQUI 3039) Y IIND 2401 Y (IQUI 2300 O IQYA 2300)",
+      "correquisito_codigo": "IQYA-3014L",
+      "creditos_oficiales": 4
+    },
+    "IBIO-2102": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IBIO 2099 Y (LENG 1501* O LITE 1611* O ESPA 2999* O HUMA 1300* O LENG 1512* O LITE 1622* O ESCR 1102*)",
+      "correquisito_codigo": "IBIO-2102L",
+      "creditos_oficiales": 3
+    },
+    "EDUC-1100": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "MEDI-3517": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3416 Y MEDI 3417 Y MEDI 3446 Y MEDI 3447 Y (MEDI 3500 O MEDI 3501 O MEDI 3502 O MEDI 3503 O MEDI 3504)",
+      "correquisito_codigo": "MEDI-3424",
+      "creditos_oficiales": 3
+    },
+    "FISI-1549": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1528 O (FISI 1028 Y FISI 1029)   ) Y (LENG 1501 O LITE 1611 O LENG 1512 O LITE 1622 O ESCR 1102) Y (MATE 1214 O MATE 1215) Y (FISI 1048* O FISI 1548*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-1104": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "MEDI-2309": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 2301 Y MEDI 2108",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "LENG-2119": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 2108 Y LENG 2175*) O (INLE5  Y LENG 2175*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "DCHO-1204": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "NADI-1101": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "HIST-2025": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "GEOC-2104": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " GEOC 1007 Y (QUIM 1103 O (QUIM 1101 Y QUIM 1102)   )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "IMEC-2202": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IMEC 1201 O FISI 2540) Y (MATE 1214 O MATE 1215) Y (   (FISI 1018 Y FISI 1019) O FISI 1518)",
+      "correquisito_codigo": "IMEC-2202L",
+      "creditos_oficiales": 3
+    },
+    "HART-2206": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IMEC-2540": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1214 O MATE 1215) Y (ICYA 1116 O IMEC 1543) Y (   (FISI 1018 Y FISI 1019) O FISI 1518)",
+      "correquisito_codigo": "IMEC-2540L",
+      "creditos_oficiales": 3
+    },
+    "MUSI-1021": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-1103": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "LENG-1332": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " LENG 1331 O ALLE2 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ICYA-2028": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IELE-2402": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IELE 2500 Y IIND 2106",
+      "correquisito_codigo": "IELE-2402L",
+      "creditos_oficiales": 3
+    },
+    "IMEC-3700": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IMEC 3709* O IMEC 3530* O IMEC 3460*) Y (IMEC 1541 O ICYA 1116 O IMEC 1543) Y IMEC 1410 Y (IMEC 1201 O IMEC 1330) Y (   (IMEC 1503 Y IMEC 1001) O IMEC 1004 O IMEC 1505)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "ECON-3123": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ECON 2112 O ECON 2122 O ECON 2106 O ECON 2101) Y (MATE 1253 O MATE 1207 O MATE 1208)",
+      "correquisito_codigo": "ECON-3123C",
+      "creditos_oficiales": 3
+    },
+    "ICYA-3004": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ISIS 1221 Y IIND 2106 Y MATE 1214 Y (LENG 1156 O ENGL7  O RLEC1 )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IELE-2300": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1207 O MATE 1208 O MATE 1257) Y (FISI 1028 O FISI 1528)",
+      "correquisito_codigo": "IELE-2300L",
+      "creditos_oficiales": 3
+    },
+    "MBIO-2203": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MBIO 1103 Y (MBIO 1102 O BIOL 1300) Y MBIO 1100",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "LENG-2231": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " LENG 1232 O FRLE3 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ICYA-1122": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ICYA 1116 O IMEC 1541",
+      "correquisito_codigo": "ICYA-1122L",
+      "creditos_oficiales": 3
+    },
+    "NADI-1100": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MATE-4220": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 2201",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "HIST-1115": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-3514": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 1512 Y FISI 2518",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MATE-2604": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 2301 O MATE 2302) Y (ISIS 1221 O ISIS 1201 O ISIS 1204 O ISIS 1207)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IQYA-2300": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IQYA 2010 O IQYA 2012 O IQUI 2012 O IQUI 2010 O ICYA 2101) Y (IQUI 2021 O IQYA 2021) Y (LENG 2999 O LENG 1103 O LENG 1156* O LENG 3001 O ENGL7  O RLEC1  O RLEN1 ) Y (ESCR 1102 O LENG 1512 O LENG 1501 O LITE 1622)",
+      "correquisito_codigo": "IQYA-2300T",
+      "creditos_oficiales": 3
+    },
+    "MEDI-2109": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 2107",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "IBIO-3160": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IBIO 2102 O MEDI 1211) Y (LENG 1156 O LENG 2999 O LENG 1103 O LENG 3001 O INGL4  O ENGL7  O INLE4  O INLE5  O RLEC1  O RLEN1 ) Y (FISI 1518 O (FISI 1018 Y FISI 1019) O (FISI 1012 Y FISI 1013)   ) Y (IBIO 2240 O IBIO 2340)",
+      "correquisito_codigo": "IBIO-3161",
+      "creditos_oficiales": 3
+    },
+    "LENG-1907": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " LENG 1906",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-2107": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " LENG 1172 O INLE3 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IQYA-3043": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IQUI 2112 O IQUI 2102 O IQYA 2112 O IQYA 2122*) Y (IQUI 2400 O IQYA 2400) Y (LENG 1156 O ENGL7  O RLEC1 )",
+      "correquisito_codigo": "IQYA-3043L",
+      "creditos_oficiales": 2
+    },
+    "MEDI-3413": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3406 Y MEDI 3407",
+      "correquisito_codigo": "MEDI-3411",
+      "creditos_oficiales": 2
+    },
+    "MEDI-3436": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3114 Y MEDI 3423 Y MEDI 3424 Y MEDI 3425 Y MEDI 3426 Y MEDI 3427 Y MEDI 3430 Y DERE 1300 Y (LENG 3999 O LENG 1106 O LENG 1161 O LENG 1162 O LENG 2118 O LENG 2176 O RDOM1 ) Y MEDI 3443",
+      "correquisito_codigo": "MEDI-3437",
+      "creditos_oficiales": 3
+    },
+    "CPOL-1400": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "CPOL-1006": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-2301": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 1221 Y (MEDI 1227 O MEDI 1200) Y (MEDI 1218 O MEDI 1225) Y MEDI 1211",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "IBIO-2650": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IBIO 2102 O MEDI 1211) Y (QUIM 1301 O QUIM 1303 O QUIM 1105 O QUIM 1310) Y (LENG 2999 O LENG 1156* O LENG 1103 O LENG 3001 O ENGL7  O INGL4  O INLE4  O INLE5  O RLEC1  O RLEN1 ) Y (ESCR 1102 O LENG 1501 O LITE 1611 O LENG 1512 O LITE 1622)",
+      "correquisito_codigo": "IBIO-2651",
+      "creditos_oficiales": 3
+    },
+    "MEDI-1225": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 1208 Y MEDI 1222 Y MEDI 1209",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 5
+    },
+    "QUIM-3315": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (QUIM 2314 O QUIM 2317) Y QUIM 2313",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "MEDI-1105": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1721 O MATE 1741",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "MATE-2510": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1207 O MATE 1208 O MATE 1257 O MATE 2711 Y MATE 1102",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "FISI-3515": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1548 O FISI 1048) Y (FISI 2605 O FISI 2405) Y (FISI 2007 O FISI 2507)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IQYA-3051": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IQUI 2032 O IQYA 2032 O IQYA 2031 O IQUI 3010) Y (IQUI 3094 O IQUI 3090 O IALI 3094 O IALI 3090 O IQYA 3050) Y (IQUI 3033 O IQYA 3013 O IQYA 3033) Y IIND 2401 Y (IQUI 2300 O IQYA 2300) Y (LENG 1156 O ENGL7  O RLEC1 )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "LENG-3055": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 2235 Y LENG 2240) O FRLE6 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MUSI-2304": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MUSI 1305 O MUSI 1203",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ICYA-2304": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ICYA 1117 O ICYA 1017 O IMEC 1520 O IMEC 2520",
+      "correquisito_codigo": "ICYA-2304L",
+      "creditos_oficiales": 3
+    },
+    "IBIO-2250": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ISIS 1221 O ISIS 1204) Y (IBIO 2102 O MEDI 1211) Y (FISI 1518 O FISI 1018 O FISI 1012) Y (MATE 2303 O MATE 2301) Y (LENG 1156 O LENG 2999 O LENG 1103 O LENG 3001 O INGL4  O ENGL7  O INLE4  O INLE5  O RLEC1  O RLEN1 )",
+      "correquisito_codigo": "IBIO-2251",
+      "creditos_oficiales": 3
+    },
+    "FISI-3980": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " FISI 3010 O FISI 3515 O FISI 3040 O FISI 3540 O FISI 2432 O FISI 2632 O FISI 2528 O FISI 2028",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-2623": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 2622",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "LENG-3043": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 3040 Y LENG 3041*) O (INLE7  Y LENG 3041*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ICYA-3078": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ICYA 3202 Y (ICYA 3203 O ICYA 3003) Y (ICYA 3305 O ICYA 3306 O ICYA 2402) Y (LENG 1156 O ENGL7  O RLEC1 )",
+      "correquisito_codigo": "ICYA-3078T",
+      "creditos_oficiales": 3
+    },
+    "MEDI-1208": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 1101",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "LENG-2304": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " LENG 1332",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IQYA-2122": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IQUI 2110 O IQYA 2110 O IQYA 2121*) Y (IQYA 2111 O IQUI 2111 O IQYA 2120*) Y (MATE 1208 O MATE 1257 O MATE 1207) Y (LENG 1156 O ENGL7  O RLEC1  O LENG 2999 O LENG 3001)",
+      "correquisito_codigo": "IQYA-2122L",
+      "creditos_oficiales": 3
+    },
+    "MEDI-1212": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MEDI 1200 O MEDI 1227) Y MEDI 1221 Y (MEDI 1228 O MEDI 1218) Y MEDI 1208 Y (MEDI 1225 O MEDI 1211) Y ESCR 1101 Y ESCR 1102 Y (MBIO 3502 Y MBIO 3503)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "EDUC-2201": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " EDUC 1100 Y EDUC 2103",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "FISI-2507": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 2301 O MATE 2302",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-1222": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 1101",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-1226": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 1301",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 5
+    },
+    "IMEC-2700": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ICYA 1116 O IMEC 1543) Y MATE 1105* Y (IMEC 1000 O IQUI 1001 O ISIS 1001 O IIND 1000 O IELE 1000 O ICYA 1113 O ICYA 1114 O IBIO 1010) Y (   (FISI 1018 Y FISI 1019) O FISI 1518) Y (LITE 1611 O LENG 1501 O LENG 1512 O LITE 1622 O ESCR 1102)",
+      "correquisito_codigo": "IMEC-2700T",
+      "creditos_oficiales": 3
+    },
+    "MEDI-2111": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " FISI 1022 O (FISI 1210 Y FISI 1211) Y MATE 1741 Y MEDI 1105 Y MEDI 1216 Y (MEDI 1210 O MEDI 1228) Y MEDI 1106 Y MEDI 1212* Y MEDI 2301*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "IMEC-3709": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IMEC 1201 O IMEC 1330 O IMEC 2210 O FISI 2540) Y IMEC 2700 Y IMEC 1410 Y MATE 1207* Y (IMEC 1503 O IMEC 1004 O IMEC 1505) Y (IMEC 2540 O (IMEC 2522 O IMEC 2520)   ) Y (LENG 2999 O LENG 1103 O LENG 1156 O LENG 3001 O INGL4  O ENGL7  O INLE4  O INLE5  O RLEC1  O RLEN1 )",
+      "correquisito_codigo": "IMEC-3709T",
+      "creditos_oficiales": 3
+    },
+    "ECON-3502": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (ECON 3113 O ECON 3123 O ECON 2102) Y ECON 1502",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IQYA-2121": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IQYA 2120* Y (IQYA 2020 O IQUI 2020) Y (MATE 1207 O MATE 1208) Y (IQYA 2010 O IQUI 2010 O (IQYA 2011 Y IQYA 2012) O ICYA 2101)",
+      "correquisito_codigo": "IQYA-2121L",
+      "creditos_oficiales": 3
+    },
+    "ICYA-3079": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ICYA 3401 Y ICYA 3406 Y ICYA 1025 Y (LENG 1156 O ENGL7  O RLEC1  O LENG 2999)",
+      "correquisito_codigo": "ICYA-3079T",
+      "creditos_oficiales": 3
+    },
+    "EDUC-3108": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IELE-3006": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IIND 2106 Y IELE 2009 Y (LENG 2999 O LENG 1156 O ENGL7  O INLE4  O RLEC1  O RLEN1 )",
+      "correquisito_codigo": "IELE-3006L",
+      "creditos_oficiales": 3
+    },
+    "NADI-1501": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (NADI 1100 O CPER 1100)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "GEOC-1006": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " GEOC 1002",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "QUIM-1105": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 1103",
+      "correquisito_codigo": "QUIM-1105C",
+      "creditos_oficiales": 3
+    },
+    "IELE-1118": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "IELE-1118L",
+      "creditos_oficiales": 3
+    },
+    "NADI-1606": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "BIOL-3906": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "MEDI-1209": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 1101",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "MEDI-2308": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1022 O FISI 1028) Y (FISI 1023 O FISI 1029) Y (MEDI 1105 O MEDI 1205) Y (MEDI 1106 O MEDI 1202) Y MEDI 1210 Y MEDI 1212 Y MEDI 1216 Y (MEDI 1214 O MEDI 1307 O MBIO 2502 O MBIO 3502) Y MEDI 2111*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "FISI-3540": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1548 O FISI 1048) Y (FISI 2540 O FISI 2040) Y (FISI 3010* O FISI 3515*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IELE-3222": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IELE 2206 Y (IELE 2202 O IELE 2210) Y (LENG 2999 O LENG 1103 O LENG 1156 O INLE4  O ENGL7  O RLEC1  O RLEN1 ) Y (LITE 1611 O LENG 1501 O LENG 1512 O LITE 1622 O ESCR 1102)",
+      "correquisito_codigo": "IELE-3222L",
+      "creditos_oficiales": 3
+    },
+    "MATE-3906": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 3410 O MATE 3420 O MATE 4220 O (MATE 2201 Y MATE 3101)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "NADI-1301": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (NADI 1100 O CPER 1100)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-3417": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3410 Y MEDI 3411 Y MEDI 3412 Y MEDI 3413 Y MEDI 3448",
+      "correquisito_codigo": "MEDI-3416",
+      "creditos_oficiales": 2
+    },
+    "ICYA-1110": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "ICYA-1110L",
+      "creditos_oficiales": 3
+    },
+    "MEDI-3111": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 2109",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "IBIO-3260": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IBIO 2102 O MEDI 1211) Y (ESCR 1102 O LENG 1501 O LITE 1611 O LENG 1512 O LITE 1622) Y (IBIO 2240 O IBIO 2340) Y (LENG 1156 O LENG 2999 O LENG 1103 O LENG 3001 O INGL4  O ENGL7  O INLE4  O INLE5  O RLEC1  O RLEN1 ) Y (MATE 2303 O MATE 2301)",
+      "correquisito_codigo": "IBIO-3260L",
+      "creditos_oficiales": 3
+    },
+    "ICYA-3406": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ICYA 3401* Y ICYA 2001 Y (LENG 1156 O ENGL7  O RLEC1 ) Y (LITE 1622 O ESCR 1102 O ESPA 2999)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-1102": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "LENG-1231": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MBIO-2504": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MBIO 1100 Y MBIO 1102",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IELE-1200": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "IELE-1200L",
+      "creditos_oficiales": 2
+    },
+    "QUIM-2620": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 1000 O QUIM 1101 O QUIM 1103",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IBIO-2670": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1528 O FISI 1028 O FISI 1022) Y (MATE 2303* O MATE 2301*)",
+      "correquisito_codigo": "IBIO-2670L",
+      "creditos_oficiales": 3
+    },
+    "MEDI-2303": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1022 O FISI 1028) Y (FISI 1023 O FISI 1029) Y (MEDI 1105 O MEDI 1205) Y (MEDI 1106 O MEDI 1202) Y MEDI 1210 Y MEDI 1212 Y MEDI 1216 Y (MEDI 1214 O MEDI 1307 O MBIO 2502 O MBIO 3502) Y MEDI 2111*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "ICYA-1017": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ICYA 1116 O IMEC 1543",
+      "correquisito_codigo": "ICYA-1017L",
+      "creditos_oficiales": 3
+    },
+    "QUIM-2316": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 1216",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "IBIO-3870": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IBIO 3680",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-2326": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 2305 Y LENG 2307) O ALLE5 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-3040": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 2175 Y LENG 2119) O INLE6 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "GLOB-1001": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-3069": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 2326 Y LENG 2318 Y LENG 3070*) O (LENG 1334 Y LENG 2318 Y LENG 2326*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-2312": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 1310",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "GEOC-1007": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " GEOC 1002",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "ICYA-2027": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1214 O MATE 1215) Y MBIO 1100 Y (ICYA 2101* O ICYA 2021*) Y (LENG 1156 O ENGL7  O RLEC1 )",
+      "correquisito_codigo": "ICYA-2027L",
+      "creditos_oficiales": 3
+    },
+    "MBIO-2100": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " QUIM 1303 O (QUIM 1105 Y QUIM 1106) O (QUIM 1301 Y QUIM 1302)",
+      "correquisito_codigo": "MBIO-2100L",
+      "creditos_oficiales": 3
+    },
+    "MEDI-2306": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (FISI 1022 O FISI 1028) Y (FISI 1023 O FISI 1029) Y MEDI 1105 Y MEDI 1106 Y MEDI 1210 Y MEDI 1212 Y MEDI 1216 Y (MEDI 1214 O MEDI 1307 O MBIO 2502 O MBIO 3502) Y MEDI 2111*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "IQYA-3047": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IQUI 3043 O IQYA 3043*) Y (LENG 1156 O ENGL7  O RLEC1 )",
+      "correquisito_codigo": "IQYA-3047L",
+      "creditos_oficiales": 3
+    },
+    "MEDI-2112": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MEDI 2108 O MEDI 2111)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "MEDI-1221": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 1208*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "LENG-2024": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " LENG 2022",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ICYA-2402": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ICYA 2401 O ICYA 2412",
+      "correquisito_codigo": "ICYA-2402L",
+      "creditos_oficiales": 3
+    },
+    "EDUC-3107": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MEDI-1216": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MEDI 1200 O MEDI 1227) Y MEDI 1221 Y MEDI 1209 Y (MEDI 1211 O MEDI 1225) Y (MEDI 1218 O MEDI 1226)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "GLOB-2600": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "LENG-2233": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 1232 Y LENG 2231*) O (FRLE3  Y LENG 2231*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "GLOB-2300": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " GLOB 1000 O GLOB 1001 O GLOB 1200",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "EDUC-2203": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " EDUC 2202",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "IBIO-1010": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "IBIO-1011",
+      "creditos_oficiales": 3
+    },
+    "LENG-1331": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IELE-2206": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IELE 1002 O IELE 1006 O IELE 1010) Y (MATE 1214* O MATE 1215*) Y (FISI 1528* O FISI 1028) Y (ESCR 1102 O LENG 1512)",
+      "correquisito_codigo": "IELE-2206L",
+      "creditos_oficiales": 3
+    },
+    "MEDI-1224": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MBIO 2310)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MATE-2101": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MATE 1102 Y (MATE 1105 O MATE 1106 O MATE 2711)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "MBIO-1102": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "IELE-2218": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " IELE 1082 Y (IELE 2100 O IELE 2206)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "MEDI-3502": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " MEDI 3410 Y MEDI 3411 Y MEDI 3412 Y MEDI 3413 Y MEDI 3448",
+      "correquisito_codigo": "MEDI-3416",
+      "creditos_oficiales": 2
+    },
+    "IBIO-3680": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (IELE 1010 O FISI 1860 O FISI 2560 O (IELE 1002 Y IELE 3206) O IELE 1006 O IBIO 2670) Y IBIO 2650 Y (LENG 1156 O LENG 2999 O ENGL7  O RLEC1  O RLEN1 )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-3071": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " ALLE7  O (LENG 3070 Y LENG 3069) O LENG 2327",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "FILO-1001": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "GEOC-3099": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-2232": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (LENG 2231 Y LENG 2233) O FRLE4 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "ICYA-1116": {
+      "periodo_fuente": 202620,
+      "prerrequisitos_texto": " (MATE 1203 O MATE 1204) Y (FISI 1009* O FISI 1018* O FISI 1518*) Y (LENG 1512 O LITE 1622 O ESCR 1102* O ESPA 2999*)",
+      "correquisito_codigo": "ICYA-1116L",
+      "creditos_oficiales": 3
+    },
+    "QUIM-2510": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " QUIM 1512 Y QUIM 1511",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "HART-1201": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-3608": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " QUIM 3607 Y QUIM 2623",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "IELE-3110": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " IELE 2100 Y (MATE 1207 O MATE 1208 O MATE 1257) Y (MATE 2210 O MATE 2211)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-2622": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " QUIM 2620",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "GLOB-2200": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " GLOB 1200 O GLOB 1000 O GLOB 1001",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "GEOC-3900": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " GEOC 3800 Y GEOC 3405 Y (GEOC 3605* O GEOC 3503* O GEOC 3604*) Y (FISI 2528* O GEOC 3910* O FISI 2028)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "QUIM-3215": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " QUIM 3214 Y QUIM 1213",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "QUIM-1310": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " QUIM 1110",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-2234": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " (LENG 2231 Y LENG 2232*) O (FRLE4  Y LENG 2232*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-1513": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " (QUIM 2501 O QUIM 1511) Y QUIM 1512",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "IELE-3206": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " IELE 2206 Y (LENG 2999 O LENG 1156 O ENGL7  O INLE4  O RLEC1  O RLEN1 )",
+      "correquisito_codigo": "IELE-3206L",
+      "creditos_oficiales": 2
+    },
+    "LENG-2581": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " LENG 1906",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-3516": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " QUIM 3514 O QUIM 3702",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-2108": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " (LENG 2107 Y LENG 2109) O INLE4 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-3058": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " (LENG 3055 Y LENG 3056*) O (FRLE7  Y LENG 3056*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "GEOC-3005": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " GEOC 2003 Y GEOC 3003",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "QUIM-2621": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " QUIM 2620 Y QUIM 1112",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "LENG-2110": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " (LENG 2107 Y LENG 2108*) O (INLE4  Y LENG 2108*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-2931": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " LENG 1906",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-1510": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " QUIM 1103 Y MATE 1203",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "EDUC-2010": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-2317": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " QUIM 2312 Y QUIM 1311",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "QUIM-1211": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " QUIM 1210 Y QUIM 1112",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "LENG-2930": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " LENG 1906",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-2306": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " (LENG 1332 Y LENG 2304*) O (ALLE3  Y LENG 2304*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "EDUC-2102": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-2313": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " QUIM 2312 Y QUIM 1311",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 1
+    },
+    "LENG-2318": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " (LENG 2305 Y LENG 2326*) O (ALLE5  Y LENG 2326*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "CPOL-1007": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "QUIM-1212": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " QUIM 1210",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-3072": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " (LENG 3070 Y LENG 3069 Y LENG 3071*) O (LENG 2327 Y LENG 2328*)",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "DERE-1107": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "QUIM-3401": {
+      "periodo_fuente": 202610,
+      "prerrequisitos_texto": " (QUIM 1301 O QUIM 2312 O QUIM 1105 O QUIM 1303) Y MBIO 1100 Y QUIM 3402*",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-2932": {
+      "periodo_fuente": 202520,
+      "prerrequisitos_texto": " LENG 1906",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-3031": {
+      "periodo_fuente": 202520,
+      "prerrequisitos_texto": " (LENG 2563 O LENG 2552) Y LENG 2578",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "EDUC-2204": {
+      "periodo_fuente": 202520,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "EDUC-2300": {
+      "periodo_fuente": 202520,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "EDUC-4121": {
+      "periodo_fuente": 202510,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "EDUC-4118": {
+      "periodo_fuente": 202510,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 4
+    },
+    "ARTE-1242": {
+      "periodo_fuente": 202510,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "GEOC-3004": {
+      "periodo_fuente": 202510,
+      "prerrequisitos_texto": " (GEOC 2003 O GEOC 3038) Y (GEOC 2900 O (GEOC 2029 Y GEOC 2049)   )",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 2
+    },
+    "EDUC-1101": {
+      "periodo_fuente": 202420,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-1172": {
+      "periodo_fuente": 202410,
+      "prerrequisitos_texto": " LENG 1171 O INLE2 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "EDUC-1113": {
+      "periodo_fuente": 202410,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "EDUC-3132": {
+      "periodo_fuente": 202410,
+      "prerrequisitos_texto": " EDUC 3131 Y (LENG 2999 O LENG 1103 O LENG 1156 O LENG 3001 O INGL4  O ENGL7  O INLE4  O INLE5  O RLEC1  O RLEN1 )",
+      "correquisito_codigo": "EDUC-3232",
+      "creditos_oficiales": 3
+    },
+    "EDUC-1104": {
+      "periodo_fuente": 202410,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "LENG-1171": {
+      "periodo_fuente": 202410,
+      "prerrequisitos_texto": " INLE1 ",
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "EDUC-3232": {
+      "periodo_fuente": 202410,
+      "prerrequisitos_texto": " EDUC 2201 Y EDUC 2202 Y EDUC 2203 Y EDUC 3231 Y (LENG 2999 O LENG 1103 O LENG 1156 O LENG 3001 O INGL4  O ENGL7  O INLE4  O INLE5  O RLEC1  O RLEN1 )",
+      "correquisito_codigo": "EDUC-3132",
+      "creditos_oficiales": 10
+    },
+    "EDUC-3131": {
+      "periodo_fuente": 202320,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "EDUC-3231",
+      "creditos_oficiales": 3
+    },
+    "EDUC-3231": {
+      "periodo_fuente": 202320,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": "EDUC-3131",
+      "creditos_oficiales": 10
+    },
+    "QUIM-1101": {
+      "periodo_fuente": 202300,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "FISI-1048": {
+      "periodo_fuente": 202220,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "FISI-3434": {
+      "periodo_fuente": 202220,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "HIST-3103": {
+      "periodo_fuente": 202120,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    },
+    "FISI-3020": {
+      "periodo_fuente": 202110,
+      "prerrequisitos_texto": null,
+      "correquisito_codigo": null,
+      "creditos_oficiales": 3
+    }
+  }
+}

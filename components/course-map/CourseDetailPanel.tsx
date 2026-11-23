@@ -6,6 +6,7 @@ import type { Course, Indexes, CourseStatus } from '@/lib/types'
 import type { CourseAccent } from '@/lib/courseAccents'
 import ElectiveSelectorPanel from './ElectiveSelectorPanel'
 import CourseEditForm from './CourseEditForm'
+import { OfficialPrerequisiteRule } from './OfficialPrerequisiteRule'
 import { useCurriculumEditsContext } from '@/lib/curriculumEditsContext'
 
 // ── Tipos ─────────────────────────────────────────────────────────────────────
@@ -299,6 +300,15 @@ export function CourseDetailMobilePanel(props: Readonly<CourseDetailPanelProps>)
         </div>
       </div>
 
+      <OfficialPrerequisiteRule
+        className="mt-2"
+        course={selectedCourse}
+        status={selectedCourseStatus}
+        completedCourses={completedCourses}
+        indexes={indexes}
+        theme={theme}
+      />
+
       {isScientificElectiveCode(selectedCourse.code) && (
         <div className="mt-3">
           <ElectiveSelectorPanel
@@ -452,6 +462,16 @@ export function CourseDetailDesktopPanel(props: Readonly<CourseDetailPanelProps>
           codeSize="12px"
           badgeSize="10px"
         />
+
+        {selectedCourse && (
+          <OfficialPrerequisiteRule
+            course={selectedCourse}
+            status={selectedCourseStatus}
+            completedCourses={completedCourses}
+            indexes={indexes}
+            theme={theme}
+          />
+        )}
 
         <div className="grid grid-cols-2 gap-2">
           <div className={`rounded-lg border p-2 ${isDark ? 'border-slate-700 bg-slate-800' : 'border-slate-300 bg-slate-50'}`}>

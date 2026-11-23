@@ -308,7 +308,7 @@ export const CAREER_GENERAL_EDUCATION_COMPLIANCE: Record<string, GeneralEducatio
   'iele-2026': { cbuModel: 'new-2026-2' },
   'imec-2026': { cbuModel: 'new-2026-2' },
   'imec-2026-precalculo': { cbuModel: 'new-2026-2' },
-  // Carreras importadas del producto de datos de pensums 2026-20
+  // Carreras 2026-20 fuera de Ingenieria
   'administracion-2026': { cbuModel: 'new-2026-2' },
   'economia-2026-alt1': { cbuModel: 'new-2026-2' },
   'economia-2026-alt2': { cbuModel: 'new-2026-2' },

@@ -22,7 +22,7 @@ Abrir: `http://localhost:3000`
 - `http://localhost:3000/ingenieria/isis/homologaciones`
 - `http://localhost:3000/ingenieria/iqui/2026-diferencial`
 - `http://localhost:3000/ingenieria/civil/2026` (ejemplo de una carrera de vista única, sin homologaciones — de las otras 7 registradas además de ISIS/IQUI)
-- `http://localhost:3000/derecho/derecho/2026` (carrera importada; exenta de Constitución y Democracia)
+- `http://localhost:3000/derecho/derecho/2026` (exenta de Constitución y Democracia)
 - `http://localhost:3000/medicina/medicina/2026` (12 semestres, tope de créditos propio)
 - `http://localhost:3000/artehum/musica` (selector con 18 vistas de concentración)
 

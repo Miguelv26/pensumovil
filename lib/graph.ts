@@ -1,4 +1,5 @@
 import { Course, Indexes, Subgraph, ViewMode, NodeKind, CourseStatus } from '@/lib/types'
+import { createOfficialPrereqContext, evaluateOfficialPrerequisite, type OfficialPrereqExpr } from '@/lib/officialPrerequisites'
 
 export function buildIndexes(courses: Course[]): Indexes {
   const courseMap = new Map<string, Course>()
@@ -122,16 +123,28 @@ function bfsDependents(
   }
 }
 
+export type CourseStatusOptions = {
+  // Regla oficial de prerrequisitos de un curso (lib/officialPrerequisites.ts). Si se pasa, es una
+  // ruta alternativa: el curso tambien se desbloquea cuando su regla oficial se cumple, aunque no
+  // este completa su lista del pensum (por ejemplo, cuando aprobo otra opcion de un grupo O).
+  getOfficialPrerequisite?: (code: string) => OfficialPrereqExpr | null
+}
+
 /**
- * Calcula que cursos quedan desbloqueados segun los cursos completados
- * Un curso esta desbloqueado si todos sus prerrequisitos estan completados
+ * Calcula que cursos quedan desbloqueados segun los cursos completados.
+ * Un curso esta desbloqueado si todos sus prerrequisitos estan completados o, cuando se pasa
+ * getOfficialPrerequisite, si se cumple su regla oficial.
  */
 export function calculateCourseStatuses(
   completedCourses: Set<string>,
-  indexes: Indexes
+  indexes: Indexes,
+  options: CourseStatusOptions = {}
 ): Map<string, CourseStatus> {
   const statusMap = new Map<string, CourseStatus>()
   const { courseMap } = indexes
+  const officialContext = options.getOfficialPrerequisite
+    ? createOfficialPrereqContext(courseMap, completedCourses)
+    : null
 
   for (const [code, course] of courseMap.entries()) {
     if (completedCourses.has(code)) {
@@ -142,7 +155,10 @@ export function calculateCourseStatuses(
         completedCourses.has(prereqCode)
       )
       
-      if (course.prereq.length === 0 || allPrereqsCompleted) {
+      const officialRule = officialContext ? options.getOfficialPrerequisite?.(code) : null
+      const officialRuleMet = Boolean(officialRule && officialContext && evaluateOfficialPrerequisite(officialRule, officialContext))
+
+      if (course.prereq.length === 0 || allPrereqsCompleted || officialRuleMet) {
         statusMap.set(code, 'unlocked')
       } else {
         statusMap.set(code, 'locked')

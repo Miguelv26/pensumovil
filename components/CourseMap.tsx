@@ -11,6 +11,7 @@ import {
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { Course, Indexes, CurriculumConfig, CurriculumRuleset } from '@/lib/types'
 import { calculateCourseStatuses, buildSubgraph, buildIndexes } from '@/lib/graph'
+import { getOfficialPrerequisiteExpr } from '@/lib/officialPrerequisites'
 import {
   getCompletedCourses,
   toggleCourseCompletion,
@@ -100,6 +101,7 @@ import {
 
 import type { CourseAccent } from '@/lib/courseAccents'
 import { AREA_ACCENTS, resolveAreaAccentKey } from '@/lib/courseAccents'
+import { computeAreaProgress } from '@/lib/areaProgress'
 import SemesterColumn from './SemesterColumn'
 import SemesterColumnsGrid from './course-map/SemesterColumnsGrid'
 import MobileSemesterList from './course-map/MobileSemesterList'
@@ -269,7 +271,10 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
     return buildReplacedByMap(optionalChoices)
   }, [optionalChoices])
 
-  const courseStatuses = useMemo(() => calculateCourseStatuses(completedCourses, indexes), [completedCourses, indexes])
+  const courseStatuses = useMemo(
+    () => calculateCourseStatuses(completedCourses, indexes, { getOfficialPrerequisite: getOfficialPrerequisiteExpr }),
+    [completedCourses, indexes]
+  )
 
   const maxCreditsPerSemester = resolveCurriculumMaxCreditsPerSemester(storageKey, curriculumConfig)
 
@@ -949,19 +954,27 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
     })
   }, [completedCourses, indexes.courseMap, optionalChoices, replacedByMap, homologations, inverseHomologations])
 
-  // Avance en los requisitos de grado de educacion general, con los mismos creditos que cuenta
-  // el progreso (homologaciones y cursos optativos que reemplazan un CLE ya resueltos).
+  // Cursos aprobados que cuentan, con los mismos creditos que el progreso (homologaciones y cursos
+  // optativos que reemplazan una casilla ya resueltos).
+  const countedCompletedCourses = useMemo(() => resolveCountedCompletedCourses({
+    completedCourses,
+    courseMap: indexes.courseMap,
+    optionalChoices,
+    replacedByMap,
+    homologations,
+    inverseHomologations,
+  }), [completedCourses, indexes.courseMap, optionalChoices, replacedByMap, homologations, inverseHomologations])
+
+  // Avance por area del pensum (categoria de cada curso).
+  const areaProgress = useMemo(
+    () => computeAreaProgress(courses, countedCompletedCourses, code => optionalChoices.get(code)?.replacesCourse ?? code),
+    [courses, countedCompletedCourses, optionalChoices]
+  )
+
+  // Avance en los requisitos de grado de educacion general.
   const generalEducationProgress = useMemo(() => {
     if (!generalEducationOptions) return null
-    const countedCourses = resolveCountedCompletedCourses({
-      completedCourses,
-      courseMap: indexes.courseMap,
-      optionalChoices,
-      replacedByMap,
-      homologations,
-      inverseHomologations,
-    })
-    const progress = computeGeneralEducationProgress(courses, countedCourses, generalEducationOptions)
+    const progress = computeGeneralEducationProgress(courses, countedCompletedCourses, generalEducationOptions)
     if (!transitionEvaluation) return progress
     // Transicion: el CBU se evalua en su propia seccion, y el CLE suma los creditos adicionales.
     const extraCle = transitionEvaluation.plan.extraCleCredits
@@ -972,7 +985,7 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
         const required = item.required + extraCle
         return { ...item, required, status: item.completed >= required ? 'met' as const : 'pending' as const }
       })
-  }, [transitionEvaluation, generalEducationOptions, completedCourses, indexes.courseMap, optionalChoices, replacedByMap, homologations, inverseHomologations, courses])
+  }, [transitionEvaluation, generalEducationOptions, countedCompletedCourses, courses])
 
   // Prueba de Logro de Español (pensums antiguos) y tipo E / Epsilon (pensums antiguos con 100+
   // creditos al iniciar 2026-20) no se verifican contra el pensum: el estudiante los marca a mano.
@@ -1441,6 +1454,8 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
                 onToggleGeneralEducationManualCheck={handleToggleManualCheck}
                 onOpenGeneralEducationInfo={() => setShowElectivasInfo(true)}
                 generalEducationTransition={transitionChecklist}
+                areaProgress={areaProgress}
+                areaAccents={areaSource}
               />
             </div>
           </div>

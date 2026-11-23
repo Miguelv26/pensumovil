@@ -10,6 +10,8 @@ import { useTheme } from '@/lib/themeContext'
 import type { GeneralEducationProgress } from '@/lib/generaleducationrequirements'
 import type { ManualCheckId, ManualRequirement } from '@/lib/manualRequirements'
 import GeneralEducationChecklist from './GeneralEducationChecklist'
+import AreaProgressSection from './AreaProgressSection'
+import type { AreaProgress } from '@/lib/areaProgress'
 import type { TransitionChecklistData } from './TransitionChecklistSection'
 import CourseSearch, { SearchIcon, type CourseSearchItem } from './CourseSearch'
 
@@ -272,6 +274,9 @@ type ProgressBarProps = Pick<
   onToggleGeneralEducationManualCheck?: (id: ManualCheckId) => void
   onOpenGeneralEducationInfo?: () => void
   generalEducationTransition?: TransitionChecklistData | null
+  // Avance por area del pensum (lib/areaProgress.ts) y colores del panel de "Áreas".
+  areaProgress?: AreaProgress[]
+  areaAccents?: Record<string, CourseAccent>
 }
 
 function ProgressBar({
@@ -285,6 +290,8 @@ function ProgressBar({
   onToggleGeneralEducationManualCheck,
   onOpenGeneralEducationInfo,
   generalEducationTransition,
+  areaProgress = [],
+  areaAccents,
 }: Readonly<ProgressBarProps>) {
   const isDark = theme === 'dark'
 
@@ -317,6 +324,7 @@ function ProgressBar({
           transition={generalEducationTransition}
         />
       )}
+      <AreaProgressSection areas={areaProgress} areaAccents={areaAccents} theme={theme} />
     </div>
   )
 }

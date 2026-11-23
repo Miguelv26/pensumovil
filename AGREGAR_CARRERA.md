@@ -43,7 +43,7 @@ cursos de malla, se cumplen con la oferta semestral o son un trámite):
 verificables. No puedes ignorarlo.** La única salida es que el pensum oficial de verdad venga así
 (por ejemplo, Música dibuja su CLE con 0 créditos): en ese caso agrega el archivo a
 `KNOWN_PENDING_MIGRATION` (o su carpeta a `KNOWN_PENDING_MIGRATION_PREFIXES`) con un comentario
-que explique la causa, y anótalo en `DATOS_IMPORTADOS.md` si es una carrera importada.
+que explique la causa.
 
 ### Cómo cumplirlos
 
@@ -345,14 +345,14 @@ carrera es un pensum 2026-2 "normal" (mismo tope de créditos que ISIS/IQUI/Civi
 ```
 
 **Atajo:** si tu pensum es 2026-20 "normal" y no necesita colores de área ni reglas de
-homologación propias, usa el helper que ya usan las carreras importadas, en una línea:
+homologación propias, usa el helper `standardCareerRuleset`, en una línea:
 
 ```ts
-'mi-carrera-2026': importedCareerRuleset(134), // total de créditos del pensum
+'mi-carrera-2026': standardCareerRuleset(134), // total de créditos del pensum
 ```
 
 Si el plan oficial sugiere semestres por encima del tope normativo (como Medicina), pásale un tope
-propio como segundo argumento: `importedCareerRuleset(251, { kind: 'none', defaultMaxCreditsPerSemester: 27, maxCreditsPerSemesterWithApproval: 27 })`.
+propio como segundo argumento: `standardCareerRuleset(251, { kind: 'none', defaultMaxCreditsPerSemester: 27, maxCreditsPerSemesterWithApproval: 27 })`.
 
 Para un pensum **legacy pre-2026-2** (tope de créditos no normativo, como `isis-old`), usa
 `creditCapPolicy: { kind: 'none', defaultMaxCreditsPerSemester: 20, maxCreditsPerSemesterWithApproval: 25 }`
@@ -401,6 +401,4 @@ El build fallará si el `ruleset` de una vista no está registrado en `careerRul
 - El `ruleset` de cada vista debe existir tanto en `index.json["rulesets"]` como en `careerRulesetConfigRegistry`. Si falta en uno de los dos, habrá errores en runtime.
 - La carpeta del dataset (`data/faculties/{facultad}/{career.id}/`) es siempre **plana**, un nivel por carrera — el resolver arma la ruta como `data/faculties/${faculty}/${career}/${archivo}` y ese `${career}` es exactamente `career.id`, usado también en la URL y en las storage keys del navegador. No se puede anidar por departamento (ej. `icya/civil`) sin un refactor de rutas de Next.js; si dos carreras comparten departamento (Civil y Ambiental comparten ICYA), lo que se comparte es el `careerPrefix` en `rulesets` y el prefijo de los códigos de curso — no la carpeta.
 - `description` en cada curso es opcional pero mejora la UI del panel de detalle.
-- Si tomas datos de otra fuente (como las carreras importadas), documenta el origen y lo que quede
-  pendiente de confirmar en `DATOS_IMPORTADOS.md`, y marca la carrera con `(Alpha)` hasta
-  verificarla contra el pensum oficial.
+- Marca la carrera con `(Alpha)` en su nombre hasta verificarla contra el pensum oficial.
