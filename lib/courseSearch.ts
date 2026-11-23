@@ -1,12 +1,16 @@
 export type CourseSearchEntry = {
   code: string
   name: string
+  // Otros codigos del mismo curso (por ejemplo el codigo anterior a la reforma 2026-20).
+  aliases?: string[]
 }
 
 export type CourseSearchMatch<T extends CourseSearchEntry = CourseSearchEntry> = {
   entry: T
   // Rangos [inicio, fin) del nombre original que coinciden con la busqueda, para resaltarlos.
   nameRanges: Array<[number, number]>
+  // Codigo alterno que coincidio, cuando el curso se encontro por el y no por su codigo o nombre.
+  matchedAlias?: string
 }
 
 const WORD_CHAR = /[\p{L}\p{N}]/u
@@ -100,17 +104,22 @@ export function searchCourses<T extends CourseSearchEntry>(entries: readonly T[]
       }
     }
 
-    if (!codeHit && !everyTokenFound) return
+    // Codigos alternos (equivalencias): solo cuentan si el codigo y el nombre no coinciden.
+    const matchedAlias = !codeHit && !everyTokenFound && compactQuery
+      ? entry.aliases?.find(alias => compactCode(alias).includes(compactQuery))
+      : undefined
+    if (!codeHit && !everyTokenFound && !matchedAlias) return
 
     let rank = 5
     if (code === compactQuery) rank = 0
     else if (compactQuery && code.startsWith(compactQuery)) rank = 1
+    else if (matchedAlias && compactCode(matchedAlias).startsWith(compactQuery)) rank = 1
     else if (name.folded.startsWith(normalizedQuery)) rank = 2
     else if (everyTokenFound && everyTokenAtWordStart) rank = 3
     else if (codeHit) rank = 4
 
     ranked.push({
-      match: { entry, nameRanges: everyTokenFound ? mergeRanges(nameRanges) : [] },
+      match: { entry, nameRanges: everyTokenFound ? mergeRanges(nameRanges) : [], ...(matchedAlias ? { matchedAlias } : {}) },
       rank,
       order,
     })

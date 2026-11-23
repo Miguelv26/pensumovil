@@ -1,0 +1,494 @@
+{
+  "carreras": {
+    "ingenieria/isis": [
+      {
+        "casillas": [
+          "FISI-B"
+        ],
+        "creditos": 3,
+        "acepta": {
+          "prefijos": [
+            "FISI"
+          ]
+        },
+        "porConfirmar": true,
+        "nota": "Física para computación cuántica; mientras no exista el curso, cualquier FISI."
+      },
+      {
+        "casillas": [
+          "ELEC-CIEN-1",
+          "ELEC-CIEN-2"
+        ],
+        "creditos": 6,
+        "acepta": {
+          "prefijos": [
+            "MATE",
+            "FISI",
+            "QUIM",
+            "BIOL",
+            "GEOC",
+            "MICR"
+          ]
+        },
+        "nota": "El pensum dice ciencias básicas y naturales; MATE-1201 Precálculo es válido."
+      },
+      {
+        "casillas": [
+          "EP-1",
+          "EP-2",
+          "EP-3",
+          "EP-4",
+          "EP-5",
+          "EP-6"
+        ],
+        "creditos": 12,
+        "acepta": {
+          "prefijos": [
+            "ISIS",
+            "MISW",
+            "MISO",
+            "MINE",
+            "MBIT",
+            "MSIN",
+            "MAIA",
+            "MIIA",
+            "MATI"
+          ],
+          "nivelMinimo": 2000
+        },
+        "porConfirmar": true,
+        "nota": "Cursos ISIS de nivel 2000 en adelante que no estén en el pensum, y cursos de las maestrías del departamento."
+      },
+      {
+        "casillas": [
+          "ELEC-ING"
+        ],
+        "creditos": 2,
+        "acepta": {
+          "prefijos": [
+            "IIND",
+            "ISIS",
+            "IMEC",
+            "IELE",
+            "IELC",
+            "IBIO",
+            "IQUI",
+            "IQYA",
+            "ICYA",
+            "IAMB",
+            "DATA",
+            "INGE"
+          ]
+        },
+        "porConfirmar": true
+      },
+      {
+        "casillas": [
+          "CLE-1",
+          "CLE-2",
+          "CLE-3",
+          "CLE-4",
+          "CLE-5",
+          "CLE-6"
+        ],
+        "creditos": 6,
+        "acepta": {
+          "prefijos": [
+            "*"
+          ]
+        },
+        "nota": "Cualquier curso con créditos que no haya llenado otra casilla."
+      }
+    ],
+    "ingenieria/iind": [
+      {
+        "casillas": [
+          "ELEC-CIEN-1",
+          "ELEC-CIEN-2"
+        ],
+        "creditos": 6,
+        "acepta": {
+          "prefijos": [
+            "MATE",
+            "FISI",
+            "QUIM",
+            "BIOL",
+            "GEOC",
+            "MICR"
+          ]
+        },
+        "porConfirmar": true
+      },
+      {
+        "casillas": [
+          "ELEC-ING-1"
+        ],
+        "creditos": 3,
+        "acepta": {
+          "prefijos": [
+            "ISIS",
+            "IMEC",
+            "IELE",
+            "IELC",
+            "IBIO",
+            "IQUI",
+            "IQYA",
+            "ICYA",
+            "IAMB",
+            "DATA",
+            "INGE"
+          ]
+        },
+        "porConfirmar": true
+      },
+      {
+        "casillas": [
+          "BOLSA-ELEC-1",
+          "BOLSA-ELEC-2",
+          "BOLSA-ELEC-3"
+        ],
+        "creditos": 29,
+        "acepta": {
+          "prefijos": [
+            "IIND",
+            "ADMI",
+            "ECON",
+            "ISIS",
+            "IMEC",
+            "IELE",
+            "IELC",
+            "IBIO",
+            "IQUI",
+            "IQYA",
+            "ICYA",
+            "IAMB",
+            "DATA",
+            "INGE",
+            "MATE",
+            "FISI",
+            "QUIM",
+            "BIOL",
+            "GEOC",
+            "MICR"
+          ]
+        },
+        "porConfirmar": true,
+        "nota": "Sin lista fija: incluye cursos de maestría que cambian cada semestre. Los cursos de posgrado de IIND usan el mismo prefijo (IIND-4XXX), así que no hace falta otro prefijo."
+      },
+      {
+        "casillas": [
+          "CLE-1",
+          "CLE-2"
+        ],
+        "creditos": 6,
+        "acepta": {
+          "prefijos": [
+            "*"
+          ]
+        },
+        "nota": "Cualquier curso con créditos que no haya llenado otra casilla."
+      }
+    ],
+    "administracion/administracion": [
+      {
+        "casillas": [
+          "ADMI-BOLSA-ELEC"
+        ],
+        "creditos": 12,
+        "acepta": {
+          "prefijos": [
+            "ADMI",
+            "MADM",
+            "MBAE",
+            "CONT",
+            "ECON"
+          ]
+        },
+        "porConfirmar": true,
+        "nota": "Estrategia, cadena de abastecimiento, tecnología, finanzas, gestión, mercadeo, organizaciones y sostenibilidad."
+      },
+      {
+        "casillas": [
+          "CLE-1",
+          "CLE-2"
+        ],
+        "creditos": 6,
+        "acepta": {
+          "prefijos": [
+            "*"
+          ]
+        },
+        "nota": "Cualquier curso con créditos que no haya llenado otra casilla."
+      }
+    ],
+    "derecho/derecho": [
+      {
+        "casillas": [
+          "DCHO-32XX"
+        ],
+        "creditos": 3,
+        "acepta": {
+          "prefijos": [
+            "DCHO"
+          ],
+          "nivelMinimo": 3200
+        },
+        "nota": "Derecho y Economía Política Global: el código aún no está en la oferta; lo llena un DCHO-32XX que no esté en el pensum."
+      },
+      {
+        "casillas": [
+          "DCHO-BOLSA-FLEX"
+        ],
+        "creditos": 12,
+        "acepta": {
+          "prefijos": [
+            "*"
+          ]
+        },
+        "porConfirmar": true,
+        "nota": "Opción de grado, facultativas, opciones académicas y doble programa: en la práctica acepta cualquier curso."
+      },
+      {
+        "casillas": [
+          "CLE-1",
+          "CLE-2"
+        ],
+        "creditos": 6,
+        "acepta": {
+          "prefijos": [
+            "*"
+          ]
+        },
+        "nota": "Cualquier curso con créditos que no haya llenado otra casilla."
+      }
+    ],
+    "ingenieria/civil": [
+      {
+        "casillas": [
+          "ICYA-3XXX-ENF-OBL"
+        ],
+        "creditos": 3,
+        "acepta": {
+          "lista": [
+            "ICYA-3801",
+            "ICYA-3802",
+            "ICYA-3803"
+          ]
+        }
+      },
+      {
+        "casillas": [
+          "ICYA-3XXX-ENF-E1",
+          "ICYA-3XXX-ENF-E2",
+          "ICYA-3XXX-ENF-E3"
+        ],
+        "creditos": 9,
+        "acepta": {
+          "lista": [
+            "ICYA-3017",
+            "ICYA-3308",
+            "ICYA-3013",
+            "ICYA-3401",
+            "ICYA-3202",
+            "ICYA-3029",
+            "ICYA-3501",
+            "ICYA-3028",
+            "ICYA-3702",
+            "ICYA-3601",
+            "ICYA-3411",
+            "ICYA-4139"
+          ]
+        },
+        "nota": "Unión de las listas de los tres énfasis."
+      },
+      {
+        "casillas": [
+          "XFGI-3XXX"
+        ],
+        "creditos": 2,
+        "acepta": {
+          "prefijos": [
+            "IIND",
+            "ISIS",
+            "IMEC",
+            "IELE",
+            "IELC",
+            "IBIO",
+            "IQUI",
+            "IQYA",
+            "ICYA",
+            "IAMB",
+            "DATA",
+            "INGE"
+          ]
+        },
+        "porConfirmar": true
+      },
+      {
+        "casillas": [
+          "ICYA-4XXX-ELEC-1",
+          "ICYA-4XXX-ELEC-2"
+        ],
+        "creditos": 12,
+        "acepta": {
+          "prefijos": [
+            "ICYA",
+            "MOCI",
+            "MICI",
+            "MIIC"
+          ],
+          "nivelMinimo": 3000
+        },
+        "nota": "Materia de maestría, proyecto de grado, práctica profesional o materia de otro énfasis."
+      },
+      {
+        "casillas": [
+          "CLE-1"
+        ],
+        "creditos": 3,
+        "acepta": {
+          "prefijos": [
+            "*"
+          ]
+        },
+        "nota": "Cualquier curso con créditos que no haya llenado otra casilla."
+      }
+    ],
+    "ingenieria/imec": [
+      {
+        "casillas": [
+          "IMEC-CPO-1"
+        ],
+        "creditos": 3,
+        "acepta": {
+          "lista": [
+            "IMEC-2203",
+            "IMEC-2543",
+            "IMEC-2411"
+          ]
+        }
+      },
+      {
+        "casillas": [
+          "IMEC-CPO-2"
+        ],
+        "creditos": 3,
+        "acepta": {
+          "lista": [
+            "IMEC-3345",
+            "IMEC-3532",
+            "IMEC-3461"
+          ]
+        }
+      },
+      {
+        "casillas": [
+          "IMEC-TALLER-E1",
+          "IMEC-TALLER-E2"
+        ],
+        "creditos": 4,
+        "acepta": {
+          "lista": [
+            "IMEC-1004",
+            "IMEC-2004",
+            "IMEC-2006",
+            "IMEC-2007",
+            "IMEC-2008",
+            "IMEC-2009",
+            "IMEC-2010"
+          ]
+        },
+        "nota": "Cursos IMEC cuyo nombre en la oferta empieza por 'Taller'."
+      },
+      {
+        "casillas": [
+          "ELEC-MAT-ING-CIEN"
+        ],
+        "creditos": 3,
+        "acepta": {
+          "prefijos": [
+            "MATE",
+            "FISI",
+            "QUIM",
+            "BIOL",
+            "GEOC",
+            "MICR",
+            "IMEC"
+          ]
+        },
+        "porConfirmar": true
+      },
+      {
+        "casillas": [
+          "ELEC-CIEN-MAT"
+        ],
+        "creditos": 3,
+        "acepta": {
+          "prefijos": [
+            "MATE",
+            "FISI",
+            "QUIM",
+            "BIOL",
+            "GEOC",
+            "MICR"
+          ]
+        },
+        "porConfirmar": true
+      },
+      {
+        "casillas": [
+          "ELEC-IMEC-1",
+          "ELEC-IMEC-2",
+          "ELEC-IMEC-3",
+          "ELEC-IMEC-4"
+        ],
+        "creditos": 12,
+        "acepta": {
+          "prefijos": [
+            "IMEC",
+            "MIME",
+            "MIMC"
+          ],
+          "nivelMinimo": 2000
+        },
+        "porConfirmar": true
+      },
+      {
+        "casillas": [
+          "ELEC-FUND-ING"
+        ],
+        "creditos": 3,
+        "acepta": {
+          "prefijos": [
+            "IIND",
+            "ISIS",
+            "IMEC",
+            "IELE",
+            "IELC",
+            "IBIO",
+            "IQUI",
+            "IQYA",
+            "ICYA",
+            "IAMB",
+            "DATA",
+            "INGE"
+          ]
+        },
+        "porConfirmar": true
+      },
+      {
+        "casillas": [
+          "CLE-1",
+          "CLE-2"
+        ],
+        "creditos": 3,
+        "acepta": {
+          "prefijos": [
+            "*"
+          ]
+        },
+        "nota": "Cualquier curso con créditos que no haya llenado otra casilla."
+      }
+    ]
+  }
+}

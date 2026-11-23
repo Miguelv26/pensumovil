@@ -15,6 +15,7 @@
  */
 
 import officialData from '@/data/referencias/prerrequisitos-oficiales.json'
+import { isCompletedByEquivalence } from '@/lib/courseEquivalences'
 import type { Course } from '@/lib/types'
 
 export type OfficialRequirementKind = 'idioma-lectura-ingles' | 'idioma-dominio'
@@ -160,10 +161,14 @@ export function createOfficialPrereqContext(courseMap: Map<string, Course>, comp
     const tag = courseMap.get(code)?.generalEducationTag
     if (tag === 'idioma-lectura-ingles' || tag === 'idioma-dominio') metRequirements.add(tag)
   }
+  // Un codigo de la regla cuenta como aprobado si se aprobo el mismo curso o su equivalente
+  // confirmado de la reforma (por ejemplo CCDE-1101 por DERE-1300): ver lib/courseEquivalences.ts.
+  const isDone = (code: string) => completedCourses.has(code)
+  const isCompleted = (code: string) => isDone(code) || isCompletedByEquivalence(code, isDone)
   return {
-    isCompleted: code => completedCourses.has(code),
+    isCompleted,
     canTakeConcurrently: code => {
-      if (completedCourses.has(code)) return true
+      if (isCompleted(code)) return true
       // Seccion complementaria (MATE-1207C): se inscribe junto con su curso y nunca esta en el pensum.
       if (COMPLEMENTARY_SECTION_PATTERN.test(code)) return true
       const course = courseMap.get(code)

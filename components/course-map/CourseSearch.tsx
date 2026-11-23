@@ -138,7 +138,7 @@ export default function CourseSearch({ entries, onSelect, theme, variant = 'fiel
     <>
       {isExpanded && (
         <ul id={listId} role="listbox" aria-label="Cursos encontrados" className="max-h-[min(22rem,50svh)] overflow-y-auto">
-          {visible.map(({ entry, nameRanges }, index) => {
+          {visible.map(({ entry, nameRanges, matchedAlias }, index) => {
             const isActive = index === active
             return (
               <li
@@ -161,6 +161,7 @@ export default function CourseSearch({ entries, onSelect, theme, variant = 'fiel
                     <span className={`font-mono ${nameRanges.length === 0 ? (isDark ? 'font-bold text-sky-200' : 'font-bold text-sky-800') : ''}`}>
                       {entry.code}
                     </span>
+                    {matchedAlias && <> · equivale a {matchedAlias}</>}
                     {entry.semesterLabel && <> · {entry.semesterLabel}</>}
                   </p>
                 </div>

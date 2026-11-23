@@ -503,6 +503,8 @@ export function createCurriculumConfig({ viewId, storageKey, ruleset, helpPanelI
     helpPanel: resolvedHelpPanel,
     counterpartViewId: counterpartViewId ?? resolveCounterpartViewIdLegacy(viewId, faculty, career),
     areas: resolveAreaAccents(resolvedRuleset),
+    ...(faculty ? { faculty } : {}),
+    ...(career ? { career } : {}),
   }
 }
 

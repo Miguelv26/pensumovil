@@ -23,7 +23,9 @@ export default async function CareerMenuPage({
 
   const getViewPriority = (view: (typeof career.views)[number]) => {
     const source = `${view.id} ${view.label}`.toLowerCase();
-    const yearMatch = source.match(/(20\d{2})(?:[^\d]+(\d))?/);
+    // El periodo solo cuenta pegado al año ("2026-2", "2026-20"): un número suelto del nombre
+    // ("9 semestres") no debe subir la prioridad de una vista.
+    const yearMatch = source.match(/(20\d{2})(?:-(\d{1,2})\b)?/);
     const year = yearMatch ? Number(yearMatch[1]) : 0;
     const period = yearMatch?.[2] ? Number(yearMatch[2]) : 0;
 

@@ -102,6 +102,7 @@ import {
 import type { CourseAccent } from '@/lib/courseAccents'
 import { AREA_ACCENTS, resolveAreaAccentKey } from '@/lib/courseAccents'
 import { computeAreaProgress } from '@/lib/areaProgress'
+import { getEquivalentCodes } from '@/lib/courseEquivalences'
 import SemesterColumn from './SemesterColumn'
 import SemesterColumnsGrid from './course-map/SemesterColumnsGrid'
 import MobileSemesterList from './course-map/MobileSemesterList'
@@ -1224,6 +1225,7 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
     (laidOutCoursesBySemester[semester] ?? []).map(course => ({
       code: course.code,
       name: course.name,
+      aliases: getEquivalentCodes(course.code),
       semesterLabel: displayLabelBySemester.get(semester),
       completed: completedCourses.has(course.code),
     }))
@@ -1348,6 +1350,8 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
   }
 
   const detailPanelProps: CourseDetailPanelProps = {
+    faculty: curriculumConfig?.faculty,
+    career: curriculumConfig?.career,
     selectedCourse,
     selectedCourseStatus,
     selectedCanToggle,

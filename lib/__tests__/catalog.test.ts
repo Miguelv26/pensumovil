@@ -27,7 +27,7 @@ describe('getCareer / getCareerViews', () => {
     expect(career?.name).toContain('Sistemas')
 
     const views = getCareerViews('ingenieria', 'isis')
-    expect(views.map(v => v.id).sort()).toEqual(['2025', '2026', 'antiguo', 'homologaciones'])
+    expect(views.map(v => v.id).sort()).toEqual(['2025', '2026', '2026-precalculo', 'antiguo', 'homologaciones'])
   })
 
   it('returns undefined/empty for an unknown faculty or career', () => {

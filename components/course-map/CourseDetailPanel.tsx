@@ -7,6 +7,8 @@ import type { CourseAccent } from '@/lib/courseAccents'
 import ElectiveSelectorPanel from './ElectiveSelectorPanel'
 import CourseEditForm from './CourseEditForm'
 import { OfficialPrerequisiteRule } from './OfficialPrerequisiteRule'
+import { CourseEquivalencesInfo } from './CourseEquivalencesInfo'
+import { ElectiveSlotRuleInfo } from './ElectiveSlotRuleInfo'
 import { useCurriculumEditsContext } from '@/lib/curriculumEditsContext'
 
 // ── Tipos ─────────────────────────────────────────────────────────────────────
@@ -59,6 +61,9 @@ export type CourseDetailPanelProps = {
   onRequestMove?: (course: Course) => void
   // Contenido adicional bajo el encabezado (p. ej. controles de la transicion 2026-20).
   extraContent?: ReactNode
+  // Facultad y carrera, para las reglas de que cursos sirven en cada casilla de electiva.
+  faculty?: string
+  career?: string
 }
 
 // ── Sub-bloque: badge de estado ───────────────────────────────────────────────
@@ -308,6 +313,10 @@ export function CourseDetailMobilePanel(props: Readonly<CourseDetailPanelProps>)
         indexes={indexes}
         theme={theme}
       />
+      <CourseEquivalencesInfo className="mt-2" course={selectedCourse} theme={theme} />
+      {!isScientificElectiveCode(selectedCourse.code) && !isEngineeringElectiveCode(selectedCourse.code) && (
+        <ElectiveSlotRuleInfo className="mt-2" course={selectedCourse} faculty={props.faculty} career={props.career} theme={theme} />
+      )}
 
       {isScientificElectiveCode(selectedCourse.code) && (
         <div className="mt-3">
@@ -471,6 +480,10 @@ export function CourseDetailDesktopPanel(props: Readonly<CourseDetailPanelProps>
             indexes={indexes}
             theme={theme}
           />
+        )}
+        {selectedCourse && <CourseEquivalencesInfo course={selectedCourse} theme={theme} />}
+        {selectedCourse && !isScientificElectiveCode(selectedCourse.code) && !isEngineeringElectiveCode(selectedCourse.code) && (
+          <ElectiveSlotRuleInfo course={selectedCourse} faculty={props.faculty} career={props.career} theme={theme} />
         )}
 
         <div className="grid grid-cols-2 gap-2">

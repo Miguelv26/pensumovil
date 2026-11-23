@@ -16,7 +16,7 @@ Aplicación web para planear pensums con prerrequisitos, créditos, homologacion
 
 ## Carreras y vistas registradas hoy
 
-11 facultades, 43 carreras y 73 vistas de pensum.
+11 facultades, 43 carreras y 77 vistas de pensum.
 
 | Facultad | `id` | Carreras |
 |---|---|---|
@@ -34,9 +34,11 @@ Aplicación web para planear pensums con prerrequisitos, créditos, homologacion
 
 Vistas de Ingeniería:
 
-- `ingenieria/isis`: `2025`, `2026`, `antiguo`, `homologaciones`
+- `ingenieria/isis`: `2025`, `2026`, `2026-precalculo`, `antiguo`, `homologaciones`
 - `ingenieria/iqui`: `2026-diferencial`, `2026-precalculo`, `2025-diferencial`, `2025-precalculo`, `2021`
-- `ingenieria/civil`, `ambiental`, `iind`, `ibio`, `ielc`, `iele`: `2026`
+- `ingenieria/civil`, `ambiental`, `iind`, `ibio`: `2026`
+- `ingenieria/ielc`: `2026` (diferencial), `2026-precalculo`
+- `ingenieria/iele`: `2026` (diferencial), `2026-precalculo`, `2026-doble` (doble titulación IELE + IELC)
 - `ingenieria/imec`: `2026-precalculo`, `2026-diferencial`
 
 Las carreras marcadas `(Alpha)` todavía no se han verificado contra el pensum oficial.
@@ -53,6 +55,10 @@ Fuente de verdad: `data/faculties/index.json` (esta lista puede quedar desactual
 - Prerrequisitos oficiales de Registro (con alternativas `O`): `lib/officialPrerequisites.ts` +
   `data/referencias/prerrequisitos-oficiales.json`
 - Avance por área de la tarjeta de progreso: `lib/areaProgress.ts`
+- Equivalencias de códigos de la reforma 2026-20 (detalle, búsqueda y reglas oficiales):
+  `lib/courseEquivalences.ts` + `data/referencias/equivalencias.json`
+- Qué cursos sirven en cada casilla de electiva: `lib/electiveSlotRules.ts` +
+  `data/referencias/reglas-electivas.json`
 - UI principal: `components/PensumShell.tsx`, `components/CourseMap.tsx`
 
 ## Desarrollo

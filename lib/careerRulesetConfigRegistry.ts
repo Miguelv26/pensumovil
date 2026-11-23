@@ -820,6 +820,21 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
     },
   },
 
+  // Doble titulacion Ingenieria Electrica + Electronica (9 semestres, 149 creditos). Mismas areas
+  // que IELE e IELC.
+  'iele-ielc-doble-2026': {
+    ...standardCareerRuleset(149),
+    areaAccents: {
+      'ciclo terminal': { border: '#2563eb', bg: '#dbeafe', text: '#1e3a8a' },
+      'ciclo de ciencias y matematicas': { border: '#16a34a', bg: '#dcfce7', text: '#14532d' },
+      'educacion general': { border: '#8b5cf6', bg: '#ede9fe', text: '#5b21b6' },
+      'fundamentos especificos': { border: '#f97316', bg: '#ffedd5', text: '#9a3412' },
+      'fundamentos transversales iee': { border: '#dc2626', bg: '#fee2e2', text: '#991b1b' },
+      'fundamentos de ingenieria': { border: '#0d9488', bg: '#ccfbf1', text: '#115e59' },
+      'proyectos': { border: '#db2777', bg: '#fce7f3', text: '#9d174d' },
+    },
+  },
+
   // Carreras 2026-20 fuera de Ingenieria (ver standardCareerRuleset)
   'administracion-2026': standardCareerRuleset(134),
   'economia-2026-alt1': standardCareerRuleset(128),

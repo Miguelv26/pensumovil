@@ -26,9 +26,19 @@
             },
             {
               "id": "2026",
-              "label": "Pensum 2026 en adelante",
+              "label": "Pensum 2026 en adelante (Ingreso con Cálculo Diferencial)",
               "kind": "coursemap",
               "file": "courses-isis-2026.json",
+              "ruleset": "isis-2026-2",
+              "helpPanelId": "isis-2025-reformed",
+              "homologationsViewId": "homologaciones",
+              "referenceCurriculumViewId": "2025"
+            },
+            {
+              "id": "2026-precalculo",
+              "label": "Pensum 2026 en adelante (Ingreso con Precálculo)",
+              "kind": "coursemap",
+              "file": "courses-isis-2026-precalculo.json",
               "ruleset": "isis-2026-2",
               "helpPanelId": "isis-2025-reformed",
               "homologationsViewId": "homologaciones",
@@ -175,12 +185,21 @@
           "views": [
             {
               "id": "2026",
-              "label": "Pensum 2026-2 en adelante",
+              "label": "Pensum 2026-2 en adelante (Ingreso con Diferencial)",
               "kind": "coursemap",
               "file": "courses-ielc-2026.json",
               "ruleset": "ielc-2026",
               "helpPanelId": null,
               "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            },
+            {
+              "id": "2026-precalculo",
+              "label": "Pensum 2026-2 en adelante (Ingreso con Precálculo)",
+              "kind": "coursemap",
+              "file": "courses-ielc-2026-precalculo.json",
+              "ruleset": "ielc-2026",
+              "helpPanelId": null,
               "referenceCurriculumViewId": "2026"
             }
           ]
@@ -191,12 +210,30 @@
           "views": [
             {
               "id": "2026",
-              "label": "Pensum 2026-2 en adelante",
+              "label": "Pensum 2026-2 en adelante (Ingreso con Diferencial)",
               "kind": "coursemap",
               "file": "courses-iele-2026.json",
               "ruleset": "iele-2026",
               "helpPanelId": null,
               "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            },
+            {
+              "id": "2026-precalculo",
+              "label": "Pensum 2026-2 en adelante (Ingreso con Precálculo)",
+              "kind": "coursemap",
+              "file": "courses-iele-2026-precalculo.json",
+              "ruleset": "iele-2026",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "2026"
+            },
+            {
+              "id": "2026-doble",
+              "label": "Doble titulación IELE + IELC (9 semestres, 149 créditos)",
+              "kind": "coursemap",
+              "file": "courses-iele-ielc-doble-2026.json",
+              "ruleset": "iele-ielc-doble-2026",
+              "helpPanelId": null,
               "referenceCurriculumViewId": "2026"
             }
           ]
@@ -1993,6 +2030,19 @@
       "id": "licenciatura-quimica-2026",
       "careerPrefix": "EDUC",
       "threeHundredSeriesPattern": "EDUC-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "iele-ielc-doble-2026": {
+      "id": "iele-ielc-doble-2026",
+      "careerPrefix": "IELE",
+      "threeHundredSeriesPattern": "IELE-3",
       "homologationRules": {
         "default": {
           "condition": "true",

@@ -158,6 +158,9 @@ export type CurriculumConfig = {
   // areaAccents). Si no se define, el ruleset no muestra panel de áreas (salvo ISIS 2025/2026,
   // que conserva el fallback global AREA_ACCENTS por compatibilidad con datos existentes).
   areas?: Record<string, { border: string; bg: string; text: string }>
+  // Facultad y carrera del catalogo (data/faculties/index.json), cuando la vista viene de ahi.
+  faculty?: string
+  career?: string
 }
 
 export type ViewMode = 'Prereqs' | 'Dependents' | 'Both'

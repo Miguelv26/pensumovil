@@ -40,6 +40,9 @@ const KNOWN_PENDING_MIGRATION = new Set([
   // en la captura de datos de esta variante "precalculo" — verificar contra el pénsum oficial
   // antes de agregar un CLE-2 a ciegas.
   'ingenieria/iqui/iqui_2025_precalculo.json',
+  // Doble titulacion IELE + IELC: el plan no trae casillas de libre eleccion (CLE), asi que no llega
+  // al minimo de 6 creditos. Confirmar con el plan oficial antes de agregar CLE.
+  'ingenieria/iele/courses-iele-ielc-doble-2026.json',
 ])
 
 // Música (las 18 vistas de concentración): el plan oficial dibuja sus casillas de libre elección
