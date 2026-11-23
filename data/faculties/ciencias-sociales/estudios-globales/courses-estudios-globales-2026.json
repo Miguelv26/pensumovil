@@ -1,0 +1,556 @@
+{
+  "courses": [
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, comunicar y colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "CISO-1304",
+      "name": "Individuo y sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "GLOB-1001",
+      "name": "Introducción a los estudios globales",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "GLOB-1200",
+      "name": "Introducción a la política internacional",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "CISO-1303",
+      "name": "Naturaleza y cultura",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "CISO-1405",
+      "name": "¿Cómo se conoce en las Ciencias Sociales?",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "CPOL-1100",
+      "name": "Introducción a la política comparada",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "GLOB-LENG-1",
+      "name": "LENG 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Primero de los seis cursos de lengua del programa.",
+      "category": [
+        "Lengua"
+      ]
+    },
+    {
+      "code": "HIST-2741",
+      "name": "Historia global",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "CISO-1505",
+      "name": "Contextos en América Latina y Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "CPOL-1500",
+      "name": "Fundamentos de metodología",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Metodología"
+      ]
+    },
+    {
+      "code": "DCHO-1210",
+      "name": "Derecho internacional público",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "ECON-1501",
+      "name": "Historia económica general",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "GLOB-LENG-2",
+      "name": "LENG 2",
+      "credits": 3,
+      "prereq": [
+        "GLOB-LENG-1"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Lengua"
+      ]
+    },
+    {
+      "code": "CAMB-1115",
+      "name": "Introducción a la geografía",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "EGOB-2605",
+      "name": "Métodos cualitativos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Metodología"
+      ]
+    },
+    {
+      "code": "GLOB-2200",
+      "name": "Enfoques e interacciones en RRII",
+      "credits": 3,
+      "prereq": [
+        "CISO-1405"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Profundizaciones"
+      ]
+    },
+    {
+      "code": "GLOB-LENG-3",
+      "name": "LENG 3",
+      "credits": 3,
+      "prereq": [
+        "GLOB-LENG-2"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Lengua"
+      ]
+    },
+    {
+      "code": "MATE-1501",
+      "name": "Estadística",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Metodología"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de lectura en inglés (RLEC)",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "CPOL-2503",
+      "name": "Métodos cuantitativos",
+      "credits": 3,
+      "prereq": [
+        "CPOL-1500",
+        "MATE-1501"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Metodología"
+      ]
+    },
+    {
+      "code": "CPOL-25XX",
+      "name": "Profundización de métodos cualitativos",
+      "credits": 3,
+      "prereq": [
+        "CPOL-1500",
+        "EGOB-2605"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "El plan la ofrece con 2 o 3 créditos. Quien curse la versión de 2 créditos debe tomar un semillero de investigación adicional.",
+      "category": [
+        "Metodología"
+      ]
+    },
+    {
+      "code": "GLOB-2300",
+      "name": "Economía política internacional",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Profundizaciones"
+      ]
+    },
+    {
+      "code": "GLOB-2600",
+      "name": "Semillero",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "El plan lo ofrece con 1 o 2 créditos.",
+      "category": [
+        "Metodología"
+      ]
+    },
+    {
+      "code": "GLOB-2XXX-1",
+      "name": "Electivo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Bolsa de Electivos"
+      ]
+    },
+    {
+      "code": "GLOB-LENG-4",
+      "name": "LENG 4",
+      "credits": 3,
+      "prereq": [
+        "GLOB-LENG-3"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Lengua"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CLE-1",
+      "name": "Curso de libre elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Cursos de Libre Elección"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CPOL-3XXX-SEM1",
+      "name": "Seminario de problemas I",
+      "credits": 3,
+      "prereq": [
+        "CPOL-2503",
+        "CPOL-25XX"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Metodología"
+      ]
+    },
+    {
+      "code": "GLOB-2XXX-2",
+      "name": "Electivo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Bolsa de Electivos"
+      ]
+    },
+    {
+      "code": "GLOB-2XXX-3",
+      "name": "Electivo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Bolsa de Electivos"
+      ]
+    },
+    {
+      "code": "GLOB-LENG-5",
+      "name": "LENG 5",
+      "credits": 3,
+      "prereq": [
+        "GLOB-LENG-4"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Lengua"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CLE-2",
+      "name": "Curso de libre elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Cursos de Libre Elección"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "GLOB-3XXX-SEM2",
+      "name": "Seminario de problemas II",
+      "credits": 3,
+      "prereq": [
+        "CPOL-3XXX-SEM1"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Metodología"
+      ]
+    },
+    {
+      "code": "GLOB-LENG-6",
+      "name": "LENG 6",
+      "credits": 3,
+      "prereq": [
+        "GLOB-LENG-5"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Lengua"
+      ]
+    },
+    {
+      "code": "GLOB-3XXX-GRADO",
+      "name": "Opción de Grado",
+      "credits": 6,
+      "prereq": [
+        "GLOB-3XXX-SEM2"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Requisito de Grado"
+      ]
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de dominio de lengua extranjera (RDOM)",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    },
+    {
+      "code": "GLOB-SABERPRO",
+      "name": "Saber Pro",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Prueba de Estado, requisito de grado.",
+      "category": [
+        "Requisito de Grado"
+      ]
+    }
+  ]
+}

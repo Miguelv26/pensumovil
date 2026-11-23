@@ -3,7 +3,6 @@ import { getFaculties } from "@/lib/catalog";
 
 export default function PensuMovilFacultiesPage() {
   const faculties = getFaculties();
-  const comingSoonFaculties = ["Ciencias", "Artes y Humanidades", "Economía"];
 
   return (
     <main className="menu-shell min-h-[100svh] p-3 sm:p-4 lg:p-5 flex items-start justify-center">
@@ -47,24 +46,6 @@ export default function PensuMovilFacultiesPage() {
                 <span className="text-sm font-semibold menu-link group-hover:opacity-80">Ver carreras →</span>
               </div>
             </Link>
-          ))}
-
-          {comingSoonFaculties.map((name) => (
-            <article key={name} className="menu-option-card menu-option-card--muted">
-              <div className="mb-6 flex items-start justify-between gap-3">
-                <span className="menu-badge">Próximamente</span>
-                <span className="menu-copy-muted text-xl" aria-hidden="true">◌</span>
-              </div>
-              <div className="space-y-2">
-                <h2 className="text-xl font-bold menu-copy-strong">{name}</h2>
-                <p className="text-sm menu-copy-muted">
-                  Catálogo en preparación. Esta sección se habilitará cuando terminemos la parametrización inicial.
-                </p>
-              </div>
-              <div className="mt-6">
-                <span className="menu-button menu-button--ghost">Sin acceso por ahora</span>
-              </div>
-            </article>
           ))}
         </div>
       </section>

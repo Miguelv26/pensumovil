@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCareer, getAllCareerRoutes } from "@/lib/catalog";
 import { getCoursesDataset } from "@/lib/curriculum";
 import { createCurriculumConfig, getCurriculumTotalCredits } from "@/lib/curriculumConfig";
+import { getGeneralEducationComplianceOptions } from "@/lib/generaleducationrequirements";
 
 export function generateStaticParams() {
   return getAllCareerRoutes();
@@ -106,9 +107,10 @@ export default async function CareerMenuPage({
     };
   };
 
-  const getViewDescription = (label: string, viewId: string) => {
+  const getViewDescription = (label: string, viewId: string, ruleset?: string) => {
     const id = viewId.toLowerCase();
     const normalized = label.toLowerCase();
+    const isNewGeneralEducation = getGeneralEducationComplianceOptions(ruleset)?.cbuModel === "new-2026-2";
 
     if (id.includes("homolog") || normalized.includes("homolog")) {
       return "Compara equivalencias y revisa transiciones entre trayectorias curriculares. (Recomendado revisar si entraste antes de 2025)";
@@ -116,7 +118,7 @@ export default async function CareerMenuPage({
     if (id.includes("antigu") || normalized.includes("antigu") || normalized.includes("legacy")) {
       return "Plan previo para estudiantes admitidos bajo estructura anterior.";
     }
-    if (id.includes("2026") || normalized.includes("reforma")) {
+    if (id.includes("2026") || normalized.includes("reforma") || isNewGeneralEducation) {
       return "Vista de reforma curricular para analizar cambios académicos y secuencias. ";
     }
     return "Ruta principal para seguimiento académico, prerrequisitos y planeación de avance. (Recomendado si entraste entre 2024 y 2025)";
@@ -155,7 +157,7 @@ export default async function CareerMenuPage({
               </div>
               <h2 className="text-xl sm:text-2xl font-bold menu-copy-strong mb-2">{primaryView.label}</h2>
               <p className="text-sm menu-copy max-w-xl mb-3">
-                {getViewDescription(primaryView.label, primaryView.id)}
+                {getViewDescription(primaryView.label, primaryView.id, (primaryView as any).ruleset)}
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
                 <div className="menu-stat-card p-3">
@@ -199,7 +201,7 @@ export default async function CareerMenuPage({
                     </span>
                   </div>
                   <h2 className="text-xl font-bold menu-copy-strong mb-2">{view.label}</h2>
-                  <p className="text-sm menu-copy mb-3">{getViewDescription(view.label, view.id)}</p>
+                  <p className="text-sm menu-copy mb-3">{getViewDescription(view.label, view.id, (view as any).ruleset)}</p>
 
                   {viewStats && (
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">

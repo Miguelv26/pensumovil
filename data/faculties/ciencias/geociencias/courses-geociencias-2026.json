@@ -1,0 +1,708 @@
+{
+  "courses": [
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, comunicar, colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "GEOC-1002",
+      "name": "Ciencias de la Tierra",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "MATE-1201",
+      "name": "Precálculo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Matemáticas"
+      ]
+    },
+    {
+      "code": "QUIM-1103",
+      "name": "Química",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Química"
+      ]
+    },
+    {
+      "code": "BIOL-1300",
+      "name": "Biología de Organismos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Biología"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "La nota indica un curso de Culturas Artes y Humanidades, uno de Ciencia Tecnología y Sociedad, dos de cualquiera de esas dos áreas y el Curso Común de Colombia CBUC-XXXX.",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "FCIE-1010",
+      "name": "Introducción a las Ciencias",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciencias general"
+      ]
+    },
+    {
+      "code": "GEOC-1006",
+      "name": "Dinámica externa del planeta Tierra",
+      "credits": 2,
+      "prereq": [
+        "GEOC-1002"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "GEOC-1007",
+      "name": "Dinámica interna del planeta Tierra",
+      "credits": 2,
+      "prereq": [
+        "GEOC-1002"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "ISIS-1221",
+      "name": "Introducción a la Programación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ing. Sistemas"
+      ]
+    },
+    {
+      "code": "MATE-1203",
+      "name": "Cálculo Diferencial",
+      "credits": 3,
+      "prereq": [
+        "MATE-1201"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Matemáticas"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "CLE-1",
+      "name": "Créditos de Libre Elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Se cursa según elección del estudiante.",
+      "category": [
+        "Cursos Libre Elección"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "FISI-1518",
+      "name": "Física 1",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Física"
+      ]
+    },
+    {
+      "code": "GEOC-2100",
+      "name": "Minerales",
+      "credits": 3,
+      "prereq": [
+        "QUIM-1103",
+        "GEOC-1007"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "GEOC-2110",
+      "name": "Métodos Geológicos",
+      "credits": 3,
+      "prereq": [
+        "GEOC-1006",
+        "GEOC-1007"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "MATE-1105",
+      "name": "Álgebra Lineal",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Matemáticas"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "DERE-1107",
+      "name": "Ética y Medio Ambiente",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Derecho"
+      ]
+    },
+    {
+      "code": "FISI-1528",
+      "name": "Física 2",
+      "credits": 3,
+      "prereq": [
+        "FISI-1518"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Física"
+      ]
+    },
+    {
+      "code": "GEOC-2000",
+      "name": "Sedimentología y Estratigrafía",
+      "credits": 3,
+      "prereq": [
+        "GEOC-2110",
+        "GEOC-2100"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "GEOC-2104",
+      "name": "Geoquímica de Alta Temperatura",
+      "credits": 2,
+      "prereq": [
+        "GEOC-2100"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "GEOC-2201",
+      "name": "Paleontología",
+      "credits": 3,
+      "prereq": [
+        "BIOL-1300",
+        "GEOC-1002"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "GEOC-2305",
+      "name": "Geoquímica Ambiental",
+      "credits": 2,
+      "prereq": [
+        "GEOC-1006",
+        "QUIM-1103"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "MATE-1214",
+      "name": "Cálculo Integral con Ecuaciones Diferenciales",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Matemáticas"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU 3",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "FISI-1538",
+      "name": "Ondas y Fluidos",
+      "credits": 3,
+      "prereq": [
+        "MATE-1207"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Física"
+      ]
+    },
+    {
+      "code": "FISI-2526",
+      "name": "Métodos Computacionales 1",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1221",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Física"
+      ]
+    },
+    {
+      "code": "GEOC-3004",
+      "name": "Geología Estructural y Tectónica",
+      "credits": 3,
+      "prereq": [
+        "GEOC-2000",
+        "GEOC-2201"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "GEOC-3107",
+      "name": "Petrología",
+      "credits": 3,
+      "prereq": [
+        "GEOC-2104",
+        "GEOC-2110"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "MATE-1207",
+      "name": "Cálculo Vectorial",
+      "credits": 3,
+      "prereq": [
+        "MATE-1214",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Matemáticas"
+      ]
+    },
+    {
+      "code": "CLE-2",
+      "name": "Créditos de Libre Elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Se cursa según elección del estudiante.",
+      "category": [
+        "Cursos Libre Elección"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "GEOC-3005",
+      "name": "Geología de Colombia",
+      "credits": 2,
+      "prereq": [
+        "GEOC-3107",
+        "GEOC-3004"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "GEOC-3406",
+      "name": "Geofísica de Exploración",
+      "credits": 3,
+      "prereq": [
+        "MATE-1207",
+        "GEOC-2000"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "GEOC-3505",
+      "name": "Sensores Remotos",
+      "credits": 3,
+      "prereq": [
+        "GEOC-1002",
+        "FISI-2526"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "GEOC-3910",
+      "name": "Geocómputo",
+      "credits": 2,
+      "prereq": [
+        "GEOC-1002",
+        "FISI-2526"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "MATE-2301",
+      "name": "Ecuaciones Diferenciales",
+      "credits": 3,
+      "prereq": [
+        "MATE-1207"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Matemáticas"
+      ]
+    },
+    {
+      "code": "GEOC-3607",
+      "name": "Sísmica",
+      "credits": 3,
+      "prereq": [
+        "FISI-1538",
+        "GEOC-3910",
+        "MATE-2301"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "GEOC-3608",
+      "name": "Sismología",
+      "credits": 3,
+      "prereq": [
+        "FISI-1538",
+        "GEOC-3910",
+        "MATE-2301"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "GEOC-3810",
+      "name": "Comunicación Geocientífica",
+      "credits": 2,
+      "prereq": [
+        "CCOM-1100",
+        "GEOC-3406",
+        "GEOC-3910"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "GEOC-3815",
+      "name": "Recursos Energéticos",
+      "credits": 2,
+      "prereq": [
+        "GEOC-3005"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "GEOC-3900",
+      "name": "Métodos Geofísicos",
+      "credits": 2,
+      "prereq": [
+        "GEOC-3406",
+        "FISI-2526"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "GEOC-PROP-RETO",
+      "name": "Propuesta de Reto Profesional",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU 4",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU 5",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "GEOC-3099",
+      "name": "Reto Profesional",
+      "credits": 3,
+      "prereq": [
+        "GEOC-3810",
+        "GEOC-3505"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "GEOC-3606",
+      "name": "Tectonofísica",
+      "credits": 2,
+      "prereq": [
+        "GEOC-3608"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "GEOC-ELEC-BOLSA",
+      "name": "Electivas de Geociencias",
+      "credits": 6,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Bolsa de 6 créditos en total. El estudiante la cumple con cursos de 2 o 3 créditos según la oferta de cada semestre. La malla dibuja tres espacios de electiva, en los semestres 6, 7 y 8, y marca esos semestres para indicar que su total no las incluye.",
+      "category": [
+        "Geociencias"
+      ]
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de Dominio de Segunda Lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    },
+    {
+      "code": "REQ-SABERPRO",
+      "name": "Prueba Saber Pro",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito adicional de grado.",
+      "category": [
+        "Educación general"
+      ]
+    }
+  ]
+}

@@ -16,7 +16,6 @@ Guía actualizada al estado actual del repositorio.
 | 1 | `data/faculties/{faculty}/{career}/*.json` | ✓ siempre |
 | 2 | `data/faculties/index.json` | ✓ siempre |
 | 3 | `lib/careerRulesetConfigRegistry.ts` | ✓ siempre |
-| 4 | `lib/__tests__/generaleducationcompliance.test.ts` | ✓ siempre |
 | — | `lib/dataRegistry.ts` | ✗ ya no hace falta |
 
 ---
@@ -41,7 +40,10 @@ cursos de malla, se cumplen con la oferta semestral o son un trámite):
 - Prueba de Logro de Español *(solo pensums anteriores a 2026-20)*
 
 **El test `generaleducationcompliance.test.ts` falla si tu carrera no cumple los 6 requisitos
-verificables. No puedes ignorarlo.**
+verificables. No puedes ignorarlo.** La única salida es que el pensum oficial de verdad venga así
+(por ejemplo, Música dibuja su CLE con 0 créditos): en ese caso agrega el archivo a
+`KNOWN_PENDING_MIGRATION` (o su carpeta a `KNOWN_PENDING_MIGRATION_PREFIXES`) con un comentario
+que explique la causa, y anótalo en `DATOS_IMPORTADOS.md` si es una carrera importada.
 
 ### Cómo cumplirlos
 
@@ -95,11 +97,8 @@ de 2 créditos o CBUH/CBUT de 3) y de ahí saca sus créditos y su área. Agrega
 también el dataset a `DATASET_RULESETS` en `lib/__tests__/generalEducationTransition.test.ts`; ese
 test falla si un ruleset antiguo no se puede evaluar.
 
-Y en `lib/__tests__/generaleducationcompliance.test.ts`, añade tu dataset a `DATASET_TO_RULESET`:
-
-```ts
-'ingenieria/mi-carrera/courses-mi-carrera-2026.json': 'mi-carrera-2026',
-```
+El test `lib/__tests__/generaleducationcompliance.test.ts` toma el ruleset de cada dataset directamente de
+`data/faculties/index.json`, así que no hay que registrarlo ahí a mano.
 
 ---
 
@@ -345,6 +344,16 @@ carrera es un pensum 2026-2 "normal" (mismo tope de créditos que ISIS/IQUI/Civi
 },
 ```
 
+**Atajo:** si tu pensum es 2026-20 "normal" y no necesita colores de área ni reglas de
+homologación propias, usa el helper que ya usan las carreras importadas, en una línea:
+
+```ts
+'mi-carrera-2026': importedCareerRuleset(134), // total de créditos del pensum
+```
+
+Si el plan oficial sugiere semestres por encima del tope normativo (como Medicina), pásale un tope
+propio como segundo argumento: `importedCareerRuleset(251, { kind: 'none', defaultMaxCreditsPerSemester: 27, maxCreditsPerSemesterWithApproval: 27 })`.
+
 Para un pensum **legacy pre-2026-2** (tope de créditos no normativo, como `isis-old`), usa
 `creditCapPolicy: { kind: 'none', defaultMaxCreditsPerSemester: 20, maxCreditsPerSemesterWithApproval: 25 }`
 en su lugar — mirá `isis-old` en este mismo archivo como referencia exacta.
@@ -392,3 +401,6 @@ El build fallará si el `ruleset` de una vista no está registrado en `careerRul
 - El `ruleset` de cada vista debe existir tanto en `index.json["rulesets"]` como en `careerRulesetConfigRegistry`. Si falta en uno de los dos, habrá errores en runtime.
 - La carpeta del dataset (`data/faculties/{facultad}/{career.id}/`) es siempre **plana**, un nivel por carrera — el resolver arma la ruta como `data/faculties/${faculty}/${career}/${archivo}` y ese `${career}` es exactamente `career.id`, usado también en la URL y en las storage keys del navegador. No se puede anidar por departamento (ej. `icya/civil`) sin un refactor de rutas de Next.js; si dos carreras comparten departamento (Civil y Ambiental comparten ICYA), lo que se comparte es el `careerPrefix` en `rulesets` y el prefijo de los códigos de curso — no la carpeta.
 - `description` en cada curso es opcional pero mejora la UI del panel de detalle.
+- Si tomas datos de otra fuente (como las carreras importadas), documenta el origen y lo que quede
+  pendiente de confirmar en `DATOS_IMPORTADOS.md`, y marca la carrera con `(Alpha)` hasta
+  verificarla contra el pensum oficial.

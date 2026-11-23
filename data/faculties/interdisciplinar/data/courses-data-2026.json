@@ -1,0 +1,591 @@
+{
+  "courses": [
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, comunicar y colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "CON-DATA-1",
+      "name": "Contexto y Ciencia de Datos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Bolsa de créditos: la fuente marca este espacio para elegir dentro de un conjunto de cursos agrupados por temáticas específicas.",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "DATA-1001",
+      "name": "Introducción a la Ciencia de Datos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "ISIS-1221",
+      "name": "Introducción a la Programación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "MATE-1201",
+      "name": "Precálculo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "Ciclo Básico Uniandino",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "CON-DATA-2",
+      "name": "Contexto y Ciencia de Datos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Bolsa de créditos: la fuente marca este espacio para elegir dentro de un conjunto de cursos agrupados por temáticas específicas.",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "DATA-1002",
+      "name": "Aplicaciones en Ciencia de Datos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "ISIS-1225",
+      "name": "Estructura de Datos y Algoritmos",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1221"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "MATE-1203",
+      "name": "Cálculo Diferencial",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "CLE-1",
+      "name": "CLE",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "IIND-2106",
+      "name": "Probabilidad y Estadística 1",
+      "credits": 3,
+      "prereq": [
+        "MATE-1214",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Bolsa de créditos: la fuente marca este espacio para elegir dentro de un conjunto de cursos agrupados por temáticas específicas.",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "ISIS-1511",
+      "name": "Fundamentos de Bases de Datos",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1225",
+        "CCOM-1100"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "MATE-1105",
+      "name": "Álgebra Lineal I",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "MATE-1214",
+      "name": "Cálculo Integral",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Se cursa con MATE-1214 Cálculo Integral y Ecuaciones Diferenciales o con MATE-1252 Cálculo Integral - Probabilidad, según la ruta que elija el estudiante.",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "CLE-2",
+      "name": "CLE",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "DATA-2001",
+      "name": "Plataformas para Ciencia de Datos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "DATA-OPT",
+      "name": "Optimización",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Bolsa de créditos: la fuente marca este espacio para elegir dentro de un conjunto de cursos agrupados por temáticas específicas.",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "DATA-REG",
+      "name": "Análisis de Regresión",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Bolsa de créditos: la fuente marca este espacio para elegir dentro de un conjunto de cursos agrupados por temáticas específicas.",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "MATE-0000",
+      "name": "Matemáticas para Ciencia de Datos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "REQ-PORTFOLIO-1",
+      "name": "Portafolio (1 de 3)",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Seguimiento y registro de competencias.",
+      "category": [
+        "Requisitos"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "Ciclo Básico Uniandino",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "CPI-1",
+      "name": "Curso CPI",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Curso CPI: la fuente lo define como un curso enfocado en la aplicación de la ciencia de datos en un dominio específico que elige el estudiante. Es una bolsa de créditos, no un curso fijo.",
+      "category": [
+        "Ciclo de Profundización Interdisciplinar"
+      ]
+    },
+    {
+      "code": "DATA-2011",
+      "name": "Gestión y Gobernanza de Datos I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "DATA-ML-INTRO",
+      "name": "Introducción al Machine Learning",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Bolsa de créditos: la fuente marca este espacio para elegir dentro de un conjunto de cursos agrupados por temáticas específicas.",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "DATA-PROJ",
+      "name": "Gestión de Proyectos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Bolsa de créditos: la fuente marca este espacio para elegir dentro de un conjunto de cursos agrupados por temáticas específicas.",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Requisitos"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "Ciclo Básico Uniandino",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "CPI-2",
+      "name": "Curso CPI",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Curso CPI: la fuente lo define como un curso enfocado en la aplicación de la ciencia de datos en un dominio específico que elige el estudiante. Es una bolsa de créditos, no un curso fijo.",
+      "category": [
+        "Ciclo de Profundización Interdisciplinar"
+      ]
+    },
+    {
+      "code": "CPI-3",
+      "name": "Curso CPI",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Curso CPI: la fuente lo define como un curso enfocado en la aplicación de la ciencia de datos en un dominio específico que elige el estudiante. Es una bolsa de créditos, no un curso fijo.",
+      "category": [
+        "Ciclo de Profundización Interdisciplinar"
+      ]
+    },
+    {
+      "code": "DATA-IA",
+      "name": "Inteligencia Artificial",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Bolsa de créditos: la fuente marca este espacio para elegir dentro de un conjunto de cursos agrupados por temáticas específicas.",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "DATA-SUP",
+      "name": "Aprendizaje Supervisado",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Bolsa de créditos: la fuente marca este espacio para elegir dentro de un conjunto de cursos agrupados por temáticas específicas.",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "REQ-PORTFOLIO-2",
+      "name": "Portafolio (2 de 3)",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "La fuente ubica tres hitos de Portafolio, en los semestres 4, 6 y 8.",
+      "category": [
+        "Requisitos"
+      ]
+    },
+    {
+      "code": "CPI-4",
+      "name": "Curso CPI",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Curso CPI: la fuente lo define como un curso enfocado en la aplicación de la ciencia de datos en un dominio específico que elige el estudiante. Es una bolsa de créditos, no un curso fijo.",
+      "category": [
+        "Ciclo de Profundización Interdisciplinar"
+      ]
+    },
+    {
+      "code": "CPI-5",
+      "name": "Curso CPI",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Curso CPI: la fuente lo define como un curso enfocado en la aplicación de la ciencia de datos en un dominio específico que elige el estudiante. Es una bolsa de créditos, no un curso fijo.",
+      "category": [
+        "Ciclo de Profundización Interdisciplinar"
+      ]
+    },
+    {
+      "code": "CPI-6",
+      "name": "Curso CPI",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Curso CPI: la fuente lo define como un curso enfocado en la aplicación de la ciencia de datos en un dominio específico que elige el estudiante. Es una bolsa de créditos, no un curso fijo.",
+      "category": [
+        "Ciclo de Profundización Interdisciplinar"
+      ]
+    },
+    {
+      "code": "DATA-UNSUP",
+      "name": "Aprendizaje no Supervisado",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Bolsa de créditos: la fuente marca este espacio para elegir dentro de un conjunto de cursos agrupados por temáticas específicas.",
+      "category": [
+        "Ciclo de Fundamentación Disciplinar"
+      ]
+    },
+    {
+      "code": "ELEC-DATA-1",
+      "name": "Electiva Ciencia de Datos (1 crédito)",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Completa, junto con la electiva de 3 créditos, los 4 créditos de electiva del plan.",
+      "category": [
+        "Electivas"
+      ]
+    },
+    {
+      "code": "ELEC-DATA-3",
+      "name": "Electiva Ciencia de Datos (3 créditos)",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Bolsa de créditos: la fuente marca este espacio para elegir dentro de un conjunto de cursos agrupados por temáticas específicas.",
+      "category": [
+        "Electivas"
+      ]
+    },
+    {
+      "code": "REQ-SABERPRO",
+      "name": "Saber PRO",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Examen de Estado de Calidad de la Educación Superior.",
+      "category": [
+        "Requisitos"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "Ciclo Básico Uniandino",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "Ciclo Básico Uniandino",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CPI-7",
+      "name": "Curso CPI",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Curso CPI: la fuente lo define como un curso enfocado en la aplicación de la ciencia de datos en un dominio específico que elige el estudiante. Es una bolsa de créditos, no un curso fijo.",
+      "category": [
+        "Ciclo de Profundización Interdisciplinar"
+      ]
+    },
+    {
+      "code": "GRAD-OPT",
+      "name": "Opción de Grado",
+      "credits": 6,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Ciclo de Profundización Interdisciplinar"
+      ]
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Dominio de Segunda Lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Requisitos"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    },
+    {
+      "code": "REQ-PORTFOLIO-3",
+      "name": "Portafolio (3 de 3)",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "La fuente ubica tres hitos de Portafolio, en los semestres 4, 6 y 8.",
+      "category": [
+        "Requisitos"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,736 @@
+{
+  "courses": [
+    {
+      "code": "FCIE-1010",
+      "name": "Introducción a las ciencias",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Duración: 8 semanas.",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "ISIS-1221",
+      "name": "Introducción a la programación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "MATE-1203",
+      "name": "Cálculo Diferencial",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "MBIO-1100",
+      "name": "Biología Celular",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "QUIM-1110",
+      "name": "Introducción a la Teoría de Átomos y Moléculas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Disciplinares"
+      ]
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, Comunicar y Colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "CIEN-ELEC",
+      "name": "Electiva en ciencias",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Son válidas: BIOL-1300 (Biología de Organismos), GEOC-1002 (Geociencias), MATE-1102 (Matemática Estructural) y FISI-1090 (Introducción a la Astronomía). Duración: 16 semanas.",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "FISI-1518",
+      "name": "Física I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "MATE-1214",
+      "name": "Cálculo Integral con ecuaciones diferenciales",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "QUIM-1103",
+      "name": "Química",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU I - Común Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "FISI-1528",
+      "name": "Física II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "MATE-1105",
+      "name": "Álgebra Lineal",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "QUIM-1112",
+      "name": "Laboratorio de Química Fundamental",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Labs. Básicos"
+      ]
+    },
+    {
+      "code": "QUIM-1310",
+      "name": "Química Orgánica I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Disciplinares"
+      ]
+    },
+    {
+      "code": "QUIM-1510",
+      "name": "Fisicoquímica I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Disciplinares"
+      ]
+    },
+    {
+      "code": "QUIM-1210",
+      "name": "Química Inorgánica I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Disciplinares"
+      ]
+    },
+    {
+      "code": "QUIM-1311",
+      "name": "Laboratorio de Química Orgánica I",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Labs. Intermedios"
+      ]
+    },
+    {
+      "code": "QUIM-1511",
+      "name": "Laboratorio de Fisicoquímica I",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Labs. Intermedios"
+      ]
+    },
+    {
+      "code": "QUIM-1512",
+      "name": "Fisicoquímica II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Disciplinares"
+      ]
+    },
+    {
+      "code": "QUIM-2312",
+      "name": "Química Orgánica II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Disciplinares"
+      ]
+    },
+    {
+      "code": "QUIM-2620",
+      "name": "Química Analítica I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Disciplinares"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU II - Cultura, Arte y Humanidades",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "QUIM-1211",
+      "name": "Laboratorio de Química Inorgánica I",
+      "credits": 1,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 16 semanas.",
+      "category": [
+        "Labs. Intermedios"
+      ]
+    },
+    {
+      "code": "QUIM-1212",
+      "name": "Química Inorgánica II",
+      "credits": 3,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 16 semanas.",
+      "category": [
+        "Disciplinares"
+      ]
+    },
+    {
+      "code": "QUIM-2313",
+      "name": "Laboratorio de Química Orgánica II",
+      "credits": 1,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 16 semanas.",
+      "category": [
+        "Labs. Intermedios"
+      ]
+    },
+    {
+      "code": "QUIM-2317",
+      "name": "Química Orgánica III",
+      "credits": 2,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 8 semanas.",
+      "category": [
+        "Disciplinares"
+      ]
+    },
+    {
+      "code": "QUIM-2510",
+      "name": "Fisicoquímica III",
+      "credits": 2,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 8 semanas.",
+      "category": [
+        "Disciplinares"
+      ]
+    },
+    {
+      "code": "QUIM-2621",
+      "name": "Laboratorio de Química Analítica I",
+      "credits": 1,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 16 semanas.",
+      "category": [
+        "Labs. Intermedios"
+      ]
+    },
+    {
+      "code": "QUIM-2622",
+      "name": "Química Analítica II",
+      "credits": 3,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 16 semanas.",
+      "category": [
+        "Disciplinares"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU III - Ciencia, Tecnología y Sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "QUIM-1213",
+      "name": "Laboratorio de Química Inorgánica II",
+      "credits": 1,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 16 semanas.",
+      "category": [
+        "Labs. Intermedios"
+      ]
+    },
+    {
+      "code": "QUIM-1513",
+      "name": "Laboratorio de Fisicoquímica II",
+      "credits": 2,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 16 semanas.",
+      "category": [
+        "Labs. Avanz."
+      ]
+    },
+    {
+      "code": "QUIM-2316",
+      "name": "Química Inorgánica III",
+      "credits": 2,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 8 semanas.",
+      "category": [
+        "Disciplinares"
+      ]
+    },
+    {
+      "code": "QUIM-2623",
+      "name": "Laboratorio de Química Analítica II",
+      "credits": 1,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 16 semanas.",
+      "category": [
+        "Labs. Intermedios"
+      ]
+    },
+    {
+      "code": "QUIM-3315",
+      "name": "Laboratorio de Química Orgánica III",
+      "credits": 2,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 16 semanas.",
+      "category": [
+        "Labs. Avanz."
+      ]
+    },
+    {
+      "code": "QUIM-3514",
+      "name": "Química Cuántica",
+      "credits": 3,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 16 semanas.",
+      "category": [
+        "Disciplinares"
+      ]
+    },
+    {
+      "code": "QUIM-3607",
+      "name": "Química Analítica III",
+      "credits": 2,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 8 semanas.",
+      "category": [
+        "Disciplinares"
+      ]
+    },
+    {
+      "code": "QUIM-ELEC-1",
+      "name": "Electiva 1",
+      "credits": 2,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Válidos los cursos QUIM que no estén en el listado de avanzadas y los de nivel II de las avanzadas. Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 8 semanas.",
+      "category": [
+        "Disciplinares Elect."
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU IV - Cualquier Área",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "QUIM-3215",
+      "name": "Laboratorio de Química Inorgánica III",
+      "credits": 2,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 16 semanas.",
+      "category": [
+        "Labs. Avanz."
+      ]
+    },
+    {
+      "code": "QUIM-3401",
+      "name": "Bioquímica (teoría y laboratorio)",
+      "credits": 4,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 16 semanas.",
+      "category": [
+        "Disciplinares"
+      ]
+    },
+    {
+      "code": "QUIM-3516",
+      "name": "Química Computacional",
+      "credits": 3,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 16 semanas.",
+      "category": [
+        "Disciplinares"
+      ]
+    },
+    {
+      "code": "QUIM-3608",
+      "name": "Laboratorio de Química Analítica III",
+      "credits": 2,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 16 semanas.",
+      "category": [
+        "Labs. Avanz."
+      ]
+    },
+    {
+      "code": "QUIM-AVAN-1",
+      "name": "Química Avanzada 1",
+      "credits": 2,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Se escoge entre QUIM-4514, QUIM-4613, QUIM-4211, QUIM-4511, QUIM-4312 y QUIM-4413; el estudiante debe cursar dos. Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 8 semanas.",
+      "category": [
+        "Disciplinares Elect."
+      ]
+    },
+    {
+      "code": "QUIM-AVAN-2",
+      "name": "Química Avanzada 2",
+      "credits": 2,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Se escoge entre QUIM-4514, QUIM-4613, QUIM-4211, QUIM-4511, QUIM-4312 y QUIM-4413; el estudiante debe cursar dos. Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 8 semanas.",
+      "category": [
+        "Disciplinares Elect."
+      ]
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito Dominio de Lengua Extranjera",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU V - Cualquier Área",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "CLE-1",
+      "name": "Curso de Libre Elección",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Duración: 8 semanas.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CLE-2",
+      "name": "Curso de Libre Elección",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Duración: 8 semanas.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CLE-3",
+      "name": "Curso de Libre Elección",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Duración: 8 semanas.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "QUIM-3900",
+      "name": "Trabajo de Grado / Práctica / Laboratorio de posgrado",
+      "credits": 3,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 16 semanas.",
+      "category": [
+        "Disciplinares Elect."
+      ]
+    },
+    {
+      "code": "QUIM-ELEC-2",
+      "name": "Electiva 2",
+      "credits": 2,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 8 semanas.",
+      "category": [
+        "Disciplinares Elect."
+      ]
+    },
+    {
+      "code": "QUIM-ELEC-3",
+      "name": "Electiva 3",
+      "credits": 2,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "Todas las materias QUIM-XXXX de los semestres 5, 6, 7 y 8 tienen como prerrequisito Lectura en Inglés (LENG-2999). Duración: 8 semanas.",
+      "category": [
+        "Disciplinares Elect."
+      ]
+    }
+  ]
+}

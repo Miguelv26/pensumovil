@@ -1,0 +1,568 @@
+{
+  "courses": [
+    {
+      "code": "ANTR-FUND-ARQUEO",
+      "name": "Fundamentos de Arqueología",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Introductorios"
+      ]
+    },
+    {
+      "code": "ANTR-INTRO-ANTRO",
+      "name": "Introducción a la antropología",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Introductorios"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, comunicar y colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "CISO-1304",
+      "name": "Individuo y sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "CISO-1505",
+      "name": "Contextos en América Latina y Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "ANTR-FUND-BIO",
+      "name": "Fundamentos de Antropología Biológica",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Introductorios"
+      ]
+    },
+    {
+      "code": "ANTR-FUND-LING",
+      "name": "Fundamentos de Antropología Lingüística",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Introductorios"
+      ]
+    },
+    {
+      "code": "ANTR-GEOG-COLOMBIA",
+      "name": "Geografía de Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Métodos y Nucleares"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "CISO-1303",
+      "name": "Naturaleza y cultura",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "CISO-1405",
+      "name": "¿Cómo se conoce en las Ciencias Sociales?",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "ANTR-ARQUEO-COLOMBIA",
+      "name": "Arqueología de Colombia",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Métodos y Nucleares"
+      ]
+    },
+    {
+      "code": "ANTR-ETNOGRAFIA",
+      "name": "Etnografía",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Métodos y Nucleares"
+      ]
+    },
+    {
+      "code": "ANTR-ETNOLOGIA",
+      "name": "Etnología",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Métodos y Nucleares"
+      ]
+    },
+    {
+      "code": "ANTR-GENEALOGIAS",
+      "name": "Genealogías del Pensamiento Antropológico",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Métodos y Nucleares"
+      ]
+    },
+    {
+      "code": "ANTR-MET-CUALITATIVOS",
+      "name": "Métodos cualitativos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Métodos y Nucleares"
+      ]
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "ANTR-CONCEPTOS",
+      "name": "Conceptos del Pensamiento Antropológico",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Métodos y Nucleares"
+      ]
+    },
+    {
+      "code": "ANTR-DESARROLLO",
+      "name": "Antropología, Desarrollo y Políticas Públicas",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Métodos y Nucleares"
+      ]
+    },
+    {
+      "code": "ANTR-METODOS-1",
+      "name": "Curso de métodos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Métodos y Nucleares"
+      ]
+    },
+    {
+      "code": "ANTR-RELACIONES-SOC",
+      "name": "Relaciones Sociales",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Métodos y Nucleares"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU III",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "CLE-1",
+      "name": "Curso de libre elección I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Cursos de Libre Elección"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "ANTR-DEBATES",
+      "name": "Debates del Pensamiento Antropológico",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Métodos y Nucleares"
+      ]
+    },
+    {
+      "code": "ANTR-METODOS-2",
+      "name": "Curso de métodos",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Métodos y Nucleares"
+      ]
+    },
+    {
+      "code": "ANTR-PROF-I-1",
+      "name": "Área de Profundización I",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Área de profundización. El programa ofrece tres: Arqueología y Antropología Biológica; Arqueología y Antropología de la representación y lo visual; Arqueología y Antropología del poder. El estudiante cursa dos áreas, numeradas I y II.",
+      "category": [
+        "Profundizaciones"
+      ]
+    },
+    {
+      "code": "ANTR-PROF-I-2",
+      "name": "Área de Profundización I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Área de profundización. El programa ofrece tres: Arqueología y Antropología Biológica; Arqueología y Antropología de la representación y lo visual; Arqueología y Antropología del poder. El estudiante cursa dos áreas, numeradas I y II.",
+      "category": [
+        "Profundizaciones"
+      ]
+    },
+    {
+      "code": "ANTR-PROF-II-1",
+      "name": "Área de Profundización II",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Área de profundización. El programa ofrece tres: Arqueología y Antropología Biológica; Arqueología y Antropología de la representación y lo visual; Arqueología y Antropología del poder. El estudiante cursa dos áreas, numeradas I y II.",
+      "category": [
+        "Profundizaciones"
+      ]
+    },
+    {
+      "code": "ANTR-PROF-II-2",
+      "name": "Área de Profundización II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Área de profundización. El programa ofrece tres: Arqueología y Antropología Biológica; Arqueología y Antropología de la representación y lo visual; Arqueología y Antropología del poder. El estudiante cursa dos áreas, numeradas I y II.",
+      "category": [
+        "Profundizaciones"
+      ]
+    },
+    {
+      "code": "ANTR-PROF-I-3",
+      "name": "Área de Profundización I",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Área de profundización. El programa ofrece tres: Arqueología y Antropología Biológica; Arqueología y Antropología de la representación y lo visual; Arqueología y Antropología del poder. El estudiante cursa dos áreas, numeradas I y II.",
+      "category": [
+        "Profundizaciones"
+      ]
+    },
+    {
+      "code": "ANTR-PROF-I-4",
+      "name": "Área de Profundización I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Área de profundización. El programa ofrece tres: Arqueología y Antropología Biológica; Arqueología y Antropología de la representación y lo visual; Arqueología y Antropología del poder. El estudiante cursa dos áreas, numeradas I y II.",
+      "category": [
+        "Profundizaciones"
+      ]
+    },
+    {
+      "code": "ANTR-PROF-I-5",
+      "name": "Área de Profundización I",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Área de profundización. El programa ofrece tres: Arqueología y Antropología Biológica; Arqueología y Antropología de la representación y lo visual; Arqueología y Antropología del poder. El estudiante cursa dos áreas, numeradas I y II.",
+      "category": [
+        "Profundizaciones"
+      ]
+    },
+    {
+      "code": "ANTR-PROF-II-3",
+      "name": "Área de Profundización II",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Área de profundización. El programa ofrece tres: Arqueología y Antropología Biológica; Arqueología y Antropología de la representación y lo visual; Arqueología y Antropología del poder. El estudiante cursa dos áreas, numeradas I y II.",
+      "category": [
+        "Profundizaciones"
+      ]
+    },
+    {
+      "code": "ANTR-PROF-II-4",
+      "name": "Área de Profundización II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Área de profundización. El programa ofrece tres: Arqueología y Antropología Biológica; Arqueología y Antropología de la representación y lo visual; Arqueología y Antropología del poder. El estudiante cursa dos áreas, numeradas I y II.",
+      "category": [
+        "Profundizaciones"
+      ]
+    },
+    {
+      "code": "ANTR-DISENO-MONO",
+      "name": "Diseño de Monografía o Metodología de Práctica",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Trabajo / Opción de Grado"
+      ]
+    },
+    {
+      "code": "ANTR-PROF-I-6",
+      "name": "Área de Profundización I",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Área de profundización. El programa ofrece tres: Arqueología y Antropología Biológica; Arqueología y Antropología de la representación y lo visual; Arqueología y Antropología del poder. El estudiante cursa dos áreas, numeradas I y II.",
+      "category": [
+        "Profundizaciones"
+      ]
+    },
+    {
+      "code": "ANTR-PROF-II-5",
+      "name": "Área de Profundización II",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Área de profundización. El programa ofrece tres: Arqueología y Antropología Biológica; Arqueología y Antropología de la representación y lo visual; Arqueología y Antropología del poder. El estudiante cursa dos áreas, numeradas I y II.",
+      "category": [
+        "Profundizaciones"
+      ]
+    },
+    {
+      "code": "ANTR-PROF-II-6",
+      "name": "Área de Profundización II",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Área de profundización. El programa ofrece tres: Arqueología y Antropología Biológica; Arqueología y Antropología de la representación y lo visual; Arqueología y Antropología del poder. El estudiante cursa dos áreas, numeradas I y II.",
+      "category": [
+        "Profundizaciones"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU IV",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CLE-2",
+      "name": "Curso de libre elección II",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Cursos de Libre Elección"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CLE-3",
+      "name": "Curso de libre elección III",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Cursos de Libre Elección"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "ANTR-OPCION-GRADO",
+      "name": "Opción de Grado",
+      "credits": 6,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Monografía, práctica, investigación dirigida o materias de maestría.",
+      "category": [
+        "Trabajo / Opción de Grado"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU V",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de lectura en inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de dominio de segunda lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

@@ -38,6 +38,54 @@ export type CareerRulesetConfig = {
 }
 
 /**
+ * Configuracion comun de las carreras importadas del producto de datos de pensums 2026-20
+ * (todas las facultades fuera de Ingenieria). Usan el tope normativo de creditos de pregrado
+ * y los codigos de marcador unificados (CBU-LIBRE-n, CLE-n, EP-n, ELEC-CIEN-n, ...).
+ * Solo cambia el total de creditos de cada vista (y el tope, si el plan oficial lo excede).
+ */
+function importedCareerRuleset(totalCredits: number, creditCapPolicy?: CreditCapPolicy): CareerRulesetConfig {
+  return {
+    creditCapPolicy: creditCapPolicy ?? {
+      kind: 'normative',
+      capsByEnrollmentSemester: {
+        first: 16,
+        second: 18,
+        thirdOrMore: 18,
+      },
+      extracreditation: {
+        enabledFromEnrollmentSemester: 3,
+        maxCredits: 21,
+        eligibility: 'unknown',
+      },
+      exclusions: {
+        codePrefixes: ['LENG-', 'RLEC'],
+        nameIncludes: ['ingles', 'inglés', 'herramientas para la vida universitaria', 'deporte'],
+        tagIncludes: ['Idiomas', 'idiomas', 'Deporte', 'deporte', 'Vida universitaria', 'vida universitaria'],
+      },
+    },
+    cbuIdentification: {
+      codePrefixes: ['CBU', 'CBCC'],
+      allowLegacyCBUPrefixFallback: true,
+    },
+    helpPanelId: null,
+    academicBehavior: {
+      totalCredits,
+      freeMoveCodePrefixes: ['CBU', 'CLE', 'ELEC'],
+      freeMoveCodeIncludes: ['CONSTITUCIÓN', 'XXXX'],
+      semesterCompletionIncludeCodePrefixes: ['ELEC'],
+    },
+    optionalCoursesIdentification: {
+      cleCodePrefixes: ['CLE-'],
+      professionalElectiveCodePrefixes: ['ELEC-PROF-', 'EP-'],
+      scientificElectiveCodePrefixes: ['ELEC-CIEN-'],
+    },
+    reverseHomologationBehavior: {
+      wildcardRules: {},
+    },
+  }
+}
+
+/**
  * Registro de politicas y configuraciones curriculares por ruleset.
  * Agrega aqui nuevos rulesets al introducir nuevas carreras.
  */
@@ -772,6 +820,72 @@ export const careerRulesetConfigRegistry: Record<string, CareerRulesetConfig> = 
       'educacion general': { border: '#16a34a', bg: '#dcfce7', text: '#14532d' },
     },
   },
+
+  // Carreras importadas del producto de datos de pensums 2026-20 (ver importedCareerRuleset)
+  'administracion-2026': importedCareerRuleset(134),
+  'economia-2026-alt1': importedCareerRuleset(128),
+  'economia-2026-alt2': importedCareerRuleset(132),
+  'biologia-2026': importedCareerRuleset(130),
+  'fisica-2026': importedCareerRuleset(128),
+  'geociencias-2026': importedCareerRuleset(132),
+  'matematicas-2026': importedCareerRuleset(125),
+  'microbiologia-2026': importedCareerRuleset(130),
+  'quimica-2026': importedCareerRuleset(130),
+  // Medicina: el plan oficial sugiere semestres de hasta 27 creditos, por encima del tope normativo
+  // 16/18. El tope se dimensiona al plan para que el mapa no marque el propio pensum como invalido;
+  // falta confirmar el tope real de la facultad.
+  'medicina-2026': importedCareerRuleset(251, {
+    kind: 'none',
+    defaultMaxCreditsPerSemester: 27,
+    maxCreditsPerSemesterWithApproval: 27,
+  }),
+  'arquitectura-2026': importedCareerRuleset(153),
+  'diseno-2026': importedCareerRuleset(129),
+  'arte-2026': importedCareerRuleset(123),
+  'historia-del-arte-2026': importedCareerRuleset(128),
+  'literatura-2026': importedCareerRuleset(132),
+  'musica-general': importedCareerRuleset(145),
+  'musica-canto': importedCareerRuleset(144),
+  'musica-canto-secundario': importedCareerRuleset(144),
+  'musica-composicion': importedCareerRuleset(144),
+  'musica-composicion-secundaria': importedCareerRuleset(144),
+  'musica-composicion-cine-y-medios': importedCareerRuleset(144),
+  'musica-composicion-medios-electronicos': importedCareerRuleset(148),
+  'musica-composicion-popular': importedCareerRuleset(144),
+  'musica-instrumento-clasico': importedCareerRuleset(141),
+  'musica-instrumento-clasico-secundaria': importedCareerRuleset(144),
+  'musica-instrumento-popular': importedCareerRuleset(145),
+  'musica-instrumento-popular-secundaria': importedCareerRuleset(144),
+  'musica-piano-solista': importedCareerRuleset(144),
+  'musica-piano-colaborativo': importedCareerRuleset(144),
+  'musica-produccion-audio': importedCareerRuleset(144),
+  'musica-produccion-audio-secundaria': importedCareerRuleset(144),
+  'musica-produccion-musical': importedCareerRuleset(144),
+  'musica-produccion-musical-secundaria': importedCareerRuleset(144),
+  'narrativas-digitales-2026': importedCareerRuleset(123),
+  'data-2026': importedCareerRuleset(124),
+  'derecho-2026': importedCareerRuleset(159),
+  'antropologia-2026': importedCareerRuleset(120),
+  'ciencia-politica-2026': importedCareerRuleset(120),
+  'estudios-globales-2026': importedCareerRuleset(121),
+  'filosofia-2026': importedCareerRuleset(123),
+  'historia-2026': importedCareerRuleset(120),
+  'lenguas-y-cultura-frances-estudios-culturales': importedCareerRuleset(128),
+  'lenguas-y-cultura-frances-pedagogia': importedCareerRuleset(128),
+  'lenguas-y-cultura-aleman-estudios-culturales': importedCareerRuleset(128),
+  'lenguas-y-cultura-aleman-pedagogia': importedCareerRuleset(128),
+  'lenguas-y-cultura-ingles-estudios-culturales': importedCareerRuleset(128),
+  'lenguas-y-cultura-ingles-pedagogia': importedCareerRuleset(128),
+  'psicologia-2026': importedCareerRuleset(136),
+  'licenciatura-artes-2026': importedCareerRuleset(123),
+  'licenciatura-biologia-2026': importedCareerRuleset(124),
+  'licenciatura-educacion-infantil-2026': importedCareerRuleset(123),
+  'licenciatura-espanol-filologia-2026': importedCareerRuleset(123),
+  'licenciatura-filosofia-2026': importedCareerRuleset(122),
+  'licenciatura-fisica-2026': importedCareerRuleset(125),
+  'licenciatura-historia-2026': importedCareerRuleset(123),
+  'licenciatura-matematicas-2026': importedCareerRuleset(125),
+  'licenciatura-quimica-2026': importedCareerRuleset(125),
 }
 
 /**

@@ -5,7 +5,7 @@ Aplicación web para planear pensums con prerrequisitos, créditos, homologacion
 ## Estado actual
 
 - Framework: Next.js 16 + React 19 + TypeScript.
-- Build validado: `npm run build` genera 60 rutas estáticas.
+- Build validado: `npm run build` genera 263 rutas estáticas.
 - Rutas canónicas activas:
   - `/`
   - `/{faculty}`
@@ -16,15 +16,31 @@ Aplicación web para planear pensums con prerrequisitos, créditos, homologacion
 
 ## Carreras y vistas registradas hoy
 
+11 facultades, 43 carreras y 73 vistas de pensum.
+
+| Facultad | `id` | Carreras |
+|---|---|---|
+| Ingeniería | `ingenieria` | `isis`, `iqui`, `civil`, `ambiental`, `iind`, `ibio`, `ielc`, `iele`, `imec` |
+| Administración | `administracion` | `administracion` |
+| Economía | `economia` | `economia` (2 alternativas terminales) |
+| Ciencias | `ciencias` | `biologia`, `fisica`, `geociencias`, `matematicas`, `microbiologia`, `quimica` |
+| Medicina | `medicina` | `medicina` |
+| Arquitectura y Diseño | `arqdis` | `arquitectura`, `diseno` |
+| Artes y Humanidades | `artehum` | `arte`, `historia-del-arte`, `literatura`, `musica` (18 vistas), `narrativas-digitales` |
+| Interdisciplinares | `interdisciplinar` | `data` |
+| Derecho | `derecho` | `derecho` |
+| Ciencias Sociales | `ciencias-sociales` | `antropologia`, `ciencia-politica`, `estudios-globales`, `filosofia`, `historia`, `lenguas-y-cultura` (6 vistas), `psicologia` |
+| Educación | `educacion` | 9 licenciaturas: `licenciatura-artes`, `-biologia`, `-educacion-infantil`, `-espanol-filologia`, `-filosofia`, `-fisica`, `-historia`, `-matematicas`, `-quimica` |
+
+Vistas de Ingeniería:
+
 - `ingenieria/isis`: `2025`, `2026`, `antiguo`, `homologaciones`
 - `ingenieria/iqui`: `2026-diferencial`, `2026-precalculo`, `2025-diferencial`, `2025-precalculo`, `2021`
-- `ingenieria/civil`: `2026`
-- `ingenieria/ambiental`: `2026`
-- `ingenieria/iind`: `2026`
-- `ingenieria/ibio`: `2026`
-- `ingenieria/ielc`: `2026`
-- `ingenieria/iele`: `2026`
+- `ingenieria/civil`, `ambiental`, `iind`, `ibio`, `ielc`, `iele`: `2026`
 - `ingenieria/imec`: `2026-precalculo`, `2026-diferencial`
+
+Las carreras fuera de Ingeniería se importaron de un producto de datos externo y están en Alpha;
+origen, conversión y datos pendientes de confirmar en `DATOS_IMPORTADOS.md`.
 
 Fuente de verdad: `data/faculties/index.json` (esta lista puede quedar desactualizada; ese archivo nunca miente).
 
@@ -115,9 +131,11 @@ El workflow quedó configurado para:
 ## Agregar o editar una carrera
 
 - Guía operativa: `AGREGAR_CARRERA.md`
+- Carreras importadas (origen y datos pendientes): `DATOS_IMPORTADOS.md`
 
 ## Documentos útiles
 
 - Inicio rápido: `QUICK_START.md`
 - Estructura actual: `Estructura_11_07_2026.md`
+- Carreras importadas: `DATOS_IMPORTADOS.md`
 - Detalle del scraper de electivas: `GUIA_SUCCION_ELECTIVAS_REGULADAS.md`

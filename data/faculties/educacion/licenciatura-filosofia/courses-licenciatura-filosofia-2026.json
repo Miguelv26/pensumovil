@@ -1,0 +1,500 @@
+{
+  "courses": [
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, Comunicar y Colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "DECA-1001",
+      "name": "Herramientas para la Vida Universitaria",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ]
+    },
+    {
+      "code": "EDUC-1101",
+      "name": "Teorias y Retos del Aprendizaje y su Laboratorio",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Pedagogía"
+      ]
+    },
+    {
+      "code": "FILO-1XXX-1",
+      "name": "Curso Introductorio",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Disciplinar"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU - Comun Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "CISO-XXXX",
+      "name": "Electivo Año Básico CISO",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Curso del Año Básico de Ciencias Sociales.",
+      "category": [
+        "Disciplinar"
+      ]
+    },
+    {
+      "code": "EDUC-2007",
+      "name": "Investigación en Educación",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Investigación"
+      ]
+    },
+    {
+      "code": "EDUC-3107",
+      "name": "Sentido de la Educación y su Laboratorio",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Pedagogía"
+      ]
+    },
+    {
+      "code": "EDUC-3108",
+      "name": "Educación en Colombia y su Laboratorio",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Pedagogía"
+      ]
+    },
+    {
+      "code": "FILO-1XXX-2",
+      "name": "Curso Introductorio",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Disciplinar"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU - Cultura, Arte y Humanidades",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "EDUC-2010",
+      "name": "Estadística para Educadores",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Investigación"
+      ]
+    },
+    {
+      "code": "EDUC-4118",
+      "name": "Desarrollo Humano y Educación",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Pedagogía"
+      ]
+    },
+    {
+      "code": "FILO-1001",
+      "name": "Lógica Proposicional",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Disciplinar"
+      ]
+    },
+    {
+      "code": "FILO-1XXX-3",
+      "name": "Curso Introductorio",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Disciplinar"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU - Ciencia, Tecnologia y Sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "EDUC-1103",
+      "name": "Diversidad y Educación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Pedagogía"
+      ]
+    },
+    {
+      "code": "EDUC-2104",
+      "name": "Clima de Aula y Competencias Socioemocionales",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Prácticas"
+      ]
+    },
+    {
+      "code": "EDUC-2201",
+      "name": "Práctica Formativa 1",
+      "credits": 4,
+      "prereq": [
+        "EDUC-1101"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Para cursarla hay que haber cursado el 50% de los cursos disciplinares.",
+      "category": [
+        "Prácticas"
+      ]
+    },
+    {
+      "code": "FILO-2XXX",
+      "name": "Electivo Intermedio",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Disciplinar"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Lenguas"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU - Cualquiera de las dos áreas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "EDUC-2011",
+      "name": "Investigación Accion en el Aula",
+      "credits": 3,
+      "prereq": [
+        "EDUC-2007",
+        "EDUC-2201"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Para cursarla hay que haber aprobado Investigación en Educación y Práctica Formativa 1.",
+      "category": [
+        "Investigación"
+      ]
+    },
+    {
+      "code": "EDUC-2102",
+      "name": "Diseño Curricular",
+      "credits": 3,
+      "prereq": [
+        "EDUC-1101"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Prácticas"
+      ]
+    },
+    {
+      "code": "EDUC-2202",
+      "name": "Práctica Formativa 2",
+      "credits": 4,
+      "prereq": [
+        "EDUC-2201"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Prácticas"
+      ]
+    },
+    {
+      "code": "FILO-3XXX",
+      "name": "Electivo Intermedio",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Disciplinar"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU - Cualquiera de las dos áreas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "EDUC-2103",
+      "name": "Evaluación del Aprendizaje",
+      "credits": 3,
+      "prereq": [
+        "EDUC-1101",
+        "EDUC-2201"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Para cursarla hay que haber aprobado Práctica Formativa 1.",
+      "category": [
+        "Prácticas"
+      ]
+    },
+    {
+      "code": "EDUC-2203",
+      "name": "Práctica Formativa 3",
+      "credits": 4,
+      "prereq": [
+        "EDUC-2202"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Para cursarla hay que haber cursado el 80% de los cursos disciplinares.",
+      "category": [
+        "Prácticas"
+      ]
+    },
+    {
+      "code": "FILO-3XX",
+      "name": "Electivo Avanzada",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Disciplinar"
+      ]
+    },
+    {
+      "code": "CLE-1",
+      "name": "Curso de Libre Eleccion",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "EDUC-3131",
+      "name": "Retos Pedagógicos de la Disciplina 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [
+        "EDUC-3231"
+      ],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Prácticas"
+      ]
+    },
+    {
+      "code": "EDUC-3231",
+      "name": "Práctica Profesional 1",
+      "credits": 10,
+      "prereq": [
+        "EDUC-2203",
+        "EDUC-2104",
+        "EDUC-2102",
+        "EDUC-2103"
+      ],
+      "coreq": [
+        "EDUC-3131"
+      ],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Prácticas"
+      ]
+    },
+    {
+      "code": "CLE-2",
+      "name": "Curso de Libre Eleccion",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "EDUC-3132",
+      "name": "Retos Pedagógicos de la Disciplina 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [
+        "EDUC-3232"
+      ],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Prácticas"
+      ]
+    },
+    {
+      "code": "EDUC-3232",
+      "name": "Práctica Profesional 2",
+      "credits": 10,
+      "prereq": [
+        "EDUC-3231"
+      ],
+      "coreq": [
+        "EDUC-3132"
+      ],
+      "semester": 8,
+      "description": "Para cursarla hay que haber cursado el 100% de los cursos disciplinares.",
+      "category": [
+        "Prácticas"
+      ]
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de Dominio de Segunda Lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprension y en expresión oral y escrita.",
+      "category": [
+        "Lenguas"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

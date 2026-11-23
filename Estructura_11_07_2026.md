@@ -24,7 +24,7 @@
 
 ## 1. Visión general
 
-PensuMovil es una aplicación Next.js que permite a estudiantes de la Universidad de los Andes visualizar y planificar su pensum académico. Las carreras soportadas actualmente son **ISIS** (Sistemas), **IQUI** (Química), **Civil**, **Ambiental**, **IIND** (Industrial), **IBIO** (Biomédica), **IELC** (Electrónica), **IELE** (Eléctrica) e **IMEC** (Mecánica) — 9 carreras en total, todas bajo la facultad `ingenieria`. Ver `data/faculties/index.json` para la lista siempre actualizada.
+PensuMovil es una aplicación Next.js que permite a estudiantes de la Universidad de los Andes visualizar y planificar su pensum académico. Hoy soporta 43 carreras (73 vistas de pensum) en 11 facultades. Las 9 de Ingeniería — **ISIS** (Sistemas), **IQUI** (Química), **Civil**, **Ambiental**, **IIND** (Industrial), **IBIO** (Biomédica), **IELC** (Electrónica), **IELE** (Eléctrica) e **IMEC** (Mecánica) — son datos propios del proyecto. Las otras 34 (Administración, Economía, Ciencias, Medicina, Arquitectura y Diseño, Artes y Humanidades, Interdisciplinares, Derecho, Ciencias Sociales y Educación) se importaron de un producto de datos externo y están en Alpha: ver [`DATOS_IMPORTADOS.md`](./DATOS_IMPORTADOS.md). Ver `data/faculties/index.json` para la lista siempre actualizada.
 
 **Principio de diseño central:** `data/faculties/index.json` es la única fuente de verdad sobre qué carreras, versiones y archivos existen. Todos los demás sistemas derivan de ahí — no hay listas hardcodeadas en TypeScript.
 
@@ -64,11 +64,15 @@ pensumovil/
 ├── data/
 │   └── faculties/
 │       ├── index.json                # ← FUENTE DE VERDAD del catálogo
-│       └── ingenieria/
-│           ├── isis/                 # JSON de cursos, homologaciones, electivas ISIS
-│           ├── iqui/                 # JSON de cursos IQUI (5 vistas: 2021 a 2026)
-│           └── civil/, ambiental/, iind/, ibio/, ielc/, iele/, imec/
-│                                     # JSON de cursos (una vista 2026 cada una, imec tiene 2)
+│       ├── ingenieria/
+│       │   ├── isis/                 # JSON de cursos, homologaciones, electivas ISIS
+│       │   ├── iqui/                 # JSON de cursos IQUI (5 vistas: 2021 a 2026)
+│       │   └── civil/, ambiental/, iind/, ibio/, ielc/, iele/, imec/
+│       │                             # JSON de cursos (una vista 2026 cada una, imec tiene 2)
+│       └── administracion/, economia/, ciencias/, medicina/, arqdis/, artehum/,
+│           interdisciplinar/, derecho/, ciencias-sociales/, educacion/
+│                                     # Carreras importadas: {facultad}/{carrera}/courses-{carrera}-{vista}.json
+│                                     # (ver DATOS_IMPORTADOS.md)
 │
 └── lib/
     ├── catalog.ts                    # Funciones tipadas sobre index.json
@@ -319,6 +323,8 @@ La función `createCurriculumConfig()` recibe un objeto con estos campos y const
 
 Registro declarativo de políticas por ruleset. Agregar un nuevo ruleset aquí (junto con su entrada en `index.json`) es suficiente para que la app lo soporte.
 
+Las carreras importadas comparten la misma configuración a través del helper `importedCareerRuleset(totalCredits, creditCapPolicy?)`: tope normativo 16/18/18 y códigos de marcador unificados, cambiando solo el total de créditos. Medicina le pasa un tope propio de 27 créditos porque su plan oficial sugiere semestres más cargados.
+
 ### 6.3 `generaleducationrequirements.ts`
 
 Define y valida los 6 requisitos de educación general verificables automáticamente contra el
@@ -334,7 +340,7 @@ vive en `electivesInfoRegistry.ts`:
 5. Idioma extranjero: dominio de una lengua extranjera
 6. CLE (Cursos de Libre Elección), mínimo 6 créditos
 
-El test `generaleducationcompliance.test.ts` valida automáticamente todos los datasets activos contra estos requisitos usando `loadAllCoursesFromCatalog()`.
+El test `generaleducationcompliance.test.ts` valida automáticamente todos los datasets activos contra estos requisitos usando `loadAllCoursesFromCatalog()`. El ruleset de cada dataset lo lee de `data/faculties/index.json`, así que no hay una lista manual que mantener. Los datasets con incumplimientos conocidos y documentados (IQUI 2025 precálculo y las 18 vistas de Música) están en `KNOWN_PENDING_MIGRATION` / `KNOWN_PENDING_MIGRATION_PREFIXES`.
 
 ---
 
@@ -407,7 +413,7 @@ La mayoría de los tests viven en `lib/__tests__/` y corren con Vitest; `CourseM
 |---|---|
 | `catalogValidation.test.ts` | Valida estructura del catálogo (`data/faculties/index.json`) |
 | `allRegisteredDatasets.test.ts` | Carga y valida CADA dataset real registrado en el catálogo (cursos, homologaciones, electivas) — una prueba por archivo |
-| `generaleducationcompliance.test.ts` | Los 6 requisitos de grado verificables contra el pensum, en todos los datasets activos |
+| `generaleducationcompliance.test.ts` | Los 6 requisitos de grado verificables contra el pensum, en todos los datasets activos (ruleset leído de `index.json`) |
 | `curriculumConfig.test.ts` | Lógica de `createCurriculumConfig` |
 | `careerCatalogResolver.test.ts` | Resolución de vistas/rulesets/homologaciones desde el catálogo |
 | `careerRulesetConfigRegistry.test.ts` | Registro de políticas por ruleset + consistencia con el catálogo real |
@@ -441,7 +447,8 @@ En resumen: crear los JSON de datos en `data/faculties/{faculty}/{career}/`, reg
 carrera/vistas en `data/faculties/index.json` (incluyendo `electivesFiles` si aplica), registrar
 su ruleset tanto en `index.json["rulesets"]` como en `lib/careerRulesetConfigRegistry.ts`, y
 registrar sus requisitos de educación general en `lib/generaleducationrequirements.ts`
-(`CAREER_GENERAL_EDUCATION_COMPLIANCE`). No hay que editar ningún archivo de infraestructura — la
+(`CAREER_GENERAL_EDUCATION_COMPLIANCE`). El test de cumplimiento toma el ruleset de cada dataset
+directamente de `index.json`. No hay que editar ningún archivo de infraestructura — la
 carga es completamente dinámica desde `index.json`.
 
 `npm run test:run` valida los datos nuevos automáticamente: `allRegisteredDatasets.test.ts` carga
@@ -460,6 +467,7 @@ fueron eliminados — si ves referencias a ellos en documentación antigua, est�
 |---|---|---|
 | Strings mágicos legacy | `lib/curriculumConfig.ts` | Fallbacks que inspeccionan `viewId === 'antiguo'` o `storageKey.includes('2025')`. Se mantienen por retrocompatibilidad con localStorage existente de usuarios |
 | Tests de componentes/hooks extraídos | `lib/__tests__/`, `components/` | `CourseMap`, `OptionalCourseModal` y `ReverseHomologationModal` ya tienen tests. Siguen sin tests propios: `CourseDetailPanel`, `CourseMapToolbar`, `ElectiveSelectorPanel`, `SemesterColumn`, `SemesterColumnsGrid`, `HomologationModal`, `ElectivasInfoModal`, y los hooks `useHomologationSync`, `useCourseDragAndDrop`, `useCourseMapModals`, `useCourseNodeRenderer`, `useAreaFilter` |
+| Datos de carreras importadas sin verificar | `data/faculties/*` (fuera de `ingenieria`) | Las 34 carreras importadas están en Alpha. Música dibuja su CLE con 0 créditos e Instrumento clásico trae un CBU de menos; el tope de Medicina (27) está dimensionado a su plan. Detalle en `DATOS_IMPORTADOS.md` |
 | Scraper de electivas sin alertas | `Scripts/update-electivas-reguladas.mjs` | Sí tiene manejo de errores real (valida `res.ok`, falla si no extrae ninguna sección de electivas), pero si el HTML de origen cambia sutilmente y el scraping "funciona" con datos parciales o vacíos, no hay notificación de fallo en el workflow de GitHub Actions |
 
 ### Backlog de producto

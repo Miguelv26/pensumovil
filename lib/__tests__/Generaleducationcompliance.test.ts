@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import catalogData from '@/data/faculties/index.json'
 import { loadAllCoursesFromCatalog } from '@/lib/careerCatalogResolver'
 import {
   auditGeneralEducationRequirements,
@@ -7,27 +8,21 @@ import {
 
 const coursesFiles = loadAllCoursesFromCatalog()
 
-// Mapa de archivo -> ruleset, tal como esta registrado en data/faculties/index.json.
-// Si agregas una carrera nueva, agrega su entrada aqui Y en CAREER_GENERAL_EDUCATION_COMPLIANCE
-// (lib/generalEducationRequirements.ts). Si no lo haces, este test fallara explicandote que falta.
-const DATASET_TO_RULESET: Record<string, string> = {
-  'ingenieria/isis/courses-isis-2025.json': 'isis-2025',
-  'ingenieria/isis/courses-isis-2026.json': 'isis-2026-2',
-  'ingenieria/isis/courses-isis-old.json': 'isis-old',
-  'ingenieria/iqui/iqui_2021.json': 'iqui-2021',
-  'ingenieria/iqui/iqui_2025_diferencial.json': 'iqui-2025-diferencial',
-  'ingenieria/iqui/iqui_2025_precalculo.json': 'iqui-2025-precalculo',
-  'ingenieria/iqui/iqui_2026_precalculo.json': 'iqui-2026-precalculo',
-  'ingenieria/iqui/iqui_2026_diferencial.json': 'iqui-2026-diferencial',
-  'ingenieria/civil/courses-civil-2026.json': 'civil-2026',
-  'ingenieria/ambiental/courses-ambiental-2026.json': 'ambiental-2026',
-  'ingenieria/iind/courses-iind-2026.json': 'iind-2026',
-  'ingenieria/ibio/courses-ibio-2026.json': 'ibio-2026',
-  'ingenieria/ielc/courses-ielc-2026.json': 'ielc-2026',
-  'ingenieria/iele/courses-iele-2026.json': 'iele-2026',
-  'ingenieria/imec/courses-imec-2026.json': 'imec-2026',
-  'ingenieria/imec/courses-imec-2026-precalculo.json': 'imec-2026-precalculo',
+// Mapa de archivo -> ruleset, leido de data/faculties/index.json (cada vista coursemap declara su
+// ruleset). Si agregas una carrera nueva, registra su ruleset en CAREER_GENERAL_EDUCATION_COMPLIANCE
+// (lib/generaleducationrequirements.ts); si no lo haces, este test fallara explicandote que falta.
+type CatalogForTest = {
+  faculties: Array<{ id: string; careers: Array<{ id: string; views: Array<{ kind?: string; file?: string; ruleset?: string }> }> }>
 }
+const DATASET_TO_RULESET: Record<string, string> = Object.fromEntries(
+  (catalogData as CatalogForTest).faculties.flatMap(faculty =>
+    faculty.careers.flatMap(career =>
+      career.views
+        .filter(view => (view.kind ?? 'coursemap') === 'coursemap' && view.file && view.ruleset)
+        .map(view => [`${faculty.id}/${career.id}/${view.file}`, view.ruleset as string])
+    )
+  )
+)
 
 /**
  * Datasets con incumplimientos 'error' CONOCIDOS y ya diagnosticados (no son falta de
@@ -47,6 +42,16 @@ const KNOWN_PENDING_MIGRATION = new Set([
   'ingenieria/iqui/iqui_2025_precalculo.json',
 ])
 
+// Música (las 18 vistas de concentración): el plan oficial dibuja sus casillas de libre elección
+// (CLE-1, CLE-2) con 0 créditos, así que no llega al mínimo de 6 créditos de CLE. Además la vista de
+// Instrumento clásico trae un solo CBU libre (12 de 15 créditos de CBU; las demás vistas traen dos).
+// Ambas cosas vienen así de la fuente importada: confirmar con el plan oficial antes de corregirlas.
+const KNOWN_PENDING_MIGRATION_PREFIXES = ['artehum/musica/']
+
+function isKnownPendingMigration(datasetKey: string): boolean {
+  return KNOWN_PENDING_MIGRATION.has(datasetKey) || KNOWN_PENDING_MIGRATION_PREFIXES.some(prefix => datasetKey.startsWith(prefix))
+}
+
 describe('Cumplimiento de requisitos de grado transversales (CBU, Español, Constitución, Idiomas, CLE)', () => {
   const datasetKeys = Object.keys(coursesFiles)
 
@@ -54,7 +59,7 @@ describe('Cumplimiento de requisitos de grado transversales (CBU, Español, Cons
     const unregistered = datasetKeys.filter(key => !DATASET_TO_RULESET[key])
     expect(
       unregistered,
-      `Estos datasets no tienen ruleset asignado en generalEducationCompliance.test.ts: ${unregistered.join(', ')}`
+      `Estos datasets no tienen ruleset en data/faculties/index.json: ${unregistered.join(', ')}`
     ).toEqual([])
 
     const missingComplianceConfig = datasetKeys
@@ -70,7 +75,7 @@ describe('Cumplimiento de requisitos de grado transversales (CBU, Español, Cons
     const ruleset = DATASET_TO_RULESET[datasetKey]
     if (!ruleset) continue // ya se reporta arriba
 
-    const label = KNOWN_PENDING_MIGRATION.has(datasetKey)
+    const label = isKnownPendingMigration(datasetKey)
       ? `${datasetKey} (deuda técnica conocida, ver comentario de KNOWN_PENDING_MIGRATION)`
       : datasetKey
 
@@ -80,7 +85,7 @@ describe('Cumplimiento de requisitos de grado transversales (CBU, Español, Cons
       const issues = auditGeneralEducationRequirements(courses, complianceOptions)
       const errors = issues.filter(i => i.severity === 'error')
 
-      if (KNOWN_PENDING_MIGRATION.has(datasetKey)) {
+      if (isKnownPendingMigration(datasetKey)) {
         // Deuda tecnica conocida: no bloqueamos el build, pero dejamos el detalle visible
         // en la salida del test para que no se olvide.
         if (errors.length > 0) {

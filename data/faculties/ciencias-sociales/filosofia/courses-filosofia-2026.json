@@ -1,0 +1,531 @@
+{
+  "courses": [
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, comunicar y colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "FILO-AB-1",
+      "name": "Año básico I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "FILO-HF-INTRO-1",
+      "name": "Curso introductorio: Historia de la filosofía I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Historia de la Filosofía"
+      ]
+    },
+    {
+      "code": "FILO-LOGICA-PROP",
+      "name": "Lógica proposicional",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Herramientas"
+      ]
+    },
+    {
+      "code": "FILO-MCL-INTRO-1",
+      "name": "Curso introductorio: Mente, conocimiento y lenguaje I",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Mente, Conocimiento y Lenguaje"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "FILO-AB-2",
+      "name": "Año básico II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "FILO-EEP-INTRO-1",
+      "name": "Curso introductorio: Ética, Estética y política I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ética, Estética y Política"
+      ]
+    },
+    {
+      "code": "FILO-HF-INTRO-2",
+      "name": "Curso introductorio: Historia de la filosofía II",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Historia de la Filosofía"
+      ]
+    },
+    {
+      "code": "FILO-LOGICA-PRED",
+      "name": "Lógica de predicados",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Herramientas"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "FILO-AB-3",
+      "name": "Año básico III",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "FILO-EEP-INTER-1",
+      "name": "Curso intermedio: Ética, Estética y política I",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ética, Estética y Política"
+      ]
+    },
+    {
+      "code": "FILO-HF-INTER-1",
+      "name": "Curso intermedio: Historia de la filosofía I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Historia de la Filosofía"
+      ]
+    },
+    {
+      "code": "FILO-HF-INTER-2",
+      "name": "Curso intermedio: Historia de la filosofía II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Historia de la Filosofía"
+      ]
+    },
+    {
+      "code": "FILO-MCL-INTRO-2",
+      "name": "Curso introductorio: Mente, conocimiento y lenguaje II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Mente, Conocimiento y Lenguaje"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU III",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "FILO-EEP-INTER-2",
+      "name": "Curso intermedio: Ética, Estética y política II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ética, Estética y Política"
+      ]
+    },
+    {
+      "code": "FILO-EEP-INTRO-2",
+      "name": "Curso introductorio: Ética, Estética y política II",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ética, Estética y Política"
+      ]
+    },
+    {
+      "code": "FILO-ENFASIS-1",
+      "name": "Énfasis I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Curso de énfasis del programa.",
+      "category": [
+        "Herramientas"
+      ]
+    },
+    {
+      "code": "FILO-MCL-INTER-1",
+      "name": "Curso intermedio: Mente, conocimiento y lenguaje I",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Mente, Conocimiento y Lenguaje"
+      ]
+    },
+    {
+      "code": "FILO-MCL-INTER-2",
+      "name": "Curso intermedio: Mente, conocimiento y lenguaje II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Mente, Conocimiento y Lenguaje"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU IV",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "FILO-AB-4",
+      "name": "Año básico IV",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "FILO-ENFASIS-2",
+      "name": "Énfasis II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Curso de énfasis del programa.",
+      "category": [
+        "Herramientas"
+      ]
+    },
+    {
+      "code": "FILO-ENFASIS-3",
+      "name": "Énfasis III",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Curso de énfasis del programa.",
+      "category": [
+        "Herramientas"
+      ]
+    },
+    {
+      "code": "FILO-MCL-INTER-3",
+      "name": "Curso intermedio: Mente, conocimiento y lenguaje III",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Mente, Conocimiento y Lenguaje"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU V",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CLE-1",
+      "name": "Curso de libre elección I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Cursos de Libre Elección"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "FILO-EEP-INTER-3",
+      "name": "Curso intermedio: Ética, Estética y política III",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Ética, Estética y Política"
+      ]
+    },
+    {
+      "code": "FILO-ENFASIS-4",
+      "name": "Énfasis IV",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Curso de énfasis del programa.",
+      "category": [
+        "Herramientas"
+      ]
+    },
+    {
+      "code": "FILO-HF-AVAN-1",
+      "name": "Curso avanzado I: Historia de la filosofía",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Historia de la Filosofía"
+      ]
+    },
+    {
+      "code": "FILO-EEP-AVAN-2",
+      "name": "Curso avanzado II: Ética, Estética y política",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Ética, Estética y Política"
+      ]
+    },
+    {
+      "code": "FILO-HF-INTER-3",
+      "name": "Curso intermedio: Historia de la filosofía III",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Historia de la Filosofía"
+      ]
+    },
+    {
+      "code": "FILO-HF-INTER-4",
+      "name": "Curso intermedio: Historia de la filosofía IV",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Historia de la Filosofía"
+      ]
+    },
+    {
+      "code": "FILO-MCL-AVAN-3",
+      "name": "Curso avanzado III: Mente, conocimiento y lenguaje o seminario de maestría área 1",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Mente, Conocimiento y Lenguaje"
+      ]
+    },
+    {
+      "code": "CLE-2",
+      "name": "Curso de libre elección II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Cursos de Libre Elección"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "FILO-AVAN-4",
+      "name": "Curso avanzado IV o seminario de maestría área 2",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Curso avanzado o seminario de maestría en una de las tres áreas del programa; el plan no dice en cuál.",
+      "category": [
+        "Cursos avanzados de área"
+      ]
+    },
+    {
+      "code": "FILO-AVAN-5",
+      "name": "Curso avanzado o seminario de maestría área 3",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Curso avanzado o seminario de maestría en una de las tres áreas del programa; el plan no dice en cuál.",
+      "category": [
+        "Cursos avanzados de área"
+      ]
+    },
+    {
+      "code": "FILO-OPCION-GRADO",
+      "name": "Opción de grado",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Escoja una: monografía, seminario de maestría 4 o práctica.",
+      "category": [
+        "Opción de Grado"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de lectura en inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de dominio de segunda lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

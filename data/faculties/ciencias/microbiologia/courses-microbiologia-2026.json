@@ -1,0 +1,686 @@
+{
+  "courses": [
+    {
+      "code": "FCIE-1010",
+      "name": "Introducción a las Ciencias",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "ISIS-1221",
+      "name": "Introducción a la Programación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "MBIO-1100",
+      "name": "Biología Celular",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Curso Texto"
+      ]
+    },
+    {
+      "code": "MBIO-1102",
+      "name": "Biología de Microorganismos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Curso Texto"
+      ]
+    },
+    {
+      "code": "MBIO-1103",
+      "name": "Práctica de Laboratorio",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Curso Texto"
+      ]
+    },
+    {
+      "code": "QUIM-1103",
+      "name": "Química",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "BIOL-2204",
+      "name": "Principios Genética y Evolución",
+      "credits": 3,
+      "prereq": [
+        "MBIO-1100",
+        "MBIO-1102"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "MBIO 1100 Y (BIOL 1300 O MBIO 1102).",
+      "category": [
+        "Curso Texto"
+      ]
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, comunicar y colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación General Uniandes"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "GEOC-1002",
+      "name": "Geociencias",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "MATE-1203",
+      "name": "Cálculo Diferencial",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Tiene como prerrequisito MATE-1201 (Precálculo), que no es una casilla de este plan.",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "QUIM-1303",
+      "name": "Fundamentos Química Orgánica",
+      "credits": 3,
+      "prereq": [
+        "QUIM-1103"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "BIOL-2205",
+      "name": "Inferencia e Informática",
+      "credits": 4,
+      "prereq": [
+        "ISIS-1221"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Curso Texto"
+      ]
+    },
+    {
+      "code": "FISI-1518",
+      "name": "Física 1 (Reformado)",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "MATE-1214",
+      "name": "Cálculo Integral",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "MBIO-2504",
+      "name": "Ecología Microbiana",
+      "credits": 3,
+      "prereq": [
+        "MBIO-1100",
+        "MBIO-1102"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Curso Texto"
+      ]
+    },
+    {
+      "code": "QUIM-1618",
+      "name": "Fundamentos Análisis Químico",
+      "credits": 3,
+      "prereq": [
+        "QUIM-1303"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Educación General Uniandes"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Educación General Uniandes"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "FISI-1528",
+      "name": "Física 2 (Reformado)",
+      "credits": 3,
+      "prereq": [
+        "FISI-1518"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "MATE-1105",
+      "name": "Álgebra Lineal",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "MBIO-2203",
+      "name": "Práctica Laboratorio Avanzadas",
+      "credits": 2,
+      "prereq": [
+        "MBIO-1103"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Curso Texto"
+      ]
+    },
+    {
+      "code": "QUIM-2518",
+      "name": "Fundamentos de Físioquímica",
+      "credits": 2,
+      "prereq": [
+        "QUIM-1618"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Núcleo Común"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Educación General Uniandes"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU 3",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Educación General Uniandes"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "MBIO-CTX-BM-BAV-S5",
+      "name": "Biología Molecular - Bacterias, arqueas, virus",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Bb-BAV-S5",
+      "name": "Industrial Blanca - Bacterias, arqueas, virus",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Br-BAV-S5",
+      "name": "Biomédica Roja - Bacterias, arqueas, virus",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Br-E-S5",
+      "name": "Biomédica Roja - Eucariotas",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Bv-BAV-S5",
+      "name": "Ambiental Verde - Bacterias, arqueas, virus",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Bv-E-S5",
+      "name": "Ambiental Verde - Eucariotas",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU 4",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Educación General Uniandes"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU 5",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Educación General Uniandes"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "MBIO-CTX-BM-BAV-S6",
+      "name": "Biología Molecular - Bacterias, arqueas, virus",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-BM-E-S6",
+      "name": "Biología Molecular - Eucariotas",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Bb-BAV-S6",
+      "name": "Industrial Blanca - Bacterias, arqueas, virus",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Bb-E-S6",
+      "name": "Industrial Blanca - Eucariotas",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Br-BAV-S6",
+      "name": "Biomédica Roja - Bacterias, arqueas, virus",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Bv-BAV-S6",
+      "name": "Ambiental Verde - Bacterias, arqueas, virus",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "CLE-1",
+      "name": "CLE (Curso de Libre Elección)",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Educación General Uniandes"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CLE-2",
+      "name": "CLE (Curso de Libre Elección)",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Educación General Uniandes"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CLE-3",
+      "name": "CLE (Curso de Libre Elección)",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Educación General Uniandes"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "MBIO-CTX-BM-BAV-S7",
+      "name": "Biología Molecular - Bacterias, arqueas, virus",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Bb-BAV-S7",
+      "name": "Industrial Blanca - Bacterias, arqueas, virus",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Bv-BAV-S7",
+      "name": "Ambiental Verde - Bacterias, arqueas, virus",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Bv-E-S7",
+      "name": "Ambiental Verde - Eucariotas",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-BM-E-S8",
+      "name": "Biología Molecular - Eucariotas",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Bb-BAV-S8",
+      "name": "Industrial Blanca - Bacterias, arqueas, virus",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Bb-E-S8",
+      "name": "Industrial Blanca - Eucariotas",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Br-BAV-S8",
+      "name": "Biomédica Roja - Bacterias, arqueas, virus",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Br-BAV2-S8",
+      "name": "Biomédica Roja - Bacterias, arqueas, virus",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-CTX-Bv-BAV-S8",
+      "name": "Ambiental Verde - Bacterias, arqueas, virus",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Curso Contexto: electivo que profundiza en un área específica según el interés del estudiante y las líneas de investigación del Departamento. Sus prerrequisitos son los cursos Texto. El reparto por semestre es sugerido.",
+      "category": [
+        "Cursos Contexto"
+      ]
+    },
+    {
+      "code": "MBIO-PROY",
+      "name": "Proyección profesional",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Curso Texto"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Educación General Uniandes"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de Dominio de Segunda Lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Educación General Uniandes"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

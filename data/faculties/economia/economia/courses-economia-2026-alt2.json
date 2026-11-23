@@ -1,0 +1,594 @@
+{
+  "courses": [
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, Comunicar y Colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Desarrollar habilidades sólidas de lectura, escritura y oralidad académica.",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "ECON-1006",
+      "name": "Pensando Problemas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Usar el lenguaje de las matemáticas para expresar ideas económicas y cotidianas, y pensar y argumentar de manera lógica y estructurada.",
+      "category": [
+        "Cursos Integradores"
+      ]
+    },
+    {
+      "code": "ECON-1501",
+      "name": "Historia Económica General",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Entender cómo se ha desarrollado la economía a lo largo de la historia y por qué algunos países y regiones son más ricos que otros.",
+      "category": [
+        "Historia"
+      ]
+    },
+    {
+      "code": "ECON-1701",
+      "name": "Contabilidad y Finanzas Corporativas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Comprender los principios contables y financieros que orientan la toma de decisiones de las empresas.",
+      "category": [
+        "Microeconomía"
+      ]
+    },
+    {
+      "code": "MATE-1201",
+      "name": "Precálculo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Comprender y aplicar conceptos fundamentales como funciones, álgebra, ecuaciones y análisis gráfico.",
+      "category": [
+        "Matemáticas"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "Colombia: Espacio, Tiempo, Diferencia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Curso común obligatorio del área Colombia.",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Comprender la estructura y el funcionamiento del sistema democrático y constitucional.",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "ECON-1001",
+      "name": "Introducción a la Economía Colombiana",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Comprender las principales características, instituciones y problemas de la economía colombiana.",
+      "category": [
+        "Historia"
+      ]
+    },
+    {
+      "code": "ECON-2107",
+      "name": "Introducción a la Microeconomía",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Introducir a los estudiantes a los conceptos fundamentales del análisis microeconómico.",
+      "category": [
+        "Microeconomía"
+      ]
+    },
+    {
+      "code": "ISIS-1221",
+      "name": "Introducción a la Programación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Pensar de forma lógica y estructurada; desarrollar habilidades de pensamiento computacional y algorítmico.",
+      "category": [
+        "Econometría y Ciencia de Datos"
+      ]
+    },
+    {
+      "code": "MATE-1203",
+      "name": "Cálculo Diferencial",
+      "credits": 3,
+      "prereq": [
+        "MATE-1201"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "Comprender los conceptos fundamentales del cálculo diferencial y aplicar técnicas de derivación al análisis de funciones.",
+      "category": [
+        "Matemáticas"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU Área Cultura, Artes y Humanidades",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Un CBU del área de Culturas, Artes y Humanidades (CBUH), según la nota de requisitos del documento.",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU Área Ciencia, Tecnología y Sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Un CBU del área de Ciencias, Tecnología y Sociedad (CBUT), según la nota de requisitos del documento.",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "ECON-1502",
+      "name": "Historia del Pensamiento Económico",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Comprender cómo piensan los economistas; conocer los grandes debates de la disciplina.",
+      "category": [
+        "Historia"
+      ]
+    },
+    {
+      "code": "ECON-2221",
+      "name": "Introducción a la Macroeconomía",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Entender los conceptos fundamentales del funcionamiento agregado de la economía.",
+      "category": [
+        "Macroeconomía"
+      ]
+    },
+    {
+      "code": "MATE-1252",
+      "name": "Cálculo Integral y Probabilidad",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Analizar acumulaciones y magnitudes totales a partir de relaciones marginales; calcular valores esperados y probabilidades.",
+      "category": [
+        "Matemáticas"
+      ]
+    },
+    {
+      "code": "MATE-1253",
+      "name": "Álgebra Líneal y Cálculo 3",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Comprender los conceptos fundamentales del cálculo multivariado y del álgebra lineal aplicados a la economía.",
+      "category": [
+        "Matemáticas"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU (libre elección)",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Uno de los dos CBU escogidos por el estudiante en cualquiera de las áreas.",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CLE-1",
+      "name": "Créditos de Libre Elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Permite explorar áreas de interés fuera del currículo principal.",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "ECON-1307",
+      "name": "Análisis de Datos para Economía",
+      "credits": 1,
+      "prereq": [
+        "ISIS-1221"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Pensar con datos; analizar información real; comunicar hallazgos con claridad.",
+      "category": [
+        "Econometría y Ciencia de Datos"
+      ]
+    },
+    {
+      "code": "ECON-2122",
+      "name": "Microeconomía 2",
+      "credits": 3,
+      "prereq": [
+        "MATE-1252",
+        "MATE-1253",
+        "ECON-2107"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Profundizar en los conceptos microeconómicos utilizando herramientas matemáticas.",
+      "category": [
+        "Microeconomía"
+      ]
+    },
+    {
+      "code": "MATE-2509",
+      "name": "Estadística (Economía)",
+      "credits": 4,
+      "prereq": [
+        "MATE-1252",
+        "MATE-1253"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Conceptos fundamentales de la estadística, base de la econometría y la ciencia de datos.",
+      "category": [
+        "Matemáticas"
+      ]
+    },
+    {
+      "code": "MATE-2711",
+      "name": "Métodos Matemáticos para Economistas",
+      "credits": 3,
+      "prereq": [
+        "MATE-1252",
+        "MATE-1253"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Resolver problemas económicos avanzados matemáticamente; dominar las técnicas de optimización.",
+      "category": [
+        "Matemáticas"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU (libre elección)",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Uno de los dos CBU escogidos por el estudiante en cualquiera de las áreas.",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CLE-2",
+      "name": "Créditos de Libre Elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Permite explorar áreas de interés fuera del currículo principal.",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "ECON-2205",
+      "name": "Haciendo Economía 1",
+      "credits": 3,
+      "prereq": [
+        "ECON-1006",
+        "ECON-2107",
+        "ECON-2221",
+        "ECON-1501",
+        "ECON-1502",
+        "MATE-2509",
+        "ECON-1001"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Reflexionar sobre el método del economista y aplicarlo a un problema del sector privado, público o social.",
+      "category": [
+        "Cursos Integradores"
+      ]
+    },
+    {
+      "code": "ECON-3123",
+      "name": "Microeconomía 3",
+      "credits": 3,
+      "prereq": [
+        "ECON-2122",
+        "MATE-1253"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Comprender los efectos de la interacción de los mercados sobre las asignaciones y el bienestar.",
+      "category": [
+        "Microeconomía"
+      ]
+    },
+    {
+      "code": "ECON-3222",
+      "name": "Macroeconomía 2",
+      "credits": 3,
+      "prereq": [
+        "MATE-2509",
+        "MATE-2711",
+        "ECON-2221"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Construir y utilizar modelos macroeconómicos con microfundamentos.",
+      "category": [
+        "Macroeconomía"
+      ]
+    },
+    {
+      "code": "ECON-3321",
+      "name": "Econometría 1",
+      "credits": 3,
+      "prereq": [
+        "MATE-2509"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Herramientas de analítica de datos y estadística para cuantificar relaciones entre variables económicas y sociales.",
+      "category": [
+        "Econometría y Ciencia de Datos"
+      ]
+    },
+    {
+      "code": "ECON-2105",
+      "name": "Teoría de Juegos",
+      "credits": 3,
+      "prereq": [
+        "ECON-2122",
+        "MATE-2509"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Analizar y predecir decisiones en contextos estratégicos.",
+      "category": [
+        "Microeconomía"
+      ]
+    },
+    {
+      "code": "ECON-3223",
+      "name": "Macroeconomía 3",
+      "credits": 3,
+      "prereq": [
+        "ECON-3222",
+        "ECON-3321"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Entender el crecimiento económico de largo plazo; evaluar políticas de crecimiento.",
+      "category": [
+        "Macroeconomía"
+      ]
+    },
+    {
+      "code": "ECON-3322",
+      "name": "Econometría 2",
+      "credits": 3,
+      "prereq": [
+        "ECON-3321"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Medir relaciones económicas con datos; distinguir correlación de causalidad en problemas reales.",
+      "category": [
+        "Econometría y Ciencia de Datos"
+      ]
+    },
+    {
+      "code": "ECON-3501",
+      "name": "Historia del Análisis Económico",
+      "credits": 3,
+      "prereq": [
+        "ECON-3123",
+        "ECON-1502"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Comprender la evolución de la economía como disciplina; analizar debates metodológicos.",
+      "category": [
+        "Historia"
+      ]
+    },
+    {
+      "code": "ECON-3502",
+      "name": "Historia Económica de Colombia",
+      "credits": 3,
+      "prereq": [
+        "ECON-3321",
+        "ECON-2122",
+        "ECON-2221",
+        "ECON-1501"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Entender los orígenes históricos del desarrollo y la desigualdad en Colombia.",
+      "category": [
+        "Historia"
+      ]
+    },
+    {
+      "code": "ECON-35XX-HE2-1",
+      "name": "Haciendo Economía 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Proyecto aplicado con expertos sobre necesidades o problemas reales. Curso electivo de oferta variable.",
+      "category": [
+        "Cursos Integradores"
+      ]
+    },
+    {
+      "code": "ECON-3XXX-EEB",
+      "name": "Créditos de electivas económicas básicas",
+      "credits": 9,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Bolsa de 9 créditos. Introducción a áreas de la disciplina: cambio tecnológico e innovación, ciencia de datos y econometría aplicada, economía ambiental, del comportamiento, experimental, financiera, laboral, política, urbana, y derecho, organización industrial, sistemas económicos, teoría y política fiscal y monetaria, economía social y comercio internacional.",
+      "category": [
+        "Electivas económicas básicas"
+      ]
+    },
+    {
+      "code": "ECON-XXXX-EFP-1",
+      "name": "Créditos electivos de formación profesional",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Bolsa de 3 créditos. Puede completarse con electivas económicas básicas adicionales, otras electivas económicas, seminarios, Haciendo Economía 2 adicionales, cursos de maestría, práctica profesional u homologaciones de otras facultades.",
+      "category": [
+        "Electivas de formación profesional"
+      ]
+    },
+    {
+      "code": "ECON-4XXX-PEG",
+      "name": "Curso Avanzado PEG",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Un curso avanzado de la Maestría en Economía: Econometría Avanzada, Micro Avanzada o Macro Avanzada.",
+      "category": [
+        "Cursos de maestría"
+      ]
+    },
+    {
+      "code": "ECON-MECA-XXXX",
+      "name": "Electivas PEG o MEcA",
+      "credits": 12,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Tres cursos de nivel maestría: uno del PEG (avanzado adicional o electiva) y dos del PEG o de la MEcA, que no pueden ser nivelatorios. Los cursos de maestría son de 4 créditos, con código ECON-4XXX o MECA-4XXX.",
+      "category": [
+        "Cursos de maestría"
+      ]
+    },
+    {
+      "code": "REQ-ESPANOL-DIAG-ING",
+      "name": "Prueba diagnóstica de español de ingreso",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de grado. No es un curso de malla.",
+      "category": [
+        "Educación general"
+      ]
+    },
+    {
+      "code": "REQ-ESPANOL-DIAG-SAL",
+      "name": "Prueba diagnóstica de español de salida",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de grado. No es un curso de malla.",
+      "category": [
+        "Educación general"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de lectura en inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre. Requisito de grado.",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Dominio de lengua extranjera",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita. Requisito de grado.",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    },
+    {
+      "code": "REQ-SABERPRO",
+      "name": "Prueba Saber Pro",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de grado.",
+      "category": [
+        "Educación general"
+      ]
+    }
+  ]
+}

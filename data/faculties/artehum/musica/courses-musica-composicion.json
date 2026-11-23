@@ -1,0 +1,651 @@
+{
+  "courses": [
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, Comunicar y Colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "MUSI-1000",
+      "name": "Habilidades Musicales",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Audición, teoría y lenguaje musical"
+      ]
+    },
+    {
+      "code": "MUSI-1021",
+      "name": "Audición, Teoría y Análisis Musical Nivelatorio",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Audición, teoría y lenguaje musical"
+      ]
+    },
+    {
+      "code": "MUSI-1022",
+      "name": "Introducción a la Grabación y Producción",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Formación integral en música"
+      ]
+    },
+    {
+      "code": "MUSI-1023",
+      "name": "Introducción a la Creación Musical",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Formación integral en música"
+      ]
+    },
+    {
+      "code": "MUSI-INDU",
+      "name": "Capacitación ArteHum",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Requisito de inducción de la Facultad.",
+      "category": [
+        "Requisitos generales"
+      ]
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "MUSI-1020",
+      "name": "Introducción a la Pedagogía Musical",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Formación integral en música"
+      ]
+    },
+    {
+      "code": "MUSI-1304",
+      "name": "Audición, Teoría y Análisis Musical 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Audición, teoría y lenguaje musical"
+      ]
+    },
+    {
+      "code": "MUSI-1306",
+      "name": "Prácticas Auditivas y Lectura Musical 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Audición, teoría y lenguaje musical"
+      ]
+    },
+    {
+      "code": "MUSI-CBA",
+      "name": "CBA",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Casilla de concentración.",
+      "category": [
+        "Concentraciones"
+      ]
+    },
+    {
+      "code": "MUSI-1014",
+      "name": "Introducción a la Lutería o Corporalidad",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Formación integral en música"
+      ]
+    },
+    {
+      "code": "MUSI-1026",
+      "name": "Introducción a la Gestión y Negocios",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Formación integral en música"
+      ]
+    },
+    {
+      "code": "MUSI-1031",
+      "name": "Panorama, Creación y Pensamiento Musical",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Contexto, pensamiento e investigación musical"
+      ]
+    },
+    {
+      "code": "MUSI-1305",
+      "name": "Audición, Teoría y Análisis Musical 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Audición, teoría y lenguaje musical"
+      ]
+    },
+    {
+      "code": "MUSI-1307",
+      "name": "Prácticas Auditivas y Lectura Musical 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Audición, teoría y lenguaje musical"
+      ]
+    },
+    {
+      "code": "MUSI-CBA-2",
+      "name": "CBA",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Casilla de concentración.",
+      "category": [
+        "Concentraciones"
+      ]
+    },
+    {
+      "code": "MUSI-1024",
+      "name": "Introducción a Proyectos e Impacto Social",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Formación integral en música"
+      ]
+    },
+    {
+      "code": "MUSI-2304",
+      "name": "Audición, Teoría y Análisis Musical 3",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Audición, teoría y lenguaje musical"
+      ]
+    },
+    {
+      "code": "MUSI-2306",
+      "name": "Prácticas Auditivas y Lectura Musical 3",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Audición, teoría y lenguaje musical"
+      ]
+    },
+    {
+      "code": "MUSI-CIA",
+      "name": "CIA",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Casilla de concentración.",
+      "category": [
+        "Concentraciones"
+      ]
+    },
+    {
+      "code": "MUSI-CTA",
+      "name": "CTA",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Casilla de concentración.",
+      "category": [
+        "Concentraciones"
+      ]
+    },
+    {
+      "code": "MUSI-2305",
+      "name": "Audición, Teoría y Análisis Musical 4",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Audición, teoría y lenguaje musical"
+      ]
+    },
+    {
+      "code": "MUSI-2307",
+      "name": "Prácticas Auditivas y Lectura Musical 4",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Audición, teoría y lenguaje musical"
+      ]
+    },
+    {
+      "code": "MUSI-CIA-2",
+      "name": "CIA",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Casilla de concentración.",
+      "category": [
+        "Concentraciones"
+      ]
+    },
+    {
+      "code": "MUSI-CMT",
+      "name": "CMT",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Casilla de concentración.",
+      "category": [
+        "Concentraciones"
+      ]
+    },
+    {
+      "code": "MUSI-EMC",
+      "name": "Ensamble o Música de Cámara",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Práctica musical y ensambles"
+      ]
+    },
+    {
+      "code": "MUSI-CMT-2",
+      "name": "CMT",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Casilla de concentración.",
+      "category": [
+        "Concentraciones"
+      ]
+    },
+    {
+      "code": "MUSI-EAH-1",
+      "name": "Electiva ArteHum",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ]
+    },
+    {
+      "code": "MUSI-EPM-1",
+      "name": "Ensamble o Práctica Musical",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Práctica musical y ensambles"
+      ]
+    },
+    {
+      "code": "MUSI-HYC-1",
+      "name": "Historia y Contexto",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Contexto, pensamiento e investigación musical"
+      ]
+    },
+    {
+      "code": "MUSI-INST",
+      "name": "INST",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Casilla de concentración.",
+      "category": [
+        "Concentraciones"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU - Común Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "MUSI-EPM-2",
+      "name": "Ensamble o Práctica Musical",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Práctica musical y ensambles"
+      ]
+    },
+    {
+      "code": "MUSI-HYC-2",
+      "name": "Historia y Contexto",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Contexto, pensamiento e investigación musical"
+      ]
+    },
+    {
+      "code": "MUSI-ORQU",
+      "name": "ORQU",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Casilla de concentración.",
+      "category": [
+        "Concentraciones"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU - Cultura, Arte y Humanidades",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "CLE-1",
+      "name": "Curso de Libre Elección",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "MUSI-CAA",
+      "name": "CAA",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Casilla de concentración.",
+      "category": [
+        "Concentraciones"
+      ]
+    },
+    {
+      "code": "MUSI-CMT-3",
+      "name": "CMT",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Casilla de concentración.",
+      "category": [
+        "Concentraciones"
+      ]
+    },
+    {
+      "code": "MUSI-EPM-3",
+      "name": "Ensamble o Práctica Musical",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Práctica musical y ensambles"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU - Cualquiera de las dos áreas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 9,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU - Ciencia, Tecnología y Sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 9,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "CLE-2",
+      "name": "Curso de Libre Elección",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 9,
+      "description": "",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "MUSI-CAA-2",
+      "name": "CAA",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 9,
+      "description": "Casilla de concentración.",
+      "category": [
+        "Concentraciones"
+      ]
+    },
+    {
+      "code": "MUSI-HYC-3",
+      "name": "Historia y Contexto",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 9,
+      "description": "",
+      "category": [
+        "Contexto, pensamiento e investigación musical"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU - Cualquiera de las dos áreas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 10,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "MUSI-3375",
+      "name": "Proyecto de Grado",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 10,
+      "description": "",
+      "category": [
+        "Concentraciones"
+      ]
+    },
+    {
+      "code": "MUSI-EAH-2",
+      "name": "Electiva ArteHum",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 10,
+      "description": "",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ]
+    },
+    {
+      "code": "MUSI-HYC-4",
+      "name": "Historia y Contexto",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 10,
+      "description": "",
+      "category": [
+        "Contexto, pensamiento e investigación musical"
+      ]
+    },
+    {
+      "code": "MUSI-SABERPRO",
+      "name": "Saber Pro",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 10,
+      "description": "Prueba de Estado, requisito de grado.",
+      "category": [
+        "Requisitos generales"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Requisitos generales"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de Dominio de Segunda Lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Requisitos generales"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

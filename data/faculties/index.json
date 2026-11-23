@@ -227,6 +227,817 @@
           ]
         }
       ]
+    },
+    {
+      "id": "administracion",
+      "name": "Facultad de Administración",
+      "careers": [
+        {
+          "id": "administracion",
+          "name": "Administración de Empresas (ADMI) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Pensum 2026-2 en adelante",
+              "kind": "coursemap",
+              "file": "courses-administracion-2026.json",
+              "ruleset": "administracion-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economia",
+      "name": "Facultad de Economía",
+      "careers": [
+        {
+          "id": "economia",
+          "name": "Economía (ECON) (Alpha)",
+          "views": [
+            {
+              "id": "2026-alt1",
+              "label": "Pensum 2026-2 (Alternativa terminal 1, 128 créditos)",
+              "kind": "coursemap",
+              "file": "courses-economia-2026-alt1.json",
+              "ruleset": "economia-2026-alt1",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026-alt1"
+            },
+            {
+              "id": "2026-alt2",
+              "label": "Pensum 2026-2 (Alternativa terminal 2 con cursos de maestría, 132 créditos)",
+              "kind": "coursemap",
+              "file": "courses-economia-2026-alt2.json",
+              "ruleset": "economia-2026-alt2",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "2026-alt1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ciencias",
+      "name": "Facultad de Ciencias",
+      "careers": [
+        {
+          "id": "biologia",
+          "name": "Biología (BIOL) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Pensum desde 2026-20",
+              "kind": "coursemap",
+              "file": "courses-biologia-2026.json",
+              "ruleset": "biologia-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "fisica",
+          "name": "Física (FISI) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Pensum 2026 (128 créditos)",
+              "kind": "coursemap",
+              "file": "courses-fisica-2026.json",
+              "ruleset": "fisica-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "geociencias",
+          "name": "Geociencias (GEOC) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Pensum 2026 (132 créditos)",
+              "kind": "coursemap",
+              "file": "courses-geociencias-2026.json",
+              "ruleset": "geociencias-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "matematicas",
+          "name": "Matemáticas (MATE) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Programa modelo desde 2026-2",
+              "kind": "coursemap",
+              "file": "courses-matematicas-2026.json",
+              "ruleset": "matematicas-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "microbiologia",
+          "name": "Microbiología (MICR) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Pensum desde 2026-20",
+              "kind": "coursemap",
+              "file": "courses-microbiologia-2026.json",
+              "ruleset": "microbiologia-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "quimica",
+          "name": "Química (QUIM) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Programa modelo con reforma CBU",
+              "kind": "coursemap",
+              "file": "courses-quimica-2026.json",
+              "ruleset": "quimica-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicina",
+      "name": "Facultad de Medicina y Ciencias de la Salud",
+      "careers": [
+        {
+          "id": "medicina",
+          "name": "Medicina (MEDI) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-1 (12 semestres)",
+              "kind": "coursemap",
+              "file": "courses-medicina-2026.json",
+              "ruleset": "medicina-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arqdis",
+      "name": "Facultad de Arquitectura y Diseño",
+      "careers": [
+        {
+          "id": "arquitectura",
+          "name": "Arquitectura (ARQU) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (9 semestres, 153 créditos)",
+              "kind": "coursemap",
+              "file": "courses-arquitectura-2026.json",
+              "ruleset": "arquitectura-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "diseno",
+          "name": "Diseño (DISO) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (129 créditos)",
+              "kind": "coursemap",
+              "file": "courses-diseno-2026.json",
+              "ruleset": "diseno-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artehum",
+      "name": "Facultad de Artes y Humanidades",
+      "careers": [
+        {
+          "id": "arte",
+          "name": "Arte (ARTE) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (123 créditos)",
+              "kind": "coursemap",
+              "file": "courses-arte-2026.json",
+              "ruleset": "arte-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "historia-del-arte",
+          "name": "Historia del Arte (HART) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (128 créditos)",
+              "kind": "coursemap",
+              "file": "courses-historia-del-arte-2026.json",
+              "ruleset": "historia-del-arte-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "literatura",
+          "name": "Literatura (LITE) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (132 créditos)",
+              "kind": "coursemap",
+              "file": "courses-literatura-2026.json",
+              "ruleset": "literatura-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "musica",
+          "name": "Música (MUSI) (Alpha)",
+          "views": [
+            {
+              "id": "general",
+              "label": "Plan general (casillas de concentración sin resolver)",
+              "kind": "coursemap",
+              "file": "courses-musica-general.json",
+              "ruleset": "musica-general",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "canto",
+              "label": "Concentración en Canto",
+              "kind": "coursemap",
+              "file": "courses-musica-canto.json",
+              "ruleset": "musica-canto",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "canto-secundario",
+              "label": "Canto como concentración secundaria",
+              "kind": "coursemap",
+              "file": "courses-musica-canto-secundario.json",
+              "ruleset": "musica-canto-secundario",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "composicion",
+              "label": "Concentración en Composición",
+              "kind": "coursemap",
+              "file": "courses-musica-composicion.json",
+              "ruleset": "musica-composicion",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "composicion-secundaria",
+              "label": "Composición como concentración secundaria",
+              "kind": "coursemap",
+              "file": "courses-musica-composicion-secundaria.json",
+              "ruleset": "musica-composicion-secundaria",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "composicion-cine-y-medios",
+              "label": "Concentración en Composición para cine y medios",
+              "kind": "coursemap",
+              "file": "courses-musica-composicion-cine-y-medios.json",
+              "ruleset": "musica-composicion-cine-y-medios",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "composicion-medios-electronicos",
+              "label": "Concentración en Composición con medios electrónicos",
+              "kind": "coursemap",
+              "file": "courses-musica-composicion-medios-electronicos.json",
+              "ruleset": "musica-composicion-medios-electronicos",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "composicion-popular",
+              "label": "Concentración en Composición popular",
+              "kind": "coursemap",
+              "file": "courses-musica-composicion-popular.json",
+              "ruleset": "musica-composicion-popular",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "instrumento-clasico",
+              "label": "Concentración en Instrumento clásico",
+              "kind": "coursemap",
+              "file": "courses-musica-instrumento-clasico.json",
+              "ruleset": "musica-instrumento-clasico",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "instrumento-clasico-secundaria",
+              "label": "Instrumento clásico como concentración secundaria",
+              "kind": "coursemap",
+              "file": "courses-musica-instrumento-clasico-secundaria.json",
+              "ruleset": "musica-instrumento-clasico-secundaria",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "instrumento-popular",
+              "label": "Concentración en Instrumento popular",
+              "kind": "coursemap",
+              "file": "courses-musica-instrumento-popular.json",
+              "ruleset": "musica-instrumento-popular",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "instrumento-popular-secundaria",
+              "label": "Instrumento popular como concentración secundaria",
+              "kind": "coursemap",
+              "file": "courses-musica-instrumento-popular-secundaria.json",
+              "ruleset": "musica-instrumento-popular-secundaria",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "piano-solista",
+              "label": "Concentración en Piano solista",
+              "kind": "coursemap",
+              "file": "courses-musica-piano-solista.json",
+              "ruleset": "musica-piano-solista",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "piano-colaborativo",
+              "label": "Concentración en Piano colaborativo",
+              "kind": "coursemap",
+              "file": "courses-musica-piano-colaborativo.json",
+              "ruleset": "musica-piano-colaborativo",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "produccion-audio",
+              "label": "Concentración en Producción de audio",
+              "kind": "coursemap",
+              "file": "courses-musica-produccion-audio.json",
+              "ruleset": "musica-produccion-audio",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "produccion-audio-secundaria",
+              "label": "Producción de audio como concentración secundaria",
+              "kind": "coursemap",
+              "file": "courses-musica-produccion-audio-secundaria.json",
+              "ruleset": "musica-produccion-audio-secundaria",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "produccion-musical",
+              "label": "Concentración en Producción musical",
+              "kind": "coursemap",
+              "file": "courses-musica-produccion-musical.json",
+              "ruleset": "musica-produccion-musical",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            },
+            {
+              "id": "produccion-musical-secundaria",
+              "label": "Producción musical como concentración secundaria",
+              "kind": "coursemap",
+              "file": "courses-musica-produccion-musical-secundaria.json",
+              "ruleset": "musica-produccion-musical-secundaria",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "general"
+            }
+          ]
+        },
+        {
+          "id": "narrativas-digitales",
+          "name": "Narrativas Digitales (NADI) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (123 créditos)",
+              "kind": "coursemap",
+              "file": "courses-narrativas-digitales-2026.json",
+              "ruleset": "narrativas-digitales-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interdisciplinar",
+      "name": "Programas Interdisciplinares",
+      "careers": [
+        {
+          "id": "data",
+          "name": "Ciencia de Datos (interdisciplinar) (DATA) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Pensum 2026-20",
+              "kind": "coursemap",
+              "file": "courses-data-2026.json",
+              "ruleset": "data-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "derecho",
+      "name": "Facultad de Derecho",
+      "careers": [
+        {
+          "id": "derecho",
+          "name": "Derecho (DERE) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (159 créditos)",
+              "kind": "coursemap",
+              "file": "courses-derecho-2026.json",
+              "ruleset": "derecho-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ciencias-sociales",
+      "name": "Facultad de Ciencias Sociales",
+      "careers": [
+        {
+          "id": "antropologia",
+          "name": "Antropología (ANTR) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-1 (120 créditos)",
+              "kind": "coursemap",
+              "file": "courses-antropologia-2026.json",
+              "ruleset": "antropologia-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "ciencia-politica",
+          "name": "Ciencia Política (CPOL) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026 (120 créditos)",
+              "kind": "coursemap",
+              "file": "courses-ciencia-politica-2026.json",
+              "ruleset": "ciencia-politica-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "estudios-globales",
+          "name": "Estudios Globales (GLOB) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026 (121 créditos)",
+              "kind": "coursemap",
+              "file": "courses-estudios-globales-2026.json",
+              "ruleset": "estudios-globales-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "filosofia",
+          "name": "Filosofía (FILO) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-1 (123 créditos)",
+              "kind": "coursemap",
+              "file": "courses-filosofia-2026.json",
+              "ruleset": "filosofia-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "historia",
+          "name": "Historia (HIST) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-1 (120 créditos)",
+              "kind": "coursemap",
+              "file": "courses-historia-2026.json",
+              "ruleset": "historia-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "lenguas-y-cultura",
+          "name": "Lenguas y Cultura (LCUL) (Alpha)",
+          "views": [
+            {
+              "id": "frances-estudios-culturales",
+              "label": "Francés + Estudios Culturales (128 créditos)",
+              "kind": "coursemap",
+              "file": "courses-lenguas-y-cultura-frances-estudios-culturales.json",
+              "ruleset": "lenguas-y-cultura-frances-estudios-culturales",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "frances-estudios-culturales"
+            },
+            {
+              "id": "frances-pedagogia",
+              "label": "Francés + Pedagogía de Lenguas Extranjeras (128 créditos)",
+              "kind": "coursemap",
+              "file": "courses-lenguas-y-cultura-frances-pedagogia.json",
+              "ruleset": "lenguas-y-cultura-frances-pedagogia",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "frances-estudios-culturales"
+            },
+            {
+              "id": "aleman-estudios-culturales",
+              "label": "Alemán + Estudios Culturales (128 créditos)",
+              "kind": "coursemap",
+              "file": "courses-lenguas-y-cultura-aleman-estudios-culturales.json",
+              "ruleset": "lenguas-y-cultura-aleman-estudios-culturales",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "frances-estudios-culturales"
+            },
+            {
+              "id": "aleman-pedagogia",
+              "label": "Alemán + Pedagogía de Lenguas Extranjeras (128 créditos)",
+              "kind": "coursemap",
+              "file": "courses-lenguas-y-cultura-aleman-pedagogia.json",
+              "ruleset": "lenguas-y-cultura-aleman-pedagogia",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "frances-estudios-culturales"
+            },
+            {
+              "id": "ingles-estudios-culturales",
+              "label": "Inglés + Estudios Culturales (128 créditos)",
+              "kind": "coursemap",
+              "file": "courses-lenguas-y-cultura-ingles-estudios-culturales.json",
+              "ruleset": "lenguas-y-cultura-ingles-estudios-culturales",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "frances-estudios-culturales"
+            },
+            {
+              "id": "ingles-pedagogia",
+              "label": "Inglés + Pedagogía de Lenguas Extranjeras (128 créditos)",
+              "kind": "coursemap",
+              "file": "courses-lenguas-y-cultura-ingles-pedagogia.json",
+              "ruleset": "lenguas-y-cultura-ingles-pedagogia",
+              "helpPanelId": null,
+              "referenceCurriculumViewId": "frances-estudios-culturales"
+            }
+          ]
+        },
+        {
+          "id": "psicologia",
+          "name": "Psicología (PSIC) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (136 créditos)",
+              "kind": "coursemap",
+              "file": "courses-psicologia-2026.json",
+              "ruleset": "psicologia-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "educacion",
+      "name": "Facultad de Educación",
+      "careers": [
+        {
+          "id": "licenciatura-artes",
+          "name": "Licenciatura en Artes (LART) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (123 créditos)",
+              "kind": "coursemap",
+              "file": "courses-licenciatura-artes-2026.json",
+              "ruleset": "licenciatura-artes-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "licenciatura-biologia",
+          "name": "Licenciatura en Biología (LBIO) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (124 créditos)",
+              "kind": "coursemap",
+              "file": "courses-licenciatura-biologia-2026.json",
+              "ruleset": "licenciatura-biologia-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "licenciatura-educacion-infantil",
+          "name": "Licenciatura en Educación Infantil (LEIN) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (123 créditos)",
+              "kind": "coursemap",
+              "file": "courses-licenciatura-educacion-infantil-2026.json",
+              "ruleset": "licenciatura-educacion-infantil-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "licenciatura-espanol-filologia",
+          "name": "Licenciatura en Español y Filología (LEFI) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (123 créditos)",
+              "kind": "coursemap",
+              "file": "courses-licenciatura-espanol-filologia-2026.json",
+              "ruleset": "licenciatura-espanol-filologia-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "licenciatura-filosofia",
+          "name": "Licenciatura en Filosofía (LFLS) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (122 créditos)",
+              "kind": "coursemap",
+              "file": "courses-licenciatura-filosofia-2026.json",
+              "ruleset": "licenciatura-filosofia-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "licenciatura-fisica",
+          "name": "Licenciatura en Física (LFIS) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (125 créditos)",
+              "kind": "coursemap",
+              "file": "courses-licenciatura-fisica-2026.json",
+              "ruleset": "licenciatura-fisica-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "licenciatura-historia",
+          "name": "Licenciatura en Historia (LHIS) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (123 créditos)",
+              "kind": "coursemap",
+              "file": "courses-licenciatura-historia-2026.json",
+              "ruleset": "licenciatura-historia-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "licenciatura-matematicas",
+          "name": "Licenciatura en Matemáticas (LMAT) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (125 créditos)",
+              "kind": "coursemap",
+              "file": "courses-licenciatura-matematicas-2026.json",
+              "ruleset": "licenciatura-matematicas-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        },
+        {
+          "id": "licenciatura-quimica",
+          "name": "Licenciatura en Química (LQUI) (Alpha)",
+          "views": [
+            {
+              "id": "2026",
+              "label": "Plan de estudios 2026-2 (125 créditos)",
+              "kind": "coursemap",
+              "file": "courses-licenciatura-quimica-2026.json",
+              "ruleset": "licenciatura-quimica-2026",
+              "helpPanelId": null,
+              "isReferenceCurriculum": true,
+              "referenceCurriculumViewId": "2026"
+            }
+          ]
+        }
+      ]
     }
   ],
   "rulesets": {
@@ -441,6 +1252,747 @@
       "id": "imec-2026-precalculo",
       "careerPrefix": "IMEC",
       "threeHundredSeriesPattern": "IMEC-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "administracion-2026": {
+      "id": "administracion-2026",
+      "careerPrefix": "ADMI",
+      "threeHundredSeriesPattern": "ADMI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "economia-2026-alt1": {
+      "id": "economia-2026-alt1",
+      "careerPrefix": "ECON",
+      "threeHundredSeriesPattern": "ECON-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "economia-2026-alt2": {
+      "id": "economia-2026-alt2",
+      "careerPrefix": "ECON",
+      "threeHundredSeriesPattern": "ECON-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "biologia-2026": {
+      "id": "biologia-2026",
+      "careerPrefix": "MBIO",
+      "threeHundredSeriesPattern": "MBIO-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "fisica-2026": {
+      "id": "fisica-2026",
+      "careerPrefix": "ISIS",
+      "threeHundredSeriesPattern": "ISIS-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "geociencias-2026": {
+      "id": "geociencias-2026",
+      "careerPrefix": "GEOC",
+      "threeHundredSeriesPattern": "GEOC-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "matematicas-2026": {
+      "id": "matematicas-2026",
+      "careerPrefix": "ISIS",
+      "threeHundredSeriesPattern": "ISIS-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "microbiologia-2026": {
+      "id": "microbiologia-2026",
+      "careerPrefix": "MBIO",
+      "threeHundredSeriesPattern": "MBIO-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "quimica-2026": {
+      "id": "quimica-2026",
+      "careerPrefix": "FCIE",
+      "threeHundredSeriesPattern": "FCIE-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "medicina-2026": {
+      "id": "medicina-2026",
+      "careerPrefix": "MEDI",
+      "threeHundredSeriesPattern": "MEDI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "arquitectura-2026": {
+      "id": "arquitectura-2026",
+      "careerPrefix": "ARQT",
+      "threeHundredSeriesPattern": "ARQT-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "diseno-2026": {
+      "id": "diseno-2026",
+      "careerPrefix": "DISO",
+      "threeHundredSeriesPattern": "DISO-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "arte-2026": {
+      "id": "arte-2026",
+      "careerPrefix": "ARTE",
+      "threeHundredSeriesPattern": "ARTE-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "historia-del-arte-2026": {
+      "id": "historia-del-arte-2026",
+      "careerPrefix": "HART",
+      "threeHundredSeriesPattern": "HART-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "literatura-2026": {
+      "id": "literatura-2026",
+      "careerPrefix": "LITE",
+      "threeHundredSeriesPattern": "LITE-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-general": {
+      "id": "musica-general",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-canto": {
+      "id": "musica-canto",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-canto-secundario": {
+      "id": "musica-canto-secundario",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-composicion": {
+      "id": "musica-composicion",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-composicion-secundaria": {
+      "id": "musica-composicion-secundaria",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-composicion-cine-y-medios": {
+      "id": "musica-composicion-cine-y-medios",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-composicion-medios-electronicos": {
+      "id": "musica-composicion-medios-electronicos",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-composicion-popular": {
+      "id": "musica-composicion-popular",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-instrumento-clasico": {
+      "id": "musica-instrumento-clasico",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-instrumento-clasico-secundaria": {
+      "id": "musica-instrumento-clasico-secundaria",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-instrumento-popular": {
+      "id": "musica-instrumento-popular",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-instrumento-popular-secundaria": {
+      "id": "musica-instrumento-popular-secundaria",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-piano-solista": {
+      "id": "musica-piano-solista",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-piano-colaborativo": {
+      "id": "musica-piano-colaborativo",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-produccion-audio": {
+      "id": "musica-produccion-audio",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-produccion-audio-secundaria": {
+      "id": "musica-produccion-audio-secundaria",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-produccion-musical": {
+      "id": "musica-produccion-musical",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "musica-produccion-musical-secundaria": {
+      "id": "musica-produccion-musical-secundaria",
+      "careerPrefix": "MUSI",
+      "threeHundredSeriesPattern": "MUSI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "narrativas-digitales-2026": {
+      "id": "narrativas-digitales-2026",
+      "careerPrefix": "NADI",
+      "threeHundredSeriesPattern": "NADI-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "data-2026": {
+      "id": "data-2026",
+      "careerPrefix": "DATA",
+      "threeHundredSeriesPattern": "DATA-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "derecho-2026": {
+      "id": "derecho-2026",
+      "careerPrefix": "DCHO",
+      "threeHundredSeriesPattern": "DCHO-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "antropologia-2026": {
+      "id": "antropologia-2026",
+      "careerPrefix": "CISO",
+      "threeHundredSeriesPattern": "CISO-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "ciencia-politica-2026": {
+      "id": "ciencia-politica-2026",
+      "careerPrefix": "CPOL",
+      "threeHundredSeriesPattern": "CPOL-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "estudios-globales-2026": {
+      "id": "estudios-globales-2026",
+      "careerPrefix": "GLOB",
+      "threeHundredSeriesPattern": "GLOB-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "filosofia-2026": {
+      "id": "filosofia-2026",
+      "careerPrefix": "FILO",
+      "threeHundredSeriesPattern": "FILO-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "historia-2026": {
+      "id": "historia-2026",
+      "careerPrefix": "CISO",
+      "threeHundredSeriesPattern": "CISO-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "lenguas-y-cultura-frances-estudios-culturales": {
+      "id": "lenguas-y-cultura-frances-estudios-culturales",
+      "careerPrefix": "CISO",
+      "threeHundredSeriesPattern": "CISO-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "lenguas-y-cultura-frances-pedagogia": {
+      "id": "lenguas-y-cultura-frances-pedagogia",
+      "careerPrefix": "CISO",
+      "threeHundredSeriesPattern": "CISO-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "lenguas-y-cultura-aleman-estudios-culturales": {
+      "id": "lenguas-y-cultura-aleman-estudios-culturales",
+      "careerPrefix": "CISO",
+      "threeHundredSeriesPattern": "CISO-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "lenguas-y-cultura-aleman-pedagogia": {
+      "id": "lenguas-y-cultura-aleman-pedagogia",
+      "careerPrefix": "CISO",
+      "threeHundredSeriesPattern": "CISO-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "lenguas-y-cultura-ingles-estudios-culturales": {
+      "id": "lenguas-y-cultura-ingles-estudios-culturales",
+      "careerPrefix": "CISO",
+      "threeHundredSeriesPattern": "CISO-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "lenguas-y-cultura-ingles-pedagogia": {
+      "id": "lenguas-y-cultura-ingles-pedagogia",
+      "careerPrefix": "CISO",
+      "threeHundredSeriesPattern": "CISO-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "psicologia-2026": {
+      "id": "psicologia-2026",
+      "careerPrefix": "CISO",
+      "threeHundredSeriesPattern": "CISO-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "licenciatura-artes-2026": {
+      "id": "licenciatura-artes-2026",
+      "careerPrefix": "EDUC",
+      "threeHundredSeriesPattern": "EDUC-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "licenciatura-biologia-2026": {
+      "id": "licenciatura-biologia-2026",
+      "careerPrefix": "EDUC",
+      "threeHundredSeriesPattern": "EDUC-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "licenciatura-educacion-infantil-2026": {
+      "id": "licenciatura-educacion-infantil-2026",
+      "careerPrefix": "EDUC",
+      "threeHundredSeriesPattern": "EDUC-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "licenciatura-espanol-filologia-2026": {
+      "id": "licenciatura-espanol-filologia-2026",
+      "careerPrefix": "EDUC",
+      "threeHundredSeriesPattern": "EDUC-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "licenciatura-filosofia-2026": {
+      "id": "licenciatura-filosofia-2026",
+      "careerPrefix": "EDUC",
+      "threeHundredSeriesPattern": "EDUC-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "licenciatura-fisica-2026": {
+      "id": "licenciatura-fisica-2026",
+      "careerPrefix": "EDUC",
+      "threeHundredSeriesPattern": "EDUC-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "licenciatura-historia-2026": {
+      "id": "licenciatura-historia-2026",
+      "careerPrefix": "EDUC",
+      "threeHundredSeriesPattern": "EDUC-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "licenciatura-matematicas-2026": {
+      "id": "licenciatura-matematicas-2026",
+      "careerPrefix": "EDUC",
+      "threeHundredSeriesPattern": "EDUC-3",
+      "homologationRules": {
+        "default": {
+          "condition": "true",
+          "newCredits": 3,
+          "warning": null,
+          "isPartialHomologation": false
+        }
+      }
+    },
+    "licenciatura-quimica-2026": {
+      "id": "licenciatura-quimica-2026",
+      "careerPrefix": "EDUC",
+      "threeHundredSeriesPattern": "EDUC-3",
       "homologationRules": {
         "default": {
           "condition": "true",
