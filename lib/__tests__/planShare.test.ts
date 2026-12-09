@@ -12,6 +12,7 @@ import {
 import { getCompletedCourses, hasExistingProgress, saveCompletedCourses } from '@/lib/storage'
 import { readCurriculumEdits, writeCurriculumEdits } from '@/lib/hooks/useCurriculumEdits'
 import type { CurriculumEdits } from '@/lib/curriculumEdits'
+import { getInfraTransitionChoices, saveInfraTransitionChoices } from '@/lib/isisInfraTransition'
 
 const SAMPLE_EDITS: CurriculumEdits = {
   v: 1,
@@ -210,3 +211,41 @@ describe('manual requirement checks in shared plans', () => {
     expect(decodeSharedPlan(encodeSharedPlan(corrupt as unknown as SharedPlanPayload))?.manualChecks).toBeUndefined()
   })
 })
+
+describe('DISC transition choices in shared plans', () => {
+  const KEY = 'ingenieria-isis-antiguo'
+  const CHOICES = { answered: true, scenario: 1 as const, seen1404or3302: false, box3302Course: 'ISIS-3710' }
+
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
+  it('collects the scenario and the ISIS-3302 box choice, and writes them back when applied', () => {
+    saveInfraTransitionChoices(CHOICES, KEY)
+    const payload = collectCurrentPlanPayload(KEY)
+    expect(payload.infraTransition).toEqual(CHOICES)
+
+    localStorage.clear()
+    applySharedPlanPayload(decodeSharedPlan(encodeSharedPlan(payload))!)
+    expect(getInfraTransitionChoices(KEY)).toEqual(CHOICES)
+  })
+
+  it('does not add them to plans that never chose anything', () => {
+    expect(collectCurrentPlanPayload(KEY).infraTransition).toBeUndefined()
+  })
+
+  it('drops invalid values from a hand-made link', () => {
+    const decoded = decodeSharedPlan(encodeSharedPlan(buildPayload({
+      storageKey: KEY,
+      infraTransition: { answered: true, scenario: 7, box3302Course: 'ISIS-9999', seen1404or3302: 'si' } as never,
+    })))
+    expect(decoded?.infraTransition).toEqual({ answered: true, scenario: undefined, seen1404or3302: false, box3302Course: undefined })
+  })
+
+  it('clears the own choices when the shared plan brings none (the questionnaire shows again)', () => {
+    saveInfraTransitionChoices(CHOICES, KEY)
+    applySharedPlanPayload(buildPayload({ storageKey: KEY }))
+    expect(getInfraTransitionChoices(KEY)).toEqual({ answered: false })
+  })
+})
+

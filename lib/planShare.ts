@@ -22,6 +22,13 @@ import { hasEdits, sanitizeCurriculumEdits, type CurriculumEdits } from '@/lib/c
 import { readCurriculumEdits, writeCurriculumEdits } from '@/lib/hooks/useCurriculumEdits'
 import { hasTransitionChoices, sanitizeTransitionChoices, type TransitionChoices } from '@/lib/generalEducationTransition'
 import { hasManualChecks, sanitizeManualChecks, type ManualChecks } from '@/lib/manualRequirements'
+import {
+  clearInfraTransitionChoices,
+  readStoredInfraTransitionChoices,
+  sanitizeInfraTransitionChoices,
+  saveInfraTransitionChoices,
+  type InfraTransitionChoices,
+} from '@/lib/isisInfraTransition'
 
 const PLAN_SHARE_VERSION = 1 as const
 const HASH_KEY = 'plan'
@@ -49,6 +56,9 @@ export type SharedPlanPayload = {
   transition?: TransitionChoices
   // Requisitos marcados a mano: Prueba de Logro de Español, tipo E y Epsilon (opcional).
   manualChecks?: ManualChecks
+  // Transicion DISC del pensum antiguo de Sistemas: escenario de infraestructura, curso de la caja
+  // de ISIS-3302 y si ya habia visto ISIS-1404 o ISIS-3302 (opcional).
+  infraTransition?: InfraTransitionChoices
 }
 
 function isStoredLayoutShape(value: unknown): value is StoredLayout {
@@ -70,6 +80,7 @@ export function collectCurrentPlanPayload(storageKey: string): SharedPlanPayload
   const edits = readCurriculumEdits(storageKey)
   const transition = getTransitionChoices(storageKey)
   const manualChecks = getManualChecks(storageKey)
+  const infraTransition = readStoredInfraTransitionChoices(storageKey)
 
   return {
     v: PLAN_SHARE_VERSION,
@@ -86,6 +97,7 @@ export function collectCurrentPlanPayload(storageKey: string): SharedPlanPayload
     ...(hasEdits(edits) ? { edits } : {}),
     ...(hasTransitionChoices(transition) ? { transition } : {}),
     ...(hasManualChecks(manualChecks) ? { manualChecks } : {}),
+    ...(infraTransition ? { infraTransition } : {}),
   }
 }
 
@@ -114,6 +126,14 @@ export function applySharedPlanPayload(payload: SharedPlanPayload): void {
   if (payload.manualChecks) {
     saveManualChecks(payload.manualChecks, payload.storageKey)
   }
+
+  // El plan recibido reemplaza el avance: si no trae elecciones de la transicion DISC (enlaces
+  // anteriores o de otros pensums), se borran las propias para que vuelva a salir el cuestionario.
+  if (payload.infraTransition) {
+    saveInfraTransitionChoices(payload.infraTransition, payload.storageKey)
+  } else {
+    clearInfraTransitionChoices(payload.storageKey)
+  }
 }
 
 export function encodeSharedPlan(payload: SharedPlanPayload): string {
@@ -141,6 +161,7 @@ export function decodeSharedPlan(encoded: string): SharedPlanPayload | null {
     const edits = parsed.edits === undefined ? null : sanitizeCurriculumEdits(parsed.edits)
     const transition = parsed.transition === undefined ? null : sanitizeTransitionChoices(parsed.transition)
     const manualChecks = sanitizeManualChecks(parsed.manualChecks)
+    const infraTransition = parsed.infraTransition === undefined ? null : sanitizeInfraTransitionChoices(parsed.infraTransition)
 
     return {
       v: PLAN_SHARE_VERSION,
@@ -154,6 +175,7 @@ export function decodeSharedPlan(encoded: string): SharedPlanPayload | null {
       ...(hasEdits(edits) ? { edits } : {}),
       ...(transition && hasTransitionChoices(transition) ? { transition } : {}),
       ...(hasManualChecks(manualChecks) ? { manualChecks } : {}),
+      ...(infraTransition ? { infraTransition } : {}),
     }
   } catch {
     return null

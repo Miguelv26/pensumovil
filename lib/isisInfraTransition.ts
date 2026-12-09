@@ -127,16 +127,30 @@ export type InfraTransitionChoices = {
 
 const choicesKey = (storageKey: string) => `${storageKey}-isis-infra-transition`
 
-export function getInfraTransitionChoices(storageKey: string): InfraTransitionChoices {
+/**
+ * Limpia elecciones que vienen de localStorage o de un enlace compartido (no confiables): solo
+ * pasan valores conocidos. Devuelve null si no es un objeto.
+ */
+export function sanitizeInfraTransitionChoices(value: unknown): InfraTransitionChoices | null {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return null
+  const parsed = value as Record<string, unknown>
+  const scenario = parsed.scenario === 1 || parsed.scenario === 2 || parsed.scenario === 3 ? parsed.scenario : undefined
+  const box3302Course = BOX_3302_ALTERNATIVES.some(alt => alt.code === parsed.box3302Course) ? parsed.box3302Course as string : undefined
+  return { answered: parsed.answered === true, scenario, seen1404or3302: parsed.seen1404or3302 === true, box3302Course }
+}
+
+/** Elecciones guardadas para este storageKey, o null si el estudiante nunca respondio ni eligio nada. */
+export function readStoredInfraTransitionChoices(storageKey: string): InfraTransitionChoices | null {
   try {
     const raw = window.localStorage.getItem(choicesKey(storageKey))
-    const parsed = raw ? JSON.parse(raw) : null
-    const scenario = parsed?.scenario === 1 || parsed?.scenario === 2 || parsed?.scenario === 3 ? parsed.scenario as InfraScenario : undefined
-    const box3302Course = BOX_3302_ALTERNATIVES.some(alt => alt.code === parsed?.box3302Course) ? parsed.box3302Course as string : undefined
-    return { answered: parsed?.answered === true, scenario, seen1404or3302: parsed?.seen1404or3302 === true, box3302Course }
+    return raw ? sanitizeInfraTransitionChoices(JSON.parse(raw)) : null
   } catch {
-    return { answered: false }
+    return null
   }
+}
+
+export function getInfraTransitionChoices(storageKey: string): InfraTransitionChoices {
+  return readStoredInfraTransitionChoices(storageKey) ?? { answered: false }
 }
 
 export function saveInfraTransitionChoices(choices: InfraTransitionChoices, storageKey: string) {
@@ -144,6 +158,15 @@ export function saveInfraTransitionChoices(choices: InfraTransitionChoices, stor
     window.localStorage.setItem(choicesKey(storageKey), JSON.stringify(choices))
   } catch {
     // Sin almacenamiento: la eleccion dura mientras la pagina este abierta.
+  }
+}
+
+/** Borra las elecciones guardadas: al abrir de nuevo el pensum vuelve a salir el cuestionario. */
+export function clearInfraTransitionChoices(storageKey: string) {
+  try {
+    window.localStorage.removeItem(choicesKey(storageKey))
+  } catch {
+    // Sin almacenamiento: no hay nada guardado que borrar.
   }
 }
 
