@@ -3,6 +3,8 @@ import { getCareer, getAllCareerRoutes } from "@/lib/catalog";
 import { getCoursesDataset } from "@/lib/curriculum";
 import { createCurriculumConfig, getCurriculumTotalCredits } from "@/lib/curriculumConfig";
 import { getGeneralEducationComplianceOptions } from "@/lib/generaleducationrequirements";
+import { resolveProgressStorageKey } from "@/lib/progressStorage";
+import PensumVariantCard, { type PensumEntry, type PensumVariant } from "@/components/PensumVariantCard";
 
 export function generateStaticParams() {
   return getAllCareerRoutes();
@@ -44,8 +46,24 @@ export default async function CareerMenuPage({
     return score;
   };
 
+  // Las vistas con el mismo `variantGroup` (ingreso con Calculo o con Precalculo) se muestran
+  // como una sola tarjeta con un interruptor.
+  const variantGroupOf = (view: (typeof career.views)[number]) =>
+    "variantGroup" in view ? (view.variantGroup as string | undefined) : undefined;
+  const isGroupLead = (view: (typeof career.views)[number], index: number) => {
+    const group = variantGroupOf(view);
+    return !group || career.views.findIndex((other) => variantGroupOf(other) === group) === index;
+  };
+  const groupViews = (view: (typeof career.views)[number]) => {
+    const group = variantGroupOf(view);
+    return group ? career.views.filter((other) => variantGroupOf(other) === group) : [view];
+  };
+
   const primaryView = [...career.views].sort((a, b) => getViewPriority(b) - getViewPriority(a))[0];
-  const secondaryViews = career.views.filter((v) => v.id !== primaryView?.id);
+  const primaryGroup = primaryView ? variantGroupOf(primaryView) : undefined;
+  const secondaryViews = career.views.filter(
+    (v, index) => v.id !== primaryView?.id && (!primaryGroup || variantGroupOf(v) !== primaryGroup) && isGroupLead(v, index)
+  );
 
   const primaryCourses = primaryView?.kind === "coursemap"
     ? getCoursesDataset(faculty, careerId, primaryView.file).courses
@@ -56,7 +74,7 @@ export default async function CareerMenuPage({
 
     const curriculumConfig = createCurriculumConfig({
       viewId: view.id,
-      storageKey: `${faculty}-${careerId}-${view.id}`,
+      storageKey: resolveProgressStorageKey(faculty, careerId, view.id),
       ruleset: (view as any).ruleset,
       helpPanelId: (view as any).helpPanelId,
       counterpartViewId: (view as any).counterpartViewId,
@@ -123,8 +141,22 @@ export default async function CareerMenuPage({
     if (id.includes("2026") || normalized.includes("reforma") || isNewGeneralEducation) {
       return "Vista de reforma curricular para analizar cambios académicos y secuencias. ";
     }
-    return "Ruta principal para seguimiento académico, prerrequisitos y planeación de avance. (Recomendado si entraste entre 2024 y 2025)";
+    return "Ruta principal para seguimiento académico, prerrequisitos y planeación de avance. (Recomendado si entraste en 2025)";
   };
+
+  const buildVariants = (views: (typeof career.views)[number][]): PensumVariant[] =>
+    views.map((view) => {
+      const stats = getViewStats(view);
+      return {
+        entry: ("entry" in view && view.entry === "precalculo" ? "precalculo" : "calculo") as PensumEntry,
+        href: `/${faculty}/${careerId}/${view.id}`,
+        description: getViewDescription(view.label, view.id, (view as any).ruleset),
+        typeLabel: stats?.typeLabel ?? "",
+        totalCredits: stats?.totalCredits ?? 0,
+        totalSemesters: stats?.totalSemesters ?? 0,
+      };
+    });
+  const groupTitle = (view: (typeof career.views)[number]) => view.label.replace(/\s*\(Ingreso con [^)]*\)/i, "").trim();
 
   return (
     <main className="menu-shell min-h-[100svh] p-3 sm:p-4 lg:p-5 flex items-start justify-center">
@@ -147,7 +179,10 @@ export default async function CareerMenuPage({
         </p>
 
         <div className="grid gap-4 menu-animate menu-animate-delay-2">
-          {primaryView && (
+          {primaryView && groupViews(primaryView).length > 1 && (
+            <PensumVariantCard feature title={groupTitle(primaryView)} variants={buildVariants(groupViews(primaryView))} />
+          )}
+          {primaryView && groupViews(primaryView).length <= 1 && (
             <Link
               href={`/${faculty}/${careerId}/${primaryView.id}`}
               className="menu-option-card menu-option-card--feature group min-h-[220px]"
@@ -188,6 +223,10 @@ export default async function CareerMenuPage({
             {secondaryViews.map((view) => {
               const isHomologations = view.id.toLowerCase().includes("homolog") || view.label.toLowerCase().includes("homolog");
               const viewStats = isHomologations ? null : getViewStats(view);
+
+              if (groupViews(view).length > 1) {
+                return <PensumVariantCard key={view.id} title={groupTitle(view)} variants={buildVariants(groupViews(view))} />;
+              }
 
               return (
                 <Link

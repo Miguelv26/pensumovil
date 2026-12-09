@@ -57,7 +57,7 @@ describe('resolveCareersCareer', () => {
     const career = resolveCareersCareer('ingenieria', 'isis')
 
     expect(career).not.toBeNull()
-    expect(career?.views.map(v => v.viewId).sort()).toEqual(['2025', '2026', '2026-precalculo', 'antiguo', 'homologaciones'])
+    expect(career?.views.map(v => v.viewId).sort()).toEqual(['2025', '2025-precalculo', '2026', '2026-precalculo', 'antiguo', 'antiguo-precalculo', 'homologaciones'])
   })
 
   it('returns null for an unknown career', () => {

@@ -380,8 +380,7 @@
       "name": "Redes y Servicios de Comunicaciones",
       "credits": 3,
       "prereq": [
-        "ISIS-1311",
-        "ISIS-1225"
+        "ISIS-1311"
       ],
       "coreq": [],
       "semester": 5,
@@ -590,7 +589,6 @@
       "credits": 3,
       "prereq": [
         "ISIS-2212",
-        "ISIS-1611",
         "CCOM-1100",
         "RLEC"
       ],

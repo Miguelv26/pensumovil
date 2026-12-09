@@ -7,6 +7,7 @@ import type { ManualCheckId, ManualRequirement } from '@/lib/manualRequirements'
 import AreaProgressSection from './AreaProgressSection'
 import GeneralEducationChecklist from './GeneralEducationChecklist'
 import type { TransitionChecklistData } from './TransitionChecklistSection'
+import IsisInfraTransitionSection, { type IsisInfraTransitionData } from './IsisInfraTransitionSection'
 
 export type ProgressPanelProps = {
   progressPercent: number
@@ -20,6 +21,8 @@ export type ProgressPanelProps = {
   onToggleGeneralEducationManualCheck?: (id: ManualCheckId) => void
   onOpenGeneralEducationInfo?: () => void
   generalEducationTransition?: TransitionChecklistData | null
+  // Transicion del DISC (pensum antiguo de Sistemas): escenario de infraestructura y caja de ISIS-3302.
+  infraTransition?: IsisInfraTransitionData | null
   areaProgress?: AreaProgress[]
   areaAccents?: Record<string, CourseAccent>
 }
@@ -36,6 +39,7 @@ export default function ProgressPanel({
   onToggleGeneralEducationManualCheck,
   onOpenGeneralEducationInfo,
   generalEducationTransition,
+  infraTransition,
   areaProgress = [],
   areaAccents,
 }: Readonly<ProgressPanelProps>) {
@@ -54,6 +58,7 @@ export default function ProgressPanel({
       <div className={`mt-2 h-2 rounded-full ${isDark ? 'bg-slate-800' : 'bg-slate-200'}`}>
         <div className="h-2 rounded-full bg-amber-400 transition-all" style={{ width: `${progressPercent}%` }} />
       </div>
+      {infraTransition && <IsisInfraTransitionSection data={infraTransition} theme={theme} />}
       {generalEducationProgress && generalEducationProgress.length > 0 && (
         <GeneralEducationChecklist
           items={generalEducationProgress}

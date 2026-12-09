@@ -20,6 +20,8 @@ export type CourseMapToolbarProps = {
   viewLabel?: string
   // Otras versiones del pensum de la misma carrera (selector bajo el nombre).
   viewOptions?: ViewOption[]
+  // Versiones de ingreso del mismo pensum (Calculo Diferencial / Precalculo).
+  entryOptions?: ViewOption[]
 
   // Acciones de layout
   onFormat: () => void
@@ -411,6 +413,33 @@ function ViewSwitcher({
   )
 }
 
+/** Interruptor Calculo Diferencial / Precalculo: enlaces a las dos vistas del mismo pensum. */
+function EntrySwitch({ options, currentViewId, theme }: { options: ViewOption[]; currentViewId?: string; theme: 'dark' | 'light' }) {
+  if (options.length < 2) return null
+  const isDark = theme === 'dark'
+  return (
+    <nav aria-label="Cómo ingresaste" className={`flex h-8 flex-shrink-0 items-center gap-0.5 rounded-full border p-0.5 text-[11px] font-semibold ${isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-slate-50'}`}>
+      {options.map(option => {
+        const current = option.id === currentViewId
+        return (
+          <a
+            key={option.id}
+            href={option.href}
+            aria-current={current ? 'page' : undefined}
+            className={`flex h-full items-center rounded-full px-2.5 transition ${
+              current
+                ? 'bg-blue-600 text-white'
+                : (isDark ? 'text-slate-300 hover:text-white' : 'text-slate-600 hover:text-slate-900')
+            }`}
+          >
+            {option.label}
+          </a>
+        )
+      })}
+    </nav>
+  )
+}
+
 // ── Componente principal ──────────────────────────────────────────────────────
 
 /**
@@ -426,6 +455,7 @@ export default function CourseMapToolbar({
   careerLabel,
   viewLabel,
   viewOptions = [],
+  entryOptions = [],
   onFormat,
   onResetLayout,
   isDragEnabled,
@@ -573,6 +603,7 @@ export default function CourseMapToolbar({
               ⚑ Áreas
             </button>
           )}
+          <EntrySwitch options={entryOptions} currentViewId={curriculumConfig?.viewId} theme={theme} />
         </div>
       </div>
 
@@ -593,6 +624,8 @@ export default function CourseMapToolbar({
           <h2 className="truncate text-sm font-bold leading-tight">{careerLabel ?? 'Pensum'}</h2>
           <ViewSwitcher viewLabel={resolvedViewLabel} currentViewId={curriculumConfig?.viewId} options={viewOptions} theme={theme} />
         </div>
+
+        <EntrySwitch options={entryOptions} currentViewId={curriculumConfig?.viewId} theme={theme} />
 
         {onSelectSearchResult && (
           <CourseSearch

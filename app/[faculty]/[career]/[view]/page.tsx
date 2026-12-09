@@ -7,6 +7,7 @@ import { getHomologationsDataset } from "@/lib/homologations";
 import { createCurriculumConfig } from "@/lib/curriculumConfig";
 import { getScienceElectivesDataset } from "@/lib/scienceElectives";
 import { getEngineeringElectivesDataset } from "@/lib/engineeringElectives";
+import { resolveProgressStorageKey } from "@/lib/progressStorage";
 
 export function generateStaticParams() {
   return getAllViewRoutes();
@@ -19,7 +20,8 @@ export default async function CareerViewPage({
 }) {
   const { faculty, career, view } = await params;
   const backTo = `/${faculty}/${career}`;
-  const storageKey = `${faculty}-${career}-${view}`;
+  // Las versiones con Calculo y con Precalculo de un pensum comparten el avance guardado.
+  const storageKey = resolveProgressStorageKey(faculty, career, view);
 
   const def = resolveView(faculty, career, view);
   const careerDefForLabels = resolveCareersCareer(faculty, career);

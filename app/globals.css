@@ -448,6 +448,8 @@
   border-radius: 999px;
   border: 1px solid rgba(96, 165, 250, 0.16);
   opacity: 0.6;
+  /* Solo adorno: que el clic pase al enlace de la tarjeta. */
+  pointer-events: none;
 }
 
 .menu-option-card:hover {
@@ -510,6 +512,51 @@
   border: 1px solid rgba(147, 197, 253, 0.35);
   background: rgba(30, 64, 175, 0.32);
   color: #bfdbfe;
+}
+
+.menu-entry-switch {
+  display: inline-flex;
+  gap: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: rgba(255, 255, 255, 0.75);
+  padding: 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.menu-entry-switch button {
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  color: #475569;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.menu-entry-switch button:hover {
+  color: #1d4ed8;
+}
+
+.menu-entry-switch button[aria-checked="true"] {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.theme-dark .menu-entry-switch {
+  border-color: rgba(147, 197, 253, 0.35);
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.theme-dark .menu-entry-switch button {
+  color: #cbd5e1;
+}
+
+.theme-dark .menu-entry-switch button:hover {
+  color: #bfdbfe;
+}
+
+.theme-dark .menu-entry-switch button[aria-checked="true"] {
+  background: #3b82f6;
+  color: #ffffff;
 }
 
 .menu-note {

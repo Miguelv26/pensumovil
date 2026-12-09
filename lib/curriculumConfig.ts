@@ -12,6 +12,7 @@ import type {
 } from '@/lib/types'
 import { tryGetCareerRulesetConfig } from '@/lib/careerRulesetConfigRegistry'
 import { resolveCatalogRuleset, resolveCounterpartView } from '@/lib/careerCatalogResolver'
+import { resolveProgressStorageKey } from '@/lib/progressStorage'
 
 type CreateCurriculumConfigParams = {
   viewId: string
@@ -435,9 +436,13 @@ export function isFlexibleCourse(course: Course, curriculumConfig?: CurriculumCo
   return shouldIncludeCourseWhenMarkingSemesterComplete(course, curriculumConfig)
 }
 
-/** Los cursos que la transicion 2026-20 deja como "No necesario" no cuentan para completar un semestre. */
+/**
+ * Los cursos que la transicion 2026-20 deja como "No necesario" no cuentan para completar un
+ * semestre, ni los alternativos (Pensar, Comunicar y Colaborar frente a Escritura II): al marcar el
+ * semestre completo se marcan las Escrituras.
+ */
 export function countsForSemesterCompletion(course: Course): boolean {
-  return course.transitionStatus !== 'not-needed'
+  return course.transitionStatus !== 'not-needed' && !course.excludeFromSemesterCompletion
 }
 
 /**
@@ -512,6 +517,12 @@ export function createCurriculumConfig({ viewId, storageKey, ruleset, helpPanelI
  * Resuelve la storage key de contraparte (2025 <-> antiguo), preservando el fallback actual.
  */
 export function getCounterpartStorageKey(storageKey: string, config?: CurriculumConfig): string {
+  // Con el catalogo a mano, la clave sale del catalogo (las versiones con Precalculo guardan su
+  // avance con la clave de la version con Calculo).
+  if (config?.counterpartViewId && config.faculty && config.career) {
+    return resolveProgressStorageKey(config.faculty, config.career, config.counterpartViewId)
+  }
+
   if (config?.counterpartViewId && config.viewId) {
     const currentViewSuffix = `-${config.viewId}`
     if (storageKey.endsWith(currentViewSuffix)) {

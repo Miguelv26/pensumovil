@@ -201,6 +201,39 @@ export function importPersistedState(storageKey: string, state: {
 }
 
 /**
+ * Mueve el avance guardado en `fromKey` a `toKey` y borra las claves de `fromKey`. Si `toKey` ya
+ * tiene avance, se unen: cursos completados y homologaciones de ambos lados; en elecciones
+ * optativas y aprobaciones manuales gana lo que ya estaba en `toKey`.
+ */
+export function mergePersistedProgress(fromKey: string, toKey: string): void {
+  if (typeof window === 'undefined' || fromKey === toKey) return
+
+  const hasFrom = [getVersionedStateKey, getStorageKey, getOptionalChoicesKey, getHomologationsKey]
+    .some(keyOf => localStorage.getItem(keyOf(fromKey)) !== null)
+  if (!hasFrom) return
+
+  const from = readState(fromKey)
+  const to = readState(toKey)
+  const optionalByCourse = new Map(from.optionalChoices.map(choice => [choice.courseCode, choice]))
+  to.optionalChoices.forEach(choice => optionalByCourse.set(choice.courseCode, choice))
+  const homologationsByCourse = new Map(from.homologations.map(mapping => [mapping.newCourseCode, mapping]))
+  to.homologations.forEach(mapping => homologationsByCourse.set(mapping.newCourseCode, mapping))
+
+  saveState(toKey, {
+    version: PERSISTED_STATE_VERSION,
+    completedCourses: Array.from(new Set([...to.completedCourses, ...from.completedCourses])),
+    optionalChoices: Array.from(optionalByCourse.values()),
+    homologations: Array.from(homologationsByCourse.values()),
+    extraCreditApproval: to.extraCreditApproval ?? from.extraCreditApproval,
+    nonReformedHighLoadApproval: to.nonReformedHighLoadApproval ?? from.nonReformedHighLoadApproval,
+  })
+
+  for (const keyOf of [getVersionedStateKey, getStorageKey, getOptionalChoicesKey, getHomologationsKey]) {
+    localStorage.removeItem(keyOf(fromKey))
+  }
+}
+
+/**
  * Devuelve true si ya hay progreso REAL guardado para este storageKey (al menos un curso
  * completado, una eleccion optativa, una homologacion, o una aprobacion manual). Se usa para
  * decidir si hace falta confirmar antes de sobreescribir con un plan compartido.

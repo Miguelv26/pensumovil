@@ -395,8 +395,7 @@
       "name": "Redes y Servicios de Comunicaciones",
       "credits": 3,
       "prereq": [
-        "ISIS-1311",
-        "ISIS-1225"
+        "ISIS-1311"
       ],
       "coreq": [],
       "semester": 5,
@@ -604,8 +603,7 @@
       "name": "Tecnologías Emergentes para Ingeniería de Software",
       "credits": 3,
       "prereq": [
-        "ISIS-2213",
-        "ISIS-1611",
+        "ISIS-2212",
         "ESCR-1102",
         "RLEC"
       ],

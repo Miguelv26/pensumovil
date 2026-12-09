@@ -41,6 +41,7 @@ import type { Homologations } from '@/lib/homologations'
 import type { ScienceElectivesDataset } from '@/lib/scienceElectives'
 import type { EngineeringElectivesDataset } from '@/lib/engineeringElectives'
 import {
+  canMoveCourseFreelyByConfig,
   countsTowardConfiguredLoadLimit,
   getCounterpartStorageKey,
   getCurriculumTotalCredits,
@@ -86,6 +87,7 @@ import {
   describeTransitionSteps,
   evaluateReformTransition,
   findColombiaCommonCode,
+  isCommunicationToggleBlocked,
   isTransitionApplicable,
   resolveTransitionRole,
   TRANSITION_VIRTUAL_CODES,
@@ -138,6 +140,25 @@ import { useTheme } from "@/lib/themeContext"
 import { useCurriculumEditsContext } from "@/lib/curriculumEditsContext"
 import CurriculumEditsBanner from "@/components/course-map/CurriculumEditsBanner"
 import CreditLimitToast, { type CreditLimitRejection } from "@/components/course-map/CreditLimitToast"
+import { resolveSharedStorageKey } from "@/lib/progressStorage"
+import { balanceAutoCreditOverloads } from "@/lib/autoCreditBalance"
+import { findUncountedAlternatives } from "@/lib/alternativeCourses"
+import IsisInfraScenarioModal, { type InfraAnswers } from "@/components/course-map/IsisInfraScenarioModal"
+import type { IsisInfraTransitionData } from "@/components/course-map/IsisInfraTransitionSection"
+import {
+  applyIsisInfraTransition,
+  BOX_3302_CODE,
+  detectInfraScenario,
+  guessSeen1404or3302,
+  isBox3302OpenFor,
+  SCENARIO_TRACKED_CODES,
+  scenarioApprovedCodes,
+  getInfraTransitionChoices,
+  isIsisInfraTransitionApplicable,
+  saveInfraTransitionChoices,
+  type InfraScenario,
+  type InfraTransitionChoices,
+} from "@/lib/isisInfraTransition"
 
 // Preferencia de este navegador: el panel lateral queda abierto o cerrado como lo dejo el estudiante.
 const SIDE_PANEL_STORAGE_KEY = 'prereq-radar-side-panel-open'
@@ -163,7 +184,7 @@ function isWideScreen(): boolean {
   return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 1024px)').matches
 }
 
-export default function CourseMap({ indexes: baseIndexes, storageKey, curriculumConfig, helpPanelId, helpPanelRuleset, isOldCurriculum: isOldCurriculumProp, courses: baseCourses, scienceElectivesData, engineeringElectivesData, homologationsData: homologationsDataProp, referenceNewCurriculumCourses, careerLabel, viewLabel, onBack }: Readonly<CourseMapProps>) {
+export default function CourseMap({ indexes: baseIndexes, storageKey, curriculumConfig, helpPanelId, helpPanelRuleset, isOldCurriculum: isOldCurriculumProp, courses: datasetCourses, scienceElectivesData, engineeringElectivesData, homologationsData: homologationsDataProp, referenceNewCurriculumCourses, careerLabel, viewLabel, onBack }: Readonly<CourseMapProps>) {
   // Fallback temporal de compatibilidad cuando el padre aun no provee datasets.
   const homologationsData: Homologations = homologationsDataProp ?? { newToOld: {}, oldToNew: {} }
   const newCurriculumCourses = referenceNewCurriculumCourses ?? []
@@ -189,6 +210,56 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
   const [selectedCourseCode, setSelectedCourseCode] = useState<string | null>(null)
   const [moveSheetCourse, setMoveSheetCourse] = useState<Course | null>(null)
 
+  // Transicion del DISC (solo pensum antiguo de Sistemas): los cupos de infraestructura se
+  // cumplen con cursos nuevos segun el escenario, y la caja de ISIS-3302 se amplia si aplica.
+  // Ver lib/isisInfraTransition.ts.
+  const infraActive = isIsisInfraTransitionApplicable(curriculumConfig?.ruleset)
+  const [infraChoices, setInfraChoices] = useState<InfraTransitionChoices>({ answered: true })
+  const [showInfraModal, setShowInfraModal] = useState(false)
+  // El escenario lo elige el estudiante (cuestionario o panel); antes de elegirlo, se deduce de lo marcado.
+  const infraScenario = infraChoices.scenario ?? detectInfraScenario(completedCourses)
+  // Caja de ISIS-3302: se abre segun lo que habia visto al llegar la transicion (la respuesta
+  // guardada; antes de responder, lo marcado), no segun lo que apruebe despues.
+  const infraSeen1404or3302 = infraChoices.scenario !== undefined
+    ? Boolean(infraChoices.seen1404or3302)
+    : Boolean(infraChoices.seen1404or3302) || guessSeen1404or3302(completedCourses)
+  const infraBoxOpen = isBox3302OpenFor(infraScenario, infraSeen1404or3302)
+  const infraBoxCourse = infraChoices.box3302Course ?? BOX_3302_CODE
+  const baseCourses = useMemo(
+    () => (infraActive ? applyIsisInfraTransition(datasetCourses, infraScenario, infraBoxOpen, infraBoxCourse) : datasetCourses),
+    [infraActive, datasetCourses, infraScenario, infraBoxOpen, infraBoxCourse]
+  )
+  const updateInfraChoices = useCallback((next: InfraTransitionChoices) => {
+    setInfraChoices(next)
+    saveInfraTransitionChoices(next, storageKey)
+  }, [storageKey])
+  // El escenario manda sobre lo marcado: los cursos que da por vistos (ISIS-1304, ISIS-2203)
+  // quedan aprobados y los que no, sin aprobar. Se repite si algo los cambia (limpiar el avance).
+  const syncInfraCompleted = useCallback((scenario: InfraScenario) => {
+    setCompletedCourses(previous => {
+      const required = new Set(scenarioApprovedCodes(scenario))
+      const next = new Set(previous)
+      let changed = false
+      for (const code of SCENARIO_TRACKED_CODES) {
+        if (required.has(code) === next.has(code)) continue
+        changed = true
+        if (required.has(code)) next.add(code)
+        else next.delete(code)
+      }
+      if (!changed) return previous
+      saveCompletedCourses(next, storageKey)
+      return next
+    })
+  }, [storageKey])
+  const selectInfraScenario = useCallback((scenario: InfraScenario, extra: Partial<InfraTransitionChoices> = {}) => {
+    updateInfraChoices({ ...infraChoices, ...extra, answered: true, scenario })
+    syncInfraCompleted(scenario)
+  }, [infraChoices, updateInfraChoices, syncInfraCompleted])
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- repara lo marcado si otra accion (limpiar avance, formatear) quito o puso los cursos que fija el escenario
+    if (infraActive && infraChoices.scenario) syncInfraCompleted(infraChoices.scenario)
+  }, [infraActive, infraChoices.scenario, completedCourses, syncInfraCompleted])
+
   // Transicion de la reforma 2026-20 (solo pensums antiguos): evalua el caso del estudiante y
   // ajusta el pensum (CBU de 3 cr, Pensar-Comunicar-Colaborar, CLE adicional). De aqui en adelante
   // `courses` e `indexes` ya traen ese ajuste. Ver lib/generalEducationTransition.ts.
@@ -211,11 +282,30 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
     const approvedCredits = transitionCandidates.reduce((sum, course) => (completedCourses.has(course.code) ? sum + (course.credits || 0) : sum), 0)
     return evaluateReformTransition({ pensumCourses: transitionCandidates, completedCodes: completedCourses, choices: transitionChoices, approvedCredits })
   }, [transitionActive, transitionCandidates, completedCourses, transitionChoices])
-  const courses = useMemo(
+  const layeredCourses = useMemo(
     () => (transitionEvaluation ? applyReformTransitionLayer(transitionCandidates, transitionEvaluation, completedCourses, transitionChoices) : baseCourses),
     [transitionEvaluation, transitionCandidates, completedCourses, transitionChoices, baseCourses]
   )
-  const indexes = useMemo(() => (courses === baseCourses ? baseIndexes : buildIndexes(courses)), [courses, baseCourses, baseIndexes])
+  // Lo que el mapa propone solo no debe pedir extracreditacion: si los ajustes automaticos de
+  // arriba dejan un semestre sobre el tope normal (y sobre lo que ya traia el pensum oficial), se
+  // reacomoda un curso a un semestre cercano con espacio. Ver lib/autoCreditBalance.ts.
+  const courses = useMemo(() => {
+    if (layeredCourses === datasetCourses) return datasetCourses
+    // Las materias "una de las dos" suman una sola vez (sin mirar lo aprobado: marcar no mueve nada).
+    const uncounted = new Set([...findUncountedAlternatives(datasetCourses), ...findUncountedAlternatives(layeredCourses)])
+    return balanceAutoCreditOverloads({
+      officialCourses: datasetCourses,
+      courses: layeredCourses,
+      normalCap: semester => resolveSemesterCreditLimits({
+        curriculumConfig,
+        storageKey,
+        context: { semester, enrollmentSemester: semester, isIntersemestral: false, totalCredits: 0 },
+      }).normal,
+      countsTowardCap: course => !uncounted.has(course.code) && countsTowardConfiguredLoadLimit({ course, curriculumConfig }),
+      isFreeMove: course => canMoveCourseFreelyByConfig(course, curriculumConfig),
+    })
+  }, [layeredCourses, datasetCourses, curriculumConfig, storageKey])
+  const indexes = useMemo(() => (courses === datasetCourses ? baseIndexes : buildIndexes(courses)), [courses, datasetCourses, baseIndexes])
   const transitionColombiaCode = useMemo(() => (transitionActive ? findColombiaCommonCode(transitionCandidates) : null), [transitionActive, transitionCandidates])
   const [showTransitionCase, setShowTransitionCase] = useState(false)
   const [transitionCbuCourse, setTransitionCbuCourse] = useState<{ course: Course; role: 'cbu' | 'colombia-comun' } | null>(null)
@@ -254,8 +344,13 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
     setOptionalChoices(getOptionalChoices(storageKey))
     setTransitionChoices(getTransitionChoices(storageKey))
     setManualChecks(getManualChecks(storageKey))
+    if (isIsisInfraTransitionApplicable(curriculumConfig?.ruleset)) {
+      const storedInfraChoices = getInfraTransitionChoices(storageKey)
+      setInfraChoices(storedInfraChoices)
+      setShowInfraModal(!storedInfraChoices.answered)
+    }
     loadHomologations()
-  }, [storageKey, otherVersionKey, loadHomologations])
+  }, [storageKey, otherVersionKey, loadHomologations, curriculumConfig?.ruleset])
 
   // Auto-inicio del tutorial la primera vez: espera a que `mounted` sea true (y por tanto ya se
   // haya vuelto a renderizar con las tarjetas/botones reales en el DOM, no el placeholder de
@@ -489,6 +584,10 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
     })
   }, [semesterOrder, laidOutCoursesBySemester, replacedByMap, optionalChoices, completedCourses, homologations, inverseHomologations])
 
+  // Materias "una de las dos" (ISIS-3425 o ISIS-3710; Escritura II o Pensar, Comunicar y
+  // Colaborar): en los totales por semestre suma solo una. Ver lib/alternativeCourses.ts.
+  const uncountedAlternatives = useMemo(() => findUncountedAlternatives(courses, completedCourses), [courses, completedCourses])
+
   const semesterTotalCredits = useMemo(() => {
     const totals = new Map<number, number>()
 
@@ -496,13 +595,14 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
       const coursesInSemester = laidOutCoursesBySemester[semester] ?? []
       const total = coursesInSemester.reduce((sum, course) => {
         if (course.optionalGroup === 'additional-courses') return sum
+        if (uncountedAlternatives.has(course.code)) return sum
         return sum + (course.credits ?? 0)
       }, 0)
       totals.set(semester, total)
     })
 
     return totals
-  }, [semesterOrder, laidOutCoursesBySemester])
+  }, [semesterOrder, laidOutCoursesBySemester, uncountedAlternatives])
 
   // Semestres que pasan el tope normal sin pasar el maximo: solo son validos estando
   // extracreditado. Se cuenta igual que el limite al mover (mismas exclusiones).
@@ -513,6 +613,7 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
     semesterOrder.forEach(semester => {
       const load = (laidOutCoursesBySemester[semester] ?? []).reduce((sum, course) => {
         if (curriculumConfig && !shouldCountCourseTowardCap(course)) return sum
+        if (uncountedAlternatives.has(course.code)) return sum
         return sum + (course.credits ?? 0)
       }, 0)
       const enrollmentIndex = enrollmentOrder.indexOf(semester)
@@ -530,7 +631,7 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
     })
 
     return loads
-  }, [semesterOrder, intersemestrals, laidOutCoursesBySemester, curriculumConfig, shouldCountCourseTowardCap, storageKey])
+  }, [semesterOrder, intersemestrals, laidOutCoursesBySemester, curriculumConfig, shouldCountCourseTowardCap, storageKey, uncountedAlternatives])
 
   const semesterCreditWarnings = useMemo(() => {
     const warnings = new Map<number, SemesterCreditWarning>()
@@ -709,10 +810,15 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
     (code: string) => homologations.has(code) || inverseHomologations.has(code),
     [homologations, inverseHomologations],
   )
+  // Los cursos que fija el escenario de infraestructura solo se cambian desde el panel.
+  const infraFixedCodes = useMemo(() => new Set(infraActive ? scenarioApprovedCodes(infraScenario) : []), [infraActive, infraScenario])
   const canToggleCourse = useCallback((code: string) => {
+    if (infraFixedCodes.has(code)) return false
+    // Con Pensar, Comunicar y Colaborar, a lo mucho una Escritura.
+    if (transitionActive && isCommunicationToggleBlocked(code, completedCourses)) return false
     const status = courseStatuses.get(code) ?? 'locked'
     return status !== 'locked' || isCourseHomologated(code)
-  }, [courseStatuses, isCourseHomologated])
+  }, [courseStatuses, isCourseHomologated, infraFixedCodes, transitionActive, completedCourses])
 
   const handleCourseToggle = useCallback((courseCode: string) => {
     const course = indexes.courseMap.get(courseCode)
@@ -910,7 +1016,8 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
       return
     }
 
-    const { payload } = result
+    // Los enlaces viejos de una version con Precalculo traen su clave propia; hoy comparte la de Calculo.
+    const payload = { ...result.payload, storageKey: resolveSharedStorageKey(result.payload.storageKey) }
     if (payload.storageKey !== storageKey) {
       alert('Este enlace fue generado para una carrera o vista diferente a la que estás viendo. Ábrelo desde la página correspondiente.')
       clearHash()
@@ -1036,14 +1143,10 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
     })
   }, [storageKey])
 
-  const totalCredits = useMemo(() => {
-    const configured = getCurriculumTotalCredits(courses, curriculumConfig)
-    // Con total fijo en la configuracion, la transicion lo ajusta con la diferencia de creditos
-    // que produce (CBU de 3 cr, Pensar-Comunicar-Colaborar, CLE adicional, CBU no necesarios).
-    if (!transitionEvaluation || !curriculumConfig?.academicBehavior?.totalCredits) return configured
-    const sum = (list: Course[]) => list.reduce((total, course) => total + (course.credits || 0), 0)
-    return configured + sum(courses) - sum(baseCourses)
-  }, [courses, curriculumConfig, transitionEvaluation, baseCourses])
+  // Con total fijo en la configuracion (Sistemas: 134), ese es el total para graduarse, aunque las
+  // transiciones cambien los creditos de algunos cursos (CBU de 3 cr, Pensar-Comunicar-Colaborar).
+  // Sin total fijo, es la suma de los cursos del mapa.
+  const totalCredits = useMemo(() => getCurriculumTotalCredits(courses, curriculumConfig), [courses, curriculumConfig])
 
   const transitionSteps = useMemo(() => (transitionEvaluation ? describeTransitionSteps(transitionEvaluation) : []), [transitionEvaluation])
   const transitionChecklist = useMemo(() => (transitionEvaluation ? {
@@ -1376,6 +1479,23 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
       }))
     : []
 
+  // Versiones de ingreso (Calculo Diferencial / Precalculo) del mismo pensum: vistas con el mismo `variantGroup`.
+  const entryOptions = (() => {
+    if (!curriculumConfig?.faculty || !curriculumConfig?.career) return []
+    const views = getCareerViews(curriculumConfig.faculty, curriculumConfig.career)
+    const groupOf = (view: (typeof views)[number]) => ('variantGroup' in view ? (view.variantGroup as string | undefined) : undefined)
+    const currentView = views.find(view => view.id === curriculumConfig.viewId)
+    const group = currentView ? groupOf(currentView) : undefined
+    if (!group) return []
+    return views
+      .filter(view => groupOf(view) === group)
+      .map(view => ({
+        id: view.id,
+        label: 'entry' in view && view.entry === 'precalculo' ? 'Precálculo' : 'Cálculo Diferencial',
+        href: `/${curriculumConfig.faculty}/${curriculumConfig.career}/${view.id}/`,
+      }))
+  })()
+
   const toolbarProps: CourseMapToolbarProps = {
     curriculumConfig,
     reformStatusLabel,
@@ -1383,6 +1503,7 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
     careerLabel,
     viewLabel,
     viewOptions,
+    entryOptions,
     onFormat: handleFormat,
     onResetLayout: resetLayout,
     isDragEnabled,
@@ -1469,6 +1590,28 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
 
   const moveSheetCurrentSemester = moveSheetCourse ? semesterByCourse.get(moveSheetCourse.code) : undefined
 
+  const infraTransition: IsisInfraTransitionData | null = infraActive ? {
+    scenario: infraScenario,
+    box3302Open: infraBoxOpen,
+    box3302Course: infraBoxCourse,
+    seen1404or3302: infraSeen1404or3302,
+    onSelectScenario: scenario => selectInfraScenario(scenario),
+    onSelectBox3302Course: code => updateInfraChoices({
+      ...infraChoices,
+      answered: true,
+      scenario: infraScenario,
+      box3302Course: code === BOX_3302_CODE ? undefined : code,
+    }),
+    onToggleSeen1404or3302: value => updateInfraChoices({ ...infraChoices, answered: true, scenario: infraScenario, seen1404or3302: value }),
+    onOpenQuestions: () => setShowInfraModal(true),
+  } : null
+
+  const handleConfirmInfraAnswers = (answers: InfraAnswers) => {
+    const scenario: InfraScenario = answers.seen1304 && answers.seen2203 ? 3 : answers.seen1304 ? 2 : 1
+    selectInfraScenario(scenario, { seen1404or3302: answers.seen1404or3302 })
+    setShowInfraModal(false)
+  }
+
   const progressPanel = (
     <ProgressPanel
       progressPercent={progressPercent}
@@ -1481,6 +1624,7 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
       onToggleGeneralEducationManualCheck={handleToggleManualCheck}
       onOpenGeneralEducationInfo={() => setShowElectivasInfo(true)}
       generalEducationTransition={transitionChecklist}
+      infraTransition={infraTransition}
       areaProgress={areaProgress}
       areaAccents={areaSource}
     />
@@ -1687,6 +1831,14 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
         />
       )}
 
+      {showInfraModal && infraActive && (
+        <IsisInfraScenarioModal
+          initial={{ seen1304: infraScenario >= 2, seen2203: infraScenario === 3, seen1404or3302: infraSeen1404or3302 }}
+          onConfirm={handleConfirmInfraAnswers}
+          onClose={() => { selectInfraScenario(infraScenario); setShowInfraModal(false) }}
+          theme={theme}
+        />
+      )}
       {showTransitionCase && transitionEvaluation && (
         <TransitionCaseModal
           evaluation={transitionEvaluation}

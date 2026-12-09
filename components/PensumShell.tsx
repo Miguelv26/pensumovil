@@ -1,6 +1,8 @@
 'use client'
 
+import { useState } from 'react'
 import CourseMapContainer from '@/components/CourseMapContainer'
+import { migrateLegacyProgress } from '@/lib/progressStorage'
 import HomologationsViewer from '@/components/HomologationsViewer'
 import type { CoursesDataset, CurriculumConfig } from '@/lib/types'
 import type { Homologations } from '@/lib/homologations'
@@ -46,6 +48,14 @@ export default function PensumShell({
   onBackHref,
   editsBase,
 }: Props) {
+  // Antes de que el mapa lea el almacenamiento: trae a la clave compartida el avance que una
+  // version (Calculo o Precalculo) haya guardado con su propia clave. Va en el inicializador de
+  // estado y no en un efecto porque los efectos de los hijos corren antes que los del padre.
+  useState(() => {
+    if (mode === 'coursemap' && storageKey) migrateLegacyProgress(storageKey)
+    return null
+  })
+
   if (mode === 'homologations') {
     return (
       <div className="min-h-screen bg-gray-100 p-2 sm:p-4 overflow-x-auto">

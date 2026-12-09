@@ -197,7 +197,7 @@ export default function TransitionCourseControls({ course, completed, role, choi
   if (note) {
     return (
       <div className={box}>
-        <p className="mb-0.5 font-bold">Transición 2026-20</p>
+        <p className="mb-0.5 font-bold">{course.transitionTitle ?? 'Transición 2026-20'}</p>
         <p>{note}</p>
       </div>
     )

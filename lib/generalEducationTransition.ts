@@ -52,6 +52,10 @@ export const PCC_CODE = 'CCOM-1100'
 const COLOMBIA_COMMON_PREFIXES = ['CBCC-', 'CBUC-']
 
 export const TRANSITION_CLE_CODE = 'CLE-TRANSICION'
+// Escritura II o Pensar, Comunicar y Colaborar (con solo Escritura I): se ve una, cuenta una.
+const COMMUNICATION_ALTERNATIVE_GROUP = 'comunicacion'
+const COMMUNICATION_OPTIONS_NOTE = 'Comunicación: cumples con Escritura I y II, o con Pensar, Comunicar y Colaborar (desde 2026-20). Si marcas Pensar, Comunicar y Colaborar, te sirve a lo mucho una Escritura.'
+const PCC_OPTION_NOTE = 'No lo necesitas si cumples con Escritura I y II. Márcalo si lo viste (o lo vas a ver) en lugar de las Escrituras: desde 2026-20 reemplaza a Escritura I y II.'
 const TRANSITION_NEW_CBU_CODES = ['CBU-NUEVO-1', 'CBU-NUEVO-2', 'CBU-NUEVO-3']
 
 // Areas para la regla de 2 areas. Cultura agrupa CBCA y CBUH; ciencia agrupa Pensamiento
@@ -621,7 +625,17 @@ export function applyReformTransitionLayer(
   })
   const openChoiceLabels = remainingAreas.map(area => NEW_CBU_AREA_LABELS[area] ?? TRANSITION_CBU_AREA_LABELS[area])
 
-  const usesPcc = plan.communication === 'pcc' || plan.communication === 'escritura-2-or-pcc'
+  // Comunicacion: Escritura I y II, o Pensar, Comunicar y Colaborar (PCC). Segun lo marcado:
+  //   nada marcado      -> Escrituras normales; PCC "No necesario" (se puede marcar)
+  //   solo Escritura I  -> Escritura II y PCC normales: cualquiera de las dos completa (si dijo que
+  //                        ve Escritura II en 2026-19/20, PCC queda "No necesario")
+  //   Escritura II      -> PCC "No necesario"
+  //   PCC               -> las Escrituras pendientes "No necesario" (a lo mucho una aprobada)
+  const { escrituraI, escrituraII, pcc } = evaluation.approved
+  const usesPcc = pcc
+  const pccStatus: 'approved' | 'option' | 'not-needed' = pcc
+    ? 'approved'
+    : escrituraI && !escrituraII && !choices.escritura2026 ? 'option' : 'not-needed'
   const replacedEscritura = new Set<string>()
 
   const result: Course[] = []
@@ -685,16 +699,36 @@ export function applyReformTransitionLayer(
         })
         continue
       }
-      if (!completed && role === 'escritura-2' && plan.communication === 'escritura-2') {
+      if (!completed && role === 'escritura-2' && escrituraI && choices.escritura2026) {
         result.push({ ...course, transitionNote: 'Solo se puede ver en 2026-19 o 2026-20.' })
         continue
       }
-      result.push(course)
+      if (!completed && role === 'escritura-2' && pccStatus === 'option') {
+        result.push({
+          ...course,
+          alternativeGroup: COMMUNICATION_ALTERNATIVE_GROUP,
+          transitionNote: 'Con Escritura I, completas con Escritura II (solo en 2026-19 o 2026-20) o con Pensar, Comunicar y Colaborar.',
+        })
+        continue
+      }
+      result.push(completed ? course : { ...course, transitionNote: COMMUNICATION_OPTIONS_NOTE })
       continue
     }
 
     if (role === 'pcc' && isVirtual) {
-      if (completed || usesPcc) result.push({ ...course, transitionStatus: 'added' })
+      if (pccStatus === 'not-needed') {
+        result.push({ ...course, credits: 0, transitionStatus: 'not-needed', transitionNote: PCC_OPTION_NOTE })
+      } else if (pccStatus === 'option') {
+        result.push({
+          ...course,
+          transitionStatus: 'added',
+          excludeFromSemesterCompletion: true,
+          alternativeGroup: COMMUNICATION_ALTERNATIVE_GROUP,
+          transitionNote: 'Con Escritura I, completas con Pensar, Comunicar y Colaborar o con Escritura II (solo en 2026-19 o 2026-20).',
+        })
+      } else {
+        result.push({ ...course, transitionStatus: 'added' })
+      }
       continue
     }
 
@@ -724,6 +758,21 @@ export function applyReformTransitionLayer(
     if (!course.prereq.some(code => replacedEscritura.has(code)) && !course.coreq.some(code => replacedEscritura.has(code))) return course
     return { ...course, prereq: remap(course.prereq), coreq: remap(course.coreq) }
   })
+}
+
+/**
+ * Con Pensar, Comunicar y Colaborar, a lo mucho una Escritura aprobada (la que se vio antes de la
+ * transicion). Devuelve true si marcar `code` romperia esa regla: la segunda Escritura con Pensar,
+ * Comunicar y Colaborar aprobado, o Pensar, Comunicar y Colaborar con las dos Escrituras aprobadas.
+ * Desmarcar nunca se bloquea.
+ */
+export function isCommunicationToggleBlocked(code: string, completedCodes: Set<string>): boolean {
+  if (completedCodes.has(code)) return false
+  const escrituras = [...ESCRITURA_I_CODES, ...ESCRITURA_II_CODES]
+  const approvedEscrituras = escrituras.filter(other => completedCodes.has(other)).length
+  if (code === PCC_CODE) return approvedEscrituras >= 2
+  if (!escrituras.includes(code)) return false
+  return completedCodes.has(PCC_CODE) && approvedEscrituras >= 1
 }
 
 /** Etiqueta corta de la transicion para la tarjeta de un curso (o null si no aplica). */

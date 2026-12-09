@@ -22,7 +22,22 @@
               "counterpartViewId": "antiguo",
               "homologationsViewId": "homologaciones",
               "referenceCurriculumViewId": "2025",
-              "isReferenceCurriculum": true
+              "isReferenceCurriculum": true,
+              "variantGroup": "2025",
+              "entry": "calculo"
+            },
+            {
+              "id": "2025-precalculo",
+              "label": "Pensum DISC Nuevo (2025-2) (Ingreso con Precálculo)",
+              "kind": "coursemap",
+              "file": "courses-isis-2025-precalculo.json",
+              "ruleset": "isis-2025",
+              "helpPanelId": "isis-2025-reformed",
+              "counterpartViewId": "antiguo-precalculo",
+              "homologationsViewId": "homologaciones",
+              "referenceCurriculumViewId": "2025",
+              "variantGroup": "2025",
+              "entry": "precalculo"
             },
             {
               "id": "2026",
@@ -32,7 +47,9 @@
               "ruleset": "isis-2026-2",
               "helpPanelId": "isis-2025-reformed",
               "homologationsViewId": "homologaciones",
-              "referenceCurriculumViewId": "2025"
+              "referenceCurriculumViewId": "2025",
+              "variantGroup": "2026",
+              "entry": "calculo"
             },
             {
               "id": "2026-precalculo",
@@ -42,7 +59,9 @@
               "ruleset": "isis-2026-2",
               "helpPanelId": "isis-2025-reformed",
               "homologationsViewId": "homologaciones",
-              "referenceCurriculumViewId": "2025"
+              "referenceCurriculumViewId": "2025",
+              "variantGroup": "2026",
+              "entry": "precalculo"
             },
             {
               "id": "antiguo",
@@ -53,7 +72,22 @@
               "helpPanelId": "isis-old",
               "counterpartViewId": "2025",
               "homologationsViewId": "homologaciones",
-              "referenceCurriculumViewId": "2025"
+              "referenceCurriculumViewId": "2025",
+              "variantGroup": "antiguo",
+              "entry": "calculo"
+            },
+            {
+              "id": "antiguo-precalculo",
+              "label": "Pensum DISC Antiguo (antes de 2025-2) (Ingreso con Precálculo)",
+              "kind": "coursemap",
+              "file": "courses-isis-old-precalculo.json",
+              "ruleset": "isis-old",
+              "helpPanelId": "isis-old",
+              "counterpartViewId": "2025-precalculo",
+              "homologationsViewId": "homologaciones",
+              "referenceCurriculumViewId": "2025",
+              "variantGroup": "antiguo",
+              "entry": "precalculo"
             },
             {
               "id": "homologaciones",

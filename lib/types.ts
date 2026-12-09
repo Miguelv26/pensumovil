@@ -21,6 +21,13 @@ export type Course = {
   // antiguos; nunca viene en los datos.
   transitionStatus?: TransitionCourseStatus
   transitionNote?: string
+  // Titulo de la nota de transicion en el detalle (por defecto, "Transición 2026-20").
+  transitionTitle?: string
+  // Curso alternativo que "Marcar semestre completo" no marca (lo elige el estudiante a mano).
+  excludeFromSemesterCompletion?: boolean
+  // Materias alternativas ("una de las dos"): en los totales por semestre cuenta solo una.
+  // Ver lib/alternativeCourses.ts.
+  alternativeGroup?: string
 }
 
 // planned-new: pendiente, se planea como curso nuevo (CBU de 3 cr, Colombia de 3 cr).

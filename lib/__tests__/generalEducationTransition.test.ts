@@ -11,6 +11,7 @@ import {
   describeTransitionSteps,
   evaluateReformTransition,
   findColombiaCommonCode,
+  isCommunicationToggleBlocked,
   isTransitionApplicable,
   type TransitionChoices,
 } from '@/lib/generalEducationTransition'
@@ -313,11 +314,53 @@ describe('capa del mapa', () => {
     return { evaluation, courses, byCode: new Map(courses.map(course => [course.code, course])) }
   }
 
+  it('with only Escritura I shows both Escritura II and Pensar, Comunicar y Colaborar', () => {
+    const { byCode } = layer(['ESCR-1101'])
+    expect(byCode.get('ESCR-1102')).toMatchObject({ credits: 2 })
+    expect(byCode.get('ESCR-1102')?.transitionStatus).toBeUndefined()
+    expect(byCode.get('CCOM-1100')).toMatchObject({ credits: 3, transitionStatus: 'added', excludeFromSemesterCompletion: true })
+  })
+
+  it('with Escritura II shows Pensar, Comunicar y Colaborar as not needed', () => {
+    for (const completed of [['ESCR-1102'], ['ESCR-1101', 'ESCR-1102']]) {
+      const { byCode } = layer(completed)
+      expect(byCode.get('CCOM-1100')).toMatchObject({ credits: 0, transitionStatus: 'not-needed' })
+    }
+  })
+
+  it('with nothing marked keeps the Escrituras and shows Pensar, Comunicar y Colaborar as not needed', () => {
+    const { byCode } = layer([])
+    for (const code of ['ESCR-1101', 'ESCR-1102']) {
+      expect(byCode.get(code)).toMatchObject({ credits: 2 })
+      expect(byCode.get(code)?.transitionStatus).toBeUndefined()
+    }
+    expect(byCode.get('CCOM-1100')).toMatchObject({ credits: 0, transitionStatus: 'not-needed' })
+    // Sigue pidiendo Escritura II: nada se reemplazo todavia.
+    expect(byCode.get('ISIS-1511')?.prereq).toEqual(['ESCR-1102'])
+  })
+
+  it('keeps the pending Escrituras as not needed once Pensar, Comunicar y Colaborar is approved', () => {
+    const { byCode } = layer(['CCOM-1100'])
+    for (const code of ['ESCR-1101', 'ESCR-1102']) {
+      expect(byCode.get(code)).toMatchObject({ credits: 0, transitionStatus: 'not-needed' })
+    }
+    expect(byCode.get('CCOM-1100')).toMatchObject({ transitionStatus: 'added' })
+    // Lo que pedia Escritura II pasa a pedir Pensar, Comunicar y Colaborar.
+    expect(byCode.get('ISIS-1511')?.prereq).toEqual(['CCOM-1100'])
+  })
+
+  it('with Pensar, Comunicar y Colaborar keeps the Escritura seen before and the other one not needed', () => {
+    const { byCode } = layer(['ESCR-1101', 'CCOM-1100'])
+    expect(byCode.get('ESCR-1101')).toMatchObject({ credits: 2 })
+    expect(byCode.get('ESCR-1101')?.transitionStatus).toBeUndefined()
+    expect(byCode.get('ESCR-1102')).toMatchObject({ credits: 0, transitionStatus: 'not-needed' })
+  })
+
   it('turns the needed pending CBUs into new 3-credit CBUs and marks the rest as not needed', () => {
     // Tabla 1, fila 2: CBCC + 1 CBU → faltan 3 CBU nuevos.
     const { byCode, courses } = layer([...ESCRITURA, 'CBCC-1177', 'CBCA-XXXX'])
     const planned = courses.filter(course => course.transitionStatus === 'planned-new')
-    const notNeeded = courses.filter(course => course.transitionStatus === 'not-needed')
+    const notNeeded = courses.filter(course => course.transitionStatus === 'not-needed' && course.code.startsWith('CB'))
     expect(planned).toHaveLength(3)
     expect(planned.every(course => course.credits === 3)).toBe(true)
     expect(notNeeded.map(course => course.code)).toHaveLength(2)
@@ -329,17 +372,24 @@ describe('capa del mapa', () => {
     expect(byCode.get(TRANSITION_CLE_CODE)).toMatchObject({ credits: 1, generalEducationTag: 'cle', transitionStatus: 'added' })
   })
 
-  it('replaces pending Escritura with Pensar, Comunicar y Colaborar and remaps its prerequisites', () => {
+  it('with Escritura I leaves Escritura II and Pensar, Comunicar y Colaborar as options', () => {
     const { byCode } = layer(['ESCR-1101', 'CBCC-1177'])
-    expect(byCode.get('ESCR-1102')).toMatchObject({ transitionStatus: 'not-needed', credits: 0 })
+    expect(byCode.get('ESCR-1102')).toMatchObject({ credits: 2 })
+    expect(byCode.get('ESCR-1102')?.transitionStatus).toBeUndefined()
     expect(byCode.get('CCOM-1100')).toMatchObject({ credits: 3, transitionStatus: 'added' })
+    expect(byCode.get('ISIS-1511')?.prereq).toEqual(['ESCR-1102'])
+  })
+
+  it('replaces pending Escritura with Pensar, Comunicar y Colaborar and remaps its prerequisites once it is approved', () => {
+    const { byCode } = layer(['ESCR-1101', 'CCOM-1100', 'CBCC-1177'])
+    expect(byCode.get('ESCR-1102')).toMatchObject({ transitionStatus: 'not-needed', credits: 0 })
     expect(byCode.get('ISIS-1511')?.prereq).toEqual(['CCOM-1100'])
   })
 
   it('keeps Escritura II when the student takes it in 2026-20', () => {
     const { byCode } = layer(['ESCR-1101', 'CBCC-1177'], { escritura2026: true })
     expect(byCode.get('ESCR-1102')?.transitionStatus).toBeUndefined()
-    expect(byCode.has('CCOM-1100')).toBe(false)
+    expect(byCode.get('CCOM-1100')).toMatchObject({ credits: 0, transitionStatus: 'not-needed' })
     expect(byCode.get('ISIS-1511')?.prereq).toEqual(['ESCR-1102'])
   })
 
@@ -347,7 +397,8 @@ describe('capa del mapa', () => {
     const { evaluation, byCode } = layer(['CCOM-1100', 'CBCC-1177'])
     expect(evaluation.approved.pcc).toBe(true)
     expect(evaluation.plan.communication).toBe('none')
-    expect(byCode.get('ESCR-1101')?.transitionStatus).toBeUndefined()
+    // Cumplida con Pensar, Comunicar y Colaborar: la Escritura pendiente ya no hace falta.
+    expect(byCode.get('ESCR-1101')?.transitionStatus).toBe('not-needed')
   })
 
   it('plans the common Colombia course as the new 3-credit version when pending', () => {
@@ -409,5 +460,23 @@ describe('capa del mapa', () => {
         'Debe ser de un área que aún no tienes: Culturas, Artes y Humanidades (CBUH) o Ciencia, Tecnología y Sociedad (CBUT).',
       )
     })
+  })
+})
+
+describe('isCommunicationToggleBlocked', () => {
+  it('allows at most one Escritura with Pensar, Comunicar y Colaborar', () => {
+    expect(isCommunicationToggleBlocked('ESCR-1101', new Set(['CCOM-1100']))).toBe(false)
+    expect(isCommunicationToggleBlocked('ESCR-1102', new Set(['CCOM-1100', 'ESCR-1101']))).toBe(true)
+    expect(isCommunicationToggleBlocked('ESCR-1101', new Set(['CCOM-1100', 'ESCR-1102']))).toBe(true)
+    // Con las dos Escrituras, Pensar, Comunicar y Colaborar no se puede marcar.
+    expect(isCommunicationToggleBlocked('CCOM-1100', new Set(['ESCR-1101', 'ESCR-1102']))).toBe(true)
+    expect(isCommunicationToggleBlocked('CCOM-1100', new Set(['ESCR-1101']))).toBe(false)
+  })
+
+  it('never blocks unmarking, nor courses outside communication', () => {
+    expect(isCommunicationToggleBlocked('ESCR-1102', new Set(['ESCR-1101']))).toBe(false)
+    expect(isCommunicationToggleBlocked('ESCR-1101', new Set(['CCOM-1100', 'ESCR-1101', 'ESCR-1102']))).toBe(false)
+    expect(isCommunicationToggleBlocked('CCOM-1100', new Set(['CCOM-1100', 'ESCR-1101', 'ESCR-1102']))).toBe(false)
+    expect(isCommunicationToggleBlocked('ISIS-1221', new Set(['CCOM-1100', 'ESCR-1101']))).toBe(false)
   })
 })

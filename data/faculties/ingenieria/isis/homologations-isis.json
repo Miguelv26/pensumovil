@@ -16,10 +16,10 @@
       "ISIS-2503"
     ],
     "ISIS-2213": [
-      "ISIS-3710"
+      "ISIS-3510"
     ],
     "ISIS-3211": [
-      "ISIS-3510"
+      "ISIS-3XXX"
     ],
     "ISIS-2011": [
       "ISIS-2007"
@@ -40,8 +40,8 @@
       "ISIS-3302",
       "ISIS-3XXX"
     ],
-    "ISIS-3212": [
-      "ISIS-3XXX"
+    "ISIS-2214": [
+      "ISIS-3710"
     ],
     "FISI-1418": [
       "FISI-1528"
@@ -67,10 +67,10 @@
       "ISIS-2212"
     ],
     "ISIS-3710": [
-      "ISIS-2213"
+      "ISIS-2214"
     ],
     "ISIS-3510": [
-      "ISIS-3211"
+      "ISIS-2213"
     ],
     "ISIS-2007": [
       "ISIS-2011"
@@ -92,7 +92,7 @@
     "ISIS-3XXX": [
       "ISIS-2611",
       "ISIS-3311",
-      "ISIS-3212"
+      "ISIS-3211"
     ],
     "FISI-1528": [
       "FISI-1418",
@@ -128,7 +128,7 @@
     "ISIS-1611": "Inteligencia Artificial",
     "ISIS-2611": "Aprendizaje de Máquina",
     "ISIS-3311": "Ciberseguridad",
-    "ISIS-3212": "Tecnologías Emergentes para Ingeniería de Software",
+    "ISIS-2214": "Tecnologías Emergentes para Ingeniería de Software",
     "FISI-1418": "Física A (Electromagnetismo)",
     "FISI-B": "Física B (Física para Computación Cuántica)"
   }
