@@ -1,7 +1,7 @@
 {
   "courses": [
     {
-      "code": "ISIS-1001",
+      "code": "ISIS-1111111",
       "name": "Introducción a la Ingeniería de Sistemas",
       "credits": 3,
       "prereq": [],
@@ -325,7 +325,7 @@
       "credits": 3,
       "prereq": [
         "MATE-1203",
-        "ISIS-1001"
+        "ISIS-1111111"
       ],
       "coreq": [],
       "semester": 4,
