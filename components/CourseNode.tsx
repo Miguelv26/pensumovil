@@ -30,11 +30,13 @@ type CourseNodeProps = {
   areaAccent?: string
   isDimmed?: boolean
   theme?: 'light' | 'dark'
+  // "Una de las dos": codigo de la pareja ya aprobada (esta se ve como no necesaria).
+  alternativeTakenBy?: string
   onClick: () => void
   onDetailClick?: () => void
 }
 
-function CourseNode({ course, status, specialCount, creditDisplay, compact = false, compactVariant = 'default', replacedBy, homologatedBy, scienceHomologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, infoPanelOpen = false, dependencyKind = null, dependencyAccent, areaAccent, isDimmed = false, theme = 'light', onClick, onDetailClick }: Readonly<CourseNodeProps>) {
+function CourseNode({ course, status, specialCount, creditDisplay, compact = false, compactVariant = 'default', replacedBy, homologatedBy, scienceHomologatedBy, curriculumConfig, draggable, isOverlay = false, isSelected = false, detailVisible = false, infoPanelOpen = false, dependencyKind = null, dependencyAccent, areaAccent, isDimmed = false, theme = 'light', alternativeTakenBy, onClick, onDetailClick }: Readonly<CourseNodeProps>) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging, isOver } = useSortable({
     id: course.code,
     disabled: !draggable,
@@ -60,7 +62,9 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
     : `${specialCount === 'electiva-prof' ? '2' : (creditDisplay ?? `${course.credits}`)} cr`
   const transitionLabel = transitionBadgeLabel(course)
   const completed = status === 'completed'
+  const notNeeded = Boolean(alternativeTakenBy) && !completed
   const notes = [
+    notNeeded ? { text: `No es necesaria: ya viste ${alternativeTakenBy}`, title: 'Puedes marcarla igual: contaría como CLE o electiva' } : null,
     transitionLabel ? { text: transitionLabel, title: course.transitionNote } : null,
     homologatedBy ? { text: `Homologada con ${homologatedBy}`, title: undefined } : null,
     !homologatedBy && scienceHomologatedBy ? { text: `Cuenta como ${scienceHomologatedBy}`, title: undefined } : null,
@@ -101,7 +105,7 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
       className={[
         'course-node m-tarjeta m-curso',
         stateClass,
-        course.transitionStatus === 'not-needed' ? 'no-necesaria' : '',
+        course.transitionStatus === 'not-needed' || notNeeded ? 'no-necesaria' : '',
         compactMode ? 'compacta' : '',
         isOverlay ? 'fantasma' : 'w-full',
         isDragging ? 'hueco' : '',

@@ -60,6 +60,8 @@ export type CourseDetailPanelProps = {
   onToggleCourse: (course: Course) => void
   onClose: () => void
   onRequestMove?: (course: Course) => void
+  // "Una de las dos": codigo de la pareja ya aprobada.
+  alternativeTakenBy?: string
   // Contenido adicional bajo el encabezado (p. ej. controles de la transicion 2026-20).
   extraContent?: ReactNode
   // Facultad y carrera, para las reglas de que cursos sirven en cada casilla de electiva.
@@ -239,7 +241,7 @@ export function CourseDetailMobilePanel(props: Readonly<CourseDetailPanelProps>)
         <button type="button" onClick={onClose} className="m-barra-icono" aria-label="Cerrar detalle">×</button>
       </div>
       <dl className="m-datos">
-        <dt>Estado</dt><dd>{statusText(selectedCourseStatus)}</dd>
+        <dt>Estado</dt><dd>{props.alternativeTakenBy && selectedCourseStatus !== 'completed' ? `No es necesaria: ya viste ${props.alternativeTakenBy}. Si la ves, cuenta como CLE o electiva.` : statusText(selectedCourseStatus)}</dd>
         <dt>Pide</dt><dd>{prereqs.length ? prereqs.join(', ') : 'Nada'}</dd>
         {coreqs.length > 0 && (<><dt>Junto con</dt><dd>{coreqs.join(', ')}</dd></>)}
         <dt>Área</dt><dd>{selectedCourseAreas.length ? selectedCourseAreas.join(', ') : 'Sin área'}</dd>
@@ -367,7 +369,7 @@ export function CourseDetailDesktopPanel(props: Readonly<CourseDetailPanelProps>
       {selectedCourse && (
         <>
           <dl className="m-datos">
-            <dt>Estado</dt><dd>{statusText(selectedCourseStatus)}</dd>
+            <dt>Estado</dt><dd>{props.alternativeTakenBy && selectedCourseStatus !== 'completed' ? `No es necesaria: ya viste ${props.alternativeTakenBy}. Si la ves, cuenta como CLE o electiva.` : statusText(selectedCourseStatus)}</dd>
             <dt>Área</dt><dd>{selectedCourseAreas.length ? selectedCourseAreas.join(', ') : 'Sin área'}</dd>
           </dl>
           <button

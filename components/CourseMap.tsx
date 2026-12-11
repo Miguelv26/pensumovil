@@ -143,7 +143,7 @@ import CurriculumEditsBanner from "@/components/course-map/CurriculumEditsBanner
 import CreditLimitToast, { type CreditLimitRejection } from "@/components/course-map/CreditLimitToast"
 import { resolveSharedStorageKey } from "@/lib/progressStorage"
 import { balanceAutoCreditOverloads } from "@/lib/autoCreditBalance"
-import { findUncountedAlternatives } from "@/lib/alternativeCourses"
+import { alternativeGroupOf, findUncountedAlternatives } from "@/lib/alternativeCourses"
 import IsisInfraScenarioModal, { type InfraAnswers } from "@/components/course-map/IsisInfraScenarioModal"
 import type { IsisInfraTransitionData } from "@/components/course-map/IsisInfraTransitionSection"
 import {
@@ -1438,6 +1438,25 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
     revealCourse(code)
   }, [indexes.courseMap, getCourseAreas, isAreaApplicable, selectedAreas, toggleArea, revealCourse])
 
+  // "Una de las dos" (Web o Sistemas Empresariales, por ejemplo): si ya vio una, la otra se ve
+  // como no necesaria, pero se puede seguir marcando u homologando. Ver lib/alternativeCourses.ts.
+  const alternativeTakenBy = useMemo(() => {
+    const groups = new Map<string, Course[]>()
+    indexes.courseMap.forEach(course => {
+      const group = alternativeGroupOf(course)
+      if (group) groups.set(group, [...(groups.get(group) ?? []), course])
+    })
+    const takenBy = new Map<string, string>()
+    groups.forEach(members => {
+      const taken = members.find(course => completedCourses.has(course.code))
+      if (!taken) return
+      members.forEach(course => {
+        if (!completedCourses.has(course.code) && course.transitionStatus !== 'not-needed') takenBy.set(course.code, taken.code)
+      })
+    })
+    return takenBy
+  }, [indexes.courseMap, completedCourses])
+
   const { renderSemesterCourses, renderSemesterCourseRows } = useCourseNodeRenderer({
     courseStatuses,
     resolveChoiceForCourse,
@@ -1468,6 +1487,7 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
     isGroupableCLE,
     hasArea: (course) => getCourseAreas(course).length > 0,
     isEditing,
+    alternativeTakenBy,
   })
 
   if (!mounted) {
@@ -1585,6 +1605,7 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
   }
 
   const detailPanelProps: CourseDetailPanelProps = {
+    alternativeTakenBy: selectedCourse ? alternativeTakenBy.get(selectedCourse.code) : undefined,
     faculty: curriculumConfig?.faculty,
     career: curriculumConfig?.career,
     selectedCourse,

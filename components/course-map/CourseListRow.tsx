@@ -28,6 +28,7 @@ export type CourseListRowProps = {
   areaAccent?: string
   isDimmed?: boolean
   theme?: 'light' | 'dark'
+  alternativeTakenBy?: string
   onClick: () => void
   onDetailClick: () => void
 }
@@ -48,6 +49,7 @@ function CourseListRow({
   detailVisible = false,
   areaAccent,
   isDimmed = false,
+  alternativeTakenBy,
   onClick,
   onDetailClick,
 }: Readonly<CourseListRowProps>) {
@@ -60,6 +62,7 @@ function CourseListRow({
     '--m-color': status === 'locked' ? 'var(--m-gris-cinta)' : (areaAccent ?? 'var(--m-tinta-cinta)'),
     '--m-cinta-texto': status === 'locked' || !areaAccent ? '#fff' : bandTextColor(areaAccent),
   } as CSSProperties
+  const notNeeded = Boolean(alternativeTakenBy) && !completed
   const checkLabel = completed ? `Desmarcar ${course.code}` : `Marcar ${course.code} como aprobada`
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -85,7 +88,7 @@ function CourseListRow({
       className={[
         'm-tarjeta m-curso m-fila-curso',
         completed ? 'hecha' : status === 'locked' ? 'bloq' : status === 'incomplete-electiva' ? 'pendiente' : '',
-        course.transitionStatus === 'not-needed' ? 'no-necesaria' : '',
+        course.transitionStatus === 'not-needed' || notNeeded ? 'no-necesaria' : '',
         detailVisible ? 'sel' : '',
         isDimmed ? 'atenuada' : '',
       ].filter(Boolean).join(' ')}
@@ -108,6 +111,7 @@ function CourseListRow({
       </button>
       <span className="m-cuerpo">
         <span className="m-nombre">{course.name}</span>
+        {notNeeded && <small className="m-nota-curso">No es necesaria: ya viste {alternativeTakenBy}</small>}
         {transitionLabel && <small className="m-nota-curso" title={course.transitionNote}>{transitionLabel}</small>}
         {badgeText && <small className="m-nota-curso">{badgeText}</small>}
       </span>

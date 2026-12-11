@@ -473,3 +473,34 @@ describe('insertar semestre entre columnas', () => {
     expect(desktop.getByText('Semestre 2')).toBeTruthy()
   })
 })
+
+describe('materias de "una de las dos" (Web o Sistemas Empresariales)', () => {
+  const ALTERNATIVES: Course[] = [
+    { code: 'ISIS-3425', name: 'Sistemas Empresariales', credits: 3, prereq: [], coreq: [], category: ['Test'], semester: 1, optionalGroup: 'web-empresarial', isOptional: true },
+    { code: 'ISIS-3710', name: 'Programación con Tecnologías Web', credits: 3, prereq: [], coreq: [], category: ['Test'], semester: 1, optionalGroup: 'web-empresarial', isOptional: true },
+  ]
+
+  const cardOf = (code: string) =>
+    document.querySelector(`[data-testid="semester-columns-desktop"] [data-course-code="${code}"]`) as HTMLElement
+
+  it('shows the other one as not needed but still lets the student mark it', async () => {
+    localStorage.clear()
+    saveCompletedCourses(new Set(['ISIS-3710']), 'test-web-empresarial')
+    render(
+      <ThemeProvider>
+        <CourseMap indexes={buildIndexes(ALTERNATIVES)} storageKey="test-web-empresarial" courses={ALTERNATIVES} helpPanelId={null} />
+      </ThemeProvider>
+    )
+    await waitFor(() => expect(cardOf('ISIS-3425')).not.toBeNull())
+
+    expect(cardOf('ISIS-3425').className).toContain('no-necesaria')
+    expect(cardOf('ISIS-3425').textContent).toContain('No es necesaria: ya viste ISIS-3710')
+    expect(cardOf('ISIS-3710').className).not.toContain('no-necesaria')
+
+    // Sigue habilitada: se puede marcar (y la app pregunta como cuenta la segunda).
+    const markButton = within(cardOf('ISIS-3425')).getByRole('button', { name: /como aprobada/ })
+    expect((markButton as HTMLButtonElement).disabled).toBe(false)
+    fireEvent.click(markButton)
+    await waitFor(() => expect(getCompletedCourses('test-web-empresarial').has('ISIS-3425')).toBe(true))
+  })
+})

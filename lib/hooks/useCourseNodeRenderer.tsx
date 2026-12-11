@@ -37,6 +37,8 @@ export type CourseNodeRendererDeps = {
   hasArea: (course: Course) => boolean
   // En modo "Editar pensum" el clic selecciona el curso para editarlo en vez de marcarlo.
   isEditing?: boolean
+  // Materia de "una de las dos" cuya pareja ya esta aprobada -> codigo de la aprobada.
+  alternativeTakenBy?: Map<string, string>
 }
 
 type CourseViewModel = {
@@ -55,6 +57,7 @@ type CourseViewModel = {
   selectTargetCode: string
   hasUnifiedGroup: boolean
   hideInlineMetaBadges: boolean
+  alternativeTakenBy?: string
 }
 
 /**
@@ -202,6 +205,7 @@ export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
       selectTargetCode,
       hasUnifiedGroup,
       hideInlineMetaBadges,
+      alternativeTakenBy: deps.alternativeTakenBy?.get(course.code),
     }
   }, [deps])
 
@@ -275,6 +279,7 @@ export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
         areaAccent={vm.areaAccent}
         isDimmed={vm.isDimmed}
         theme={theme}
+        alternativeTakenBy={vm.alternativeTakenBy}
         onClick={() => handleCardClick(course, pairPrimaryCode, pairPeer, unifiedGroupCodes, vm.selectTargetCode, vm.hasUnifiedGroup)}
         onDetailClick={() => handleDetailClickFor(vm.selectTargetCode)}
       />
@@ -306,6 +311,7 @@ export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
         areaAccent={vm.areaAccent}
         isDimmed={vm.isDimmed}
         theme={theme}
+        alternativeTakenBy={vm.alternativeTakenBy}
         onClick={() => handleCardClick(course, pairPrimaryCode, pairPeer, unifiedGroupCodes, vm.selectTargetCode, vm.hasUnifiedGroup)}
         onDetailClick={() => handleDetailClickFor(vm.selectTargetCode)}
       />
