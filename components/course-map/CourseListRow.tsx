@@ -55,7 +55,7 @@ function CourseListRow({
 }: Readonly<CourseListRowProps>) {
   const editMark = useCourseEditMark(course.code)
   const completed = status === 'completed'
-  const creditLabel = specialCount === 'electiva-prof' ? '2' : (creditDisplay ?? `${course.credits}`)
+  const creditLabel = specialCount === 'electiva-prof' ? (creditDisplay ?? '2') : (creditDisplay ?? `${course.credits}`)
   const transitionLabel = transitionBadgeLabel(course)
   const badgeText = homologatedBy ? `Homologada con ${homologatedBy}` : scienceHomologatedBy ? `Cuenta como ${scienceHomologatedBy}` : replacedBy ? `Reemplazada por ${replacedBy}` : null
   const style = {

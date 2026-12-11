@@ -120,7 +120,10 @@ export function useCourseNodeRenderer(deps: CourseNodeRendererDeps) {
     const hasActivePath = !deps.infoPanelCollapsed && !!deps.selectedCourseCode
     const isPartOfPath = dependencyKind !== null || course.code === deps.selectedCourseCode
     const isDimmed = hasActivePath && !isPartOfPath
-    const creditDisplay = deps.isPairableProfessionalElective(course) ? '2' : undefined
+    // Una materia que llena el par de electivas 2+2 cuenta sus creditos (3 de 4), no los 2 de una casilla.
+    const creditDisplay = deps.isPairableProfessionalElective(course)
+      ? '2'
+      : (choice?.countAs === 'electiva-prof' && choice.alsoReplaces?.length ? `${Math.min(course.credits || 0, 4)}` : undefined)
     let homologatedBy: string | undefined
     let scienceHomologatedBy: string | undefined
     let engineeringHomologatedBy: string | undefined

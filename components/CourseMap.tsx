@@ -75,6 +75,7 @@ import {
   calculateSemesterCreditsByRules,
   calculateCompletedCreditsByRules,
   resolveCountedCompletedCourses,
+  replacementCredits,
   isProfessionalElectiveCourse,
 } from '@/lib/services/optionalCoursesService'
 import {
@@ -630,7 +631,7 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
 
   // Materias "una de las dos" (ISIS-3425 o ISIS-3710; Escritura II o Pensar, Comunicar y
   // Colaborar): en los totales por semestre suma solo una. Ver lib/alternativeCourses.ts.
-  const uncountedAlternatives = useMemo(() => findUncountedAlternatives(courses, completedCourses), [courses, completedCourses])
+  const uncountedAlternatives = useMemo(() => findUncountedAlternatives(courses, completedCourses, optionalChoices), [courses, completedCourses, optionalChoices])
 
   const semesterTotalCredits = useMemo(() => {
     const totals = new Map<number, number>()
@@ -640,13 +641,24 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
       const total = coursesInSemester.reduce((sum, course) => {
         if (course.optionalGroup === 'additional-courses') return sum
         if (uncountedAlternatives.has(course.code)) return sum
+        // La materia que cuenta como CLE o electiva se suma en la casilla que reemplaza, con los
+        // mismos 3 creditos que le da el avance del semestre (calculateSemesterCreditsByRules).
+        const choice = optionalChoices.get(course.code)
+        if (choice?.replacesCourse && completedCourses.has(course.code) && completedCourses.has(choice.replacesCourse)) return sum
+        const replacing = replacedByMap.get(course.code)
+        if (replacing && completedCourses.has(replacing) && completedCourses.has(course.code)) {
+          const replacingChoice = optionalChoices.get(replacing)
+          const replacingCourse = indexes.courseMap.get(replacing)
+          if (replacingChoice?.replacesCourse !== course.code || !replacingCourse) return sum
+          return sum + replacementCredits(replacingCourse, replacingChoice, indexes.courseMap)
+        }
         return sum + (course.credits ?? 0)
       }, 0)
       totals.set(semester, total)
     })
 
     return totals
-  }, [semesterOrder, laidOutCoursesBySemester, uncountedAlternatives])
+  }, [semesterOrder, laidOutCoursesBySemester, uncountedAlternatives, optionalChoices, completedCourses, replacedByMap, indexes.courseMap])
 
   // Semestres que pasan el tope normal sin pasar el maximo: solo son validos estando
   // extracreditado. Se cuenta igual que el limite al mover (mismas exclusiones).
@@ -991,14 +1003,17 @@ export default function CourseMap({ indexes: baseIndexes, storageKey, curriculum
   }, [canToggleCourse, handleCourseToggle, completedCourses, transitionActive, transitionColombiaCode])
 
   const handleOptionalChoice = useCallback((courseCode: string, countAs: 'regular' | 'electiva-prof' | 'cle', replacesCourse?: string) => {
+    // Una casilla agrupada (el par de electivas 2+2, el grupo de CLE de 1) se llena entera.
+    const filled = replacesCourse && countAs !== 'regular' ? resolveUnifiedCompletionCodes(replacesCourse) : []
+    const alsoReplaces = filled.filter(code => code !== replacesCourse)
     const newChoices = new Map(optionalChoices)
-    newChoices.set(courseCode, { courseCode, countAs, replacesCourse })
+    newChoices.set(courseCode, { courseCode, countAs, replacesCourse, ...(alsoReplaces.length > 0 ? { alsoReplaces } : {}) })
     setOptionalChoices(newChoices)
     saveOptionalChoices(newChoices, storageKey)
 
     if (replacesCourse && countAs !== 'regular') {
       const newCompleted = new Set(completedCourses)
-      resolveUnifiedCompletionCodes(replacesCourse).forEach(code => newCompleted.add(code))
+      filled.forEach(code => newCompleted.add(code))
       setCompletedCourses(newCompleted)
       saveCompletedCourses(newCompleted, storageKey)
     }

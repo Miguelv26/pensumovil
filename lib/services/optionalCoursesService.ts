@@ -1,4 +1,5 @@
 import type { Course, CurriculumConfig, OptionalCoursesIdentificationConfig } from '@/lib/types'
+import { findUncountedAlternatives } from '@/lib/alternativeCourses'
 import type { OptionalCourseChoice } from '@/lib/storage'
 import { resolveOptionalCoursesIdentificationConfig } from '@/lib/curriculumConfig'
 
@@ -86,12 +87,31 @@ export function isProfessionalElectiveCourse(course: Course, curriculumConfig?: 
   return matchesOptionalBucket(course, 'electiva-prof', identification)
 }
 
+/** Casillas que llena una eleccion: la principal y, si llena varias a la vez, las demas. */
+export function replacedCodesOf(choice?: OptionalCourseChoice): string[] {
+  if (!choice?.replacesCourse) return []
+  return [choice.replacesCourse, ...(choice.alsoReplaces ?? [])]
+}
+
+/**
+ * Creditos con los que cuenta un curso que llena casillas de otro tipo:
+ *   - como CLE, sus propios creditos (los CLE se cuentan por creditos: uno de 3 da 3);
+ *   - como electiva profesional, lo menor entre sus creditos y los de las casillas que llena: uno
+ *     de 3 que llena el par de electivas 2+2 cuenta 3 (3 de 4); uno que llena una sola de 2, 2.
+ * Las demas casillas que llena junto con la principal (alsoReplaces) no suman aparte.
+ */
+export function replacementCredits(course: Course, choice: OptionalCourseChoice | undefined, courseMap: Map<string, Course>): number {
+  const own = course.credits || 0
+  const codes = replacedCodesOf(choice)
+  if (codes.length === 0 || choice?.countAs !== 'electiva-prof') return own
+  const slots = codes.reduce((sum, code) => sum + (courseMap.get(code)?.credits ?? 0), 0)
+  return slots > 0 ? Math.min(own, slots) : own
+}
+
 export function buildReplacedByMap(optionalChoices: Map<string, OptionalCourseChoice>): Map<string, string> {
   const map = new Map<string, string>()
   Array.from(optionalChoices.values()).forEach(choice => {
-    if (choice.replacesCourse) {
-      map.set(choice.replacesCourse, choice.courseCode)
-    }
+    replacedCodesOf(choice).forEach(code => map.set(code, choice.courseCode))
   })
   return map
 }
@@ -115,15 +135,6 @@ export function filterAdditionalCourses(courses: Course[]): Course[] {
   return courses.filter(c => c.optionalGroup === 'additional-courses')
 }
 
-function pickWebEmpresarialPreferred(
-  coursesInSemester: Course[],
-  completedCourses: Set<string>
-): Course | null {
-  const webGroup = coursesInSemester.filter(c => c.optionalGroup === 'web-empresarial')
-  if (webGroup.length === 0) return null
-  return webGroup.find(c => completedCourses.has(c.code)) ?? webGroup[0]
-}
-
 type SemesterCreditsParams = {
   semesterOrder: number[]
   laidOutCoursesBySemester: Record<number, Course[]>
@@ -144,10 +155,13 @@ export function calculateSemesterCreditsByRules({
   replacedByMap,
 }: SemesterCreditsParams): Map<number, number> {
   const credits = new Map<number, number>()
+  // "Una de las dos" (ISIS-3425 o ISIS-3710): la segunda aprobada sin eleccion no suma.
+  const allCourses = Object.values(laidOutCoursesBySemester).flat()
+  const uncountedAlternatives = findUncountedAlternatives(allCourses, completedCourses, optionalChoices)
+  const courseByCode = new Map(allCourses.map(course => [course.code, course]))
 
   semesterOrder.forEach(semester => {
     const coursesInSemester = laidOutCoursesBySemester[semester] ?? []
-    const webEmpresarialPreferred = pickWebEmpresarialPreferred(coursesInSemester, completedCourses)
 
     let total = 0
     coursesInSemester.forEach(course => {
@@ -155,21 +169,25 @@ export function calculateSemesterCreditsByRules({
 
       if (!completedCourses.has(course.code)) return
 
-      if (
-        course.optionalGroup === 'web-empresarial' &&
-        webEmpresarialPreferred &&
-        course.code !== webEmpresarialPreferred.code
-      ) {
-        return
-      }
+      if (uncountedAlternatives.has(course.code)) return
 
       const choice = optionalChoices.get(course.code)
+      // Si cuenta como CLE o electiva, sus creditos se ven en la casilla que reemplaza.
+      if (choice?.replacesCourse && completedCourses.has(choice.replacesCourse)) return
       const isHomologating = homologations.has(course.code)
       const isHomologated = inverseHomologations.has(course.code)
       const replacingCourse = replacedByMap.get(course.code)
       const isBeingReplaced = replacingCourse ? completedCourses.has(replacingCourse) : false
 
-      if (isHomologating || isHomologated || isBeingReplaced) {
+      if (isBeingReplaced && replacingCourse) {
+        // La casilla principal muestra los creditos del curso que la llena; las demas que llena
+        // con ella (el par de electivas, el grupo de CLE) no suman aparte.
+        const replacingChoice = optionalChoices.get(replacingCourse)
+        const replacing = courseByCode.get(replacingCourse)
+        if (replacingChoice?.replacesCourse === course.code) {
+          total += replacing ? replacementCredits(replacing, replacingChoice, courseByCode) : 3
+        }
+      } else if (isHomologating || isHomologated) {
         total += 3
       } else if (choice?.countAs === 'electiva-prof') {
         total += 2
@@ -208,12 +226,14 @@ export function resolveCountedCompletedCourses({
   inverseHomologations,
 }: CompletedCreditsParams): Course[] {
   const counted: Course[] = []
+  const uncountedAlternatives = findUncountedAlternatives(Array.from(courseMap.values()), completedCourses, optionalChoices)
 
   completedCourses.forEach(courseCode => {
     const course = courseMap.get(courseCode)
     if (!course) return
 
     if (replacedByMap.has(courseCode)) return
+    if (uncountedAlternatives.has(courseCode)) return
 
     const choice = optionalChoices.get(courseCode)
     const isAdditional = course.optionalGroup === 'additional-courses'
@@ -223,6 +243,8 @@ export function resolveCountedCompletedCourses({
     let credits = course.credits || 0
     if (!isAdditional && (homologations.has(courseCode) || inverseHomologations.has(courseCode))) {
       credits = 3
+    } else if (choice?.replacesCourse) {
+      credits = replacementCredits(course, choice, courseMap)
     } else if (!isAdditional && choice?.countAs === 'electiva-prof') {
       credits = 2
     }

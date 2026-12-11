@@ -59,7 +59,7 @@ function CourseNode({ course, status, specialCount, creditDisplay, compact = fal
   const compactMode = compact && !isOverlay
   const creditsLabel = course.transitionStatus === 'not-needed'
     ? null
-    : `${specialCount === 'electiva-prof' ? '2' : (creditDisplay ?? `${course.credits}`)} cr`
+    : `${specialCount === 'electiva-prof' ? (creditDisplay ?? '2') : (creditDisplay ?? `${course.credits}`)} cr`
   const transitionLabel = transitionBadgeLabel(course)
   const completed = status === 'completed'
   const notNeeded = Boolean(alternativeTakenBy) && !completed

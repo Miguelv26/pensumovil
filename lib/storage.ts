@@ -17,6 +17,9 @@ export type OptionalCourseChoice = {
   courseCode: string
   countAs: 'regular' | 'electiva-prof' | 'cle' // 'regular' significa que cuenta como su tipo original
   replacesCourse?: string // Codigo de curso que este reemplaza (ej: 'CLE-1' o 'ELEC-PROF-2')
+  // Las demas casillas que llena junto con replacesCourse (el par de electivas 2+2, o el grupo de
+  // CLE de 1 credito): ver replacementCredits en lib/services/optionalCoursesService.ts.
+  alsoReplaces?: string[]
 }
 
 export type HomologationMapping = {
@@ -62,6 +65,9 @@ export function sanitizeOptionalChoicesArray(value: unknown): OptionalCourseChoi
       courseCode: item.courseCode,
       countAs: item.countAs as OptionalCourseChoice['countAs'],
       replacesCourse: typeof item.replacesCourse === 'string' ? item.replacesCourse : undefined,
+      ...(Array.isArray(item.alsoReplaces) && item.alsoReplaces.every(code => typeof code === 'string') && item.alsoReplaces.length > 0
+        ? { alsoReplaces: item.alsoReplaces as string[] }
+        : {}),
     })
   }
 
