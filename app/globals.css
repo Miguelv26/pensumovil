@@ -1,0 +1,390 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import "tailwindcss";
+@import "driver.js/dist/driver.css";
+
+:root {
+  --font-display: var(--font-atkinson), "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--font-atkinson), "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+  --bg: 255 255 255;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --text: #0f172a;
+  --muted: #334155;
+  color-scheme: light;
+
+  --status-completed-bg: #d1fae5;
+  --status-completed-border: #059669;
+  --status-completed-text: #064e3b;
+
+  --status-unlocked-bg: #dbeafe;
+  --status-unlocked-border: #2563eb;
+  --status-unlocked-text: #1e3a8a;
+
+  --status-locked-bg: #f3f4f6;
+  --status-locked-border: #64748b;
+  --status-locked-text: #475569;
+
+  --status-electiva-bg: #fef3c7;
+  --status-electiva-border: #f59e0b;
+  --status-electiva-text: #92400e;
+
+  --path-ring: #2346A8;
+  --path-arrow: #2346A8;
+  --path-ring-dependent: #2346A8;
+  --path-arrow-dependent: #2346A8;
+
+  --search-flash: #0284c7;
+}
+
+.theme-dark {
+  --bg: 11 18 32;
+  --surface: #0b1220;
+  --surface-2: #111827;
+  --text: #e2e8f0;
+  --muted: #cbd5e1;
+  color-scheme: dark;
+  background-color: #0b1220;
+  color: var(--text);
+
+  --status-completed-bg: #0f2e23;
+  --status-completed-border: #22c55e;
+  --status-completed-text: #bbf7d0;
+
+  --status-unlocked-bg: #17213a;
+  --status-unlocked-border: #3b82f6;
+  --status-unlocked-text: #dbeafe;
+
+  --status-locked-bg: #111827;
+  --status-locked-border: #374151;
+  --status-locked-text: #9ca3af;
+
+  --status-electiva-bg: #3b2a12;
+  --status-electiva-border: #f59e0b;
+  --status-electiva-text: #fcd34d;
+
+  --path-ring: #9DB4FF;
+  --path-arrow: #9DB4FF;
+  --path-ring-dependent: #9DB4FF;
+  --path-arrow-dependent: #9DB4FF;
+
+  --search-flash: #38bdf8;
+}
+
+/* Tutorial (driver.js): los colores y la tipografia viven en app/malla.css; aqui solo la posicion. */
+.driver-popover-close-btn {
+  color: var(--muted);
+  top: 4px;
+  right: 2px;
+}
+.driver-popover-arrow {
+  border-width: 6px;
+}
+/* Elementos que normalmente solo se ven al pasar el mouse (ej. el "+" de agregar semestre,
+   oculto con opacity-0 hasta hacer hover) se fuerzan visibles mientras el tour los resalta —
+   ver useGuidedTour.ts, que agrega/quita esta clase en onHighlightStarted/onDeselected. */
+.tour-force-visible {
+  opacity: 1 !important;
+}
+
+.theme-dark body {
+  background-color: #0b1220;
+  color: var(--text);
+}
+
+.theme-dark .bg-white {
+  background-color: var(--surface) !important;
+}
+
+.theme-dark .bg-slate-50,
+.theme-dark .bg-slate-100,
+.theme-dark .bg-slate-200,
+.theme-dark .bg-gray-100,
+.theme-dark .bg-gray-50 {
+  background-color: var(--surface-2) !important;
+}
+
+.theme-dark .text-gray-700,
+.theme-dark .text-gray-800,
+.theme-dark .text-gray-900,
+.theme-dark .text-slate-700,
+.theme-dark .text-slate-800,
+.theme-dark .text-slate-900 {
+  color: var(--text) !important;
+}
+
+.theme-dark .border-gray-200,
+.theme-dark .border-gray-300,
+.theme-dark .border-slate-200,
+.theme-dark .border-slate-300 {
+  border-color: #1f2937 !important;
+}
+
+.theme-dark .shadow,
+.theme-dark .shadow-sm,
+.theme-dark .shadow-md,
+.theme-dark .shadow-lg,
+.theme-dark .shadow-xl {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35) !important;
+}
+
+.theme-dark .text-indigo-900,
+.theme-dark .text-blue-900,
+.theme-dark .text-purple-900,
+.theme-dark .text-orange-900 {
+  color: var(--text) !important;
+}
+
+.theme-dark .bg-indigo-50,
+.theme-dark .bg-blue-50,
+.theme-dark .bg-purple-50,
+.theme-dark .bg-orange-50,
+.theme-dark .bg-green-50,
+.theme-dark .bg-yellow-50 {
+  background-color: #111827 !important;
+}
+
+.theme-dark .bg-indigo-100,
+.theme-dark .bg-blue-100,
+.theme-dark .bg-purple-100,
+.theme-dark .bg-orange-100,
+.theme-dark .bg-green-100,
+.theme-dark .bg-yellow-100,
+.theme-dark .bg-red-50,
+.theme-dark .bg-red-100 {
+  background-color: #1f2937 !important;
+}
+
+.theme-dark button,
+.theme-dark select,
+.theme-dark input {
+  color: var(--text);
+}
+
+.top-bar {
+  @apply rounded-md border border-slate-200 bg-white/70 backdrop-blur shadow-sm px-2 py-1;
+}
+
+.theme-dark .top-bar {
+  background-color: rgba(17, 24, 39, 0.75);
+  border-color: #1f2937;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+.danger-soft {
+  background-color: #fef2f2;
+  border: 1px solid #fecdd3;
+  color: #b91c1c;
+}
+
+.danger-soft:hover {
+  background-color: #fee2e2;
+}
+
+.theme-dark .danger-soft {
+  background-color: #3b0f0f;
+  border-color: #7f1d1d;
+  color: #fecdd3;
+}
+
+.theme-dark .danger-soft:hover {
+  background-color: #4c0f0f;
+}
+
+html, body, #__next {
+  height: 100%;
+}
+
+body {
+  @apply bg-white text-gray-900 antialiased;
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.semester-card {
+  background-color: var(--surface);
+}
+
+.theme-dark .semester-card {
+  background-color: var(--surface-2);
+}
+
+.theme-dark .semester-drop {
+  background-color: #0f172a;
+}
+
+.container {
+  @apply mx-auto px-4;
+}
+
+.banner {
+  @apply w-full text-sm p-3 rounded-md mb-4;
+}
+
+/* Enable touch drag on draggable elements */
+
+[data-dnd-draggable="true"] {
+  touch-action: pan-x pan-y;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.drag-handle {
+  touch-action: none;
+}
+
+/* Resaltado momentaneo del curso elegido en el buscador de la barra (lib/hooks/useCourseReveal.ts).
+   Va con outline para no pelear con los ring-* (box-shadow) de seleccion y de ruta de
+   prerrequisitos, y con z-index para que la tarjeta de al lado no lo tape. */
+@keyframes course-search-flash {
+  0% {
+    outline-color: transparent;
+    outline-offset: 8px;
+  }
+  15%,
+  35%,
+  65% {
+    outline-color: var(--search-flash);
+    outline-offset: 2px;
+  }
+  50% {
+    outline-color: color-mix(in srgb, var(--search-flash) 35%, transparent);
+    outline-offset: 2px;
+  }
+  100% {
+    outline-color: transparent;
+    outline-offset: 2px;
+  }
+}
+
+[data-search-flash] {
+  z-index: 30;
+  outline: 3px solid transparent;
+  animation: course-search-flash 1.8s ease-out;
+}
+
+/* Sin movimiento ni parpadeo: el contorno aparece fijo y se desvanece al final. */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes course-search-flash {
+    0%,
+    70% {
+      outline-color: var(--search-flash);
+      outline-offset: 2px;
+    }
+    100% {
+      outline-color: transparent;
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Hide scrollbar but allow scrolling */
+.hide-scrollbar {
+  -ms-overflow-style: none !important;  /* IE and Edge */
+  scrollbar-width: none !important;  /* Firefox */
+  overflow-y: hidden !important;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none !important;  /* Chrome, Safari and Opera */
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* PlanPrintView (exportar/imprimir el plan) siempre debe verse en tema claro fijo, sin importar
+   el tema activo de la app: las reglas .theme-dark de arriba sobreescriben con !important
+   clases utilitarias de Tailwind como bg-white/text-slate-900, asi que no alcanza con esas
+   clases — este nombre de clase dedicado no coincide con ningun selector .theme-dark. */
+.plan-print-page {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+/* La regla de arriba solo fija el color HEREDADO del contenedor — no alcanza para los hijos
+   que traen su propia clase de color de Tailwind (ej. border-slate-300, text-slate-800), que
+   las reglas .theme-dark de mas arriba siguen pisando con !important pese a estar dentro de
+   .plan-print-page. Se restauran aqui, escopadas bajo .theme-dark .plan-print-page para ganar
+   por especificidad (3 clases > 2) sin importar el orden de las reglas. */
+.theme-dark .plan-print-page .bg-white {
+  background-color: #ffffff !important;
+}
+.theme-dark .plan-print-page .bg-slate-50,
+.theme-dark .plan-print-page .bg-gray-50 {
+  background-color: #f8fafc !important;
+}
+.theme-dark .plan-print-page .bg-slate-100,
+.theme-dark .plan-print-page .bg-gray-100 {
+  background-color: #f1f5f9 !important;
+}
+.theme-dark .plan-print-page .bg-slate-200 {
+  background-color: #e2e8f0 !important;
+}
+.theme-dark .plan-print-page .text-slate-700,
+.theme-dark .plan-print-page .text-gray-700 {
+  color: #334155 !important;
+}
+.theme-dark .plan-print-page .text-slate-800,
+.theme-dark .plan-print-page .text-gray-800 {
+  color: #1e293b !important;
+}
+.theme-dark .plan-print-page .text-slate-900,
+.theme-dark .plan-print-page .text-gray-900 {
+  color: #0f172a !important;
+}
+.theme-dark .plan-print-page .border-slate-200,
+.theme-dark .plan-print-page .border-gray-200 {
+  border-color: #e2e8f0 !important;
+}
+.theme-dark .plan-print-page .border-slate-300,
+.theme-dark .plan-print-page .border-gray-300 {
+  border-color: #cbd5e1 !important;
+}
+
+/* Exportar plan a PDF via window.print(). Sin esto, Chrome/Firefox quitan los fondos de color
+   (ej. los chips de estado de PlanPrintView) solo en el PDF real, aunque se vean bien en pantalla. */
+@media print {
+  @page {
+    size: A4 portrait;
+    /* Margen inferior mayor para reservar espacio al pie de pagina de PlanPrintView, que se
+       repite en cada hoja via position:fixed. */
+    margin: 1.5cm 1.5cm 2cm 1.5cm;
+  }
+
+  html, body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    /* .theme-dark declara color-scheme: dark (mas abajo en este archivo) — eso le dice al
+       NAVEGADOR que pinte con su lienzo nativo oscuro cualquier area no cubierta por el
+       background-color de algun elemento, como el margen de la pagina impresa. Forzar aqui
+       background-color no alcanza para esa zona: hay que forzar tambien color-scheme a light
+       para que el navegador use su blanco nativo ahi, sin importar el tema activo de la app. */
+    color-scheme: light !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  /* El overlay/popover del tutorial (driver.js) se inserta directo en <body>, fuera del arbol
+     de React — ningun print:hidden de nuestros componentes lo alcanza. Si el tour queda abierto
+     y ahi mismo se exporta el PDF, ese overlay oscuro semitransparente se imprime cubriendo todo
+     el contenido. Se oculta explicitamente por sus clases/id propios de driver.js. */
+  .driver-overlay,
+  .driver-popover,
+  #driver-dummy-element {
+    display: none !important;
+  }
+}
+
+/* En el mapa de cursos el tema se cambia desde su propio encabezado o menu "⋮"; el boton
+   flotante tapaba el boton "Cerrar" del panel de detalle. */
+body:has([data-testid="course-map-interactive"]) .theme-toggle-floating {
+  display: none;
+}

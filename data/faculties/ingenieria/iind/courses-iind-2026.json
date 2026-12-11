@@ -1,0 +1,480 @@
+{
+  "courses": [
+    {
+      "code": "IIND-1000",
+      "name": "Introducción a la Ingeniería Industrial",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": ["Fundamentos de Ingeniería e Ingeniería Industrial"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "MATE-1203",
+      "name": "Cálculo Diferencial",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": ["Ciencias Básicas"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "ISIS-1221",
+      "name": "Introducción a la Programación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": ["Fundamentos de Ingeniería e Ingeniería Industrial"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, comunicar y colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": ["Formación Integral"],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "CBU-1",
+      "name": "CBU 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": ["Formación Integral"],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "MATE-1214",
+      "name": "Cálculo Integral y Ecuaciones diferenciales",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": ["Ciencias Básicas"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "FISI-1518",
+      "name": "Física 1",
+      "credits": 3,
+      "prereq": ["MATE-1203"],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": ["Ciencias Básicas"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2111",
+      "name": "Fundamentos de Analítica de Datos",
+      "credits": 3,
+      "prereq": ["ISIS-1221"],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": ["Fundamentos de Ingeniería e Ingeniería Industrial"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "ECON-2108",
+      "name": "Fundamentos de Economía",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": ["Fundamentos de Ingeniería e Ingeniería Industrial"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CBU-2",
+      "name": "CBU 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": ["Formación Integral"],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "CBU-3",
+      "name": "CBU 3",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": ["Formación Integral"],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "MATE-1105",
+      "name": "Álgebra Lineal",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": ["Ciencias Básicas"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "FISI-1528",
+      "name": "Física 2",
+      "credits": 3,
+      "prereq": ["FISI-1518"],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": ["Ciencias Básicas"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2205",
+      "name": "Ingeniería de Producción",
+      "credits": 3,
+      "prereq": ["IIND-2111"],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": ["Núcleo de Ingeniería Industrial"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2405",
+      "name": "Fundamentos de Analítica Financiera",
+      "credits": 3,
+      "prereq": ["ISIS-1221", "IIND-1000", "ECON-2108"],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": ["Núcleo de Ingeniería Industrial"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2001",
+      "name": "Diseño en Ingeniería Industrial",
+      "credits": 3,
+      "prereq": ["IIND-2111", "CCOM-1100", "IIND-1000"],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": ["Ciclo de Proyectos"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CBU-4",
+      "name": "CBU 4",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": ["Formación Integral"],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "MATE-1207",
+      "name": "Cálculo Vectorial",
+      "credits": 3,
+      "prereq": [
+        "MATE-1214",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": ["Ciencias Básicas"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2401",
+      "name": "Análisis de Decisión de Inversión",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203",
+        "IIND-2405",
+        "ECON-2108"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": ["Núcleo de Ingeniería Industrial"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2106",
+      "name": "Probabilidad y Estadística 1",
+      "credits": 3,
+      "prereq": [
+        "MATE-1214",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": ["Núcleo de Ingeniería Industrial"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2501",
+      "name": "Modelado en Optimización",
+      "credits": 3,
+      "prereq": ["MATE-1105", "IIND-2111"],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": ["Núcleo de Ingeniería Industrial"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2304",
+      "name": "Modelado y Simulación Sistémica",
+      "credits": 3,
+      "prereq": ["MATE-1214", "MATE-1105", "IIND-1000"],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": ["Núcleo de Ingeniería Industrial"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CBU-5",
+      "name": "CBU 5",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": ["Formación Integral"],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "DERE-1300",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": ["Formación Integral"],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "IIND-2502",
+      "name": "Modelado de Sistemas Bajo Incertidumbre",
+      "credits": 3,
+      "prereq": ["IIND-2106", "MATE-1207", "ISIS-1221", "REQ-INGLES"],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": ["Núcleo de Ingeniería Industrial"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2305",
+      "name": "Práctica Sistémica",
+      "credits": 3,
+      "prereq": ["IIND-2106", "IIND-2304"],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": ["Núcleo de Ingeniería Industrial"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2206",
+      "name": "Ingeniería de la Cadena de Suministro",
+      "credits": 3,
+      "prereq": ["IIND-2205", "IIND-2501"],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": ["Núcleo de Ingeniería Industrial"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2112",
+      "name": "Fundamentos de Modelado Estadístico",
+      "credits": 3,
+      "prereq": ["IIND-2106", "MATE-1207"],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": ["Núcleo de Ingeniería Industrial"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "ELEC-CIEN-1",
+      "name": "Electiva de Ciencias",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": ["Ciencias Básicas"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "ELEC-ING-1",
+      "name": "Electiva en Ingeniería",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": ["Fundamentos de Ingeniería e Ingeniería Industrial"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "BOLSA-ELEC-1",
+      "name": "Bolsa de créditos electivos",
+      "credits": 8,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Distribución sugerida por el departamento.",
+      "category": ["Electivas"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-3010",
+      "name": "Proyectos de Diseño en IIND",
+      "credits": 3,
+      "prereq": ["IIND-2001","IIND-2401","IIND-2501","IIND-2304","IIND-2112","IIND-2205","REQ-INGLES"],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": ["Ciclo de Proyectos"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CLE-1",
+      "name": "CLE",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": ["Formación Integral"],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "ELEC-CIEN-2",
+      "name": "Electiva de Ciencias",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": ["Ciencias Básicas"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "BOLSA-ELEC-2",
+      "name": "Bolsa de créditos electivos",
+      "credits": 12,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Distribución sugerida por el departamento.",
+      "category": ["Electivas"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CLE-2",
+      "name": "CLE",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": ["Formación Integral"],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "BOLSA-ELEC-3",
+      "name": "Bolsa de créditos electivos",
+      "credits": 9,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Distribución sugerida por el departamento.",
+      "category": ["Electivas"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-3011",
+      "name": "Capstone Project",
+      "credits": 3,
+      "prereq": ["IIND-3010"],
+      "coreq": [],
+      "semester": 8,
+      "description": "2027-1 Capstone Project Sale con sus requisitos oficiales.",
+      "category": ["Ciclo de Proyectos"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Requisito de lectura en inglés.",
+      "category": ["Requisitos"],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "REQ-SABERPRO",
+      "name": "Saber Pro",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Examen de Estado de Calidad de la Educación Superior.",
+      "category": ["Requisitos"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "REQ-INTER",
+      "name": "Requisito de internacionalización",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "",
+      "category": ["Requisitos"],
+      "generalEducationTag": null
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Dominio de una segunda lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "",
+      "category": ["Requisitos"],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env.local
+.env.*.local
+out/
+dist/
+.DS_Store
+*.pem
+.vercel
+.turbo
+coverage/
+tsconfig.tsbuildinfo
+
+# Configuracion local del editor y de Claude Code
+.claude/

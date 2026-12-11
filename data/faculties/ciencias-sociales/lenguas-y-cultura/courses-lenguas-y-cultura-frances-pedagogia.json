@@ -1,0 +1,555 @@
+{
+  "courses": [
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, comunicar y colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Requisito Universidad"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "CISO-1303",
+      "name": "Naturaleza y cultura",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "CISO-1304",
+      "name": "Individuo y sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "LENG-1231",
+      "name": "Français débutant",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Ruta de lengua principal: Francés.",
+      "category": [
+        "Lengua Principal"
+      ]
+    },
+    {
+      "code": "LENG-1906",
+      "name": "Introducción a la lingüística, lenguas y cultura",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "CISO-1405",
+      "name": "Cómo se conoce en las Ciencias Sociales",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "CISO-1505",
+      "name": "Contextos de América Latina",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "LENG-1232",
+      "name": "Français élémentaire",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Ruta de lengua principal: Francés.",
+      "category": [
+        "Lengua Principal"
+      ]
+    },
+    {
+      "code": "LENG-1907",
+      "name": "Lingüística general",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "CLE-1",
+      "name": "CLE 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciclo Libre"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "LENG-2022",
+      "name": "Lenguaje y sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "LENG-2231",
+      "name": "Français pre-intermédiaire",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Ruta de lengua principal: Francés.",
+      "category": [
+        "Lengua Principal"
+      ]
+    },
+    {
+      "code": "LENG-2233",
+      "name": "Prononciation",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Ruta de lengua principal: Francés.",
+      "category": [
+        "Lengua Principal"
+      ]
+    },
+    {
+      "code": "LENG-2930",
+      "name": "Teorías de aprendizaje en lenguas extranjeras",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Áreas de Concentración"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de lectura en inglés (RLEC)",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Requisito Universidad"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "LENG-2023",
+      "name": "Gramática del sentido",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "LENG-2024",
+      "name": "Métodos cualitativos de investigación para LCUL",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "LENG-2232",
+      "name": "Français intermédiaire",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Ruta de lengua principal: Francés.",
+      "category": [
+        "Lengua Principal"
+      ]
+    },
+    {
+      "code": "LENG-2234",
+      "name": "Expression orale 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Ruta de lengua principal: Francés.",
+      "category": [
+        "Lengua Principal"
+      ]
+    },
+    {
+      "code": "LENG-2931",
+      "name": "Lingüística aplicada a la enseñanza de lenguas extranjeras",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Áreas de Concentración"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU 3",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Requisito Universidad"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "LENG-2235",
+      "name": "Français intermédiaire supérieur",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Ruta de lengua principal: Francés.",
+      "category": [
+        "Lengua Principal"
+      ]
+    },
+    {
+      "code": "LENG-2240",
+      "name": "Grammaire",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Ruta de lengua principal: Francés.",
+      "category": [
+        "Lengua Principal"
+      ]
+    },
+    {
+      "code": "LENG-2932",
+      "name": "Metodologías y evaluación del aprendizaje en lenguas extranjeras",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Áreas de Concentración"
+      ]
+    },
+    {
+      "code": "LENG-2XXX-1",
+      "name": "Curso optativo de lingüística 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU 4",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "LENG-2933",
+      "name": "Diseño curricular para la enseñanza de segundas lenguas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Áreas de Concentración"
+      ]
+    },
+    {
+      "code": "LENG-2XXX-2",
+      "name": "Curso optativo de lingüística 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "LENG-3055",
+      "name": "Français avancé",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Ruta de lengua principal: Francés.",
+      "category": [
+        "Lengua Principal"
+      ]
+    },
+    {
+      "code": "LENG-3057",
+      "name": "Expression orale 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Ruta de lengua principal: Francés.",
+      "category": [
+        "Lengua Principal"
+      ]
+    },
+    {
+      "code": "LENG-PED-ELECTIVA",
+      "name": "Electiva",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Áreas de Concentración"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU 5",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CLE-2",
+      "name": "CLE 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Ciclo Libre"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "LENG-2933-DIDACTICA",
+      "name": "Didáctica de las lenguas extranjeras y laboratorio práctico",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Áreas de Concentración"
+      ]
+    },
+    {
+      "code": "LENG-3056",
+      "name": "Français avancé supérieur",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Ruta de lengua principal: Francés.",
+      "category": [
+        "Lengua Principal"
+      ]
+    },
+    {
+      "code": "LENG-3058",
+      "name": "Leng-fou",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Ruta de lengua principal: Francés.",
+      "category": [
+        "Lengua Principal"
+      ]
+    },
+    {
+      "code": "LENG-3720",
+      "name": "Diseño trabajo de grado",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Áreas de Concentración"
+      ]
+    },
+    {
+      "code": "LENG-3XXX-FR1",
+      "name": "Seminario en francés 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Ruta de lengua principal: Francés.",
+      "category": [
+        "Lengua Principal"
+      ]
+    },
+    {
+      "code": "LENG-3XXX-FR2",
+      "name": "Seminario en francés 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Ruta de lengua principal: Francés.",
+      "category": [
+        "Lengua Principal"
+      ]
+    },
+    {
+      "code": "LENG-3XXX-GRADO",
+      "name": "Requisito de grado",
+      "credits": 6,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Opción de grado del programa: práctica o monografía.",
+      "category": [
+        "Áreas de Concentración"
+      ]
+    },
+    {
+      "code": "LENG-RLEN",
+      "name": "Examen de carrera C1 en la lengua principal (RLEN)",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Requisito de grado del programa: certificar nivel C1 en la lengua principal.",
+      "category": [
+        "Requisito Universidad"
+      ]
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de dominio de segunda lengua (RDOM)",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Requisito Universidad"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

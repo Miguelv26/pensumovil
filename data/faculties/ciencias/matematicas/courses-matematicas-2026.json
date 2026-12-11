@@ -1,0 +1,592 @@
+{
+  "courses": [
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, Comunicar y Colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "FCIE-1010",
+      "name": "Introducción a las Ciencias",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Ciencias, Física, Programación"
+      ]
+    },
+    {
+      "code": "ISIS-1221",
+      "name": "Introducción a la Programación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Ciencias, Física, Programación"
+      ]
+    },
+    {
+      "code": "MATE-1102",
+      "name": "Matemática Estructural",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Álgebra"
+      ]
+    },
+    {
+      "code": "MATE-1203",
+      "name": "Cálculo Diferencial",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "MATE-1204 es la versión de honores, recomendada por el documento.",
+      "category": [
+        "Cálculo // Análisis"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU - Común Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "FISI-1518",
+      "name": "Física 1",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciencias, Física, Programación"
+      ]
+    },
+    {
+      "code": "IBIOL-XXXX",
+      "name": "Electiva en Biología",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Se escoge según la oferta.",
+      "category": [
+        "Ciencias, Física, Programación"
+      ]
+    },
+    {
+      "code": "ISIS-1225",
+      "name": "Estructuras de Datos y Algoritmos",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1221"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciencias, Física, Programación"
+      ]
+    },
+    {
+      "code": "MATE-1105",
+      "name": "Álgebra Lineal 1",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "MATE-1106 es la versión de honores, recomendada por el documento.",
+      "category": [
+        "Álgebra"
+      ]
+    },
+    {
+      "code": "MATE-1214",
+      "name": "Cálculo Integral",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "MATE-1215 es la versión de honores, recomendada por el documento.",
+      "category": [
+        "Cálculo // Análisis"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU - Cultura, Arte y Humanidades",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "FISI-1528",
+      "name": "Física 2",
+      "credits": 3,
+      "prereq": [
+        "FISI-1518"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciencias, Física, Programación"
+      ]
+    },
+    {
+      "code": "MATE-1107",
+      "name": "Álgebra Lineal 2",
+      "credits": 3,
+      "prereq": [
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "El prerrequisito es MATE-1106 O (MATE-1105 y MATE-1102) O (MATE-1105 y FISI-2007).",
+      "category": [
+        "Álgebra"
+      ]
+    },
+    {
+      "code": "MATE-1207",
+      "name": "Cálculo Vectorial",
+      "credits": 3,
+      "prereq": [
+        "MATE-1214",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "MATE-1208 es la versión de honores, recomendada por el documento.",
+      "category": [
+        "Cálculo // Análisis"
+      ]
+    },
+    {
+      "code": "MATE-2101",
+      "name": "Álgebra Abstracta 1",
+      "credits": 3,
+      "prereq": [
+        "MATE-1102",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Álgebra"
+      ]
+    },
+    {
+      "code": "MATE-ELEB-1",
+      "name": "Electiva Básica",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Electivas"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU - Ciencia, Tecnología y Sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "ELEC-CIENCIAS",
+      "name": "Electiva en Ciencias",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciencias, Física, Programación"
+      ]
+    },
+    {
+      "code": "MATE-2201",
+      "name": "Análisis",
+      "credits": 3,
+      "prereq": [
+        "MATE-1207",
+        "MATE-1102"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Cálculo // Análisis"
+      ]
+    },
+    {
+      "code": "MATE-2301",
+      "name": "Ecuaciones Diferenciales",
+      "credits": 3,
+      "prereq": [
+        "MATE-1207"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Cálculo // Análisis"
+      ]
+    },
+    {
+      "code": "MATE-3101",
+      "name": "Álgebra Abstracta 2",
+      "credits": 3,
+      "prereq": [
+        "MATE-2101"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Curso de orden flexible.",
+      "category": [
+        "Álgebra"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU - Cualquier Área",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "MATE-2211",
+      "name": "Variable Compleja",
+      "credits": 3,
+      "prereq": [
+        "MATE-1207"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Cálculo // Análisis"
+      ]
+    },
+    {
+      "code": "MATE-2510",
+      "name": "Probabilidad (Honores)",
+      "credits": 3,
+      "prereq": [
+        "MATE-1207"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Aplicadas"
+      ]
+    },
+    {
+      "code": "MATE-3420",
+      "name": "Topología",
+      "credits": 3,
+      "prereq": [
+        "MATE-2201"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Curso de orden flexible.",
+      "category": [
+        "Cálculo // Análisis"
+      ]
+    },
+    {
+      "code": "MATE-ELEB-2",
+      "name": "Electiva Básica",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Electivas"
+      ]
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "CLE-1",
+      "name": "Curso de Libre Elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "MATE-3120",
+      "name": "Lógica",
+      "credits": 3,
+      "prereq": [
+        "MATE-2101"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Curso de orden flexible.",
+      "category": [
+        "Álgebra"
+      ]
+    },
+    {
+      "code": "MATE-3410",
+      "name": "Geometría Diferencial",
+      "credits": 3,
+      "prereq": [
+        "MATE-2201"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Curso de orden flexible.",
+      "category": [
+        "Cálculo // Análisis"
+      ]
+    },
+    {
+      "code": "MATE-3520",
+      "name": "Estadística",
+      "credits": 3,
+      "prereq": [
+        "MATE-2510"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Curso de orden flexible.",
+      "category": [
+        "Aplicadas"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU - Cualquier Área",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CLE-2",
+      "name": "Curso de Libre Elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "MATE-3906",
+      "name": "Comunicación e Investigación",
+      "credits": 3,
+      "prereq": [
+        "FCIE-1010"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "La malla dibuja el prerrequisito como FCIE-1010 y (Geometría Diferencial o Álgebra Abstracta 2 o Topología o Medida).",
+      "category": [
+        "Seminarios // Proy. de Grado"
+      ]
+    },
+    {
+      "code": "MATE-4220",
+      "name": "Teoría de la Medida",
+      "credits": 3,
+      "prereq": [
+        "MATE-2201"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Curso de orden flexible.",
+      "category": [
+        "Cálculo // Análisis"
+      ]
+    },
+    {
+      "code": "MATE-ELEA-1",
+      "name": "Electiva Avanzada",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Electivas"
+      ]
+    },
+    {
+      "code": "MATE-2604",
+      "name": "Análisis Numérico",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1221",
+        "MATE-1207",
+        "MATE-2301"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "Curso de orden flexible.",
+      "category": [
+        "Aplicadas"
+      ]
+    },
+    {
+      "code": "MATE-3804",
+      "name": "Práctica de Enseñanza",
+      "credits": 3,
+      "prereq": [
+        "MATE-3906"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "El estudiante puede reemplazar la práctica de enseñanza por una práctica empresarial.",
+      "category": [
+        "Seminarios // Proy. de Grado"
+      ]
+    },
+    {
+      "code": "MATE-3902",
+      "name": "Proyecto de Grado",
+      "credits": 3,
+      "prereq": [
+        "MATE-3906"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Seminarios // Proy. de Grado"
+      ]
+    },
+    {
+      "code": "MATE-ELEA-2",
+      "name": "Electiva Avanzada",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Electivas"
+      ]
+    },
+    {
+      "code": "MATE-ELEA-3",
+      "name": "Electiva Avanzada",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Electivas"
+      ]
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de Dominio de Segunda Lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

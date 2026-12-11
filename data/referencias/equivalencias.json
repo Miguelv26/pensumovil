@@ -1,0 +1,359 @@
+{
+  "reglas": [
+    {
+      "nuevo": "CCOM-1100",
+      "viejos": [
+        "ESCR-1101",
+        "ESCR-1102"
+      ],
+      "modo": "todos",
+      "nota": "Escritura Universitaria 1 y 2 (2+2 créditos) cumplen el requisito de comunicación. Con solo EU1 hay que aprobar EU2 en 2026-19/2026-20 o CCOM-1100."
+    },
+    {
+      "nuevo": "CCDE-1101",
+      "viejos": [
+        "DERE-1300"
+      ],
+      "modo": "cualquiera",
+      "nota": "Mismo nombre y créditos. DERE-1300 se dicta por última vez en 202619 y CCDE-1101 aparece en 202620."
+    },
+    {
+      "nuevo": "FISI-1518",
+      "viejos": [
+        "FISI-1018"
+      ],
+      "modo": "cualquiera"
+    },
+    {
+      "nuevo": "FISI-1528",
+      "viejos": [
+        "FISI-1028"
+      ],
+      "modo": "cualquiera"
+    },
+    {
+      "nuevo": "IIND-2106",
+      "viejos": [
+        "MATE-1505"
+      ],
+      "modo": "cualquiera"
+    },
+    {
+      "nuevo": "ICYA-1116",
+      "viejos": [
+        "IMEC-1543"
+      ],
+      "modo": "cualquiera",
+      "nota": "Estática, curso compartido entre Civil y Mecánica."
+    },
+    {
+      "nuevo": "IMEC-1543",
+      "viejos": [
+        "ICYA-1116"
+      ],
+      "modo": "cualquiera"
+    },
+    {
+      "nuevo": "ICYA-2401",
+      "viejos": [
+        "IMEC-2210"
+      ],
+      "modo": "cualquiera"
+    },
+    {
+      "nuevo": "IMEC-2522",
+      "viejos": [
+        "ICYA-1117"
+      ],
+      "modo": "cualquiera"
+    },
+    {
+      "nuevo": "IELE-1002",
+      "viejos": [
+        "IELE-1006"
+      ],
+      "modo": "cualquiera"
+    },
+    {
+      "nuevo": "IMEC-1505",
+      "viejos": [
+        "IMEC-1503"
+      ],
+      "modo": "cualquiera"
+    },
+    {
+      "nuevo": "IMEC-3709",
+      "viejos": [
+        "IMEC-2702"
+      ],
+      "modo": "cualquiera"
+    },
+    {
+      "nuevo": "ECON-2221",
+      "viejos": [
+        "ECON-2203"
+      ],
+      "modo": "cualquiera"
+    },
+    {
+      "nuevo": "IIND-2111",
+      "viejos": [
+        "IIND-2109"
+      ],
+      "modo": "cualquiera",
+      "nota": "Sistemas de Apoyo a la Decisión → Fundamentos de Analítica de Datos (2025-10)."
+    },
+    {
+      "nuevo": "ECON-2108",
+      "viejos": [
+        "ECON-2106"
+      ],
+      "modo": "cualquiera",
+      "nota": "Teoría del Consumidor y de la Firma → Fundamentos de Economía (2025-10)."
+    },
+    {
+      "nuevo": "IIND-2205",
+      "viejos": [
+        "IIND-2202"
+      ],
+      "modo": "cualquiera",
+      "nota": "Fundamentos de Producción → Ingeniería de Producción (2025-20)."
+    },
+    {
+      "nuevo": "IIND-2405",
+      "viejos": [
+        "IIND-2400"
+      ],
+      "modo": "cualquiera",
+      "nota": "Sistemas de Control Gerencial → Fundamentos de Analítica Financiera (2025-20)."
+    },
+    {
+      "nuevo": "IIND-2501",
+      "viejos": [
+        "IIND-2103"
+      ],
+      "modo": "cualquiera",
+      "nota": "Principios de Optimización → Modelado en Optimización (2025-20)."
+    },
+    {
+      "nuevo": "IIND-2304",
+      "viejos": [
+        "IIND-2301"
+      ],
+      "modo": "cualquiera",
+      "nota": "Dinámica de Sistemas → Modelado y Simulación Sistémica (2025-20)."
+    },
+    {
+      "nuevo": "DCHO-2201",
+      "viejos": [
+        "DERE-2205"
+      ],
+      "modo": "cualquiera"
+    },
+    {
+      "nuevo": "DCHO-2208",
+      "viejos": [
+        "DERE-2102"
+      ],
+      "modo": "cualquiera"
+    },
+    {
+      "nuevo": "DCHO-3203",
+      "viejos": [
+        "DERE-3303"
+      ],
+      "modo": "cualquiera"
+    },
+    {
+      "nuevo": "DCHO-3204",
+      "viejos": [
+        "DERE-3201"
+      ],
+      "modo": "cualquiera"
+    },
+    {
+      "nuevo": "DCHO-3205",
+      "viejos": [
+        "DERE-3309"
+      ],
+      "modo": "cualquiera"
+    },
+    {
+      "nuevo": "DCHO-3208",
+      "viejos": [
+        "DERE-3665"
+      ],
+      "modo": "cualquiera"
+    },
+    {
+      "nuevo": "DCHO-1205",
+      "viejos": [
+        "DERE-2201"
+      ],
+      "modo": "cualquiera",
+      "nota": "Obligaciones I → Obligaciones"
+    },
+    {
+      "nuevo": "DCHO-1204",
+      "viejos": [
+        "DERE-2206"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Propiedad y Derechos Reales → Propiedad."
+    },
+    {
+      "nuevo": "DCHO-2202",
+      "viejos": [
+        "DERE-2303"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Derecho Público Administrativo → Gestión Pública y Derecho Administrativo."
+    },
+    {
+      "nuevo": "DCHO-1206",
+      "viejos": [
+        "DERE-2301"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Derecho Constitucional → Constitucional: Derechos y Garantías."
+    },
+    {
+      "nuevo": "DCHO-1202",
+      "viejos": [
+        "DERE-1301"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Teoría General del Estado → Estado, Poder y Justicia."
+    },
+    {
+      "nuevo": "DCHO-2206",
+      "viejos": [
+        "DERE-2401"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Derecho Penal → Teoría del Delito."
+    },
+    {
+      "nuevo": "DCHO-3201",
+      "viejos": [
+        "DERE-2403"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Penal Especial → Delitos."
+    },
+    {
+      "nuevo": "DCHO-2203",
+      "viejos": [
+        "DERE-2501"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Relaciones Laborales → Trabajo."
+    },
+    {
+      "nuevo": "DCHO-2209",
+      "viejos": [
+        "DERE-2502"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Protección Laboral → Seguridad Social."
+    },
+    {
+      "nuevo": "DCHO-2205",
+      "viejos": [
+        "DERE-2208"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Relaciones Familiares → Familias."
+    },
+    {
+      "nuevo": "DCHO-1210",
+      "viejos": [
+        "DERE-2601"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Derecho Internacional → Derecho Internacional Público."
+    },
+    {
+      "nuevo": "DCHO-2101",
+      "viejos": [
+        "DERE-2203"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Procedimientos → Litigios 1."
+    },
+    {
+      "nuevo": "DCHO-2102",
+      "viejos": [
+        "DERE-2207"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Argumentación en Procesos Civiles → Litigios 2."
+    },
+    {
+      "nuevo": "DCHO-3101",
+      "viejos": [
+        "DERE-3801"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Consultorio Jurídico I → Clínicas 1."
+    },
+    {
+      "nuevo": "DCHO-3102",
+      "viejos": [
+        "DERE-3802"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Consultorio Jurídico II → Clínicas 2."
+    },
+    {
+      "nuevo": "DCHO-1201",
+      "viejos": [
+        "DERE-1101"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Introducción al Derecho → Sujeto, Norma y Sistema Jurídico."
+    },
+    {
+      "nuevo": "DCHO-1203",
+      "viejos": [
+        "DERE-1103"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Sociología Jurídica → Culturas Jurídicas."
+    },
+    {
+      "nuevo": "DCHO-3206",
+      "viejos": [
+        "DERE-2211"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Derecho Comercial → Empresa, Consumo y Comercio Electrónico."
+    },
+    {
+      "nuevo": "DCHO-2207",
+      "viejos": [
+        "DERE-2202"
+      ],
+      "modo": "cualquiera",
+      "porConfirmar": true,
+      "nota": "Obligaciones II → Responsabilidad y Daños."
+    }
+  ]
+}

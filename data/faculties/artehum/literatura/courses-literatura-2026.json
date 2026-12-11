@@ -1,0 +1,591 @@
+{
+  "courses": [
+    {
+      "code": "CBCC-1177",
+      "name": "CBU - Común Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, Comunicar y Colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "LITE-1100",
+      "name": "Introducción a los estudios literarios",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Introducción y teoría"
+      ]
+    },
+    {
+      "code": "LITE-HB-1",
+      "name": "Hispánica básica",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Hispánicos"
+      ]
+    },
+    {
+      "code": "LITE-INDU",
+      "name": "Capacitación ArteHum",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Requisito de inducción de la Facultad de Artes y Humanidades.",
+      "category": [
+        "Requisitos generales"
+      ]
+    },
+    {
+      "code": "LITE-NHB-1",
+      "name": "No hispánicos básicos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "NO Hispánicos"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU - Cultura, Arte y Humanidades",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "LITE-HB-2",
+      "name": "Hispánica básica",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Hispánicos"
+      ]
+    },
+    {
+      "code": "LITE-HB-3",
+      "name": "Hispánica básica",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Hispánicos"
+      ]
+    },
+    {
+      "code": "LITE-LOG-1",
+      "name": "Latín o Griego 1",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Lenguas clásicas"
+      ]
+    },
+    {
+      "code": "LITE-NHB-2",
+      "name": "No hispánicos básicos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "NO Hispánicos"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU - Ciencia, Tecnología y Sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "CLE-1",
+      "name": "Curso de Libre Elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "LITE-2102",
+      "name": "Lingüística 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Lingüística"
+      ]
+    },
+    {
+      "code": "LITE-HB-4",
+      "name": "Hispánica básica",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Hispánicos"
+      ]
+    },
+    {
+      "code": "LITE-HB-5",
+      "name": "Hispánica básica",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Hispánicos"
+      ]
+    },
+    {
+      "code": "LITE-LOG-2",
+      "name": "Latín o Griego 2",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Lenguas clásicas"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU - Cualquiera de las dos áreas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CLE-2",
+      "name": "Curso de Libre Elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "LITE-HI-1",
+      "name": "Hispánica intermedia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Hispánicos"
+      ]
+    },
+    {
+      "code": "LITE-LIN-2",
+      "name": "Lingüística 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Lingüística"
+      ]
+    },
+    {
+      "code": "LITE-LOG-3",
+      "name": "Latín o Griego 3",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Lenguas clásicas"
+      ]
+    },
+    {
+      "code": "LITE-NHI-1",
+      "name": "No hispánicos intermedios",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "NO Hispánicos"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU - Cualquiera de las dos áreas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "LITE-2107",
+      "name": "Teoría histórica",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Introducción y teoría"
+      ]
+    },
+    {
+      "code": "LITE-HI-2",
+      "name": "Hispánica intermedia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Hispánicos"
+      ]
+    },
+    {
+      "code": "LITE-HI-3",
+      "name": "Hispánica intermedia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Hispánicos"
+      ]
+    },
+    {
+      "code": "LITE-LOG-4",
+      "name": "Latín o Griego 4",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Lenguas clásicas"
+      ]
+    },
+    {
+      "code": "LITE-NHI-2",
+      "name": "No hispánicos intermedios",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "NO Hispánicos"
+      ]
+    },
+    {
+      "code": "LITE-2108",
+      "name": "Teoría contemporánea",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Introducción y teoría"
+      ]
+    },
+    {
+      "code": "LITE-EAH-1",
+      "name": "Electiva ArteHum",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ]
+    },
+    {
+      "code": "LITE-EP-1",
+      "name": "Electiva profesional o taller Humalite",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ]
+    },
+    {
+      "code": "LITE-EP-2",
+      "name": "Electiva profesional o taller Humalite",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ]
+    },
+    {
+      "code": "LITE-HA-1",
+      "name": "Hispánica avanzada",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Hispánicos"
+      ]
+    },
+    {
+      "code": "LITE-NHA-1",
+      "name": "No hispánicos avanzados",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "NO Hispánicos"
+      ]
+    },
+    {
+      "code": "LITE-EAH-2",
+      "name": "Electiva ArteHum",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ]
+    },
+    {
+      "code": "LITE-EP-3",
+      "name": "Electiva profesional o taller Humalite",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ]
+    },
+    {
+      "code": "LITE-EP-4",
+      "name": "Electiva profesional o taller Humalite",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ]
+    },
+    {
+      "code": "LITE-HA-2",
+      "name": "Hispánica avanzada",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Hispánicos"
+      ]
+    },
+    {
+      "code": "LITE-ST",
+      "name": "Seminario teórico",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Introducción y teoría"
+      ]
+    },
+    {
+      "code": "LITE-EP-5",
+      "name": "Electiva profesional o taller Humalite",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ]
+    },
+    {
+      "code": "LITE-EP-6",
+      "name": "Electiva profesional o taller Humalite",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ]
+    },
+    {
+      "code": "LITE-NHA-2",
+      "name": "No hispánicos avanzados",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "NO Hispánicos"
+      ]
+    },
+    {
+      "code": "LITE-OG",
+      "name": "Opción de grado",
+      "credits": 6,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás. En la oferta académica las opciones son LITE-3904 Seminario-Trabajo de Grado, LITE-3905 Seminario-Trabajo de Grado en Creación y LITE-3993 Práctica de Grado, todas de 6 créditos.",
+      "category": [
+        "Introducción y teoría"
+      ]
+    },
+    {
+      "code": "LITE-SABERPRO",
+      "name": "Saber Pro",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Prueba de Estado, requisito de grado.",
+      "category": [
+        "Requisitos generales"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Requisitos generales"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de Dominio de Segunda Lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Requisitos generales"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

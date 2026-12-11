@@ -1,0 +1,640 @@
+{
+  "courses": [
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, Comunicar y Colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "DISO-1000",
+      "name": "Capacitación ArqDis",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Requisito de la Facultad.",
+      "category": [
+        "Requisitos"
+      ]
+    },
+    {
+      "code": "DISO-E1-S1-1",
+      "name": "Estudio Uno",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [
+        "DISO-EB1-S1-1",
+        "DISO-1000"
+      ],
+      "semester": 1,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás. Para cursar un E1 se debe haber aprobado al menos un EB1.",
+      "category": [
+        "Estudios"
+      ]
+    },
+    {
+      "code": "DISO-EB1-S1-1",
+      "name": "Estudio Básico Uno",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [
+        "DISO-1000"
+      ],
+      "semester": 1,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Estudios"
+      ]
+    },
+    {
+      "code": "DISO-EB1-S1-2",
+      "name": "Estudio Básico Uno",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [
+        "DISO-1000"
+      ],
+      "semester": 1,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Estudios"
+      ]
+    },
+    {
+      "code": "DISO-L1-S1",
+      "name": "Laboratorio Uno",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Laboratorios"
+      ]
+    },
+    {
+      "code": "DISO-MB-S1-1",
+      "name": "Medio Básico",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Medios"
+      ]
+    },
+    {
+      "code": "DISO-MB-S1-2",
+      "name": "Medio Básico",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Medios"
+      ]
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "DISO-E1-S2-2",
+      "name": "Estudio Uno",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [
+        "DISO-EB1-S1-1",
+        "DISO-1000"
+      ],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Estudios"
+      ]
+    },
+    {
+      "code": "DISO-EB1-S2-3",
+      "name": "Estudio Básico Uno",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [
+        "DISO-1000"
+      ],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Estudios"
+      ]
+    },
+    {
+      "code": "DISO-ECB-S2",
+      "name": "Electivo de Ciencias Básicas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Electivas"
+      ]
+    },
+    {
+      "code": "DISO-L1-S2",
+      "name": "Laboratorio Uno",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Laboratorios"
+      ]
+    },
+    {
+      "code": "DISO-MB-S2-3",
+      "name": "Medio Básico",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Medios"
+      ]
+    },
+    {
+      "code": "DISO-S1-S2",
+      "name": "Seminario Uno",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Seminarios"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU - Común Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "DISO-E2-S3-1",
+      "name": "Estudio Dos",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [
+        "DISO-EB2-S3-1"
+      ],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás. Para cursar un E2 se debe haber aprobado al menos un EB2.",
+      "category": [
+        "Estudios"
+      ]
+    },
+    {
+      "code": "DISO-EB2-S3-1",
+      "name": "Estudio Básico Dos",
+      "credits": 2,
+      "prereq": [
+        "DISO-EB1-S1-1",
+        "DISO-EB1-S1-2",
+        "DISO-EB1-S2-3",
+        "DISO-E1-S1-1",
+        "DISO-E1-S2-2",
+        "DISO-1000"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás. Prerrequisitos de la malla: Capacitación ArqDis y todos los EB1 y E1.",
+      "category": [
+        "Estudios"
+      ]
+    },
+    {
+      "code": "DISO-EB2-S3-2",
+      "name": "Estudio Básico Dos",
+      "credits": 2,
+      "prereq": [
+        "DISO-EB1-S1-1",
+        "DISO-EB1-S1-2",
+        "DISO-EB1-S2-3",
+        "DISO-E1-S1-1",
+        "DISO-E1-S2-2",
+        "DISO-1000"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Estudios"
+      ]
+    },
+    {
+      "code": "DISO-ECB-S3",
+      "name": "Electivo de Ciencias Básicas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Electivas"
+      ]
+    },
+    {
+      "code": "DISO-L2-S3",
+      "name": "Laboratorio Dos",
+      "credits": 3,
+      "prereq": [
+        "DISO-L1-S1"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás. Un L1.",
+      "category": [
+        "Laboratorios"
+      ]
+    },
+    {
+      "code": "DISO-S2-S3",
+      "name": "Seminario Dos",
+      "credits": 2,
+      "prereq": [
+        "DISO-S1-S2"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás. Un S1.",
+      "category": [
+        "Seminarios"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU - Cultura, Arte y Humanidades",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "DISO-E2-S4-2",
+      "name": "Estudio Dos",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [
+        "DISO-EB2-S3-1"
+      ],
+      "semester": 4,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Estudios"
+      ]
+    },
+    {
+      "code": "DISO-EB2-S4-3",
+      "name": "Estudio Básico Dos",
+      "credits": 2,
+      "prereq": [
+        "DISO-EB1-S1-1",
+        "DISO-EB1-S1-2",
+        "DISO-EB1-S2-3",
+        "DISO-E1-S1-1",
+        "DISO-E1-S2-2",
+        "DISO-1000"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Estudios"
+      ]
+    },
+    {
+      "code": "DISO-L2-S4",
+      "name": "Laboratorio Dos",
+      "credits": 3,
+      "prereq": [
+        "DISO-L1-S1"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Laboratorios"
+      ]
+    },
+    {
+      "code": "DISO-M-S4",
+      "name": "Medio",
+      "credits": 3,
+      "prereq": [
+        "DISO-MB-S1-1"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás. Un MB o un E1.",
+      "category": [
+        "Medios"
+      ]
+    },
+    {
+      "code": "DISO-S2-S4-2",
+      "name": "Seminario Dos",
+      "credits": 2,
+      "prereq": [
+        "DISO-S1-S2"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Seminarios"
+      ]
+    },
+    {
+      "code": "DISO-S2-S4-3",
+      "name": "Seminario Dos",
+      "credits": 2,
+      "prereq": [
+        "DISO-S1-S2"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Seminarios"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU - Ciencia, Tecnología y Sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "DISO-E3-S5",
+      "name": "Estudio Tres",
+      "credits": 3,
+      "prereq": [
+        "DISO-EB2-S3-1",
+        "DISO-EB2-S3-2",
+        "DISO-EB2-S4-3",
+        "DISO-E2-S3-1",
+        "DISO-E2-S4-2",
+        "DISO-1000"
+      ],
+      "coreq": [
+        "REQ-INGLES"
+      ],
+      "semester": 5,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás. Prerrequisitos de la malla: todos los EB2 y E2 y la Capacitación ArqDis. Correquisito: lectura en inglés.",
+      "category": [
+        "Estudios"
+      ]
+    },
+    {
+      "code": "DISO-M-S5",
+      "name": "Medio",
+      "credits": 3,
+      "prereq": [
+        "DISO-MB-S1-1"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Medios"
+      ]
+    },
+    {
+      "code": "DISO-S3-S5",
+      "name": "Seminario Tres",
+      "credits": 2,
+      "prereq": [
+        "DISO-S2-S3",
+        "DISO-S2-S4-2",
+        "DISO-S2-S4-3"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás. Tres S2.",
+      "category": [
+        "Seminarios"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU - Cualquiera de las dos áreas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "DISO-E3-S6",
+      "name": "Estudio Tres",
+      "credits": 3,
+      "prereq": [
+        "DISO-EB2-S3-1",
+        "DISO-EB2-S3-2",
+        "DISO-EB2-S4-3",
+        "DISO-E2-S3-1",
+        "DISO-E2-S4-2",
+        "DISO-1000"
+      ],
+      "coreq": [
+        "REQ-INGLES"
+      ],
+      "semester": 6,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Estudios"
+      ]
+    },
+    {
+      "code": "DISO-L3-S6",
+      "name": "Laboratorio Tres",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [
+        "DISO-E3-S5"
+      ],
+      "semester": 6,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás. Un E3.",
+      "category": [
+        "Laboratorios"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU - Cualquiera de las dos áreas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "DISO-E4-S7",
+      "name": "Estudio Cuatro",
+      "credits": 4,
+      "prereq": [
+        "DISO-E3-S5",
+        "DISO-E3-S6"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás. Dos E3.",
+      "category": [
+        "Estudios"
+      ]
+    },
+    {
+      "code": "DISO-S4-S7",
+      "name": "Seminario Cuatro",
+      "credits": 4,
+      "prereq": [
+        "DISO-S3-S5"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás. Un S3.",
+      "category": [
+        "Seminarios"
+      ]
+    },
+    {
+      "code": "DISO-3199",
+      "name": "Trabajo de Grado",
+      "credits": 4,
+      "prereq": [
+        "DISO-E4-S7",
+        "REQ-INGLES",
+        "DISO-1000"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "Prerrequisitos: un E4, lectura en inglés y Capacitación ArqDis.",
+      "category": [
+        "Estudios"
+      ]
+    },
+    {
+      "code": "DISO-CLE-BOLSA",
+      "name": "Créditos de Libre Elección",
+      "credits": 6,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "La malla dibuja un solo bloque de 6 créditos en el semestre 8 y anota que pueden distribuirse de cualquier manera.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "DISO-ELE-BOLSA",
+      "name": "Componente Electivo",
+      "credits": 21,
+      "prereq": [
+        "DISO-E3-S5"
+      ],
+      "coreq": [],
+      "semester": null,
+      "description": "La malla dibuja un solo bloque que abarca los semestres 5 a 8 y dice 'mínimo 20 créditos electivos, combinando cursos ELE de 2, 3 y/o 4 créditos'. Estar en año 3 o 4; correquisito: un E3 o E4.",
+      "category": [
+        "Electivas"
+      ]
+    },
+    {
+      "code": "DISO-SABERPRO",
+      "name": "Saber Pro",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Prueba de Estado, requisito de grado.",
+      "category": [
+        "Requisitos"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Requisitos"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de Dominio de Segunda Lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Requisitos"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

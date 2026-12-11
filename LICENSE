@@ -1,0 +1,40 @@
+Copyright (c) 2026 Miguel Angel Velandia. Todos los derechos reservados.
+
+PensuMovil (el código fuente, el diseño, los textos propios y los demás archivos de
+este repositorio, en adelante "el Software") es obra de Miguel Angel Velandia.
+
+Se permite ver y leer el código fuente en este repositorio, y usar la aplicación
+publicada para planear el pensum propio.
+
+No se permite, sin autorización previa y por escrito del autor:
+
+  1. Copiar, modificar, adaptar o crear obras derivadas del Software, total o
+     parcialmente.
+  2. Publicar, distribuir, sublicenciar o alojar el Software o una versión
+     modificada de él.
+  3. Usar el Software, total o parcialmente, con fines comerciales.
+
+Crear un fork dentro de GitHub, en la medida en que lo permitan los Términos de
+Servicio de GitHub, no otorga ninguno de los permisos anteriores.
+
+La información de los planes de estudio (cursos, créditos, prerrequisitos y
+descripciones) proviene de fuentes públicas oficiales y pertenece a sus autores.
+Esta licencia no reclama derechos sobre esa información. PensuMovil no es una
+herramienta oficial de ninguna institución.
+
+EL SOFTWARE SE ENTREGA "TAL CUAL", SIN GARANTÍAS DE NINGÚN TIPO, EXPRESAS O
+IMPLÍCITAS. EL AUTOR NO RESPONDE POR DAÑOS O PERJUICIOS DERIVADOS DEL USO DEL
+SOFTWARE NI POR ERRORES EN LA INFORMACIÓN DE LOS PLANES DE ESTUDIO. Verifica
+siempre tu plan con las fuentes oficiales.
+
+Para pedir permisos, abre un issue en este repositorio.
+
+---
+
+Copyright (c) 2026 Miguel Angel Velandia. All rights reserved.
+
+You may view the source code in this repository and use the published application
+to plan your own curriculum. You may not copy, modify, distribute, host, sublicense
+or use this software, in whole or in part, for commercial or any other purposes,
+without the author's prior written permission. The software is provided "as is",
+without warranty of any kind. The Spanish text above prevails.

@@ -1,0 +1,517 @@
+{
+  "courses": [
+    {
+      "code": "CAMB-1115",
+      "name": "Introducción a la geografía",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Nivel Introductorio"
+      ]
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, comunicar y colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Requisito Universidad"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "CISO-1304",
+      "name": "Individuo y Sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "CISO-1505",
+      "name": "Contexto de América Latina y Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "HIST-1110",
+      "name": "Introducción a la historia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Es prerrequisito de todo el nivel intermedio.",
+      "category": [
+        "Nivel Introductorio"
+      ]
+    },
+    {
+      "code": "CISO-1303",
+      "name": "Naturaleza y Cultura",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "CISO-1405",
+      "name": "Cómo se conoce en las Ciencias Sociales",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "CLE-1",
+      "name": "CLE 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Año Básico Uniandino"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "HIST-CBU-1",
+      "name": "CBU de Historia 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Curso del Ciclo Básico Uniandino ofrecido por el Departamento de Historia. Cuenta dentro del nivel introductorio, no dentro de las cinco casillas CBU del programa.",
+      "category": [
+        "Nivel Introductorio"
+      ]
+    },
+    {
+      "code": "HIST-CBU-2",
+      "name": "CBU de Historia 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Curso del Ciclo Básico Uniandino ofrecido por el Departamento de Historia. Cuenta dentro del nivel introductorio, no dentro de las cinco casillas CBU del programa.",
+      "category": [
+        "Nivel Introductorio"
+      ]
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Requisito Universidad"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "HIST-2025",
+      "name": "Historiografía",
+      "credits": 3,
+      "prereq": [
+        "HIST-1110"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Es prerrequisito del nivel avanzado y del Seminario de diseño de proyectos.",
+      "category": [
+        "Nivel Intermedio"
+      ]
+    },
+    {
+      "code": "HIST-ELEC-1",
+      "name": "Electivo de Historia 1",
+      "credits": 3,
+      "prereq": [
+        "HIST-1110"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Nivel Intermedio"
+      ]
+    },
+    {
+      "code": "HIST-ELEC-2",
+      "name": "Electivo de Historia 2",
+      "credits": 3,
+      "prereq": [
+        "HIST-1110"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Nivel Intermedio"
+      ]
+    },
+    {
+      "code": "HIST-PANORAMICO-1",
+      "name": "Panorámico 1",
+      "credits": 3,
+      "prereq": [
+        "HIST-1110"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Curso panorámico de Historia de Colombia o América Latina.",
+      "category": [
+        "Nivel Intermedio"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "CLE-2",
+      "name": "CLE 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Año Básico Uniandino"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "HIST-2020",
+      "name": "Fuentes",
+      "credits": 3,
+      "prereq": [
+        "HIST-1110"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Es prerrequisito del nivel avanzado y del Seminario de diseño de proyectos.",
+      "category": [
+        "Nivel Intermedio"
+      ]
+    },
+    {
+      "code": "HIST-ELEC-3",
+      "name": "Electivo de Historia o interdisciplinar 1",
+      "credits": 3,
+      "prereq": [
+        "HIST-1110"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Nivel Intermedio"
+      ]
+    },
+    {
+      "code": "HIST-ELEC-INTER-1",
+      "name": "Electivo interdisciplinar",
+      "credits": 3,
+      "prereq": [
+        "HIST-1110"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Nivel Intermedio"
+      ]
+    },
+    {
+      "code": "HIST-PANORAMICO-2",
+      "name": "Panorámico 2",
+      "credits": 3,
+      "prereq": [
+        "HIST-1110"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Curso panorámico de Historia de Colombia o América Latina.",
+      "category": [
+        "Nivel Intermedio"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU 3",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "HIST-ELEC-4",
+      "name": "Electivo de Historia o interdisciplinar 2",
+      "credits": 3,
+      "prereq": [
+        "HIST-1110"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Nivel Intermedio"
+      ]
+    },
+    {
+      "code": "HIST-PANORAMICO-3",
+      "name": "Panorámico 3",
+      "credits": 3,
+      "prereq": [
+        "HIST-1110"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Curso panorámico de Historia de Colombia o América Latina.",
+      "category": [
+        "Nivel Intermedio"
+      ]
+    },
+    {
+      "code": "HIST-SEM-DISC",
+      "name": "Seminario Disciplinar o Interdisciplinar",
+      "credits": 4,
+      "prereq": [
+        "HIST-2025",
+        "HIST-2020"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Nivel Avanzado"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU 4",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "HIST-SEM-ELEC-1",
+      "name": "Seminario Electivo Interdisciplinar",
+      "credits": 4,
+      "prereq": [
+        "HIST-2025",
+        "HIST-2020"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Nivel Avanzado"
+      ]
+    },
+    {
+      "code": "HIST-SEM-INV-1",
+      "name": "Seminario Investigación histórica 1",
+      "credits": 4,
+      "prereq": [
+        "HIST-2025",
+        "HIST-2020"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Nivel Avanzado"
+      ]
+    },
+    {
+      "code": "HIST-SEM-INV-2",
+      "name": "Seminario Investigación histórica 2",
+      "credits": 4,
+      "prereq": [
+        "HIST-2025",
+        "HIST-2020"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Nivel Avanzado"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU 5",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "HIST-3103",
+      "name": "Seminario Diseño de Proyectos",
+      "credits": 4,
+      "prereq": [
+        "HIST-2025",
+        "HIST-2020"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Nivel Avanzado"
+      ]
+    },
+    {
+      "code": "HIST-SEM-ELEC-2",
+      "name": "Seminario electivo Disciplinar o Interdisciplinar 2",
+      "credits": 4,
+      "prereq": [
+        "HIST-2025",
+        "HIST-2020"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Nivel Avanzado"
+      ]
+    },
+    {
+      "code": "HIST-SEM-INV-3",
+      "name": "Seminario Investigación histórica 3",
+      "credits": 4,
+      "prereq": [
+        "HIST-2025",
+        "HIST-2020"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Nivel Avanzado"
+      ]
+    },
+    {
+      "code": "HIST-ELEC-5",
+      "name": "Electivo de Historia o interdisciplinar 3",
+      "credits": 3,
+      "prereq": [
+        "HIST-1110"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Nivel Avanzado"
+      ]
+    },
+    {
+      "code": "HIST-OPCION-GRADO",
+      "name": "Opción de grado",
+      "credits": 8,
+      "prereq": [
+        "HIST-2025",
+        "HIST-2020"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "Escoja una: HIST-3601 Monografía de grado, HIST-3999 Práctica docente, HIST-3995 Práctica de grado, HIST-3602 Asistencia de investigación o HIST-3600 Opción de grado con materias de maestría.",
+      "category": [
+        "Nivel Avanzado"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de lectura en inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Requisito Universidad"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de dominio de segunda lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Requisito Universidad"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

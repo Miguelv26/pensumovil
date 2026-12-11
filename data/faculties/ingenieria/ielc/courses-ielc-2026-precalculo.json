@@ -1,0 +1,744 @@
+{
+  "courses": [
+    {
+      "code": "MATE-1201",
+      "name": "Precálculo (válido como CLE)",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Ingreso con Precálculo: cuenta como créditos de libre elección.",
+      "category": [
+        "Ciclo de Ciencias y Matemáticas"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "IELE-1218",
+      "name": "Proyecto Retos IELC",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Incluye laboratorio IELE-1218L.",
+      "category": [
+        "Proyectos"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "ISIS-1221",
+      "name": "Introducción a la Programación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Fundamentos de Ingeniería"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "MATE-1203",
+      "name": "Cálculo Diferencial",
+      "credits": 3,
+      "prereq": [
+        "MATE-1201"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciclo de Ciencias y Matemáticas"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, comunicar y colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Nota: Debe realizarse antes del tercer semestre académico.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "CBU-1",
+      "name": "Ciclo Básico Uniandino",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "IELE-1081",
+      "name": "Taller IEE 1",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Fundamentos Transversales IEE"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-1002",
+      "name": "Fundamentos de Circuitos",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Incluye laboratorio IELE-1002L.",
+      "category": [
+        "Fundamentos Transversales IEE"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-1200",
+      "name": "Fundamentos Sistemas Digitales",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Incluye laboratorio IELE-1200L.",
+      "category": [
+        "Fundamentos Específicos"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "MATE-1214",
+      "name": "Cálculo Integral con Ecuaciones diferenciales",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciclo de Ciencias y Matemáticas"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "MATE-1105",
+      "name": "Álgebra Lineal",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciclo de Ciencias y Matemáticas"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "FISI-1518",
+      "name": "Física I",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciclo de Ciencias y Matemáticas"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CBU-2",
+      "name": "Ciclo Básico Uniandino",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "IELE-1082",
+      "name": "Taller IEE 2",
+      "credits": 1,
+      "prereq": [
+        "IELE-1081"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Fundamentos Transversales IEE"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-2206",
+      "name": "Fundamentos de electrónica",
+      "credits": 3,
+      "prereq": [
+        "IELE-1002"
+      ],
+      "coreq": [
+        "MATE-1214",
+        "FISI-1528"
+      ],
+      "semester": 4,
+      "description": "Incluye laboratorio IELE-2206L.",
+      "category": [
+        "Fundamentos Transversales IEE"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-2500",
+      "name": "Señales",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [
+        "MATE-1207"
+      ],
+      "semester": 4,
+      "description": "Incluye laboratorio IELE-2500L.",
+      "category": [
+        "Fundamentos Específicos"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "MATE-1207",
+      "name": "Cálculo Vectorial",
+      "credits": 3,
+      "prereq": [
+        "MATE-1214",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciclo de Ciencias y Matemáticas"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "MATE-2210",
+      "name": "Variable Compleja",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [
+        "MATE-1207"
+      ],
+      "semester": 4,
+      "description": "Se puede cursar MATE-2210 o MATE-2211.",
+      "category": [
+        "Ciclo de Ciencias y Matemáticas"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "FISI-1528",
+      "name": "Física II",
+      "credits": 3,
+      "prereq": [
+        "FISI-1518"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciclo de Ciencias y Matemáticas"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CBU-3",
+      "name": "Ciclo Básico Uniandino",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "IELE-2218",
+      "name": "Proyecto Formulación y Gestión",
+      "credits": 2,
+      "prereq": [
+        "IELE-1082"
+      ],
+      "coreq": [
+        "IELE-2100",
+        "IELE-2206"
+      ],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Proyectos"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-2100",
+      "name": "Elementos de sistemas eléctricos",
+      "credits": 3,
+      "prereq": [
+        "IELE-1002"
+      ],
+      "coreq": [
+        "MATE-2210",
+        "FISI-1528"
+      ],
+      "semester": 5,
+      "description": "Incluye laboratorio IELE-2100L.",
+      "category": [
+        "Fundamentos Transversales IEE"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-2002",
+      "name": "Teoría Electromagnética",
+      "credits": 3,
+      "prereq": [
+        "IELE-1002",
+        "MATE-1207",
+        "FISI-1528"
+      ],
+      "coreq": [
+        "MATE-2210"
+      ],
+      "semester": 5,
+      "description": "Incluye laboratorio IELE-2002L.",
+      "category": [
+        "Fundamentos Específicos"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2106",
+      "name": "Probabilidad y Estadística",
+      "credits": 3,
+      "prereq": [
+        "MATE-1214",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciclo de Ciencias y Matemáticas"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "MATE-2303",
+      "name": "Ecuaciones Diferenciales",
+      "credits": 3,
+      "prereq": [
+        "MATE-1207"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Se puede cursar MATE-2301 o MATE-2303.",
+      "category": [
+        "Ciclo de Ciencias y Matemáticas"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-2202",
+      "name": "Diseño de sistemas digitales",
+      "credits": 2,
+      "prereq": [
+        "IELE-1200"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Incluye laboratorio IELE-2202L.",
+      "category": [
+        "Fundamentos Específicos"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-2009",
+      "name": "Computación Científica",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1221",
+        "MATE-1207"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Incluye laboratorio IELE-2009L.",
+      "category": [
+        "Fundamentos Transversales IEE"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-2402",
+      "name": "Comunicaciones",
+      "credits": 3,
+      "prereq": [
+        "IELE-2500",
+        "IIND-2106"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Incluye laboratorio IELE-2402L.",
+      "category": [
+        "Fundamentos Específicos"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-2300",
+      "name": "Análisis de Sistemas de Control",
+      "credits": 3,
+      "prereq": [
+        "MATE-1207",
+        "FISI-1528"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "Incluye laboratorio IELE-2300L.",
+      "category": [
+        "Fundamentos Específicos"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-2010",
+      "name": "Materiales para IEE",
+      "credits": 3,
+      "prereq": [
+        "MATE-1214",
+        "FISI-1528"
+      ],
+      "coreq": [
+        "IELE-2100",
+        "IELE-2002"
+      ],
+      "semester": 6,
+      "description": "Incluye laboratorio IELE-2010L.",
+      "category": [
+        "Ciclo de Ciencias y Matemáticas"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IIND-2401",
+      "name": "Análisis de decisión de inversión",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Fundamentos de Ingeniería"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "DERE-1300",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "IELE-3018",
+      "name": "Proyecto Ingeniería EE",
+      "credits": 3,
+      "prereq": [
+        "IELE-2218",
+        "IELE-2100",
+        "IELE-2206"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Proyectos"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-3402",
+      "name": "Redes de Telecomunicaciones",
+      "credits": 3,
+      "prereq": [
+        "IELE-2402"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Fundamentos Transversales IEE"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "EFL-1",
+      "name": "Electiva en Fund. de Ingeniería",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Fundamentos de Ingeniería"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-3006",
+      "name": "Optimización",
+      "credits": 3,
+      "prereq": [
+        "IIND-2106",
+        "IELE-2009"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "Incluye laboratorio IELE-3006L.",
+      "category": [
+        "Ciclo de Ciencias y Matemáticas"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-3200",
+      "name": "Electrónica análoga",
+      "credits": 3,
+      "prereq": [
+        "IELE-2206"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Incluye laboratorio IELE-2200L.",
+      "category": [
+        "Fundamentos Específicos"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-3206",
+      "name": "Instrumentación electrónica",
+      "credits": 2,
+      "prereq": [
+        "IELE-2206"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Incluye laboratorio IELE-3206L.",
+      "category": [
+        "Fundamentos Específicos"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-3502",
+      "name": "Análisis y Estimación S.D.",
+      "credits": 3,
+      "prereq": [
+        "MATE-1207",
+        "IIND-2106"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Fundamentos Transversales IEE"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-ELECTIVAS-1",
+      "name": "Electivas IELE",
+      "credits": 8,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "La cantidad mínima de cursos puede cumplirse con materias autorizadas de 2, 3 o 4 créditos.",
+      "category": [
+        "Ciclo Terminal"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-CI",
+      "name": "Curso Integrador",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "O Proyecto Especial de Maestría (4 créditos).",
+      "category": [
+        "Ciclo Terminal"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "IELE-3222",
+      "name": "Arquitectura y tecnología de sistemas digitales",
+      "credits": 3,
+      "prereq": [
+        "IELE-2202"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Fundamentos Específicos"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CBU-4",
+      "name": "Ciclo Básico Uniandino",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "IELE-3218",
+      "name": "Proyecto Diseño IELC",
+      "credits": 3,
+      "prereq": [
+        "IELE-3018"
+      ],
+      "coreq": [
+        "IELE-3200",
+        "IELE-3206",
+        "IELE-3222"
+      ],
+      "semester": 8,
+      "description": "Debes haber completado el Nivel 2 para ver esta materia.",
+      "category": [
+        "Proyectos"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "CLE",
+      "name": "Créditos de libre elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CBU-5",
+      "name": "Ciclo Básico Uniandino",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de lectura en inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Debe cumplirse antes de aprobar 80 créditos académicos. Controlado en nivel 3.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "REQ-INTER",
+      "name": "Requisito de Internacionalización",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Para estudiantes que ingresaron desde 202520.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "REQ-SABERPRO",
+      "name": "Saber Pro",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Examen de estado obligatorio anual.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": null
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisitos de segundo idioma para grado",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Ver reglamento de la universidad.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

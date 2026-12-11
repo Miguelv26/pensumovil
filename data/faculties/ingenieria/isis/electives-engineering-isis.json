@@ -1,0 +1,3266 @@
+{
+  "semesters": {
+    "2026-2": [
+      {
+        "code": "IBIO-2099",
+        "name": "FISIOL. CUANTIT. ING. BIOMEDI1"
+      },
+      {
+        "code": "IBIO-2340",
+        "name": "FUNDAM. DEL MACHINE LEARNING"
+      },
+      {
+        "code": "ICYA-1025",
+        "name": "TOMA DE DECISIONES EN SIG"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "QUÍMICA AMBIENTAL"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "MODELACIÓN Y ANÁLISIS NUMÉRICO"
+      },
+      {
+        "code": "ICYA-2002",
+        "name": "CAMBIO CLIMÁTICO"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "MECÁNICA DE FLUIDOS"
+      },
+      {
+        "code": "ICYA-3003",
+        "name": "GERENCIA DE PROYECTOS"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "FUNDAMENTOS DE CIRCUITOS"
+      },
+      {
+        "code": "IELE-1081",
+        "name": "TALLER IEE 1"
+      },
+      {
+        "code": "IELE-1200",
+        "name": "FUNDAMENTOS SISTEMAS DIGITALES"
+      },
+      {
+        "code": "IELE-2009",
+        "name": "COMPUTACION CIENTÍFICA EN IEE"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "MATERIALES PARA IEE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "ANÁLISIS DE SISTEMS DE CONTROL"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "SEÑALES"
+      },
+      {
+        "code": "IIND-2111",
+        "name": "FUNDAM. DE ANALÍTICA DE DATOS"
+      },
+      {
+        "code": "IIND-2304",
+        "name": "MODELADO Y SIMUL. SISTÉMICA"
+      },
+      {
+        "code": "IIND-2501",
+        "name": "MODELADO EN OPTIMIZACIÓN"
+      },
+      {
+        "code": "IIND-2502",
+        "name": "MODELADO DE SISTEMAS BAJO INCERTIDUMBRE"
+      },
+      {
+        "code": "IIND-3312",
+        "name": "INNOVAC.EMPREND. EN INGE"
+      },
+      {
+        "code": "IIND-3315",
+        "name": "HERRAM.COMUNIC. Y TRAB.EQUIPO"
+      },
+      {
+        "code": "IING-1201",
+        "name": "RESOLVIENDO RETOS STEM"
+      },
+      {
+        "code": "IMEC-1201",
+        "name": "TERMOFLUIDOS I"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "CIENCIA DE MATERIALES"
+      },
+      {
+        "code": "IMEC-1505",
+        "name": "DISEÑO GRÁFICO EN INGENIERÍA"
+      },
+      {
+        "code": "IMEC-2009",
+        "name": "TALLER DE MÉTODOS NUMÉRICOS"
+      },
+      {
+        "code": "IMEC-2010",
+        "name": "TALLER DE ANÁLISIS NUMÉRICO"
+      },
+      {
+        "code": "IMEC-2423",
+        "name": "INGENIERÍA DE EMPAQUE"
+      },
+      {
+        "code": "IMEC-3370",
+        "name": "HIDROGENO EN LA INDUSTRIA AUTOMOTRIZ"
+      },
+      {
+        "code": "IQYA-2010",
+        "name": "BALANCES DE MATERIA Y ENERGÍA"
+      },
+      {
+        "code": "IQYA-2020",
+        "name": "TERMODINÁMICA"
+      },
+      {
+        "code": "IQYA-2024",
+        "name": "NUTRICIÓN"
+      },
+      {
+        "code": "IQYA-2042",
+        "name": "HERRAMIENTAS DIS. EXP. IQUI"
+      }
+    ],
+    "2026-1": [
+      {
+        "code": "IBIO-2099",
+        "name": "FISIOL. CUANTIT. ING. BIOMEDI1"
+      },
+      {
+        "code": "IBIO-2340",
+        "name": "FUNDAM. DEL MACHINE LEARNING"
+      },
+      {
+        "code": "ICYA-1025",
+        "name": "TOMA DE DECISIONES EN SIG"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "QUÍMICA AMBIENTAL"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "MODELACIÓN Y ANÁLISIS NUMÉRICO"
+      },
+      {
+        "code": "ICYA-2002",
+        "name": "CAMBIO CLIMÁTICO"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "MECÁNICA DE FLUIDOS"
+      },
+      {
+        "code": "ICYA-3203",
+        "name": "GERENCIA PROY CONSTRUCCION"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "FUNDAMENTOS DE CIRCUITOS"
+      },
+      {
+        "code": "IELE-1081",
+        "name": "TALLER IEE 1"
+      },
+      {
+        "code": "IELE-1200",
+        "name": "FUNDAMENTOS SISTEMAS DIGITALES"
+      },
+      {
+        "code": "IELE-2009",
+        "name": "COMPUTACION CIENTÍFICA EN IEE"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "MATERIALES PARA IEE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "ANÁLISIS DE SISTEMS DE CONTROL"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "SEÑALES"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "MODELOS PROBABILÍSTICOS"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "PROBABILIDAD Y ESTADÍSTICA II"
+      },
+      {
+        "code": "IIND-2111",
+        "name": "FUNDAM. DE ANALÍTICA DE DATOS"
+      },
+      {
+        "code": "IIND-2304",
+        "name": "MODELADO Y SIMUL. SISTÉMICA"
+      },
+      {
+        "code": "IIND-2501",
+        "name": "MODELADO EN OPTIMIZACIÓN"
+      },
+      {
+        "code": "IIND-3312",
+        "name": "INNOVAC.EMPREND. EN INGE"
+      },
+      {
+        "code": "IIND-3315",
+        "name": "HERRAM.COMUNIC. Y TRAB.EQUIPO"
+      },
+      {
+        "code": "IING-1201",
+        "name": "RESOLVIENDO RETOS STEM"
+      },
+      {
+        "code": "IMEC-1201",
+        "name": "TERMOFLUIDOS I"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "CIENCIA DE MATERIALES"
+      },
+      {
+        "code": "IMEC-1505",
+        "name": "DISEÑO GRÁFICO EN INGENIERÍA"
+      },
+      {
+        "code": "IMEC-1543",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "IMEC-2001",
+        "name": "HERRAMIENTAS COMPUTACIONALES"
+      },
+      {
+        "code": "IMEC-2423",
+        "name": "INGENIERÍA DE EMPAQUE"
+      },
+      {
+        "code": "IMEC-3370",
+        "name": "HIDROGENO EN LA INDUSTRIA AUTOMOTRIZ"
+      },
+      {
+        "code": "IQYA-2010",
+        "name": "BALANCES DE MATERIA Y ENERGÍA"
+      },
+      {
+        "code": "IQYA-2020",
+        "name": "TERMODINÁMICA"
+      },
+      {
+        "code": "IQYA-2024",
+        "name": "NUTRICIÓN"
+      },
+      {
+        "code": "IQYA-2042",
+        "name": "HERRAMIENTAS DIS. EXP. IQUI"
+      }
+    ],
+    "2025-2": [
+      {
+        "code": "IBIO-2099",
+        "name": "FISIOL. CUANTIT. ING. BIOMEDI1"
+      },
+      {
+        "code": "IBIO-2340",
+        "name": "FUNDAM. DEL MACHINE LEARNING"
+      },
+      {
+        "code": "ICYA-1025",
+        "name": "TOMA DE DECISIONES EN SIG"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "QUÍMICA AMBIENTAL"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "MODELACIÓN Y ANÁLISIS NUMÉRICO"
+      },
+      {
+        "code": "ICYA-2002",
+        "name": "CAMBIO CLIMÁTICO"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "MECÁNICA DE FLUIDOS"
+      },
+      {
+        "code": "ICYA-3203",
+        "name": "GERENCIA PROY CONSTRUCCION"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "FUNDAMENTOS DE CIRCUITOS"
+      },
+      {
+        "code": "IELE-1081",
+        "name": "TALLER IEE 1"
+      },
+      {
+        "code": "IELE-1200",
+        "name": "FUNDAMENTOS SISTEMAS DIGITALES"
+      },
+      {
+        "code": "IELE-2009",
+        "name": "COMPUTACION CIENTÍFICA EN IEE"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "MATERIALES PARA IEE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "ANÁLISIS DE SISTEMS DE CONTROL"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "SEÑALES"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "MODELOS PROBABILÍSTICOS"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "PROBABILIDAD Y ESTADÍSTICA II"
+      },
+      {
+        "code": "IIND-2111",
+        "name": "FUNDAM. DE ANALÍTICA DE DATOS"
+      },
+      {
+        "code": "IIND-2304",
+        "name": "MODELADO Y SIMUL. SISTÉMICA"
+      },
+      {
+        "code": "IIND-2501",
+        "name": "MODELADO EN OPTIMIZACIÓN"
+      },
+      {
+        "code": "IIND-3312",
+        "name": "INNOVAC.EMPREND. EN INGE"
+      },
+      {
+        "code": "IIND-3315",
+        "name": "HERRAM.COMUNIC. Y TRAB.EQUIPO"
+      },
+      {
+        "code": "IING-1201",
+        "name": "RESOLVIENDO RETOS STEM"
+      },
+      {
+        "code": "IMEC-1201",
+        "name": "TERMOFLUIDOS I"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "CIENCIA DE MATERIALES"
+      },
+      {
+        "code": "IMEC-1505",
+        "name": "DISEÑO GRÁFICO EN INGENIERÍA"
+      },
+      {
+        "code": "IMEC-1543",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "IMEC-2001",
+        "name": "HERRAMIENTAS COMPUTACIONALES"
+      },
+      {
+        "code": "IMEC-2423",
+        "name": "INGENIERÍA DE EMPAQUE"
+      },
+      {
+        "code": "IMEC-3370",
+        "name": "HIDROGENO EN LA INDUSTRIA AUTOMOTRIZ"
+      },
+      {
+        "code": "IQYA-2010",
+        "name": "BALANCES DE MATERIA Y ENERGÍA"
+      },
+      {
+        "code": "IQYA-2020",
+        "name": "TERMODINÁMICA"
+      },
+      {
+        "code": "IQYA-2024",
+        "name": "NUTRICIÓN"
+      },
+      {
+        "code": "IQYA-2042",
+        "name": "HERRAMIENTAS DIS. EXP. IQUI"
+      }
+    ],
+    "2025-1": [
+      {
+        "code": "IBIO-2099",
+        "name": "FISIOL. CUANTIT. ING. BIOMEDI1"
+      },
+      {
+        "code": "IBIO-2340",
+        "name": "FUNDAM. DEL MACHINE LEARNING"
+      },
+      {
+        "code": "ICYA-1025",
+        "name": "TOMA DE DECISIONES EN SIG"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "QUÍMICA AMBIENTAL"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "MODELACIÓN Y ANÁLISIS NUMÉRICO"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "MECÁNICA DE FLUIDOS"
+      },
+      {
+        "code": "ICYA-3203",
+        "name": "GERENCIA PROY CONSTRUCCION"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "FUNDAMENTOS DE CIRCUITOS"
+      },
+      {
+        "code": "IELE-1081",
+        "name": "TALLER IEE 1"
+      },
+      {
+        "code": "IELE-1200",
+        "name": "FUNDAMENTOS SISTEMAS DIGITALES"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "SISTEMAS DINÁMICOS"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "MATERIALES PARA IEE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "ANÁLISIS DE SISTEMS DE CONTROL"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "SEÑALES"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "PRINCIPIOS OPTIMIZACIÓN"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "MODELOS PROBABILÍSTICOS"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "PROBABILIDAD Y ESTADÍSTICA II"
+      },
+      {
+        "code": "IIND-2111",
+        "name": "FUNDAM. DE ANALÍTICA DE DATOS"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "FUNDAMENTOS DE PRODUCCIÓN"
+      },
+      {
+        "code": "IIND-2301",
+        "name": "DINÁMICA DE SISTEMAS"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "SIST. DE CONTROL GERENCIAL"
+      },
+      {
+        "code": "IIND-3301",
+        "name": "SISTEMAS PÚBLICOS"
+      },
+      {
+        "code": "IIND-3309",
+        "name": "RELACIONES INDUSTRIALES"
+      },
+      {
+        "code": "IIND-3312",
+        "name": "INNOVAC.EMPREND. EN INGE"
+      },
+      {
+        "code": "IING-1201",
+        "name": "RESOLVIENDO RETOS STEM"
+      },
+      {
+        "code": "IMEC-1201",
+        "name": "TERMOFLUIDOS I"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "CIENCIA DE MATERIALES"
+      },
+      {
+        "code": "IMEC-1505",
+        "name": "DISEÑO GRÁFICO EN INGENIERÍA"
+      },
+      {
+        "code": "IMEC-1543",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "IMEC-2001",
+        "name": "HERRAMIENTAS COMPUTACIONALES"
+      },
+      {
+        "code": "IMEC-2007",
+        "name": "TALLER DE SISTEMAS DE MEDICIÓN"
+      },
+      {
+        "code": "IMEC-2423",
+        "name": "INGENIERÍA DE EMPAQUE"
+      },
+      {
+        "code": "IQYA-2010",
+        "name": "BALANCES DE MATERIA Y ENERGÍA"
+      },
+      {
+        "code": "IQYA-2020",
+        "name": "TERMODINÁMICA"
+      },
+      {
+        "code": "IQYA-2023",
+        "name": "TECNOLOGÍA DE ALIMENTOS"
+      },
+      {
+        "code": "IQYA-2024",
+        "name": "NUTRICIÓN"
+      },
+      {
+        "code": "IQYA-2042",
+        "name": "HERRAMIENTAS DIS. EXP. IQUI"
+      },
+      {
+        "code": "IQYA-3012",
+        "name": "MICROBIOLOGIA DE ALIMENTOS"
+      },
+      {
+        "code": "IQYA-3015",
+        "name": "PRESERVACION CONSERVACION ALIM"
+      },
+      {
+        "code": "IQYA-3016",
+        "name": "TALLER BUENAS PRACTICAS INOCUI"
+      }
+    ],
+    "2024-2": [
+      {
+        "code": "IBIO-2099",
+        "name": "FISIOL. CUANTIT. ING. BIOMEDI1"
+      },
+      {
+        "code": "IBIO-2340",
+        "name": "FUNDAM. DEL MACHINE LEARNING"
+      },
+      {
+        "code": "ICYA-1101",
+        "name": "INTROD. PROBLEMATIC. AMBIENTAL"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "QUÍMICA AMBIENTAL"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "GEOMÁTICA"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "MODELACIÓN Y ANÁLISIS NUMÉRICO"
+      },
+      {
+        "code": "ICYA-2101",
+        "name": "TERMOQUÍMICA AMBIENTAL"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "MECÁNICA DE FLUIDOS"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "MECÁNICA DE FLUIDOS AMBIENTAL"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "FUNDAMENTOS DE CIRCUITOS"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "CIRCUITOS E INSTRUMENTACIÓN"
+      },
+      {
+        "code": "IELE-1200",
+        "name": "FUNDAMENTOS SISTEMAS DIGITALES"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "SISTEMAS DINÁMICOS"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "MATERIALES PARA IEE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "ANÁLISIS DE SISTEMS DE CONTROL"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "SEÑALES"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "PRINCIPIOS OPTIMIZACIÓN"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "MODELOS PROBABILÍSTICOS"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "PROBABILIDAD Y ESTADÍSTICA II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "FUNDAMENTOS DE PRODUCCIÓN"
+      },
+      {
+        "code": "IIND-2301",
+        "name": "DINÁMICA DE SISTEMAS"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "SIST. DE CONTROL GERENCIAL"
+      },
+      {
+        "code": "IIND-3301",
+        "name": "SISTEMAS PÚBLICOS"
+      },
+      {
+        "code": "IIND-3304",
+        "name": "NEGOCIACIÓN Y RESOL CONFLICTOS"
+      },
+      {
+        "code": "IMEC-1201",
+        "name": "TERMOFLUIDOS I"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "CIENCIA DE MATERIALES"
+      },
+      {
+        "code": "IMEC-1505",
+        "name": "DISEÑO GRÁFICO EN INGENIERÍA"
+      },
+      {
+        "code": "IMEC-2001",
+        "name": "HERRAMIENTAS COMPUTACIONALES"
+      },
+      {
+        "code": "IMEC-2007",
+        "name": "TALLER DE SISTEMAS DE MEDICIÓN"
+      },
+      {
+        "code": "IQYA-2010",
+        "name": "BALANCES DE MATERIA Y ENERGÍA"
+      },
+      {
+        "code": "IQYA-2020",
+        "name": "TERMODINÁMICA"
+      },
+      {
+        "code": "IQYA-2042",
+        "name": "HERRAMIENTAS DIS. EXP. IQUI"
+      }
+    ],
+    "2024-1": [
+      {
+        "code": "IBIO-2099",
+        "name": "FISIOL. CUANTIT. ING. BIOMEDI1"
+      },
+      {
+        "code": "IBIO-2240",
+        "name": "PROGRAMACIÓN CIENTÍFICA"
+      },
+      {
+        "code": "ICYA-1101",
+        "name": "INTROD. PROBLEMATIC. AMBIENTAL"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "QUÍMICA AMBIENTAL"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "GEOMÁTICA"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "MODELACIÓN Y ANÁLISIS NUMÉRICO"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "MECÁNICA DE FLUIDOS"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "MECÁNICA DE FLUIDOS AMBIENTAL"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "FUNDAMENTOS DE CIRCUITOS"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "FUNDAMENTOS DE CIRCUITOS"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "CIRCUITOS E INSTRUMENTACIÓN"
+      },
+      {
+        "code": "IELE-1200",
+        "name": "FUNDAMENTOS SISTEMAS DIGITALES"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "SISTEMAS DINÁMICOS"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "MATERIALES PARA IEE"
+      },
+      {
+        "code": "IELE-2210",
+        "name": "SISTEMAS ELECTRÓNICOS DIGITALE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "ANÁLISIS DE SISTEMS DE CONTROL"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "SEÑALES"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "PRINCIPIOS OPTIMIZACIÓN"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "MODELOS PROBABILÍSTICOS"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "PROBABILIDAD Y ESTADÍSTICA II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "FUNDAMENTOS DE PRODUCCIÓN"
+      },
+      {
+        "code": "IIND-2301",
+        "name": "DINÁMICA DE SISTEMAS"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "SIST. DE CONTROL GERENCIAL"
+      },
+      {
+        "code": "IMEC-1004",
+        "name": "TALLER DE DISEÑO GRÁFICO"
+      },
+      {
+        "code": "IMEC-1201",
+        "name": "TERMOFLUIDOS I"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "CIENCIA DE MATERIALES"
+      },
+      {
+        "code": "IMEC-1543",
+        "name": "ESTÁTICA"
+      },
+      {
+        "code": "IMEC-2001",
+        "name": "HERRAMIENTAS COMPUTACIONALES"
+      },
+      {
+        "code": "IMEC-2002",
+        "name": "MEDICIONES VARIABLES FÍSICAS"
+      },
+      {
+        "code": "IMEC-2003",
+        "name": "SISTEMAS AUTOMATIZADOS"
+      },
+      {
+        "code": "IMEC-2004",
+        "name": "TALLER DE PROFUNDIZACIÓN EN DISEÑO GRÁFICO (Ciclo 2 de 8 semanas)"
+      },
+      {
+        "code": "IMEC-2717",
+        "name": "INTRODUC A PROGRAMACION ROBOTS"
+      },
+      {
+        "code": "IQUI-2011",
+        "name": "BALANCES DE MATERIA"
+      },
+      {
+        "code": "IQUI-2012",
+        "name": "BALANCES DE ENERGÍA"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "TERMODINÁMICA"
+      },
+      {
+        "code": "IQUI-2042",
+        "name": "HERRAMIENTAS DIS. EXP. IQUI"
+      },
+      {
+        "code": "IQYA-2011",
+        "name": "BALANCES DE MATERIA"
+      },
+      {
+        "code": "IQYA-2020",
+        "name": "TERMODINÁMICA"
+      },
+      {
+        "code": "IQYA-2042",
+        "name": "HERRAMIENTAS DIS. EXP. IQUI"
+      }
+    ],
+    "2023-2": [
+      {
+        "code": "IBIO-2099",
+        "name": "Fisiología Cuantitativa Ing. Biomédica 1"
+      },
+      {
+        "code": "IBIO-2240",
+        "name": "Programación Científica"
+      },
+      {
+        "code": "ICYA-1101",
+        "name": "Introducción a la Problemática Ambiental"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2210",
+        "name": "Sistemas Electrónicos Digitales"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2301",
+        "name": "Dinámica de Sistemas"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1201",
+        "name": "Termofluidos I"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia de Materiales"
+      },
+      {
+        "code": "IQYA-2020",
+        "name": "Termodinámica"
+      }
+    ],
+    "2023-1": [
+      {
+        "code": "IBIO-2099",
+        "name": "Fisiología Cuantitativa Ing. Biomédica 1"
+      },
+      {
+        "code": "IBIO-2240",
+        "name": "Programación Científica"
+      },
+      {
+        "code": "ICYA-1101",
+        "name": "Introducción a la Problemática Ambiental"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2210",
+        "name": "Sistemas Electrónicos Digitales"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2301",
+        "name": "Dinámica de Sistemas"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1201",
+        "name": "Termofluidos I"
+      },
+      {
+        "code": "IQYA-2020",
+        "name": "Termodinámica"
+      }
+    ],
+    "2022-2": [
+      {
+        "code": "IBIO-2099",
+        "name": "Fisiología Cuantitativa Ing. Biomédica 1"
+      },
+      {
+        "code": "IBIO-2240",
+        "name": "Programación Científica"
+      },
+      {
+        "code": "ICYA-1101",
+        "name": "Introducción a la Problemática Ambiental"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2210",
+        "name": "Sistemas Electrónicos Digitales"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2301",
+        "name": "Dinámica de Sistemas"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1201",
+        "name": "Termofluidos I"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      }
+    ],
+    "2022-1": [
+      {
+        "code": "IBIO-2240",
+        "name": "Programación Científica"
+      },
+      {
+        "code": "ICYA-1101",
+        "name": "Introducción a la Problemática Ambiental"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2210",
+        "name": "Sistemas Electrónicos Digitales"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2301",
+        "name": "Dinámica de Sistemas"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1201",
+        "name": "Termofluidos I"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      }
+    ],
+    "2021-2": [
+      {
+        "code": "IBIO-2240",
+        "name": "Programación Científica"
+      },
+      {
+        "code": "ICYA-1101",
+        "name": "Introducción a la Problemática Ambiental"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2210",
+        "name": "Sistemas Electrónicos Digitales"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2301",
+        "name": "Dinámica de Sistemas"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experimentación"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      }
+    ],
+    "2021-1": [
+      {
+        "code": "IBIO-2099",
+        "name": "Fisiología Cuantitativa Ing. Biomédica 1"
+      },
+      {
+        "code": "IBIO-2240",
+        "name": "Programación Científica"
+      },
+      {
+        "code": "ICYA-1101",
+        "name": "Introducción a la Problemática Ambiental"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2210",
+        "name": "Sistemas Electrónicos Digitales"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2301",
+        "name": "Dinámica de Sistemas"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experimentación"
+      },
+      {
+        "code": "IMEC-1330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IMEC-1503",
+        "name": "Diseño Gráfico en Ingeniería"
+      },
+      {
+        "code": "IQUI-2010",
+        "name": "Fundamentos de Procesos Industriales"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IQUI-2101",
+        "name": "Fenomenos de Transporte 1"
+      },
+      {
+        "code": "IQUI-2200",
+        "name": "Diseño Experimental en Ingeniería Química"
+      }
+    ],
+    "2020-2": [
+      {
+        "code": "IBIO-2099",
+        "name": "Fisiología Cuantitativa Ing. Biomédica 1"
+      },
+      {
+        "code": "IBIO-2240",
+        "name": "Programación Científica"
+      },
+      {
+        "code": "ICYA-1101",
+        "name": "Introducción a la Problemática Ambiental"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2210",
+        "name": "Sistemas Electrónicos Digitales"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2301",
+        "name": "Dinámica de Sistemas"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experimentación"
+      },
+      {
+        "code": "IMEC-1330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IMEC-1503",
+        "name": "Diseño Gráfico en Ingeniería"
+      },
+      {
+        "code": "IQUI-2010",
+        "name": "Fundamentos de Procesos Industriales"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IQUI-2101",
+        "name": "Fenomenos de Transporte 1"
+      },
+      {
+        "code": "IQUI-2200",
+        "name": "Diseño Experimental en Ingeniería Química"
+      }
+    ],
+    "2020-1": [
+      {
+        "code": "IBIO-2099",
+        "name": "Fisiología Cuantitativa Ing. Biomédica 1"
+      },
+      {
+        "code": "IBIO-2240",
+        "name": "Programación Científica"
+      },
+      {
+        "code": "ICYA-1101",
+        "name": "Introducción a la Problemática Ambiental"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2210",
+        "name": "Sistemas Electrónicos Digitales"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2301",
+        "name": "Dinámica de Sistemas"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experimentación"
+      },
+      {
+        "code": "IMEC-1330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IMEC-1503",
+        "name": "Diseño Gráfico en Ingeniería"
+      },
+      {
+        "code": "IQUI-2010",
+        "name": "Fundamentos de Procesos Industriales"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IQUI-2101",
+        "name": "Fenomenos de Transporte 1"
+      },
+      {
+        "code": "IQUI-2200",
+        "name": "Diseño Experimental en Ingeniería Química"
+      }
+    ],
+    "2019-2": [
+      {
+        "code": "IBIO-2099",
+        "name": "Fisiología Cuantitativa Ing. Biomédica 1"
+      },
+      {
+        "code": "IBIO-2240",
+        "name": "Programación Científica"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2210",
+        "name": "Sistemas Electrónicos Digitales"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2404",
+        "name": "Organizaciones Y Mercados"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experimentación"
+      },
+      {
+        "code": "IMEC-1330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IMEC-1503",
+        "name": "Diseño Gráfico en Ingeniería"
+      },
+      {
+        "code": "IQUI-2010",
+        "name": "Fundamentos de Procesos Industriales"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IQUI-2101",
+        "name": "Fenomenos de Transporte 1"
+      },
+      {
+        "code": "IQUI-2200",
+        "name": "Diseño Experimental en Ingeniería Química"
+      }
+    ],
+    "2019-1": [
+      {
+        "code": "IBIO-2240",
+        "name": "Programación Científica"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2404",
+        "name": "Organizaciones Y Mercados"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experimentación"
+      },
+      {
+        "code": "IMEC-1330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IMEC-1503",
+        "name": "Diseño Gráfico en Ingeniería"
+      },
+      {
+        "code": "IQUI-2010",
+        "name": "Fundamentos de Procesos Industriales"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IQUI-2101",
+        "name": "Fenomenos de Transporte 1"
+      },
+      {
+        "code": "IQUI-2200",
+        "name": "Diseño Experimental en Ingeniería Química"
+      }
+    ],
+    "2018-2": [
+      {
+        "code": "IBIO-2240",
+        "name": "Programación Científica"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2404",
+        "name": "Organizaciones Y Mercados"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experimentación"
+      },
+      {
+        "code": "IMEC-1330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IMEC-1503",
+        "name": "Diseño Gráfico en Ingeniería"
+      },
+      {
+        "code": "IQUI-2010",
+        "name": "Fundamentos de Procesos Industriales"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IQUI-2101",
+        "name": "Fenomenos de Transporte 1"
+      },
+      {
+        "code": "IQUI-2200",
+        "name": "Diseño Experimental en Ingeniería Química"
+      }
+    ],
+    "2018-1": [
+      {
+        "code": "IBIO-2240",
+        "name": "Programación Científica"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2404",
+        "name": "Organizaciones Y Mercados"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experimentación"
+      },
+      {
+        "code": "IMEC-1330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IMEC-1503",
+        "name": "Diseño Gráfico en Ingeniería"
+      },
+      {
+        "code": "IQUI-2010",
+        "name": "Fundamentos de Procesos Industriales"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IQUI-2101",
+        "name": "Fenomenos de Transporte 1"
+      },
+      {
+        "code": "IQUI-2200",
+        "name": "Diseño Experimental en Ingeniería Química"
+      }
+    ],
+    "2017-2": [
+      {
+        "code": "IBIO-2240",
+        "name": "Programación Científica"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2404",
+        "name": "Organizaciones Y Mercados"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experimentación"
+      },
+      {
+        "code": "IMEC-1330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IMEC-1503",
+        "name": "Diseño Gráfico en Ingeniería"
+      },
+      {
+        "code": "IQUI-2010",
+        "name": "Fundamentos de Procesos Industriales"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IQUI-2101",
+        "name": "Fenomenos de Transporte 1"
+      },
+      {
+        "code": "IQUI-2200",
+        "name": "Diseño Experimental en Ingeniería Química"
+      }
+    ],
+    "2017-1": [
+      {
+        "code": "IBIO-2240",
+        "name": "Programación Científica"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2404",
+        "name": "Organizaciones Y Mercados"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experimentación"
+      },
+      {
+        "code": "IMEC-1330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IMEC-1503",
+        "name": "Diseño Gráfico en Ingeniería"
+      },
+      {
+        "code": "IQUI-2010",
+        "name": "Fundamentos de Procesos Industriales"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IQUI-2101",
+        "name": "Fenomenos de Transporte 1"
+      },
+      {
+        "code": "IQUI-2200",
+        "name": "Diseño Experimental en Ingeniería Química"
+      }
+    ],
+    "2016-2": [
+      {
+        "code": "IBIO-2240",
+        "name": "Programación Científica"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2404",
+        "name": "Organizaciones Y Mercados"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experimentación"
+      },
+      {
+        "code": "IMEC-1330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IMEC-1503",
+        "name": "Diseño Gráfico en Ingeniería"
+      },
+      {
+        "code": "IQUI-2010",
+        "name": "Fundamentos de Procesos Industriales"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IQUI-2101",
+        "name": "Fenomenos de Transporte 1"
+      },
+      {
+        "code": "IQUI-2200",
+        "name": "Diseño Experimental en Ingeniería Química"
+      }
+    ],
+    "2016-1": [
+      {
+        "code": "IBIO-2099",
+        "name": "Fisiología para Ingeniería Biomédica"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2404",
+        "name": "Organizaciones Y Mercados"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experimentación"
+      },
+      {
+        "code": "IMEC-1330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IMEC-1503",
+        "name": "Diseño Gráfico en Ingeniería"
+      },
+      {
+        "code": "IQUI-2010",
+        "name": "Fundamentos de Procesos Industriales"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IQUI-2101",
+        "name": "Fenomenos de Transporte 1"
+      },
+      {
+        "code": "IQUI-2200",
+        "name": "Diseño Experimental en Ingeniería Química"
+      }
+    ],
+    "2015-2": [
+      {
+        "code": "IBIO-2099",
+        "name": "Fisiología para Ingeniería Biomédica"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2404",
+        "name": "Organizaciones Y Mercados"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experimentación"
+      },
+      {
+        "code": "IMEC-1330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IMEC-1503",
+        "name": "Diseño Gráfico en Ingeniería"
+      },
+      {
+        "code": "IQUI-2010",
+        "name": "Fundamentos de Procesos Industriales"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IQUI-2101",
+        "name": "Fenomenos de Transporte 1"
+      },
+      {
+        "code": "IQUI-2200",
+        "name": "Diseño Experimental en Ingeniería Química"
+      }
+    ],
+    "2015-1": [
+      {
+        "code": "IBIO-2099",
+        "name": "Fisiología para Ingeniería Biomédica"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelación Y Análisis Numérico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos e Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para IEE"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimización"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2404",
+        "name": "Organizaciones Y Mercados"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experimentación"
+      },
+      {
+        "code": "IMEC-1330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IMEC-1503",
+        "name": "Diseño Gráfico en Ingeniería"
+      },
+      {
+        "code": "IQUI-2010",
+        "name": "Fundamentos de Procesos Industriales"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IQUI-2101",
+        "name": "Fenomenos de Transporte 1"
+      },
+      {
+        "code": "IQUI-2200",
+        "name": "Diseño Experimental en Ingeniería Química"
+      }
+    ],
+    "2014-2": [
+      {
+        "code": "IBIO-1100",
+        "name": "Fundamentos De Ing Biomédica"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelacion Y Analisis Numerico"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecanica De Fluidos"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos E Instrumentacion"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para Iee"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Analisis De Sistems De Control"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimizacion"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica II"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2404",
+        "name": "Organizaciones Y Mercados"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experiment."
+      },
+      {
+        "code": "IMEC-1330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IMEC-1503",
+        "name": "Diseño Grafico En Ingeniería"
+      },
+      {
+        "code": "IQUI-2010",
+        "name": "Fundamentos Proc. Industriales"
+      },
+      {
+        "code": "IQUI-2101",
+        "name": "Fenomenos De Transporte 1"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinamica"
+      },
+      {
+        "code": "IQUI-2200",
+        "name": "Diseño Experim. Ing Quimic"
+      }
+    ],
+    "2014-1": [
+      {
+        "code": "IBIO-1100",
+        "name": "Fundamentos De Ing Biomédica"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estatica"
+      },
+      {
+        "code": "ICYA-2001",
+        "name": "Modelacion Y Analisis Numerico"
+      },
+      {
+        "code": "ICYA-2412",
+        "name": "Mecánica De Fluidos Ambiental"
+      },
+      {
+        "code": "IELE-1006",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1502",
+        "name": "Sistemas Dinámicos"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Analisis De Sistems De Control"
+      },
+      {
+        "code": "IIND-2103",
+        "name": "Principios Optimizacion"
+      },
+      {
+        "code": "IIND-2107",
+        "name": "Probabilidad Y Estadistica Ii"
+      },
+      {
+        "code": "IIND-2404",
+        "name": "Organizaciones Y Mercados"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experiment."
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IQUI-2010",
+        "name": "Fundamentos Proc. Industriales"
+      },
+      {
+        "code": "IQUI-2101",
+        "name": "Fenomenos De Transporte 1"
+      },
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1125",
+        "name": "Geomática"
+      },
+      {
+        "code": "ICYA-2401",
+        "name": "Mecanica De Fluidos"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-1010",
+        "name": "Circuitos E Instrumentacion"
+      },
+      {
+        "code": "IELE-2010",
+        "name": "Materiales Para Iee"
+      },
+      {
+        "code": "IELE-2500",
+        "name": "Señales"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilisticos"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Produccion"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sist. Control Gerencial"
+      },
+      {
+        "code": "IMEC-1330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-1503",
+        "name": "Diseño Grafico En Ingeniería"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinamica"
+      },
+      {
+        "code": "IQUI-2200",
+        "name": "Diseño Experim. Ing Quimic"
+      }
+    ],
+    "2013-2": [
+      {
+        "code": "ICYA-1110",
+        "name": "Química Ambiental"
+      },
+      {
+        "code": "ICYA-1116",
+        "name": "Estática"
+      },
+      {
+        "code": "IELE-1002",
+        "name": "Fundamentos De Circuitos"
+      },
+      {
+        "code": "IELE-2008",
+        "name": "Modelaje Y Análisis De Sistemas"
+      },
+      {
+        "code": "IELE-1500",
+        "name": "Señales Y Sistemas*"
+      },
+      {
+        "code": "IIND-2202",
+        "name": "Fundamentos De Producción"
+      },
+      {
+        "code": "IIND-2400",
+        "name": "Sistemas De Control Gerencial"
+      },
+      {
+        "code": "IIND-2102",
+        "name": "Fundamentos De Estadística"
+      },
+      {
+        "code": "IIND-2302",
+        "name": "Pensamiento Sistémico En Las Organizaciones"
+      },
+      {
+        "code": "IMEC-1001",
+        "name": "Fundamentos De Experimentación"
+      },
+      {
+        "code": "IMEC-2330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-2210",
+        "name": "Mecánica De Fluidos"
+      },
+      {
+        "code": "IMEC-1503",
+        "name": "Diseño Gráfico En Ingeniería"
+      },
+      {
+        "code": "IQUI-2020",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "ICYA-1120",
+        "name": "Topografía"
+      },
+      {
+        "code": "ICYA-2301",
+        "name": "Geociencias"
+      },
+      {
+        "code": "IELE-2004",
+        "name": "Optimización"
+      },
+      {
+        "code": "IELE-2300",
+        "name": "Análisis De Sistemas De Control"
+      },
+      {
+        "code": "IELE-1200",
+        "name": "Fundamentos De Sistemas Digitales"
+      },
+      {
+        "code": "IIND-2301",
+        "name": "Dinámica De Sistemas"
+      },
+      {
+        "code": "IIND-2104",
+        "name": "Modelos Probabilísticos"
+      },
+      {
+        "code": "IIND-3400",
+        "name": "Finanzas"
+      },
+      {
+        "code": "IMEC-1410",
+        "name": "Ciencia De Materiales"
+      },
+      {
+        "code": "IMEC-1330",
+        "name": "Termodinámica"
+      },
+      {
+        "code": "IMEC-1541",
+        "name": "Mecánica De Sólidos Rígidos"
+      },
+      {
+        "code": "IMEC-1101",
+        "name": "Introducción a la Bioingeniería"
+      },
+      {
+        "code": "IQUI-2010",
+        "name": "Fundamentos De Procesos Industriales"
+      },
+      {
+        "code": "IQUI-2200",
+        "name": "Diseño Experimental En Ing. Química"
+      }
+    ]
+  }
+}

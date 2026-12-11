@@ -1,0 +1,546 @@
+{
+  "courses": [
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, comunicar y colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "CISO-1304",
+      "name": "Individuo y sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "CPOL-1000",
+      "name": "Introducción a la ciencia política",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CPOL-1300",
+      "name": "Introducción a la política colombiana",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "CISO-1303",
+      "name": "Naturaleza y cultura",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "CISO-1405",
+      "name": "¿Cómo se conoce en las Ciencias Sociales?",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "CPOL-1006",
+      "name": "Principios de economía",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CPOL-1100",
+      "name": "Introducción a la política comparada",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "GLOB-1200",
+      "name": "Introducción a la política internacional",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "CISO-1505",
+      "name": "Contextos en América Latina y Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "CPOL-1007",
+      "name": "Estado y política pública",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CPOL-1400",
+      "name": "Introducción a la teoría política",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CPOL-1500",
+      "name": "Fundamentos de metodología",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Metodología"
+      ]
+    },
+    {
+      "code": "CPOL-2XXX-1",
+      "name": "Electivo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Bolsa de Electivos"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU III",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "CPOL-2XXX-2",
+      "name": "Electivo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Bolsa de Electivos"
+      ]
+    },
+    {
+      "code": "CPOL-2XXX-3",
+      "name": "Electivo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Bolsa de Electivos"
+      ]
+    },
+    {
+      "code": "EGOB-2605",
+      "name": "Métodos cualitativos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Metodología"
+      ]
+    },
+    {
+      "code": "MATE-1501",
+      "name": "Estadística",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Metodología"
+      ]
+    },
+    {
+      "code": "CPOL-2503",
+      "name": "Métodos cuantitativos",
+      "credits": 3,
+      "prereq": [
+        "CPOL-1500",
+        "MATE-1501"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Metodología"
+      ]
+    },
+    {
+      "code": "CPOL-25XX",
+      "name": "Profundización de métodos cualitativos",
+      "credits": 2,
+      "prereq": [
+        "CPOL-1500",
+        "EGOB-2605"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Quien curse esta versión de 2 créditos debe tomar además el semillero de investigación.",
+      "category": [
+        "Metodología"
+      ]
+    },
+    {
+      "code": "CPOL-2602",
+      "name": "Semillero de investigación",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "El plan lo ofrece con 0 o 1 crédito. Debe cursarlo quien tome la profundización de métodos cualitativos de 2 créditos.",
+      "category": [
+        "Metodología"
+      ]
+    },
+    {
+      "code": "CPOL-2XXX-4",
+      "name": "Electivo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Bolsa de Electivos"
+      ]
+    },
+    {
+      "code": "CPOL-2XXX-5",
+      "name": "Electivo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Bolsa de Electivos"
+      ]
+    },
+    {
+      "code": "CPOL-2XXX-6",
+      "name": "Electivo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Bolsa de Electivos"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU IV",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CLE-1",
+      "name": "Curso de libre elección I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Cursos de Libre Elección"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CPOL-2XXX-7",
+      "name": "Electivo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Bolsa de Electivos"
+      ]
+    },
+    {
+      "code": "CPOL-2XXX-8",
+      "name": "Electivo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Bolsa de Electivos"
+      ]
+    },
+    {
+      "code": "CPOL-2XXX-9",
+      "name": "Electivo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Bolsa de Electivos"
+      ]
+    },
+    {
+      "code": "CPOL-3XXX-SEM1",
+      "name": "Seminario de problemas I",
+      "credits": 3,
+      "prereq": [
+        "CPOL-2503",
+        "CPOL-25XX"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Metodología"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU V",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Ciclo Básico Uniandino"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CLE-2",
+      "name": "Curso de libre elección II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Cursos de Libre Elección"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CLE-3",
+      "name": "Curso de libre elección III",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Cursos de Libre Elección"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CLE-4",
+      "name": "Curso de libre elección IV",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Cursos de Libre Elección"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CPOL-3XXX-SEM2",
+      "name": "Seminario de problemas II",
+      "credits": 3,
+      "prereq": [
+        "CPOL-3XXX-SEM1"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Metodología"
+      ]
+    },
+    {
+      "code": "CPOL-3XXX-GRADO",
+      "name": "Opción de Grado",
+      "credits": 6,
+      "prereq": [
+        "CPOL-3XXX-SEM2"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Requisito de Grado"
+      ]
+    },
+    {
+      "code": "CPOL-SABERPRO",
+      "name": "Saber Pro",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Prueba de Estado, requisito de grado.",
+      "category": [
+        "Requisito de Grado"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de lectura en inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de dominio de segunda lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

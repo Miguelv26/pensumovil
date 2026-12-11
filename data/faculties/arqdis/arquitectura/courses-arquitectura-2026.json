@@ -1,0 +1,851 @@
+{
+  "courses": [
+    {
+      "code": "ARQT-1101",
+      "name": "Principios",
+      "credits": 6,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Proyectivo"
+      ]
+    },
+    {
+      "code": "ARQT-ECB-S1",
+      "name": "Electivo de Ciencias Básicas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Ciencias Básicas"
+      ]
+    },
+    {
+      "code": "ARQT-INS-S1-1",
+      "name": "Instrumento",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Comunicativo / Computacional"
+      ]
+    },
+    {
+      "code": "ARQT-INS-S1-2",
+      "name": "Instrumento",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Comunicativo / Computacional"
+      ]
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, Comunicar y Colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "DISO-1000",
+      "name": "Capacitación ArqDis",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Requisito de la Facultad.",
+      "category": [
+        "Requisitos"
+      ]
+    },
+    {
+      "code": "ARQT-ENT-OB1",
+      "name": "Entorno (OB1)",
+      "credits": 2,
+      "prereq": [
+        "ARQT-1101"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextual"
+      ]
+    },
+    {
+      "code": "ARQT-ENT-OB2",
+      "name": "Entorno (OB2)",
+      "credits": 2,
+      "prereq": [
+        "ARQT-1101"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextual"
+      ]
+    },
+    {
+      "code": "ARQT-INSB-S2-1",
+      "name": "Instrumento de Comunicación Básico",
+      "credits": 2,
+      "prereq": [
+        "ARQT-INS-S1-1",
+        "ARQT-INS-S1-2"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás. La malla exige dos Instrumentos (INS) como prerrequisito.",
+      "category": [
+        "Comunicativo / Computacional"
+      ]
+    },
+    {
+      "code": "ARQT-INSB-S2-2",
+      "name": "Instrumento de Comunicación Básico",
+      "credits": 2,
+      "prereq": [
+        "ARQT-INS-S1-1",
+        "ARQT-INS-S1-2"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Comunicativo / Computacional"
+      ]
+    },
+    {
+      "code": "ARQT-UN-PROY-S2-1",
+      "name": "Unidad Núcleo - Proyecto",
+      "credits": 3,
+      "prereq": [
+        "ARQT-1101",
+        "DISO-1000"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Proyectivo"
+      ]
+    },
+    {
+      "code": "ARQT-UN-PROY-S2-2",
+      "name": "Unidad Núcleo - Proyecto",
+      "credits": 3,
+      "prereq": [
+        "ARQT-1101",
+        "DISO-1000"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Proyectivo"
+      ]
+    },
+    {
+      "code": "ARQT-UN-TEC-S2-1",
+      "name": "Unidad Núcleo - Técnico",
+      "credits": 2,
+      "prereq": [
+        "ARQT-1101",
+        "DISO-1000"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás. Componente técnico de la Unidad Núcleo.",
+      "category": [
+        "Técnico"
+      ]
+    },
+    {
+      "code": "ARQT-UN-TEC-S2-2",
+      "name": "Unidad Núcleo - Técnico",
+      "credits": 2,
+      "prereq": [
+        "ARQT-1101",
+        "DISO-1000"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás. Componente técnico de la Unidad Núcleo.",
+      "category": [
+        "Técnico"
+      ]
+    },
+    {
+      "code": "ARQT-ECB-S3",
+      "name": "Electivo de Ciencias Básicas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Ciencias Básicas"
+      ]
+    },
+    {
+      "code": "ARQT-ENT-OB3",
+      "name": "Entorno (OB3)",
+      "credits": 2,
+      "prereq": [
+        "ARQT-1101"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextual"
+      ]
+    },
+    {
+      "code": "ARQT-ENT-OB4",
+      "name": "Entorno (OB4)",
+      "credits": 2,
+      "prereq": [
+        "ARQT-1101"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextual"
+      ]
+    },
+    {
+      "code": "ARQT-UN-PROY-S3-3",
+      "name": "Unidad Núcleo - Proyecto",
+      "credits": 3,
+      "prereq": [
+        "ARQT-1101",
+        "DISO-1000"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Proyectivo"
+      ]
+    },
+    {
+      "code": "ARQT-UN-PROY-S3-4",
+      "name": "Unidad Núcleo - Proyecto",
+      "credits": 3,
+      "prereq": [
+        "ARQT-1101",
+        "DISO-1000"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Proyectivo"
+      ]
+    },
+    {
+      "code": "ARQT-UN-TEC-S3-3",
+      "name": "Unidad Núcleo - Técnico",
+      "credits": 2,
+      "prereq": [
+        "ARQT-1101",
+        "DISO-1000"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Técnico"
+      ]
+    },
+    {
+      "code": "ARQT-UN-TEC-S3-4",
+      "name": "Unidad Núcleo - Técnico",
+      "credits": 2,
+      "prereq": [
+        "ARQT-1101",
+        "DISO-1000"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Técnico"
+      ]
+    },
+    {
+      "code": "ARQT-2601",
+      "name": "Pensamiento Computacional",
+      "credits": 3,
+      "prereq": [
+        "ARQT-UN-PROY-S2-1",
+        "ARQT-UN-PROY-S2-2",
+        "ARQT-UN-PROY-S3-3",
+        "ARQT-UN-PROY-S3-4"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Prerrequisito: 4 unidades núcleo.",
+      "category": [
+        "Comunicativo / Computacional"
+      ]
+    },
+    {
+      "code": "ARQT-2602",
+      "name": "Fabricación Digital",
+      "credits": 3,
+      "prereq": [
+        "ARQT-UN-PROY-S2-1",
+        "ARQT-UN-PROY-S2-2",
+        "ARQT-UN-PROY-S3-3",
+        "ARQT-UN-PROY-S3-4"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Prerrequisito: 4 unidades núcleo.",
+      "category": [
+        "Comunicativo / Computacional"
+      ]
+    },
+    {
+      "code": "ARQT-UNC-PROY-S4-1",
+      "name": "Unidad Núcleo Computacional - Proyecto",
+      "credits": 3,
+      "prereq": [
+        "ARQT-UN-PROY-S2-1",
+        "ARQT-UN-PROY-S2-2",
+        "ARQT-UN-PROY-S3-3",
+        "ARQT-UN-PROY-S3-4"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Proyectivo"
+      ]
+    },
+    {
+      "code": "ARQT-UNC-PROY-S4-2",
+      "name": "Unidad Núcleo Computacional - Proyecto",
+      "credits": 3,
+      "prereq": [
+        "ARQT-UN-PROY-S2-1",
+        "ARQT-UN-PROY-S2-2",
+        "ARQT-UN-PROY-S3-3",
+        "ARQT-UN-PROY-S3-4"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Proyectivo"
+      ]
+    },
+    {
+      "code": "ARQT-UNC-TEC-S4-1",
+      "name": "Unidad Núcleo Computacional - Técnico",
+      "credits": 2,
+      "prereq": [
+        "ARQT-UN-PROY-S2-1",
+        "ARQT-UN-PROY-S2-2",
+        "ARQT-UN-PROY-S3-3",
+        "ARQT-UN-PROY-S3-4"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Técnico"
+      ]
+    },
+    {
+      "code": "ARQT-UNC-TEC-S4-2",
+      "name": "Unidad Núcleo Computacional - Técnico",
+      "credits": 2,
+      "prereq": [
+        "ARQT-UN-PROY-S2-1",
+        "ARQT-UN-PROY-S2-2",
+        "ARQT-UN-PROY-S3-3",
+        "ARQT-UN-PROY-S3-4"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Técnico"
+      ]
+    },
+    {
+      "code": "ARQT-CAS-S5-1",
+      "name": "Caso de Estudio",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextual"
+      ]
+    },
+    {
+      "code": "ARQT-CAS-S5-2",
+      "name": "Caso de Estudio",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextual"
+      ]
+    },
+    {
+      "code": "ARQT-UNC-PROY-S5-3",
+      "name": "Unidad Núcleo Computacional - Proyecto",
+      "credits": 3,
+      "prereq": [
+        "ARQT-UN-PROY-S2-1",
+        "ARQT-UN-PROY-S2-2",
+        "ARQT-UN-PROY-S3-3",
+        "ARQT-UN-PROY-S3-4"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Proyectivo"
+      ]
+    },
+    {
+      "code": "ARQT-UNC-PROY-S5-4",
+      "name": "Unidad Núcleo Computacional - Proyecto",
+      "credits": 3,
+      "prereq": [
+        "ARQT-UN-PROY-S2-1",
+        "ARQT-UN-PROY-S2-2",
+        "ARQT-UN-PROY-S3-3",
+        "ARQT-UN-PROY-S3-4"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Proyectivo"
+      ]
+    },
+    {
+      "code": "ARQT-UNC-TEC-S5-3",
+      "name": "Unidad Núcleo Computacional - Técnico",
+      "credits": 2,
+      "prereq": [
+        "ARQT-UN-PROY-S2-1",
+        "ARQT-UN-PROY-S2-2",
+        "ARQT-UN-PROY-S3-3",
+        "ARQT-UN-PROY-S3-4"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Técnico"
+      ]
+    },
+    {
+      "code": "ARQT-UNC-TEC-S5-4",
+      "name": "Unidad Núcleo Computacional - Técnico",
+      "credits": 2,
+      "prereq": [
+        "ARQT-UN-PROY-S2-1",
+        "ARQT-UN-PROY-S2-2",
+        "ARQT-UN-PROY-S3-3",
+        "ARQT-UN-PROY-S3-4"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Técnico"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU - Común Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "ARQT-3101",
+      "name": "Proyecto Integrador",
+      "credits": 6,
+      "prereq": [
+        "ARQT-UNC-PROY-S4-1",
+        "ARQT-UNC-PROY-S4-2",
+        "ARQT-UNC-PROY-S5-3",
+        "ARQT-UNC-PROY-S5-4",
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Prerrequisitos: 4 unidades núcleo computacional y lectura en inglés.",
+      "category": [
+        "Proyectivo"
+      ]
+    },
+    {
+      "code": "ARQT-CAS-S6-1",
+      "name": "Caso de Estudio",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextual"
+      ]
+    },
+    {
+      "code": "ARQT-CAS-S6-2",
+      "name": "Caso de Estudio",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextual"
+      ]
+    },
+    {
+      "code": "ARQT-INSA-S6-1",
+      "name": "Instrumento de Comunicación Avanzado",
+      "credits": 2,
+      "prereq": [
+        "ARQT-INS-S1-1",
+        "ARQT-INS-S1-2"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Comunicativo / Computacional"
+      ]
+    },
+    {
+      "code": "ARQT-INSA-S6-2",
+      "name": "Instrumento de Comunicación Avanzado",
+      "credits": 2,
+      "prereq": [
+        "ARQT-INS-S1-1",
+        "ARQT-INS-S1-2"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Comunicativo / Computacional"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU - Cultura, Arte y Humanidades",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "ARQT-PRF-S7-1",
+      "name": "Electivo de Profundización",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextual"
+      ]
+    },
+    {
+      "code": "ARQT-PRF-S7-2",
+      "name": "Electivo de Profundización",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextual"
+      ]
+    },
+    {
+      "code": "ARQT-UP-HERR-S7",
+      "name": "Unidad de Profundización - Herramientas",
+      "credits": 2,
+      "prereq": [
+        "ARQT-3101"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Técnico"
+      ]
+    },
+    {
+      "code": "ARQT-UP-PROY-S7",
+      "name": "Unidad de Profundización - Proyecto",
+      "credits": 6,
+      "prereq": [
+        "ARQT-3101"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Proyectivo"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU - Ciencia, Tecnología y Sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "ARQT-PRF-S8-1",
+      "name": "Electivo de Profundización",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextual"
+      ]
+    },
+    {
+      "code": "ARQT-PRF-S8-2",
+      "name": "Electivo de Profundización",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextual"
+      ]
+    },
+    {
+      "code": "ARQT-UP-HERR-S8",
+      "name": "Unidad de Profundización - Herramientas",
+      "credits": 2,
+      "prereq": [
+        "ARQT-3101"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Técnico"
+      ]
+    },
+    {
+      "code": "ARQT-UP-PROY-S8",
+      "name": "Unidad de Profundización - Proyecto",
+      "credits": 6,
+      "prereq": [
+        "ARQT-3101"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Proyectivo"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU - Cualquiera de las dos áreas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "ARQT-3910",
+      "name": "Integrador Final - Proyecto",
+      "credits": 6,
+      "prereq": [
+        "ARQT-UP-PROY-S7",
+        "ARQT-UP-PROY-S8"
+      ],
+      "coreq": [],
+      "semester": 9,
+      "description": "",
+      "category": [
+        "Proyectivo"
+      ]
+    },
+    {
+      "code": "ARQT-3920",
+      "name": "Seminario de Grado",
+      "credits": 2,
+      "prereq": [
+        "ARQT-UP-PROY-S7",
+        "ARQT-UP-PROY-S8"
+      ],
+      "coreq": [],
+      "semester": 9,
+      "description": "Prerrequisito: 2 unidades de profundización.",
+      "category": [
+        "Contextual"
+      ]
+    },
+    {
+      "code": "ARQT-IF-ARG-S9",
+      "name": "Integrador Final - Argumentativo",
+      "credits": 2,
+      "prereq": [
+        "ARQT-UP-PROY-S7",
+        "ARQT-UP-PROY-S8"
+      ],
+      "coreq": [],
+      "semester": 9,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás. Componente argumentativo del Integrador Final.",
+      "category": [
+        "Técnico"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU - Cualquiera de las dos áreas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 9,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "ARQT-CLE-BOLSA",
+      "name": "Créditos de Libre Elección",
+      "credits": 6,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "La malla dibuja un solo bloque que abarca los semestres 8 y 9 y anota que los 6 créditos pueden distribuirse de cualquier manera.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "ARQT-PORTAFOLIO",
+      "name": "Portafolio",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de grado.",
+      "category": [
+        "Requisitos"
+      ]
+    },
+    {
+      "code": "ARQT-SABERPRO",
+      "name": "Saber Pro",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Prueba de Estado, requisito de grado.",
+      "category": [
+        "Requisitos"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Requisitos"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de Dominio de Segunda Lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Requisitos"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

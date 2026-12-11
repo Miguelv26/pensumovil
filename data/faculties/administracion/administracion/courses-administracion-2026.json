@@ -1,0 +1,655 @@
+{
+  "courses": [
+    {
+      "code": "ADMI-1101",
+      "name": "Fundamentos de Administración",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Conocimientos básicos sobre conceptos y teorías administrativas y su desarrollo histórico.",
+      "category": [
+        "Organizaciones y Gestión"
+      ]
+    },
+    {
+      "code": "ADMI-1301",
+      "name": "Programación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Adquirirás habilidades de programación fundamentales para el manejo de grandes volúmenes de datos.",
+      "category": [
+        "Analítica"
+      ]
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Comprenderás la estructura y el funcionamiento del sistema democrático y constitucional.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, comunicar y colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Cursos de español para desarrollar habilidades de escritura académica.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "MATE-1254",
+      "name": "Cálculo Diferencial e Integral",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Conceptos de cálculo diferencial e integral, fundamentales para el procesamiento lógico-matemático.",
+      "category": [
+        "Matemáticas"
+      ]
+    },
+    {
+      "code": "ADMI-1403",
+      "name": "Análisis de Datos con Hojas Cálculo",
+      "credits": 2,
+      "prereq": [
+        "ADMI-1301"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "Técnicas para organizar y analizar datos con hoja de cálculo.",
+      "category": [
+        "Analítica"
+      ]
+    },
+    {
+      "code": "ADMI-2104",
+      "name": "Historia del Desarrollo Empresarial Colombiano",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Perspectiva histórica sobre el desarrollo empresarial en Colombia.",
+      "category": [
+        "Organizaciones y Gestión"
+      ]
+    },
+    {
+      "code": "ADMI-2301",
+      "name": "Fundamentos de Mercadeo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Habilidades para analizar los mercados y desarrollar estrategias de mercadeo.",
+      "category": [
+        "Mercadeo"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "Ciclo Básico Uniandino",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "ECON-2107",
+      "name": "Introducción a la Microeconomía",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Conceptos básicos de la microeconomía y dinámicas del mercado.",
+      "category": [
+        "Economía y Derecho"
+      ]
+    },
+    {
+      "code": "MATE-1253",
+      "name": "Álgebra Lineal y Cálculo 3",
+      "credits": 3,
+      "prereq": [
+        "MATE-1254"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "Conceptos avanzados de álgebra lineal y cálculo aplicados a economía y administración.",
+      "category": [
+        "Matemáticas"
+      ]
+    },
+    {
+      "code": "ADMI-1190",
+      "name": "Servicios Ecosistémicos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Interacciones entre los humanos y el entorno natural y la relación entre organizaciones y medio ambiente.",
+      "category": [
+        "Sostenibilidad"
+      ]
+    },
+    {
+      "code": "ADMI-1412",
+      "name": "Contabilidad Financiera",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Interpretar la información financiera y evaluar el impacto del entorno, con enfoque en NIIF plenas.",
+      "category": [
+        "Finanzas"
+      ]
+    },
+    {
+      "code": "ADMI-1606",
+      "name": "Comportamiento Organizacional",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Comportamiento individual y grupal en las organizaciones.",
+      "category": [
+        "Organizaciones y Gestión"
+      ]
+    },
+    {
+      "code": "ADMI-2604",
+      "name": "Organizaciones",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Teoría organizacional: estructuras, cultura, poder y control.",
+      "category": [
+        "Organizaciones y Gestión"
+      ]
+    },
+    {
+      "code": "ADMI-2606",
+      "name": "Proyecto Aplicado Organizacional",
+      "credits": 2,
+      "prereq": [
+        "ADMI-2604",
+        "ADMI-1606"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Integra en un proyecto aplicado los conceptos de Organizaciones y Comportamiento Organizacional.",
+      "category": [
+        "Organizaciones y Gestión"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "Ciclo Básico Uniandino",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "MATE-1509",
+      "name": "Probabilidad y Estadística",
+      "credits": 3,
+      "prereq": [
+        "MATE-1253"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Conceptos básicos de probabilidad y análisis de datos estadísticos.",
+      "category": [
+        "Matemáticas"
+      ]
+    },
+    {
+      "code": "ADMI-1203",
+      "name": "Planeación Financiera",
+      "credits": 3,
+      "prereq": [
+        "ADMI-1412"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Aplicar conocimientos financieros en proyectos prácticos: metas, modelos, proyecciones y análisis de resultados.",
+      "category": [
+        "Finanzas"
+      ]
+    },
+    {
+      "code": "ADMI-1592",
+      "name": "Taller de Creatividad",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Desarrollar la visión creativa como base de la innovación mediante práctica interdisciplinaria.",
+      "category": [
+        "Estrategia y Emprendimiento"
+      ]
+    },
+    {
+      "code": "ADMI-2302",
+      "name": "Investigación de Mercados",
+      "credits": 3,
+      "prereq": [
+        "ADMI-2301",
+        "MATE-1509"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Metodologías y herramientas cualitativas y cuantitativas para analizar y presentar información de mercados.",
+      "category": [
+        "Mercadeo"
+      ]
+    },
+    {
+      "code": "ADMI-2501",
+      "name": "Análisis del Entorno Colombiano",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Visión estratégica de la relación entre la empresa colombiana y su entorno económico, político y social.",
+      "category": [
+        "Estrategia y Emprendimiento"
+      ]
+    },
+    {
+      "code": "ADMI-2554",
+      "name": "Modelos Multivariados",
+      "credits": 2,
+      "prereq": [
+        "MATE-1509"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Manejar datos para análisis rigurosos interpretando relaciones entre múltiples variables.",
+      "category": [
+        "Analítica"
+      ]
+    },
+    {
+      "code": "ADMI-2555",
+      "name": "Visualización de Datos",
+      "credits": 2,
+      "prereq": [
+        "ADMI-1301",
+        "ADMI-1403"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Representar visualmente datos para interpretar información compleja.",
+      "category": [
+        "Analítica"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "Ciclo Básico Uniandino",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de lectura en inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Debe cumplirse antes de cursar el quinto semestre.",
+      "category": [
+        "Requisitos"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "ADMI-2558",
+      "name": "Principios de Optimización y Simulación",
+      "credits": 2,
+      "prereq": [
+        "MATE-1509"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Manejo eficiente de modelos y sistemas en el contexto organizacional.",
+      "category": [
+        "Analítica"
+      ]
+    },
+    {
+      "code": "ADMI-2559",
+      "name": "Minería de Datos",
+      "credits": 2,
+      "prereq": [
+        "ADMI-1301",
+        "ADMI-1403"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Conocimientos estadísticos y computacionales aplicando inteligencia artificial y aprendizaje automático.",
+      "category": [
+        "Analítica"
+      ]
+    },
+    {
+      "code": "ADMI-2801",
+      "name": "La Gestión de lo Público",
+      "credits": 3,
+      "prereq": [
+        "ADMI-1190"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Organización social y toma de decisiones, diferenciando lo público de lo privado.",
+      "category": [
+        "Sostenibilidad"
+      ]
+    },
+    {
+      "code": "ADMI-3110",
+      "name": "Emprendimiento e Innovación",
+      "credits": 3,
+      "prereq": [
+        "ADMI-1592"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Naturaleza del emprendimiento y técnicas para la creación de empresas.",
+      "category": [
+        "Estrategia y Emprendimiento"
+      ]
+    },
+    {
+      "code": "ADMI-3502",
+      "name": "Estrategia",
+      "credits": 3,
+      "prereq": [
+        "ADMI-2501"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Estrategia de negocios a nivel empresarial y corporativo.",
+      "category": [
+        "Estrategia y Emprendimiento"
+      ]
+    },
+    {
+      "code": "CLE-1",
+      "name": "Créditos de Libre Elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Permiten explorar áreas de interés fuera del currículo principal.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "ADMI-1602",
+      "name": "Autoconocimiento y Desarrollo Personal",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Herramientas para mejorar relaciones interpersonales y enfocar el talento en metas personales.",
+      "category": [
+        "Organizaciones y Gestión"
+      ]
+    },
+    {
+      "code": "ADMI-2106",
+      "name": "Gerencia de la Sostenibilidad",
+      "credits": 3,
+      "prereq": [
+        "ADMI-2801"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Responsabilidad social, su relación con la democracia y el rol de ciudadanos y administradores.",
+      "category": [
+        "Sostenibilidad"
+      ]
+    },
+    {
+      "code": "ADMI-2204",
+      "name": "Decisiones de Inversión",
+      "credits": 3,
+      "prereq": [
+        "ADMI-1203"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Criterios financieros para decisiones de inversión, operación y financiamiento.",
+      "category": [
+        "Finanzas"
+      ]
+    },
+    {
+      "code": "ADMI-2403",
+      "name": "Operaciones y Logística",
+      "credits": 3,
+      "prereq": [
+        "MATE-1509"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Decisiones en abastecimiento, producción, almacenamiento y distribución.",
+      "category": [
+        "Cadena de Abastecimiento y Tecnología"
+      ]
+    },
+    {
+      "code": "ADMI-3701",
+      "name": "Negocios Internacionales",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Entorno internacional de los negocios: globalización, integración económica y diferencias culturales, políticas y legales.",
+      "category": [
+        "Estrategia y Emprendimiento"
+      ]
+    },
+    {
+      "code": "ECON-2221",
+      "name": "Introducción a la Macroeconomía",
+      "credits": 3,
+      "prereq": [
+        "ECON-2107"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Inflación, desempleo, crecimiento económico y sus relaciones a corto y largo plazo.",
+      "category": [
+        "Economía y Derecho"
+      ]
+    },
+    {
+      "code": "ADMI-3107",
+      "name": "Consultoría",
+      "credits": 3,
+      "prereq": [
+        "ADMI-3502",
+        "ADMI-2604",
+        "ADMI-2403",
+        "ADMI-2204",
+        "ADMI-2302",
+        "ADMI-2106"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Experiencia práctica de consultoría en proyectos reales a través de ConsultAndes. Tiene correquisito ADMI-3107C, que debe inscribirse simultáneamente.",
+      "category": [
+        "Estrategia y Emprendimiento"
+      ]
+    },
+    {
+      "code": "ADMI-3405",
+      "name": "Sistemas de Información Gerencial",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Tecnología de la información desde la perspectiva organizacional: estrategia, toma de decisiones y estructura.",
+      "category": [
+        "Cadena de Abastecimiento y Tecnología"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "Ciclo Básico Uniandino",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "DERE-1202",
+      "name": "Fundamentos de Derecho de los Negocios",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Principios jurídicos del comercio y la empresa.",
+      "category": [
+        "Economía y Derecho"
+      ]
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de Segunda Lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita. Incluye lectura en inglés, dominio de una segunda lengua y aprobación de un curso tipo I con componente en inglés.",
+      "category": [
+        "Requisitos"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    },
+    {
+      "code": "ADMI-3122",
+      "name": "Juego Gerencial",
+      "credits": 3,
+      "prereq": [
+        "ADMI-3502",
+        "ADMI-2604",
+        "ADMI-2403",
+        "ADMI-2204",
+        "ADMI-2302",
+        "ADMI-2106"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "Curso integrador que simula un entorno real para la toma de decisiones. Tiene correquisito ADMI-3122C, que debe inscribirse simultáneamente.",
+      "category": [
+        "Estrategia y Emprendimiento"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "Ciclo Básico Uniandino",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CLE-2",
+      "name": "Créditos de Libre Elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Permiten explorar áreas de interés fuera del currículo principal.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "REQ-INTER",
+      "name": "Requisito Internacional",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Experiencia internacional como requisito de grado. Hay varias modalidades para cumplirlo.",
+      "category": [
+        "Requisitos"
+      ]
+    },
+    {
+      "code": "REQ-SABERPRO",
+      "name": "Saber Pro",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Requisito de grado para quienes iniciaron estudios después del 14 de octubre de 2009. Solo se acepta el Saber Pro ADMI con pruebas específicas.",
+      "category": [
+        "Requisitos"
+      ]
+    },
+    {
+      "code": "ADMI-BOLSA-ELEC",
+      "name": "Bolsa de Electivas",
+      "credits": 12,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Bolsa de 12 créditos electivos. El catálogo incluye estrategia, cadena de abastecimiento, tecnología, finanzas, gestión, mercadeo, organizaciones y sostenibilidad. Los cursos de Colombia y Opción de Grado se mantienen como electivos para quienes se acogieron a la reforma. La malla la dibuja abarcando el séptimo y el octavo semestre.",
+      "category": [
+        "Electivas"
+      ]
+    }
+  ]
+}

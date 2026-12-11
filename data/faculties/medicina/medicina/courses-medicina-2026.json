@@ -1,0 +1,1779 @@
+{
+  "courses": [
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, Comunicar y Colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "FISI-1210",
+      "name": "Biofísica",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Ciencias Básicas"
+      ]
+    },
+    {
+      "code": "FISI-1211",
+      "name": "Laboratorio de Biofísica",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [
+        "FISI-1210",
+        "MATE-1741"
+      ],
+      "semester": 1,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Ciencias Básicas"
+      ]
+    },
+    {
+      "code": "MATE-1741",
+      "name": "Bioestadística para médicos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Ciencias Básicas"
+      ]
+    },
+    {
+      "code": "MBIO-2104",
+      "name": "Fundamentos de Biología Celular y Molecular",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Ciencias Básicas"
+      ]
+    },
+    {
+      "code": "MEDI-1101",
+      "name": "Introducción a la Profesión Médica",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Comunicación, Desarrollo Humano y Profesionalismo"
+      ]
+    },
+    {
+      "code": "QUIM-1103",
+      "name": "Química",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [
+        "QUIM-1104"
+      ],
+      "semester": 1,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Ciencias Básicas"
+      ]
+    },
+    {
+      "code": "QUIM-1104",
+      "name": "Laboratorio de Química",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [
+        "QUIM-1103"
+      ],
+      "semester": 1,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Ciencias Básicas"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "Curso Común de Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "CBCC-1177 es el curso común de Colombia en la oferta. El componente de Colombia es transversal y obligatorio. Duración: 16 semanas.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "MBIO-2310",
+      "name": "Biología Molecular de la Célula",
+      "credits": 3,
+      "prereq": [
+        "MBIO-2104"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Ciencias Básicas"
+      ]
+    },
+    {
+      "code": "MEDI-1102",
+      "name": "Habilidades de Comunicación I",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Comunicación, Desarrollo Humano y Profesionalismo"
+      ]
+    },
+    {
+      "code": "MEDI-1208",
+      "name": "Embriología",
+      "credits": 1,
+      "prereq": [
+        "MEDI-1101"
+      ],
+      "coreq": [
+        "MEDI-1209",
+        "MEDI-1222"
+      ],
+      "semester": 2,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Ciencias Biomédicas"
+      ]
+    },
+    {
+      "code": "MEDI-1209",
+      "name": "Histología",
+      "credits": 2,
+      "prereq": [
+        "MEDI-1101"
+      ],
+      "coreq": [
+        "MEDI-1222",
+        "MEDI-1208"
+      ],
+      "semester": 2,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Ciencias Biomédicas"
+      ]
+    },
+    {
+      "code": "MEDI-1222",
+      "name": "Anatomía I",
+      "credits": 3,
+      "prereq": [
+        "MEDI-1101"
+      ],
+      "coreq": [
+        "MEDI-1208",
+        "MEDI-1209"
+      ],
+      "semester": 2,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Ciencias Biomédicas"
+      ]
+    },
+    {
+      "code": "QUIM-1301",
+      "name": "Química Orgánica",
+      "credits": 3,
+      "prereq": [
+        "QUIM-1103",
+        "QUIM-1104"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Ciencias Básicas"
+      ]
+    },
+    {
+      "code": "QUIM-1302",
+      "name": "Laboratorio de Química Orgánica",
+      "credits": 1,
+      "prereq": [
+        "QUIM-1104"
+      ],
+      "coreq": [
+        "QUIM-1301"
+      ],
+      "semester": 2,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Ciencias Básicas"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "Ciclo Básico Uniandino Curso 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "MEDI-1103",
+      "name": "Ética Médica y Profesionalismo I",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Duración: 8 semanas.",
+      "category": [
+        "Comunicación, Desarrollo Humano y Profesionalismo"
+      ]
+    },
+    {
+      "code": "MEDI-1104",
+      "name": "Principios del Desarrollo Humano",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Duración: 8 semanas.",
+      "category": [
+        "Comunicación, Desarrollo Humano y Profesionalismo"
+      ]
+    },
+    {
+      "code": "MEDI-1221",
+      "name": "Neuroanatomía",
+      "credits": 1,
+      "prereq": [
+        "MEDI-1222",
+        "MEDI-1208",
+        "MEDI-1209"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Ciencias Biomédicas"
+      ]
+    },
+    {
+      "code": "MEDI-1224",
+      "name": "Biomedicina Molecular",
+      "credits": 3,
+      "prereq": [
+        "MBIO-2310"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Duración: 4 semanas.",
+      "category": [
+        "Ciencias Básicas"
+      ]
+    },
+    {
+      "code": "MEDI-1225",
+      "name": "Fisiología",
+      "credits": 5,
+      "prereq": [
+        "MEDI-1209",
+        "MEDI-1222",
+        "MEDI-1208"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Ciencias Biomédicas"
+      ]
+    },
+    {
+      "code": "MEDI-1226",
+      "name": "Bioquímica",
+      "credits": 5,
+      "prereq": [
+        "QUIM-1301",
+        "QUIM-1302"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Ciencias Biomédicas"
+      ]
+    },
+    {
+      "code": "MEDI-1227",
+      "name": "Anatomía II",
+      "credits": 3,
+      "prereq": [
+        "MEDI-1208",
+        "MEDI-1222",
+        "MEDI-1209"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Ciencias Biomédicas"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Parte del requisito de idioma extranjero, obligatorio para todo pregrado. Debe cumplirse antes de iniciar el quinto semestre: aquí es prerrequisito de Semiología I, Medicina Interna, Pediatría y de todos los internados obligatorios.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "Ciclo Básico Uniandino Curso 3",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "MBIO-2502",
+      "name": "Microbiología Médica - Teoría",
+      "credits": 2,
+      "prereq": [
+        "MEDI-1224",
+        "MBIO-2104",
+        "MBIO-2310"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Ciencias Biomédicas"
+      ]
+    },
+    {
+      "code": "MBIO-2502L",
+      "name": "Microbiología Médica - Laboratorio",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [
+        "MBIO-2502"
+      ],
+      "semester": 4,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Ciencias Biomédicas"
+      ]
+    },
+    {
+      "code": "MEDI-1105",
+      "name": "Epidemiología",
+      "credits": 2,
+      "prereq": [
+        "MATE-1741"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Gestión del Conocimiento e Investigación"
+      ]
+    },
+    {
+      "code": "MEDI-1106",
+      "name": "Medicina Social",
+      "credits": 2,
+      "prereq": [
+        "MEDI-1102",
+        "MEDI-1103",
+        "MEDI-1104"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Comunicación, Desarrollo Humano y Profesionalismo"
+      ]
+    },
+    {
+      "code": "MEDI-1216",
+      "name": "Patología",
+      "credits": 4,
+      "prereq": [
+        "MEDI-1225",
+        "MEDI-1226",
+        "MEDI-1221",
+        "MEDI-1227"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Ciencias Biomédicas"
+      ]
+    },
+    {
+      "code": "MEDI-1228",
+      "name": "Farmacología",
+      "credits": 5,
+      "prereq": [
+        "MEDI-1221",
+        "MEDI-1226",
+        "MEDI-1225",
+        "MEDI-1227"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Ciencias Biomédicas"
+      ]
+    },
+    {
+      "code": "MEDI-2301",
+      "name": "Parasitología Médica",
+      "credits": 2,
+      "prereq": [
+        "MEDI-1227",
+        "MEDI-1221",
+        "MEDI-1226",
+        "MEDI-1225"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Ciencias Biomédicas"
+      ]
+    },
+    {
+      "code": "MEDI-1212",
+      "name": "Inmunología",
+      "credits": 2,
+      "prereq": [
+        "CCOM-1100",
+        "MEDI-1227",
+        "MEDI-1221",
+        "MEDI-1226",
+        "MEDI-1208",
+        "MEDI-1225",
+        "MBIO-2310"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Ciencias Biomédicas"
+      ]
+    },
+    {
+      "code": "MEDI-2107",
+      "name": "Elementos de Decisión Clínica I",
+      "credits": 2,
+      "prereq": [
+        "MEDI-1105",
+        "FISI-1210"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Gestión del Conocimiento e Investigación"
+      ]
+    },
+    {
+      "code": "MEDI-2111",
+      "name": "Semiología I y Atención Primaria a la Comunidad",
+      "credits": 2,
+      "prereq": [
+        "MEDI-1216",
+        "MEDI-1228",
+        "MBIO-2502",
+        "MEDI-2301",
+        "MEDI-1105",
+        "MEDI-1106",
+        "FISI-1210",
+        "CCOM-1100",
+        "REQ-INGLES",
+        "MEDI-1226"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-2303",
+      "name": "Sistema Cardiovascular",
+      "credits": 4,
+      "prereq": [
+        "FISI-1210",
+        "MEDI-2301",
+        "MEDI-1226",
+        "MBIO-2502",
+        "MEDI-1106",
+        "MEDI-1105",
+        "MEDI-1228",
+        "MEDI-1216"
+      ],
+      "coreq": [
+        "MEDI-2111"
+      ],
+      "semester": 5,
+      "description": "Duración: 7 semanas.",
+      "category": [
+        "Sistemas Integradores"
+      ]
+    },
+    {
+      "code": "MEDI-2305",
+      "name": "Sistema Endocrinológico",
+      "credits": 4,
+      "prereq": [
+        "FISI-1210",
+        "MEDI-2301",
+        "MEDI-1226",
+        "MBIO-2502",
+        "MEDI-1106",
+        "MEDI-1105",
+        "MEDI-1228",
+        "MEDI-1216"
+      ],
+      "coreq": [
+        "MEDI-2111"
+      ],
+      "semester": 5,
+      "description": "Duración: 4 semanas.",
+      "category": [
+        "Sistemas Integradores"
+      ]
+    },
+    {
+      "code": "MEDI-2306",
+      "name": "Sistema Respiratorio",
+      "credits": 4,
+      "prereq": [
+        "FISI-1210",
+        "MEDI-2301",
+        "MEDI-1226",
+        "MBIO-2502",
+        "MEDI-1106",
+        "MEDI-1105",
+        "MEDI-1228",
+        "MEDI-1216"
+      ],
+      "coreq": [
+        "MEDI-2111"
+      ],
+      "semester": 5,
+      "description": "Duración: 5 semanas.",
+      "category": [
+        "Sistemas Integradores"
+      ]
+    },
+    {
+      "code": "MEDI-2308",
+      "name": "Sistema Gastrointestinal y Nutrición",
+      "credits": 4,
+      "prereq": [
+        "FISI-1210",
+        "MEDI-2301",
+        "MEDI-1105",
+        "MEDI-1106",
+        "MEDI-1226",
+        "MEDI-1228",
+        "MEDI-1216",
+        "MBIO-2502L",
+        "MBIO-2502"
+      ],
+      "coreq": [
+        "MEDI-2111"
+      ],
+      "semester": 5,
+      "description": "Duración: 5 semanas.",
+      "category": [
+        "Sistemas Integradores"
+      ]
+    },
+    {
+      "code": "MEDI-2310",
+      "name": "Sistema Urinario y Renal",
+      "credits": 4,
+      "prereq": [
+        "MEDI-1105",
+        "MEDI-1106",
+        "MEDI-1216",
+        "MEDI-1228",
+        "MBIO-2502",
+        "MBIO-2502L",
+        "MEDI-2301",
+        "FISI-1210"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Duración: 4 semanas.",
+      "category": [
+        "Sistemas Integradores"
+      ]
+    },
+    {
+      "code": "MEDI-2109",
+      "name": "Elementos de Decisión Clínica II",
+      "credits": 2,
+      "prereq": [
+        "MEDI-2107"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Gestión del Conocimiento e Investigación"
+      ]
+    },
+    {
+      "code": "MEDI-2112",
+      "name": "Semiología II y Atención Primaria a la Comunidad",
+      "credits": 2,
+      "prereq": [
+        "MEDI-2111"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-2300",
+      "name": "Genética Médica",
+      "credits": 3,
+      "prereq": [
+        "MBIO-2310"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Ciencias Biomédicas"
+      ]
+    },
+    {
+      "code": "MEDI-2304",
+      "name": "Sistema Hematopoyético y Neoplasias",
+      "credits": 3,
+      "prereq": [
+        "FISI-1210",
+        "MEDI-1212",
+        "MEDI-2111",
+        "MEDI-2303",
+        "MEDI-2305",
+        "MEDI-2308",
+        "MEDI-2306",
+        "MEDI-2310"
+      ],
+      "coreq": [
+        "MEDI-2112",
+        "MEDI-2307",
+        "MEDI-2311",
+        "MEDI-2309",
+        "MEDI-2312",
+        "MEDI-2313"
+      ],
+      "semester": 6,
+      "description": "Duración: 4 semanas.",
+      "category": [
+        "Sistemas Integradores"
+      ]
+    },
+    {
+      "code": "MEDI-2307",
+      "name": "Sistema Comportamental y Psiquiatría",
+      "credits": 4,
+      "prereq": [
+        "MEDI-2111",
+        "MEDI-1212",
+        "FISI-1210",
+        "MEDI-2303",
+        "MEDI-2305",
+        "MEDI-2308",
+        "MEDI-2306",
+        "MEDI-2310"
+      ],
+      "coreq": [
+        "MEDI-2112",
+        "MEDI-2304",
+        "MEDI-2311",
+        "MEDI-2309",
+        "MEDI-2312",
+        "MEDI-2313"
+      ],
+      "semester": 6,
+      "description": "Duración: 4 semanas.",
+      "category": [
+        "Sistemas Integradores"
+      ]
+    },
+    {
+      "code": "MEDI-2309",
+      "name": "Sistema Nervioso",
+      "credits": 4,
+      "prereq": [
+        "MEDI-2111",
+        "MEDI-1212",
+        "MEDI-2303",
+        "MEDI-2305",
+        "MEDI-2308",
+        "MEDI-2306",
+        "MEDI-2310",
+        "FISI-1210"
+      ],
+      "coreq": [
+        "MEDI-2112",
+        "MEDI-2307",
+        "MEDI-2304",
+        "MEDI-2311",
+        "MEDI-2312",
+        "MEDI-2313"
+      ],
+      "semester": 6,
+      "description": "Duración: 7 semanas.",
+      "category": [
+        "Sistemas Integradores"
+      ]
+    },
+    {
+      "code": "MEDI-2311",
+      "name": "Sistema Mucocutáneo",
+      "credits": 3,
+      "prereq": [
+        "MEDI-2111",
+        "MEDI-1212",
+        "MEDI-2303",
+        "MEDI-2305",
+        "MEDI-2308",
+        "MEDI-2306",
+        "MEDI-2310",
+        "FISI-1210"
+      ],
+      "coreq": [
+        "MEDI-2112",
+        "MEDI-2307",
+        "MEDI-2304",
+        "MEDI-2309",
+        "MEDI-2312",
+        "MEDI-2313"
+      ],
+      "semester": 6,
+      "description": "Duración: 1 semanas.",
+      "category": [
+        "Sistemas Integradores"
+      ]
+    },
+    {
+      "code": "MEDI-2312",
+      "name": "Sistema Osteomuscular",
+      "credits": 3,
+      "prereq": [
+        "MEDI-2111",
+        "MEDI-1212",
+        "MEDI-2303",
+        "MEDI-2305",
+        "MEDI-2308",
+        "MEDI-2306",
+        "MEDI-2310",
+        "FISI-1210"
+      ],
+      "coreq": [
+        "MEDI-2112",
+        "MEDI-2307",
+        "MEDI-2304",
+        "MEDI-2311",
+        "MEDI-2309",
+        "MEDI-2313"
+      ],
+      "semester": 6,
+      "description": "Duración: 1 semanas.",
+      "category": [
+        "Sistemas Integradores"
+      ]
+    },
+    {
+      "code": "MEDI-2313",
+      "name": "Sistema Reproductivo",
+      "credits": 3,
+      "prereq": [
+        "MEDI-2111",
+        "MEDI-1212",
+        "MEDI-2303",
+        "MEDI-2305",
+        "MEDI-2308",
+        "MEDI-2306",
+        "MEDI-2310",
+        "FISI-1210"
+      ],
+      "coreq": [
+        "MEDI-2112",
+        "MEDI-2307",
+        "MEDI-2304",
+        "MEDI-2311",
+        "MEDI-2309",
+        "MEDI-2312"
+      ],
+      "semester": 6,
+      "description": "Duración: 2 semanas.",
+      "category": [
+        "Sistemas Integradores"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "Ciclo Básico Uniandino Curso 4",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "MEDI-3111",
+      "name": "Sistemas de Salud I",
+      "credits": 3,
+      "prereq": [
+        "MEDI-2109"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Salud Pública"
+      ]
+    },
+    {
+      "code": "MEDI-3406",
+      "name": "Medicina Interna",
+      "credits": 6,
+      "prereq": [
+        "CCOM-1100",
+        "REQ-INGLES",
+        "MEDI-2303",
+        "MEDI-2305",
+        "MEDI-2307",
+        "MEDI-2304",
+        "MEDI-2311",
+        "MEDI-2309",
+        "MEDI-2312",
+        "MEDI-2313"
+      ],
+      "coreq": [
+        "MEDI-3407"
+      ],
+      "semester": 7,
+      "description": "Duración: 8 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-3407",
+      "name": "Pediatría",
+      "credits": 6,
+      "prereq": [
+        "CCOM-1100",
+        "REQ-INGLES",
+        "MEDI-2303",
+        "MEDI-2305",
+        "MEDI-2307",
+        "MEDI-2304",
+        "MEDI-2311",
+        "MEDI-2309",
+        "MEDI-2312",
+        "MEDI-2313"
+      ],
+      "coreq": [
+        "MEDI-3406"
+      ],
+      "semester": 7,
+      "description": "Duración: 8 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "Ciclo Básico Uniandino Curso 5",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "MEDI-3112",
+      "name": "Sistemas de Salud II",
+      "credits": 3,
+      "prereq": [
+        "MEDI-3111"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Salud Pública"
+      ]
+    },
+    {
+      "code": "MEDI-3410",
+      "name": "Anestesiología",
+      "credits": 1,
+      "prereq": [
+        "MEDI-3407",
+        "MEDI-3406"
+      ],
+      "coreq": [
+        "MEDI-3412",
+        "MEDI-3413",
+        "MEDI-3448",
+        "MEDI-3411"
+      ],
+      "semester": 8,
+      "description": "Duración: 2 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-3411",
+      "name": "Cirugía",
+      "credits": 6,
+      "prereq": [
+        "MEDI-3407",
+        "MEDI-3406"
+      ],
+      "coreq": [
+        "MEDI-3410",
+        "MEDI-3412",
+        "MEDI-3413",
+        "MEDI-3448"
+      ],
+      "semester": 8,
+      "description": "Duración: 10 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-3412",
+      "name": "Oftalmología",
+      "credits": 1,
+      "prereq": [
+        "MEDI-3406",
+        "MEDI-3407"
+      ],
+      "coreq": [
+        "MEDI-3413",
+        "MEDI-3448",
+        "MEDI-3411",
+        "MEDI-3410"
+      ],
+      "semester": 8,
+      "description": "Duración: 2 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-3413",
+      "name": "Ortopedia",
+      "credits": 2,
+      "prereq": [
+        "MEDI-3407",
+        "MEDI-3406"
+      ],
+      "coreq": [
+        "MEDI-3448",
+        "MEDI-3411",
+        "MEDI-3410",
+        "MEDI-3412"
+      ],
+      "semester": 8,
+      "description": "Duración: 4 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-3448",
+      "name": "Otorrinolaringología",
+      "credits": 1,
+      "prereq": [
+        "MEDI-3407",
+        "MEDI-3406"
+      ],
+      "coreq": [
+        "MEDI-3411",
+        "MEDI-3410",
+        "MEDI-3412",
+        "MEDI-3413"
+      ],
+      "semester": 8,
+      "description": "Duración: 2 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "CLE-1",
+      "name": "Curso de Libre Elección I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 9,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "MEDI-3113",
+      "name": "Habilidades de Comunicación II",
+      "credits": 2,
+      "prereq": [
+        "MEDI-3112"
+      ],
+      "coreq": [],
+      "semester": 9,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Comunicación, Desarrollo Humano y Profesionalismo"
+      ]
+    },
+    {
+      "code": "MEDI-3416",
+      "name": "Ginecología y Obstetricia",
+      "credits": 6,
+      "prereq": [
+        "MEDI-3411",
+        "MEDI-3410",
+        "MEDI-3412",
+        "MEDI-3413",
+        "MEDI-3448"
+      ],
+      "coreq": [
+        "MEDI-3418",
+        "MEDI-3417",
+        "MEDI-3447",
+        "MEDI-3446"
+      ],
+      "semester": 9,
+      "description": "Duración: 10 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-3417",
+      "name": "Medicina Legal y Ciencia Forense",
+      "credits": 2,
+      "prereq": [
+        "MEDI-3411",
+        "MEDI-3410",
+        "MEDI-3412",
+        "MEDI-3413",
+        "MEDI-3448"
+      ],
+      "coreq": [
+        "MEDI-3447",
+        "MEDI-3446",
+        "MEDI-3416",
+        "MEDI-3418"
+      ],
+      "semester": 9,
+      "description": "Duración: 5 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-3418",
+      "name": "Reanimación Básica y Avanzada",
+      "credits": 1,
+      "prereq": [
+        "MEDI-3411",
+        "MEDI-3410",
+        "MEDI-3412",
+        "MEDI-3413",
+        "MEDI-3448"
+      ],
+      "coreq": [
+        "MEDI-3416",
+        "MEDI-3446",
+        "MEDI-3447",
+        "MEDI-3417"
+      ],
+      "semester": 9,
+      "description": "Duración: 2 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-3422",
+      "name": "Proyecto de Grado I",
+      "credits": 2,
+      "prereq": [
+        "MEDI-3112"
+      ],
+      "coreq": [],
+      "semester": 9,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Gestión del Conocimiento e Investigación"
+      ]
+    },
+    {
+      "code": "MEDI-3446",
+      "name": "Oncología",
+      "credits": 1,
+      "prereq": [
+        "MEDI-3411",
+        "MEDI-3410",
+        "MEDI-3412",
+        "MEDI-3413",
+        "MEDI-3448"
+      ],
+      "coreq": [
+        "MEDI-3416",
+        "MEDI-3418",
+        "MEDI-3447",
+        "MEDI-3417"
+      ],
+      "semester": 9,
+      "description": "Duración: 1 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-3447",
+      "name": "Urología",
+      "credits": 1,
+      "prereq": [
+        "MEDI-3411",
+        "MEDI-3410",
+        "MEDI-3412",
+        "MEDI-3413",
+        "MEDI-3448"
+      ],
+      "coreq": [
+        "MEDI-3446",
+        "MEDI-3416",
+        "MEDI-3418",
+        "MEDI-3417"
+      ],
+      "semester": 9,
+      "description": "Duración: 2 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-3502",
+      "name": "Módulo Selectivo I",
+      "credits": 2,
+      "prereq": [
+        "MEDI-3411",
+        "MEDI-3410",
+        "MEDI-3412",
+        "MEDI-3413",
+        "MEDI-3448"
+      ],
+      "coreq": [
+        "MEDI-3416"
+      ],
+      "semester": 9,
+      "description": "El sitio lista cinco opciones de 2 créditos: MEDI-3500 Administrativo, MEDI-3501 Atención Primaria, MEDI-3502 Hospitalario Clínico, MEDI-3503 Investigación y MEDI-3504 Salud Pública. Duración: 16 semanas.",
+      "category": [
+        "Electivas Profesionales"
+      ]
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito Dominio de Lengua Extranjera",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 9,
+      "description": "Parte del requisito de idioma extranjero, obligatorio para todo pregrado: demostrar dominio de una lengua extranjera en comprensión y en expresión oral y escrita. Es prerrequisito de todos los internados.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    },
+    {
+      "code": "CLE-2",
+      "name": "Curso de Libre Elección II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 10,
+      "description": "Duración: 16 semanas.",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "MEDI-3114",
+      "name": "Ética Médica y Profesional II",
+      "credits": 1,
+      "prereq": [
+        "MEDI-3113"
+      ],
+      "coreq": [],
+      "semester": 10,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Comunicación, Desarrollo Humano y Profesionalismo"
+      ]
+    },
+    {
+      "code": "MEDI-3423",
+      "name": "Medicina Física y Rehabilitación",
+      "credits": 1,
+      "prereq": [
+        "MEDI-3502",
+        "MEDI-3417",
+        "MEDI-3447",
+        "MEDI-3446",
+        "MEDI-3416"
+      ],
+      "coreq": [
+        "MEDI-3443",
+        "MEDI-3424",
+        "MEDI-3427",
+        "MEDI-3425"
+      ],
+      "semester": 10,
+      "description": "Duración: 2 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-3424",
+      "name": "Neurología",
+      "credits": 2,
+      "prereq": [
+        "MEDI-3502",
+        "MEDI-3417",
+        "MEDI-3447",
+        "MEDI-3446",
+        "MEDI-3416"
+      ],
+      "coreq": [
+        "MEDI-3427",
+        "MEDI-3425",
+        "MEDI-3423",
+        "MEDI-3443"
+      ],
+      "semester": 10,
+      "description": "Duración: 4 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-3425",
+      "name": "Psiquiatría",
+      "credits": 1,
+      "prereq": [
+        "MEDI-3502",
+        "MEDI-3417",
+        "MEDI-3447",
+        "MEDI-3446",
+        "MEDI-3416"
+      ],
+      "coreq": [
+        "MEDI-3423",
+        "MEDI-3443",
+        "MEDI-3424",
+        "MEDI-3427"
+      ],
+      "semester": 10,
+      "description": "Duración: 2 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-3426",
+      "name": "Comportamiento Humano: Toxicología y Sexualidad",
+      "credits": 1,
+      "prereq": [
+        "MEDI-3502",
+        "MEDI-3417",
+        "MEDI-3447",
+        "MEDI-3446",
+        "MEDI-3416"
+      ],
+      "coreq": [],
+      "semester": 10,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Comunicación, Desarrollo Humano y Profesionalismo"
+      ]
+    },
+    {
+      "code": "MEDI-3427",
+      "name": "Urgencias",
+      "credits": 1,
+      "prereq": [
+        "MEDI-3502",
+        "MEDI-3417",
+        "MEDI-3447",
+        "MEDI-3446",
+        "MEDI-3416"
+      ],
+      "coreq": [
+        "MEDI-3424",
+        "MEDI-3425",
+        "MEDI-3423",
+        "MEDI-3443"
+      ],
+      "semester": 10,
+      "description": "Duración: 2 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-3430",
+      "name": "Proyecto de Grado II",
+      "credits": 2,
+      "prereq": [
+        "MEDI-3422"
+      ],
+      "coreq": [],
+      "semester": 10,
+      "description": "Duración: 20 semanas.",
+      "category": [
+        "Gestión del Conocimiento e Investigación"
+      ]
+    },
+    {
+      "code": "MEDI-3443",
+      "name": "PALS / Reanimación Pediátrica",
+      "credits": 1,
+      "prereq": [
+        "MEDI-3418"
+      ],
+      "coreq": [
+        "MEDI-3423",
+        "MEDI-3425",
+        "MEDI-3427",
+        "MEDI-3424"
+      ],
+      "semester": 10,
+      "description": "Duración: 2 semanas.",
+      "category": [
+        "Cursos de Práctica Clínica"
+      ]
+    },
+    {
+      "code": "MEDI-3517",
+      "name": "Módulo Selectivo II",
+      "credits": 3,
+      "prereq": [
+        "MEDI-3502",
+        "MEDI-3417",
+        "MEDI-3447",
+        "MEDI-3446",
+        "MEDI-3416"
+      ],
+      "coreq": [
+        "MEDI-3424",
+        "MEDI-3427"
+      ],
+      "semester": 10,
+      "description": "El sitio lista cinco opciones de 3 créditos: MEDI-3515 Administrativo, MEDI-3516 Atención Primaria, MEDI-3517 Hospitalario Clínico, MEDI-3518 Investigación y MEDI-3519 Salud Pública. Duración: 10 semanas.",
+      "category": [
+        "Electivas Profesionales"
+      ]
+    },
+    {
+      "code": "MEDI-3436",
+      "name": "Internado Obligatorio - Anestesia",
+      "credits": 3,
+      "prereq": [
+        "CCOM-1100",
+        "REQ-INGLES",
+        "REQ-LENGUA2",
+        "CBCC-1177",
+        "CBUH-XXXX",
+        "CBUT-XXXX",
+        "CBU-LIBRE-1",
+        "CBU-LIBRE-2",
+        "CLE-1",
+        "CLE-2",
+        "MEDI-3430",
+        "MEDI-3517",
+        "MEDI-3424",
+        "MEDI-3427",
+        "MEDI-3425",
+        "MEDI-3423",
+        "MEDI-3443",
+        "MEDI-3114",
+        "MEDI-3426"
+      ],
+      "coreq": [],
+      "semester": 11,
+      "description": "Duración: 24 semanas.",
+      "category": [
+        "Internado Obligatorio"
+      ]
+    },
+    {
+      "code": "MEDI-3437",
+      "name": "Internado Obligatorio - Cirugía General",
+      "credits": 4,
+      "prereq": [
+        "CCOM-1100",
+        "REQ-INGLES",
+        "REQ-LENGUA2",
+        "CBCC-1177",
+        "CBUH-XXXX",
+        "CBUT-XXXX",
+        "CBU-LIBRE-1",
+        "CBU-LIBRE-2",
+        "CLE-1",
+        "CLE-2",
+        "MEDI-3430",
+        "MEDI-3517",
+        "MEDI-3424",
+        "MEDI-3427",
+        "MEDI-3425",
+        "MEDI-3423",
+        "MEDI-3443",
+        "MEDI-3114",
+        "MEDI-3426"
+      ],
+      "coreq": [],
+      "semester": 11,
+      "description": "Duración: 24 semanas.",
+      "category": [
+        "Internado Obligatorio"
+      ]
+    },
+    {
+      "code": "MEDI-3438",
+      "name": "Internado Obligatorio - Gineco Obstetricia",
+      "credits": 3,
+      "prereq": [
+        "CCOM-1100",
+        "REQ-INGLES",
+        "REQ-LENGUA2",
+        "CBCC-1177",
+        "CBUH-XXXX",
+        "CBUT-XXXX",
+        "CBU-LIBRE-1",
+        "CBU-LIBRE-2",
+        "CLE-1",
+        "CLE-2",
+        "MEDI-3430",
+        "MEDI-3517",
+        "MEDI-3424",
+        "MEDI-3427",
+        "MEDI-3425",
+        "MEDI-3423",
+        "MEDI-3443",
+        "MEDI-3114",
+        "MEDI-3426"
+      ],
+      "coreq": [],
+      "semester": 11,
+      "description": "Duración: 24 semanas.",
+      "category": [
+        "Internado Obligatorio"
+      ]
+    },
+    {
+      "code": "MEDI-3439",
+      "name": "Internado Obligatorio - Medicina Interna",
+      "credits": 4,
+      "prereq": [
+        "CCOM-1100",
+        "REQ-INGLES",
+        "REQ-LENGUA2",
+        "CBCC-1177",
+        "CBUH-XXXX",
+        "CBUT-XXXX",
+        "CBU-LIBRE-1",
+        "CBU-LIBRE-2",
+        "CLE-1",
+        "CLE-2",
+        "MEDI-3430",
+        "MEDI-3517",
+        "MEDI-3424",
+        "MEDI-3427",
+        "MEDI-3425",
+        "MEDI-3423",
+        "MEDI-3443",
+        "MEDI-3114",
+        "MEDI-3426"
+      ],
+      "coreq": [],
+      "semester": 11,
+      "description": "Duración: 24 semanas.",
+      "category": [
+        "Internado Obligatorio"
+      ]
+    },
+    {
+      "code": "MEDI-3440",
+      "name": "Internado Obligatorio - Pediatría",
+      "credits": 3,
+      "prereq": [
+        "CCOM-1100",
+        "REQ-INGLES",
+        "REQ-LENGUA2",
+        "CBCC-1177",
+        "CBUH-XXXX",
+        "CBUT-XXXX",
+        "CBU-LIBRE-1",
+        "CBU-LIBRE-2",
+        "CLE-1",
+        "CLE-2",
+        "MEDI-3430",
+        "MEDI-3517",
+        "MEDI-3424",
+        "MEDI-3427",
+        "MEDI-3425",
+        "MEDI-3423",
+        "MEDI-3443",
+        "MEDI-3114",
+        "MEDI-3426"
+      ],
+      "coreq": [],
+      "semester": 11,
+      "description": "Duración: 24 semanas.",
+      "category": [
+        "Internado Obligatorio"
+      ]
+    },
+    {
+      "code": "MEDI-3441",
+      "name": "Internado Obligatorio - Ortopedia",
+      "credits": 3,
+      "prereq": [
+        "CCOM-1100",
+        "REQ-INGLES",
+        "REQ-LENGUA2",
+        "CBCC-1177",
+        "CBUH-XXXX",
+        "CBUT-XXXX",
+        "CBU-LIBRE-1",
+        "CBU-LIBRE-2",
+        "CLE-1",
+        "CLE-2",
+        "MEDI-3430",
+        "MEDI-3517",
+        "MEDI-3424",
+        "MEDI-3427",
+        "MEDI-3425",
+        "MEDI-3423",
+        "MEDI-3443",
+        "MEDI-3114",
+        "MEDI-3426"
+      ],
+      "coreq": [],
+      "semester": 11,
+      "description": "Duración: 24 semanas.",
+      "category": [
+        "Internado Obligatorio"
+      ]
+    },
+    {
+      "code": "MEDI-3442",
+      "name": "Internado Obligatorio - Urgencias",
+      "credits": 3,
+      "prereq": [
+        "CCOM-1100",
+        "REQ-INGLES",
+        "REQ-LENGUA2",
+        "CBCC-1177",
+        "CBUH-XXXX",
+        "CBUT-XXXX",
+        "CBU-LIBRE-1",
+        "CBU-LIBRE-2",
+        "CLE-1",
+        "CLE-2",
+        "MEDI-3430",
+        "MEDI-3517",
+        "MEDI-3424",
+        "MEDI-3427",
+        "MEDI-3425",
+        "MEDI-3423",
+        "MEDI-3443",
+        "MEDI-3114",
+        "MEDI-3426"
+      ],
+      "coreq": [],
+      "semester": 11,
+      "description": "Duración: 24 semanas.",
+      "category": [
+        "Internado Obligatorio"
+      ]
+    },
+    {
+      "code": "MEDI-353X",
+      "name": "Internado Selectivo 1",
+      "credits": 8,
+      "prereq": [
+        "MEDI-3437",
+        "MEDI-3439",
+        "MEDI-3436",
+        "MEDI-3438",
+        "MEDI-3440",
+        "MEDI-3441",
+        "MEDI-3442",
+        "CLE-2",
+        "CLE-1",
+        "REQ-LENGUA2",
+        "CBU-LIBRE-2",
+        "CBU-LIBRE-1",
+        "CBUT-XXXX",
+        "CBUH-XXXX",
+        "CBCC-1177",
+        "CCOM-1100"
+      ],
+      "coreq": [
+        "MEDI-353XX",
+        "MEDI-354XX"
+      ],
+      "semester": 12,
+      "description": "Las opciones de 8 créditos son MEDI-3530 Administrativo, MEDI-3531 Atención Primaria, MEDI-3532 Hospitalario Clínico, MEDI-3533 Investigación y MEDI-3534 Salud Pública. Duración: 24 semanas.",
+      "category": [
+        "Internado Selectivo"
+      ]
+    },
+    {
+      "code": "MEDI-353XX",
+      "name": "Internado Selectivo 2",
+      "credits": 8,
+      "prereq": [
+        "MEDI-3437",
+        "MEDI-3439",
+        "MEDI-3436",
+        "MEDI-3438",
+        "MEDI-3440",
+        "MEDI-3441",
+        "MEDI-3442",
+        "CLE-2",
+        "CLE-1",
+        "REQ-LENGUA2",
+        "CBU-LIBRE-2",
+        "CBU-LIBRE-1",
+        "CBUT-XXXX",
+        "CBUH-XXXX",
+        "CBCC-1177",
+        "CCOM-1100"
+      ],
+      "coreq": [
+        "MEDI-353X",
+        "MEDI-354XX"
+      ],
+      "semester": 12,
+      "description": "Las opciones de 8 créditos son MEDI-3535 Administrativo, MEDI-3536 Atención Primaria, MEDI-3537 Hospitalario Clínico, MEDI-3538 Investigación y MEDI-3539 Salud Pública. Duración: 24 semanas.",
+      "category": [
+        "Internado Selectivo"
+      ]
+    },
+    {
+      "code": "MEDI-354XX",
+      "name": "Internado Selectivo 3",
+      "credits": 7,
+      "prereq": [
+        "MEDI-3437",
+        "MEDI-3439",
+        "MEDI-3436",
+        "MEDI-3438",
+        "MEDI-3440",
+        "MEDI-3441",
+        "MEDI-3442",
+        "CLE-2",
+        "CLE-1",
+        "REQ-LENGUA2",
+        "CBU-LIBRE-2",
+        "CBU-LIBRE-1",
+        "CBUT-XXXX",
+        "CBUH-XXXX",
+        "CBCC-1177",
+        "CCOM-1100"
+      ],
+      "coreq": [
+        "MEDI-353XX",
+        "MEDI-353X"
+      ],
+      "semester": 12,
+      "description": "Las opciones de 7 créditos son MEDI-3540 Administrativo, MEDI-3541 Atención Primaria, MEDI-3543 Investigación y MEDI-3544 Salud Pública, más la de Hospitalario Clínico, que el sitio deja sin código. Duración: 24 semanas.",
+      "category": [
+        "Internado Selectivo"
+      ]
+    }
+  ]
+}

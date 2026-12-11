@@ -1,0 +1,653 @@
+{
+  "courses": [
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, Comunicar y Colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "CISO-1303",
+      "name": "Naturaleza y Cultura",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "CISO-1405",
+      "name": "¿Cómo se conocen las ciencias sociales?",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "PSIC-FUND-1",
+      "name": "Procesos Fundamentales en Psicología I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "PSIC-FUND-PSICOBIO",
+      "name": "Fundamentos de Psicobiología",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "CISO-1304",
+      "name": "Individuo y Sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "CISO-1505",
+      "name": "Contextos en América Latina y Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Año Básico en Ciencias Sociales"
+      ]
+    },
+    {
+      "code": "PSIC-FUND-2",
+      "name": "Procesos Fundamentales en Psicología II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "PSIC-PROC-BAS-1",
+      "name": "Proceso Básico I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU 3",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "PSIC-NEUROANATOMIA",
+      "name": "Neuroanatomía Funcional",
+      "credits": 3,
+      "prereq": [
+        "PSIC-FUND-PSICOBIO"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "PSIC-PROC-BAS-2",
+      "name": "Proceso Básico II",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "PSIC-PROC-BAS-3",
+      "name": "Proceso Básico III",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU 4",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "PSIC-DISENO-1",
+      "name": "Diseño y Análisis I",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Prerrequisitos: Procesos Fundamentales en Psicología I o II, y haber cursado el segundo semestre.",
+      "category": [
+        "Fundamentación Metodológica"
+      ]
+    },
+    {
+      "code": "PSIC-NEURO-COGNITIVA",
+      "name": "Neurociencia Cognitiva y Comportamental",
+      "credits": 3,
+      "prereq": [
+        "PSIC-NEUROANATOMIA"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "PSIC-PROC-BAS-4",
+      "name": "Proceso Básico IV",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "PSIC-SOCIAL-EXP",
+      "name": "Psicología Social Experimental",
+      "credits": 3,
+      "prereq": [
+        "PSIC-FUND-2"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CLE-1",
+      "name": "Curso de libre elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "PSIC-DESARROLLO",
+      "name": "Desarrollo",
+      "credits": 3,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Prerrequisito: al menos dos procesos básicos, y el requisito de comprensión de lectura en inglés.",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "PSIC-DISENO-2",
+      "name": "Diseño y Análisis II",
+      "credits": 3,
+      "prereq": [
+        "PSIC-DISENO-1"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Fundamentación Metodológica"
+      ]
+    },
+    {
+      "code": "PSIC-ENTREVISTA",
+      "name": "Entrevista",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Fundamentación Metodológica"
+      ]
+    },
+    {
+      "code": "PSIC-PSICOMETRIA",
+      "name": "Psicometría",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Fundamentación Metodológica"
+      ]
+    },
+    {
+      "code": "PSIC-SOCIAL-CRITICA",
+      "name": "Psicología Social Crítica",
+      "credits": 3,
+      "prereq": [
+        "PSIC-FUND-1"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU 5",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CLE-2",
+      "name": "Curso de libre elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "PSIC-DISENO-3",
+      "name": "Diseño y Análisis III",
+      "credits": 3,
+      "prereq": [
+        "PSIC-DISENO-2"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Fundamentación Metodológica"
+      ]
+    },
+    {
+      "code": "PSIC-EVALUACION",
+      "name": "Evaluación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Fundamentación Metodológica"
+      ]
+    },
+    {
+      "code": "PSIC-PSICOPATOLOGIA",
+      "name": "Psicopatología",
+      "credits": 3,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Prerrequisito: al menos dos procesos básicos, y el requisito de comprensión de lectura en inglés.",
+      "category": [
+        "Fundamentación"
+      ]
+    },
+    {
+      "code": "PSIC-BIENESTAR",
+      "name": "Bienestar y Calidad de Vida",
+      "credits": 2,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Se cursa en la primera mitad del semestre (VIIA). Exige además haber cursado el cuarto semestre.",
+      "category": [
+        "Entrenamiento Profesional"
+      ]
+    },
+    {
+      "code": "PSIC-DISENO-P-SOCIALES",
+      "name": "Diseño de Proyectos Sociales",
+      "credits": 3,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [
+        "PSIC-PSICOPATOLOGIA",
+        "PSIC-DESARROLLO",
+        "PSIC-ETICA"
+      ],
+      "semester": 7,
+      "description": "Se cursa a lo largo de VIIA y VIIB. Exige además haber cursado el cuarto semestre.",
+      "category": [
+        "Entrenamiento Profesional"
+      ]
+    },
+    {
+      "code": "PSIC-ESPECI-AREA-1",
+      "name": "Especialización de Área",
+      "credits": 2,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Se cursa a lo largo de VIIA y VIIB. Exige además haber cursado el quinto semestre.",
+      "category": [
+        "Entrenamiento Profesional"
+      ]
+    },
+    {
+      "code": "PSIC-ETICA",
+      "name": "Ética",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Se cursa en la segunda mitad del semestre (VIIB).",
+      "category": [
+        "Entrenamiento Profesional"
+      ]
+    },
+    {
+      "code": "PSIC-HAB-CLINICAS",
+      "name": "Introducción a Habilidades Clínicas",
+      "credits": 2,
+      "prereq": [
+        "PSIC-PSICOMETRIA",
+        "PSIC-ENTREVISTA",
+        "REQ-INGLES"
+      ],
+      "coreq": [
+        "PSIC-EVALUACION",
+        "PSIC-PSICOPATOLOGIA",
+        "PSIC-DESARROLLO"
+      ],
+      "semester": 7,
+      "description": "Se cursa a lo largo de VIIA y VIIB. Exige además haber cursado el cuarto semestre.",
+      "category": [
+        "Entrenamiento Profesional"
+      ]
+    },
+    {
+      "code": "PSIC-INTRO-PROFESIONAL",
+      "name": "Introducción a la Psicología Profesional",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Se cursa en la primera mitad del semestre (VIIA).",
+      "category": [
+        "Entrenamiento Profesional"
+      ]
+    },
+    {
+      "code": "PSIC-TRABAJO-GRADO-1",
+      "name": "Trabajo de Grado I",
+      "credits": 3,
+      "prereq": [
+        "PSIC-DISENO-2",
+        "PSIC-DISENO-3",
+        "PSIC-PSICOMETRIA",
+        "PSIC-ENTREVISTA",
+        "REQ-INGLES"
+      ],
+      "coreq": [
+        "PSIC-EVALUACION"
+      ],
+      "semester": 7,
+      "description": "Se cursa a lo largo de VIIA y VIIB. Exige además haber cursado el quinto semestre. El plan divide el séptimo semestre en dos mitades, VIIA y VIIB, y el octavo en VIIIA y VIIIB.",
+      "category": [
+        "Opción de Grado"
+      ]
+    },
+    {
+      "code": "PSIC-ESPECI-AREA-2",
+      "name": "Especialización de Área",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Se cursa en la primera mitad del semestre (VIIIA).",
+      "category": [
+        "Entrenamiento Profesional"
+      ]
+    },
+    {
+      "code": "PSIC-HAB-PROFESIONALES",
+      "name": "Habilidades Profesionales",
+      "credits": 2,
+      "prereq": [
+        "REQ-INGLES"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "Se cursa en la segunda mitad del semestre (VIIIB). Exige además haber cursado el quinto semestre.",
+      "category": [
+        "Entrenamiento Profesional"
+      ]
+    },
+    {
+      "code": "PSIC-PRACTICA-1",
+      "name": "Práctica I",
+      "credits": 7,
+      "prereq": [
+        "PSIC-INTRO-PROFESIONAL",
+        "PSIC-HAB-CLINICAS"
+      ],
+      "coreq": [
+        "PSIC-ETICA",
+        "PSIC-SUPERVISION-1"
+      ],
+      "semester": 8,
+      "description": "Se cursa a lo largo de VIIIA y VIIIB.",
+      "category": [
+        "Entrenamiento Profesional"
+      ]
+    },
+    {
+      "code": "PSIC-SUPERVISION-1",
+      "name": "Seminario de Supervisión I",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [
+        "PSIC-PRACTICA-1"
+      ],
+      "semester": 8,
+      "description": "Se cursa en la segunda mitad del semestre (VIIIB).",
+      "category": [
+        "Entrenamiento Profesional"
+      ]
+    },
+    {
+      "code": "PSIC-TRABAJO-GRADO-2",
+      "name": "Trabajo de Grado II",
+      "credits": 3,
+      "prereq": [
+        "PSIC-TRABAJO-GRADO-1"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "Se cursa a lo largo de VIIIA y VIIIB.",
+      "category": [
+        "Opción de Grado"
+      ]
+    },
+    {
+      "code": "PSIC-PRACTICA-2",
+      "name": "Práctica II",
+      "credits": 7,
+      "prereq": [
+        "PSIC-PRACTICA-1",
+        "PSIC-SUPERVISION-1",
+        "REQ-INGLES"
+      ],
+      "coreq": [
+        "PSIC-SUPERVISION-2"
+      ],
+      "semester": 9,
+      "description": "",
+      "category": [
+        "Entrenamiento Profesional"
+      ]
+    },
+    {
+      "code": "PSIC-SUPERVISION-2",
+      "name": "Seminario de Supervisión II",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [
+        "PSIC-PRACTICA-2"
+      ],
+      "semester": 9,
+      "description": "",
+      "category": [
+        "Entrenamiento Profesional"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de comprensión de lectura en inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Requisitos"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de dominio de segunda lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Requisitos"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

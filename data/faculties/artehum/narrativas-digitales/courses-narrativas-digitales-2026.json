@@ -1,0 +1,617 @@
+{
+  "courses": [
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, Comunicar y Colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "NADI-1100",
+      "name": "Herramientas de Creación Digital",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "NADI-1101",
+      "name": "Taller Escritural 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "NADI-1401",
+      "name": "Taller Corporal 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "NADI-1601",
+      "name": "Medios y Poder",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Contextos - medios, sociedad y comunicación"
+      ]
+    },
+    {
+      "code": "NADI-1608",
+      "name": "La Comunicación",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Contextos - medios, sociedad y comunicación"
+      ]
+    },
+    {
+      "code": "NADI-INDU",
+      "name": "Capacitación ArteHum",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Requisito de inducción de la Facultad de Artes y Humanidades.",
+      "category": [
+        "Requisitos generales"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU - Común Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "NADI-1201",
+      "name": "Taller Sonoro 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "NADI-1301",
+      "name": "Taller Audiovisual 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "NADI-1501",
+      "name": "Taller Multimedia 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "NADI-1606",
+      "name": "Comunicación y Tecnología",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Contextos - medios, sociedad y comunicación"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU - Cultura, Arte y Humanidades",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "NADI-1603",
+      "name": "Narrativas Visuales",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Contextos - medios, sociedad y comunicación"
+      ]
+    },
+    {
+      "code": "NADI-2401",
+      "name": "Taller Corporal 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "NADI-CEL-1",
+      "name": "Curso Electivo en Lenguas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ]
+    },
+    {
+      "code": "NADI-MR",
+      "name": "Medios desde la Resistencia",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextos - medios, sociedad y comunicación"
+      ]
+    },
+    {
+      "code": "NADI-TE-2",
+      "name": "Taller Escritural 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU - Ciencia, Tecnología y Sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "NADI-1705",
+      "name": "Mercados y Creación Digital",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Contextos - redes, herramientas y tecnologías"
+      ]
+    },
+    {
+      "code": "NADI-2201",
+      "name": "Taller Sonoro 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "NADI-2301",
+      "name": "Taller Audiovisual 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "NADI-CC",
+      "name": "Comunicación y ciudadanías",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextos - medios, sociedad y comunicación"
+      ]
+    },
+    {
+      "code": "NADI-CEL-2",
+      "name": "Curso Electivo en Lenguas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU - Cualquiera de las dos áreas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CLE-1",
+      "name": "Curso de Libre Elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "NADI-1703",
+      "name": "Narración y Lenguajes Híbridos",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Contextos - redes, herramientas y tecnologías"
+      ]
+    },
+    {
+      "code": "NADI-2501",
+      "name": "Taller Multimedia 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "NADI-2704",
+      "name": "Brecha Digital",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Contextos - redes, herramientas y tecnologías"
+      ]
+    },
+    {
+      "code": "NADI-TEP-1",
+      "name": "Taller Electivo de Profundización 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU - Cualquiera de las dos áreas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Educación general"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "CLE-2",
+      "name": "Curso de Libre Elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "NADI-2702",
+      "name": "Datos y Representación",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Contextos - redes, herramientas y tecnologías"
+      ]
+    },
+    {
+      "code": "NADI-EAH-1",
+      "name": "Electiva ArteHum",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ]
+    },
+    {
+      "code": "NADI-NDCI",
+      "name": "NDCI",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Contextos - redes, herramientas y tecnologías"
+      ]
+    },
+    {
+      "code": "NADI-TEP-2",
+      "name": "Taller Electivo de Profundización 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "CLE-3",
+      "name": "Curso de Libre Elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "NADI-2706",
+      "name": "Lugares del Archivo",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Contextos - redes, herramientas y tecnologías"
+      ]
+    },
+    {
+      "code": "NADI-EAH-2",
+      "name": "Electiva ArteHum",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ]
+    },
+    {
+      "code": "NADI-ECP-1",
+      "name": "Electivo de Contextos de Profundización",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextos - redes, herramientas y tecnologías"
+      ]
+    },
+    {
+      "code": "NADI-ECP-2",
+      "name": "Electivo de Contextos de Profundización",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextos - redes, herramientas y tecnologías"
+      ]
+    },
+    {
+      "code": "NADI-TEP-3",
+      "name": "Taller Electivo de Profundización 3",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "CLE-4",
+      "name": "Curso de Libre Elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Cursos Electivos (ArteHum - CLEs)"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "NADI-3991",
+      "name": "Trabajo de Grado o Maestría",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Talleres"
+      ]
+    },
+    {
+      "code": "NADI-ECP-3",
+      "name": "Electivo de Contextos de Profundización",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextos - redes, herramientas y tecnologías"
+      ]
+    },
+    {
+      "code": "NADI-ECP-4",
+      "name": "Electivo de Contextos de Profundización",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Espacio electivo: la fuente dibuja un tipo de curso con una oferta variada de clases detrás.",
+      "category": [
+        "Contextos - redes, herramientas y tecnologías"
+      ]
+    },
+    {
+      "code": "NADI-SABERPRO",
+      "name": "Saber Pro",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Prueba de Estado, requisito de grado.",
+      "category": [
+        "Requisitos generales"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Requisitos generales"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de Dominio de Segunda Lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Requisitos generales"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

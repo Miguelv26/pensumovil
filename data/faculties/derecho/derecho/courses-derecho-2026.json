@@ -1,0 +1,626 @@
+{
+  "courses": [
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, Comunicar y Colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Educación General y Requisitos de Grado"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "DCHO-1101",
+      "name": "Proyectos 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Investigación Jurídica"
+      ]
+    },
+    {
+      "code": "DCHO-1201",
+      "name": "Sujeto, Norma y Sistema Jurídico",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Razonamiento Jurídico, Argumentación y Comunicación"
+      ]
+    },
+    {
+      "code": "DCHO-1202",
+      "name": "Estado, Poder y Justicia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Interdisciplinariedad"
+      ]
+    },
+    {
+      "code": "DCHO-1203",
+      "name": "Culturas Jurídicas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Visión Global e Intercultural"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU - Común Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Educación General y Requisitos de Grado"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "DCHO-1102",
+      "name": "Proyectos 2",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Investigación Jurídica"
+      ]
+    },
+    {
+      "code": "DCHO-1204",
+      "name": "Propiedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Razonamiento Jurídico, Argumentación y Comunicación"
+      ]
+    },
+    {
+      "code": "DCHO-1205",
+      "name": "Obligaciones",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Razonamiento Jurídico, Argumentación y Comunicación"
+      ]
+    },
+    {
+      "code": "DCHO-1206",
+      "name": "Constitucional: Derechos y Garantías",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Éticas y Ciudadanas"
+      ]
+    },
+    {
+      "code": "DCHO-1209",
+      "name": "Teoría y Gestión del Conflicto",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Gestión del Conflicto"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU - Cultura, Arte y Humanidades",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación General y Requisitos de Grado"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU - Ciencia, Tecnología y Sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Educación General y Requisitos de Grado"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "DCHO-1103",
+      "name": "Proyectos 3",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Investigación Jurídica"
+      ]
+    },
+    {
+      "code": "DCHO-1207",
+      "name": "Negocio Jurídico",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Razonamiento Jurídico, Argumentación y Comunicación"
+      ]
+    },
+    {
+      "code": "DCHO-1208",
+      "name": "Constitucional: Estructura del Estado y Hacienda Pública",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Razonamiento Jurídico, Argumentación y Comunicación"
+      ]
+    },
+    {
+      "code": "DCHO-1210",
+      "name": "Derecho Internacional Público",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Visión Global e Intercultural"
+      ]
+    },
+    {
+      "code": "DCHO-2101",
+      "name": "Litigios 1",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Gestión del Conflicto"
+      ]
+    },
+    {
+      "code": "DCHO-2201",
+      "name": "Contratos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Razonamiento Jurídico, Argumentación y Comunicación"
+      ]
+    },
+    {
+      "code": "DCHO-2202",
+      "name": "Gestión Pública y Derecho Administrativo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Razonamiento Jurídico, Argumentación y Comunicación"
+      ]
+    },
+    {
+      "code": "DCHO-2203",
+      "name": "Trabajo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Gestión del Conflicto"
+      ]
+    },
+    {
+      "code": "DCHO-2204",
+      "name": "Poder Punitivo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Interdisciplinariedad"
+      ]
+    },
+    {
+      "code": "DCHO-2209",
+      "name": "Seguridad Social",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Interdisciplinariedad"
+      ]
+    },
+    {
+      "code": "DCHO-2102",
+      "name": "Litigios 2",
+      "credits": 4,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Gestión del Conflicto"
+      ]
+    },
+    {
+      "code": "DCHO-2205",
+      "name": "Familias",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Razonamiento Jurídico, Argumentación y Comunicación"
+      ]
+    },
+    {
+      "code": "DCHO-2206",
+      "name": "Teoría del Delito",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Razonamiento Jurídico, Argumentación y Comunicación"
+      ]
+    },
+    {
+      "code": "DCHO-2207",
+      "name": "Responsabilidad y Daños",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Gestión del Conflicto"
+      ]
+    },
+    {
+      "code": "DCHO-2208",
+      "name": "Teoría Jurídica",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Interdisciplinariedad"
+      ]
+    },
+    {
+      "code": "DCHO-3202",
+      "name": "Política Social",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Interdisciplinariedad"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Educación General y Requisitos de Grado"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "CLE-1",
+      "name": "Curso de Libre Elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Educación General y Requisitos de Grado"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CLE-2",
+      "name": "Curso de Libre Elección",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Educación General y Requisitos de Grado"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "DCHO-3101",
+      "name": "Clínicas 1",
+      "credits": 6,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Gestión del Conflicto"
+      ]
+    },
+    {
+      "code": "DCHO-3201",
+      "name": "Delitos",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Razonamiento Jurídico, Argumentación y Comunicación"
+      ]
+    },
+    {
+      "code": "DCHO-32XX",
+      "name": "Derecho y Economía Política Global",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "El código aún no aparece en la oferta académica.",
+      "category": [
+        "Visión Global e Intercultural"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU - Cualquiera de las dos áreas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Educación General y Requisitos de Grado"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "DCHO-3102",
+      "name": "Clínicas 2",
+      "credits": 6,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Gestión del Conflicto"
+      ]
+    },
+    {
+      "code": "DCHO-3203",
+      "name": "Contratos Estatales",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Razonamiento Jurídico, Argumentación y Comunicación"
+      ]
+    },
+    {
+      "code": "DCHO-3204",
+      "name": "Sociedades",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Gestión del Conflicto"
+      ]
+    },
+    {
+      "code": "DCHO-3205",
+      "name": "Tributación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Interdisciplinariedad"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU - Cualquiera de las dos áreas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Educación General y Requisitos de Grado"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "DCHO-3103",
+      "name": "Clínicas 3",
+      "credits": 6,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Éticas y Ciudadanas"
+      ]
+    },
+    {
+      "code": "DCHO-3206",
+      "name": "Empresa, Consumo y Comercio Electrónico",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Interdisciplinariedad"
+      ]
+    },
+    {
+      "code": "DCHO-3207",
+      "name": "Justicia Ambiental",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Interdisciplinariedad"
+      ]
+    },
+    {
+      "code": "DCHO-3208",
+      "name": "Derecho y Tecnología",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Interdisciplinariedad"
+      ]
+    },
+    {
+      "code": "DCHO-3209",
+      "name": "Pluralismo Jurídico y Derecho Global",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Visión Global e Intercultural"
+      ]
+    },
+    {
+      "code": "DCHO-3104",
+      "name": "Clínicas 4",
+      "credits": 6,
+      "prereq": [],
+      "coreq": [],
+      "semester": 9,
+      "description": "",
+      "category": [
+        "Éticas y Ciudadanas"
+      ]
+    },
+    {
+      "code": "DCHO-BOLSA-FLEX",
+      "name": "Bolsa de Créditos Flexibles",
+      "credits": 12,
+      "prereq": [],
+      "coreq": [],
+      "semester": 9,
+      "description": "Bolsa de opciones de grado más facultativas, opciones académicas y dobles programas. La opción de grado hace parte de esta bolsa.",
+      "category": [
+        "Educación General y Requisitos de Grado"
+      ]
+    },
+    {
+      "code": "DCHO-OPCION-GRADO",
+      "name": "Opción de Grado",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 9,
+      "description": "Hace parte de la bolsa de créditos flexibles, por eso se registra con 0 créditos.",
+      "category": [
+        "Educación General y Requisitos de Grado"
+      ]
+    },
+    {
+      "code": "DCHO-SABERPRO",
+      "name": "Saber Pro",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 9,
+      "description": "Prueba de Estado, requisito de grado.",
+      "category": [
+        "Educación General y Requisitos de Grado"
+      ]
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de Dominio de Segunda Lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 9,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Educación General y Requisitos de Grado"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

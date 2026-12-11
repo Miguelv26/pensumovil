@@ -1,0 +1,618 @@
+{
+  "courses": [
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, Comunicar y Colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "ESCR-1101 valía 2 créditos en el modelo anterior; el curso de 3 créditos desde 2026-20 es CCOM-1100.",
+      "category": [
+        "Cursos de Formación Integral"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "FISI-1502",
+      "name": "Introducción a la Física",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Básico"
+      ]
+    },
+    {
+      "code": "FISI-1518",
+      "name": "Física 1",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [
+        "MATE-1203"
+      ],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Básico"
+      ]
+    },
+    {
+      "code": "ISIS-1221",
+      "name": "Introducción a la programación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Cursos Computacionales"
+      ]
+    },
+    {
+      "code": "MATE-1203",
+      "name": "Cálculo Diferencial",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Básico"
+      ]
+    },
+    {
+      "code": "CBCC-1177",
+      "name": "CBU - Común Colombia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Cursos de Formación Integral"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "CCDE-1101",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Cursos de Formación Integral"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "FCIE-1010",
+      "name": "Introducción a ciencias",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Básico"
+      ]
+    },
+    {
+      "code": "FISI-1528",
+      "name": "Física 2",
+      "credits": 3,
+      "prereq": [
+        "FISI-1518",
+        "MATE-1105",
+        "MATE-1214"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Básico"
+      ]
+    },
+    {
+      "code": "MATE-1105",
+      "name": "Álgebra Lineal 1",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Básico"
+      ]
+    },
+    {
+      "code": "MATE-1214",
+      "name": "Cálculo Integral y Ecs. Diferenciales",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Básico"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "CBU - Cultura, Arte y Humanidades",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Cursos de Formación Integral"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "CIEN-ELEB",
+      "name": "Electivo en ciencias básico",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Básico"
+      ]
+    },
+    {
+      "code": "FISI-1538",
+      "name": "Ondas y Fluidos",
+      "credits": 3,
+      "prereq": [
+        "FISI-1528",
+        "MATE-1207"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Básico"
+      ]
+    },
+    {
+      "code": "FISI-2526",
+      "name": "Métodos Computacionales 1",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1221"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Cursos Computacionales"
+      ]
+    },
+    {
+      "code": "MATE-1207",
+      "name": "Cálculo Vectorial",
+      "credits": 3,
+      "prereq": [
+        "MATE-1214",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Básico"
+      ]
+    },
+    {
+      "code": "QUIM-1101",
+      "name": "Química General",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "",
+      "category": [
+        "Cursos de Formación Integral"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "CBU - Ciencia, Tecnología y Sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Cursos de Formación Integral"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "CIEN-ELEA",
+      "name": "Electivo en ciencias avanzado",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Básico"
+      ]
+    },
+    {
+      "code": "FISI-1048",
+      "name": "Física Moderna",
+      "credits": 3,
+      "prereq": [
+        "FISI-1528",
+        "MATE-1207"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Básico"
+      ]
+    },
+    {
+      "code": "FISI-1549",
+      "name": "Laboratorio de Física Moderna",
+      "credits": 3,
+      "prereq": [
+        "FISI-1528"
+      ],
+      "coreq": [
+        "FISI-1048"
+      ],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Cursos Experimentales"
+      ]
+    },
+    {
+      "code": "FISI-1558",
+      "name": "Probabilidad",
+      "credits": 3,
+      "prereq": [
+        "MATE-1207"
+      ],
+      "coreq": [
+        "MATE-2301"
+      ],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Básico"
+      ]
+    },
+    {
+      "code": "MATE-2301",
+      "name": "Ecuaciones Diferenciales",
+      "credits": 3,
+      "prereq": [
+        "MATE-1207"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Básico"
+      ]
+    },
+    {
+      "code": "FISI-2507",
+      "name": "Métodos Matemáticos",
+      "credits": 3,
+      "prereq": [
+        "MATE-2301"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Avanzado"
+      ]
+    },
+    {
+      "code": "FISI-2528",
+      "name": "Métodos Computacionales 2",
+      "credits": 3,
+      "prereq": [
+        "FISI-2526"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Cursos Computacionales"
+      ]
+    },
+    {
+      "code": "FISI-2540",
+      "name": "Termodinámica",
+      "credits": 3,
+      "prereq": [
+        "FISI-1528",
+        "MATE-2301"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Avanzado"
+      ]
+    },
+    {
+      "code": "FISI-2560",
+      "name": "Electrónica para Ciencias",
+      "credits": 3,
+      "prereq": [
+        "FISI-1549",
+        "FISI-2526"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Cursos Experimentales"
+      ]
+    },
+    {
+      "code": "FISI-2605",
+      "name": "Mecánica",
+      "credits": 3,
+      "prereq": [
+        "FISI-1538",
+        "MATE-2301"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Avanzado"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-1",
+      "name": "CBU - Cualquier Área",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Cursos de Formación Integral"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "FISI-2551",
+      "name": "Laboratorio Intermedio",
+      "credits": 3,
+      "prereq": [
+        "FISI-2560"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Cursos Experimentales"
+      ]
+    },
+    {
+      "code": "FISI-2632",
+      "name": "Electromagnetismo 1",
+      "credits": 3,
+      "prereq": [
+        "MATE-2301",
+        "FISI-2507"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Avanzado"
+      ]
+    },
+    {
+      "code": "FISI-3515",
+      "name": "Mecánica Cuántica 1",
+      "credits": 3,
+      "prereq": [
+        "FISI-1048"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Avanzado"
+      ]
+    },
+    {
+      "code": "FISI-3540",
+      "name": "Física Estadística",
+      "credits": 3,
+      "prereq": [
+        "FISI-2540"
+      ],
+      "coreq": [
+        "FISI-3515"
+      ],
+      "semester": 6,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Avanzado"
+      ]
+    },
+    {
+      "code": "CBU-LIBRE-2",
+      "name": "CBU - Cualquier Área",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Cursos de Formación Integral"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "FISI-3020",
+      "name": "Mecánica Cuántica 2",
+      "credits": 3,
+      "prereq": [
+        "FISI-3515"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Avanzado"
+      ]
+    },
+    {
+      "code": "FISI-3434",
+      "name": "Electromagnetismo 2",
+      "credits": 3,
+      "prereq": [
+        "FISI-2632"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Ciclo Teórico Avanzado"
+      ]
+    },
+    {
+      "code": "FISI-3980",
+      "name": "Proyecto",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Ciclo Investigación y Profundización"
+      ]
+    },
+    {
+      "code": "FISI-ELEC-1",
+      "name": "Electiva en Física",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "",
+      "category": [
+        "Ciclo Investigación y Profundización"
+      ]
+    },
+    {
+      "code": "CLE-1",
+      "name": "Curso de libre elección (CLE)",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Cursos de Formación Integral"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CLE-2",
+      "name": "Curso de libre elección (CLE)",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Cursos de Formación Integral"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "FISI-3152",
+      "name": "Electivo de integración",
+      "credits": 3,
+      "prereq": [
+        "FISI-3515"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "La malla ofrece dos códigos para esta casilla: FISI-3152 o FISI-3760.",
+      "category": [
+        "Ciclo Teórico Avanzado"
+      ]
+    },
+    {
+      "code": "FISI-3999",
+      "name": "Proyecto Final",
+      "credits": 3,
+      "prereq": [
+        "FISI-3980"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Ciclo Investigación y Profundización"
+      ]
+    },
+    {
+      "code": "FISI-ELEC-2",
+      "name": "Electiva en Física",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "",
+      "category": [
+        "Ciclo Investigación y Profundización"
+      ]
+    },
+    {
+      "code": "REQ-INGLES",
+      "name": "Requisito de Lectura en Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. El requisito de lectura en inglés debe cumplirse antes de iniciar el quinto semestre.",
+      "category": [
+        "Cursos de Formación Integral"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "REQ-LENGUA2",
+      "name": "Requisito de Dominio de Segunda Lengua",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": null,
+      "description": "Requisito de idioma extranjero, obligatorio para todo pregrado. Consiste en demostrar el dominio de una lengua extranjera, en comprensión y en expresión oral y escrita.",
+      "category": [
+        "Cursos de Formación Integral"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    }
+  ]
+}

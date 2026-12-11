@@ -1,0 +1,760 @@
+{
+  "courses": [
+    {
+      "code": "ISIS-1001",
+      "name": "Introducción a la Ingeniería de Sistemas",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Introducir a los estudiantes a la carrera y a la vida universitaria, mostrándoles tanto las oportunidades que ofrece la carrera como las oportunidades que les ofrece la Universidad.",
+      "category": [
+        "Proyectos"
+      ]
+    },
+    {
+      "code": "ISIS-1221",
+      "name": "Introducción a la Programación",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Introducir a los estudiantes a la programación, partiendo de los conceptos más básicos como variables, condicionales, ciclos y otras estructuras de control para desarrollar habilidades básicas en diseño e implementación de algoritmos.",
+      "category": [
+        "Programación y Software"
+      ]
+    },
+    {
+      "code": "MATE-1201",
+      "name": "Precálculo",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Ingreso con Precálculo: reemplaza una de las Electivas Científicas.",
+      "category": [
+        "Complemento de Ingeniería"
+      ]
+    },
+    {
+      "code": "CCOM-1100",
+      "name": "Pensar, Comunicar y Colaborar",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Requisito de Español/Comunicación (reemplaza a Escritura Universitaria I y II desde 2026-20). No es un curso del CBU.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "generalEducationTag": "espanol-escritura"
+    },
+    {
+      "code": "DERE-1300",
+      "name": "Constitución y Democracia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 1,
+      "description": "Requisito de grado obligatorio para todo estudiante de pregrado, excepto Derecho. No es un curso del CBU.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "generalEducationTag": "constitucion-democracia"
+    },
+    {
+      "code": "ISIS-1107",
+      "name": "Fundamentos Matemáticos para Computación",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1221",
+        "MATE-1201"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "Desarrollar habilidades básicas de especificación y demostración, estudiando elementos de matemáticas estructurales y conceptos de lógica.",
+      "category": [
+        "Ciencias de la Computación"
+      ]
+    },
+    {
+      "code": "ISIS-1225",
+      "name": "Estructuras de datos y algoritmos",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1221",
+        "MATE-1201"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "Profundizar en el diseño y análisis de algoritmos, incluyendo el análisis de las complejidades espaciales y temporales, y estudiarlo en el contexto del diseño e implementación de estructuras de datos.",
+      "category": [
+        "Programación y Software"
+      ]
+    },
+    {
+      "code": "MATE-1203",
+      "name": "Cálculo Diferencial",
+      "credits": 3,
+      "prereq": [
+        "MATE-1201"
+      ],
+      "coreq": [],
+      "semester": 2,
+      "description": "Desarrollar las habilidades fundamentales del cálculo, desde las funciones hasta las integrales.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
+    },
+    {
+      "code": "CLE-1",
+      "name": "CURSO DE LIBRE ELECCION 1",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CLE-2",
+      "name": "CURSO DE LIBRE ELECCION 2",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CLE-3",
+      "name": "CURSO DE LIBRE ELECCION 3",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 2,
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CBUC-1101",
+      "name": "COL: Espacio, Tiempo, Diferencia",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "cbuArea": "Colombia",
+      "semester": 2,
+      "description": "Curso común obligatorio del área Colombia (CBUC) dentro del CBU nuevo (5 cursos, 15 créditos): Colombia, Cultura-Artes-Humanidades, Ciencia-Tecnología-Sociedad y dos de libre elección.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "generalEducationTag": "cbu-colombia"
+    },
+    {
+      "code": "CBU1-XXXX",
+      "name": "ELECTIVA CBU (libre elección)",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "cbuArea": "Define el Estudiante",
+      "semester": 2,
+      "description": "Uno de los dos cursos CBU de libre elección (cualquier área: Colombia, Cultura-Artes-Humanidades o Ciencia-Tecnología-Sociedad) del CBU nuevo (5 cursos, 15 créditos).",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    },
+    {
+      "code": "ISIS-1226",
+      "name": "Diseño y Programación Orientada a Objetos",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1225"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Desarrollar a través del estudio y la práctica, habilidades de diseño con base en el paradigma orientado a objetos.",
+      "category": [
+        "Programación y Software"
+      ]
+    },
+    {
+      "code": "ISIS-1511",
+      "name": "Fundamentos de Bases de Datos",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1225",
+        "CCOM-1100"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Introducir los principales conceptos relacionados con el modelo relacional y los sistemas manejadores de bases de datos, para que los estudiantes desarrollen habilidades relacionadas con el diseño de bases de datos relacionales y no relacionales.",
+      "category": [
+        "Datos"
+      ]
+    },
+    {
+      "code": "ISIS-1611",
+      "name": "Inteligencia Artificial",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1225",
+        "MATE-1203"
+      ],
+      "coreq": [
+        "CCOM-1100"
+      ],
+      "semester": 3,
+      "description": "Introducir a los estudiantes en el tema de la Inteligencia Artificial, presentando los principales conceptos y técnicas para que en cursos posteriores puedan profundizar en ellos.",
+      "category": [
+        "Inteligencia Artificial (IA)"
+      ]
+    },
+    {
+      "code": "MATE-1214",
+      "name": "Cálculo Integral y Ecuaciones Diferenciales",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Estudiar las técnicas básicas de integración en una variable y sus aplicaciones a problemas geométricos planteados en términos de curvas, e introducir al estudiante al tema de series infinitas y a las técnicas más básicas de solución de ecuaciones diferenciales.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
+    },
+    {
+      "code": "FISI-1418",
+      "name": "Física A (Electromagnetismo)",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203",
+        "ISIS-1221"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Introducir a los estudiantes en el contexto de los fenómenos relacionados con el electromagnetismo y aplicarlo específicamente en el contexto del diseño y construcción de circuitos.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
+    },
+    {
+      "code": "MATE-1105",
+      "name": "Álgebra Lineal",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203"
+      ],
+      "coreq": [],
+      "semester": 3,
+      "description": "Familiarizar a los estudiantes con las herramientas básicas de la materia (sistemas lineales, matrices, espacios vectoriales, valores y vectores propios, y transformaciones lineales), usadas en todas las ciencias y en las distintas ramas de ingeniería, y presentar estas herramientas de una forma matemáticamente rigurosa.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
+    },
+    {
+      "code": "RLEC",
+      "name": "Requisito Lectura Inglés",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 3,
+      "description": "Requisito de Lectura en inglés.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "generalEducationTag": "idioma-lectura-ingles"
+    },
+    {
+      "code": "ISIS-2111",
+      "name": "Elementos Esenciales de Lenguajes de Programación",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1107",
+        "ISIS-1226"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "En este curso se estudiarán los conceptos fundamentales de lenguajes y gramáticas, así como temas relacionados con la interpretación y compilación de programas. La teoría de lenguajes se aplicará especialmente a lenguajes de programación.",
+      "category": [
+        "Ciencias de la Computación"
+      ]
+    },
+    {
+      "code": "ISIS-2211",
+      "name": "Ingeniería de Software Moderna",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1226",
+        "ISIS-1511"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Introducir a los estudiantes en el ámbito de la ingeniería de software (SE), y permitirles que desarrollen habilidades básicas en algunas de las subáreas de la SE a través de un proyecto centrado en la construcción de software.",
+      "category": [
+        "Programación y Software"
+      ]
+    },
+    {
+      "code": "ISIS-1311",
+      "name": "Tecnologías e Infraestructura de Cómputo",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1226"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "El objetivo principal de este curso es entender los diferentes elementos que componen una plataforma de ejecución, desde los sistemas operativos hasta las técnicas basadas en virtualización, contenedores y cloud-computing.",
+      "category": [
+        "Infraestructura"
+      ]
+    },
+    {
+      "code": "IIND-2401",
+      "name": "Análisis de Decisión e Inversión",
+      "credits": 3,
+      "prereq": [
+        "MATE-1203",
+        "ISIS-1001"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "El curso busca desarrollar las habilidades y competencias necesarias para que el ingeniero aplique sus conocimientos en matemáticas y ciencias en la solución de problemas y contextualice un problema de ingeniería dentro del enfoque económico y/o financiero.",
+      "category": [
+        "Complemento de Ingeniería"
+      ]
+    },
+    {
+      "code": "MATE-1207",
+      "name": "Cálculo Vectorial",
+      "credits": 3,
+      "prereq": [
+        "MATE-1214",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Familiarizar a los estudiantes con los conceptos de campos escalares, campos vectoriales y en general funciones vectoriales, y aplicar los temas principales del cálculo infinitesimal en varias variables y sus teoremas más importantes.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
+    },
+    {
+      "code": "IIND-2106",
+      "name": "Probabilidad y Estadística",
+      "credits": 3,
+      "prereq": [
+        "MATE-1214",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 4,
+      "description": "Formar a los estudiantes en los conceptos básicos de probabilidad, y en el manejo y análisis de datos estadísticos, haciendo especial énfasis en desarrollar una mejor comprensión y utilización de los modelos no determinísticos en la solución de problemas de la vida real que comportan riesgo e incertidumbre.",
+      "category": [
+        "Complemento de Ingeniería"
+      ]
+    },
+    {
+      "code": "ISIS-2212",
+      "name": "Arquitecturas de Software Robustas",
+      "credits": 3,
+      "prereq": [
+        "ISIS-2211",
+        "ISIS-1511"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "En este curso se sigue profundizando en el tema de ingeniería de software, se empieza a hablar de arquitectura de software y se desarrollan proyectos más complejos, con requerimientos funcionales más avanzados y que necesitan de un desarrollo de habilidades más maduro.",
+      "category": [
+        "Programación y Software"
+      ]
+    },
+    {
+      "code": "ISIS-2311",
+      "name": "Redes y Servicios de Comunicaciones",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1311"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "En este curso se estudiarán los temas relacionados con redes de comunicaciones modernas, presentándolas desde el punto de vista de los servicios de comunicación que ofrecen.",
+      "category": [
+        "Infraestructura"
+      ]
+    },
+    {
+      "code": "ISIS-2411",
+      "name": "Ingeniería de Negocios Digitales",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1221",
+        "IIND-2401"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Entender la complejidad organizacional y tecnológica de las empresas, especialmente de aquellas basadas en negocios digitales, y generar habilidades y conocimientos para analizar y diseñar sus principales componentes.",
+      "category": [
+        "Negocios Digitales"
+      ]
+    },
+    {
+      "code": "ISIS-2611",
+      "name": "Aprendizaje de Máquina",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1511",
+        "IIND-2106"
+      ],
+      "coreq": [
+        "RLEC"
+      ],
+      "semester": 5,
+      "description": "Estudiar los principales algoritmos y técnicas para el aprendizaje de máquina, desde las perspectivas de los fundamentos matemáticos, de las técnicas de implementación y de su aplicación a problemas concretos.",
+      "category": [
+        "Inteligencia Artificial (IA)"
+      ]
+    },
+    {
+      "code": "ELEC-ING",
+      "name": "Electiva de Ingeniería",
+      "credits": 2,
+      "prereq": [],
+      "coreq": [],
+      "semester": 5,
+      "description": "Los cursos electivos en este espacio deben buscar el desarrollo de habilidades y competencias propias de la ingeniería.",
+      "category": [
+        "Complemento de Ingeniería"
+      ]
+    },
+    {
+      "code": "FISI-B",
+      "name": "Física B (Física para Computación Cuántica)",
+      "credits": 3,
+      "prereq": [
+        "FISI-1418",
+        "MATE-1105"
+      ],
+      "coreq": [],
+      "semester": 5,
+      "description": "Darle a los estudiantes una introducción a los principales conceptos físicos subyacentes a la computación cuántica para que cuando estudien ese campo entiendan cómo funcionan los computadores basados en esta tecnología.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ]
+    },
+    {
+      "code": "ISIS-2011",
+      "name": "Productos Digitales Innovadores",
+      "credits": 3,
+      "prereq": [
+        "ISIS-2211",
+        "ISIS-2411"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "En este curso se desarrollan proyectos con un alto componente de innovación, en contextos reales, buscando el desarrollo de habilidades de emprendimiento, innovación y prototipado, entre otros.",
+      "category": [
+        "Proyectos"
+      ]
+    },
+    {
+      "code": "ISIS-2112",
+      "name": "Diseño de Algoritmos",
+      "credits": 3,
+      "prereq": [
+        "ISIS-1107",
+        "ISIS-1226",
+        "IIND-2106"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Este es el curso en el que se estudia formalmente y en profundidad el diseño y análisis de algoritmos, incluyendo algoritmos clásicos y algoritmos modernos que incluyen aspectos estocásticos.",
+      "category": [
+        "Ciencias de la Computación"
+      ]
+    },
+    {
+      "code": "ISIS-2213",
+      "name": "Diseño de Aplicaciones Complejas",
+      "credits": 3,
+      "prereq": [
+        "ISIS-2212",
+        "ISIS-2311"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "En este tercer curso relacionado con la construcción de software se trabaja sobre requerimientos no funcionales mucho más complejos y se introducen problemáticas adicionales (distribución, despliegue, seguridad, entre otros).",
+      "category": [
+        "Programación y Software"
+      ]
+    },
+    {
+      "code": "ISIS-3311",
+      "name": "Ciberseguridad",
+      "credits": 3,
+      "prereq": [
+        "ISIS-2311",
+        "ISIS-1511",
+        "ISIS-2212",
+        "CCOM-1100",
+        "RLEC"
+      ],
+      "coreq": [],
+      "semester": 6,
+      "description": "Introducir a los estudiantes en la problemática de ciberseguridad desde múltiples perspectivas, y presentarle mecanismos, técnicas y prácticas para proteger la información y la infraestructura.",
+      "category": [
+        "Infraestructura"
+      ]
+    },
+    {
+      "code": "CBUH-XXXX",
+      "name": "ELECTIVA CBU - Cultura, Artes y Humanidades",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "cbuArea": "Cultura, Artes y Humanidades",
+      "semester": 6,
+      "description": "Curso del área Cultura, Artes y Humanidades (CBUH) del CBU nuevo (5 cursos, 15 créditos): Colombia, Cultura-Artes-Humanidades, Ciencia-Tecnología-Sociedad y dos de libre elección.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "generalEducationTag": "cbu-cultura-artes-humanidades"
+    },
+    {
+      "code": "ELEC-CIEN-2",
+      "name": "Electiva Científica 2",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "semester": 6,
+      "description": "Los cursos electivos en este espacio deben buscar el desarrollo de habilidades y competencias relacionadas con las ciencias básicas, naturales y la ingeniería. El curso MATE-1201 Precálculo es válido como electiva científica.",
+      "category": [
+        "Complemento de Ingeniería"
+      ]
+    },
+    {
+      "code": "ISIS-3211",
+      "name": "Fábricas de Software Globales",
+      "credits": 3,
+      "prereq": [
+        "ISIS-2213",
+        "ISIS-3311",
+        "CCOM-1100",
+        "RLEC"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Este curso tiene el objetivo de integrar el conocimiento desarrollado en todos los cursos anteriores, a través de un proyecto de gran alcance. El curso incluye una parte teórica para seguir profundizando en la ingeniería de software, y todo ese conocimiento se aplica en el proyecto del curso.",
+      "category": [
+        "Programación y Software"
+      ]
+    },
+    {
+      "code": "EP-1",
+      "name": "Electiva Profesional",
+      "credits": 2,
+      "prereq": [
+        "ISIS-2011"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "En este espacio los estudiantes deben desarrollar habilidades y competencias en temas y tecnologías avanzadas y/o emergentes permitiéndole profundizar y personalizar su formación de acuerdo con sus intereses.",
+      "category": [
+        "Electivas Profesionales"
+      ]
+    },
+    {
+      "code": "EP-2",
+      "name": "Electiva Profesional",
+      "credits": 2,
+      "prereq": [
+        "ISIS-2011"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "En este espacio los estudiantes deben desarrollar habilidades y competencias en temas y tecnologías avanzadas y/o emergentes permitiéndole profundizar y personalizar su formación de acuerdo con sus intereses.",
+      "category": [
+        "Electivas Profesionales"
+      ]
+    },
+    {
+      "code": "ISIS-2214",
+      "name": "Tecnologías Emergentes para Ingeniería de Software",
+      "credits": 3,
+      "prereq": [
+        "ISIS-2212",
+        "CCOM-1100",
+        "RLEC"
+      ],
+      "coreq": [],
+      "semester": 7,
+      "description": "Permitirle a los estudiantes estudiar y utilizar tecnologías modernas y disruptivas, para entender cómo pueden ser utilizadas de forma efectiva dentro del proceso de construcción de software.",
+      "category": [
+        "Programación y Software"
+      ]
+    },
+    {
+      "code": "CBUT-XXXX",
+      "name": "ELECTIVA CBU - Ciencia, Tecnología y Sociedad",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "cbuArea": "Ciencia, Tecnología y Sociedad",
+      "semester": 7,
+      "description": "Curso del área Ciencia, Tecnología y Sociedad (CBUT) del CBU nuevo (5 cursos, 15 créditos): Colombia, Cultura-Artes-Humanidades, Ciencia-Tecnología-Sociedad y dos de libre elección.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "generalEducationTag": "cbu-ciencia-tecnologia-sociedad"
+    },
+    {
+      "code": "CLE-4",
+      "name": "CURSO DE LIBRE ELECCION 4",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CLE-5",
+      "name": "CURSO DE LIBRE ELECCION 5",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "CLE-6",
+      "name": "CURSO DE LIBRE ELECCION 6",
+      "credits": 1,
+      "prereq": [],
+      "coreq": [],
+      "semester": 7,
+      "description": "Este espacio permite, dentro del espíritu de educación liberal de la Universidad, el desarrollo de habilidades y competencias en una de tres áreas definidas por la Universidad a nivel global: Pensamiento Científico; Cultura, Artes y Humanidades; y Colombia.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "generalEducationTag": "cle"
+    },
+    {
+      "code": "LENG-3999",
+      "name": "Requisito de Idiomas",
+      "credits": 0,
+      "prereq": [],
+      "coreq": [],
+      "semester": 8,
+      "description": "Requisito de dominio de una lengua extranjera.",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "generalEducationTag": "idioma-dominio"
+    },
+    {
+      "code": "EP-3",
+      "name": "Electiva Profesional",
+      "credits": 2,
+      "prereq": [
+        "ISIS-2011"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "En este espacio los estudiantes deben desarrollar habilidades y competencias en temas y tecnologías avanzadas y/o emergentes permitiéndole profundizar y personalizar su formación de acuerdo con sus intereses.",
+      "category": [
+        "Electivas Profesionales"
+      ]
+    },
+    {
+      "code": "EP-4",
+      "name": "Electiva Profesional",
+      "credits": 2,
+      "prereq": [
+        "ISIS-2011"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "En este espacio los estudiantes deben desarrollar habilidades y competencias en temas y tecnologías avanzadas y/o emergentes permitiéndole profundizar y personalizar su formación de acuerdo con sus intereses.",
+      "category": [
+        "Electivas Profesionales"
+      ]
+    },
+    {
+      "code": "ISIS-3007",
+      "name": "Proyecto de Grado",
+      "credits": 3,
+      "prereq": [
+        "ISIS-2611",
+        "ISIS-2213",
+        "ISIS-2011",
+        "FISI-B"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "Desarrollar un proyecto donde se aplique un conjunto amplio de habilidades y conocimientos desarrollados durante la carrera, para demostrar no sólo el nivel de desempeño en cada uno, sino también la capacidad para integrarlos.",
+      "category": [
+        "Proyectos"
+      ]
+    },
+    {
+      "code": "EP-5",
+      "name": "Electiva Profesional",
+      "credits": 2,
+      "prereq": [
+        "ISIS-2011"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "En este espacio los estudiantes deben desarrollar habilidades y competencias en temas y tecnologías avanzadas y/o emergentes permitiéndole profundizar y personalizar su formación de acuerdo con sus intereses.",
+      "category": [
+        "Electivas Profesionales"
+      ]
+    },
+    {
+      "code": "EP-6",
+      "name": "Electiva Profesional",
+      "credits": 2,
+      "prereq": [
+        "ISIS-2011"
+      ],
+      "coreq": [],
+      "semester": 8,
+      "description": "En este espacio los estudiantes deben desarrollar habilidades y competencias en temas y tecnologías avanzadas y/o emergentes permitiéndole profundizar y personalizar su formación de acuerdo con sus intereses.",
+      "category": [
+        "Electivas Profesionales"
+      ]
+    },
+    {
+      "code": "CBU2-XXXX",
+      "name": "ELECTIVA CBU (libre elección)",
+      "credits": 3,
+      "prereq": [],
+      "coreq": [],
+      "cbuArea": "Define el Estudiante",
+      "semester": 8,
+      "description": "Uno de los dos cursos CBU de libre elección (cualquier área: Colombia, Cultura-Artes-Humanidades o Ciencia-Tecnología-Sociedad) del CBU nuevo (5 cursos, 15 créditos).",
+      "category": [
+        "Fundamentos de Ingeniería y Ciencias - Educación General"
+      ],
+      "generalEducationTag": "cbu-libre"
+    }
+  ]
+}
